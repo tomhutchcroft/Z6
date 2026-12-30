@@ -1,0 +1,1189 @@
+\section{The attachment operator and its profiles}
+\label{sec:operator-profiles}
+
+This section shows that the two-contact operator $\mathcal B_k$ is close in
+norm to an operator of rank one, and that at moderate frequencies the attachment
+operator $T_k$ has the corresponding quadratic form on marks which grow at most
+polynomially in the volume. It also computes the one nontrivial matrix element of each. In
+the scaled frequency $w=k\xi$, the profile is
+$\psi(w)=(1+|w|^2/12)^{-1}$:
+\[
+ \varphi_k\simeq\psi(k\xi),\qquad r_k\simeq\psi(k\xi),\qquad
+ \mathcal B_k\simeq\psi(k\xi)^2\,\Pi_k .
+\]
+These profiles determine the universal constants in the cycle calculations. Consider a cycle
+of contacts of even length in which every second cluster is sampled
+independently. The sum over such cycles is the trace of a product of operators
+$\mathcal B_k$, integrated over $k$, and if the cycle is long the approximation
+above turns it into an explicit integral of a power of $\psi$.
+Section~\ref{cyc:section} compares these sums with the cycles of clusters in
+one configuration.
+
+There are three steps. First, $\varphi_k$ satisfies a scalar equation in $t$
+whose only approximate solution with the correct behaviour near $k=0$ is
+$\psi(k\xi)$ (Lemma~\ref{op:scalar}). Second, on the orthogonal complement of
+$X_k$ the operator $\mathcal B_k$ is small. This cannot be read off at one time. We compare
+$\mathcal B_k$ at time $t$ with a kernel whose left variable is a cluster at
+an earlier time $s$. Transport from $s$ to $t$ contracts the orthogonal
+part, as a consequence of the exact dissipation identity
+\eqref{eq:backward-dissipation}
+(Lemmas~\ref{op:mixed} and \ref{op:transport}). Proposition~\ref{base:operator}
+combines the two steps in a continuity argument. Third,
+Section~\ref{sec:profiles} adds a small number of volume marks. These satisfy
+linear equations whose coefficients are now known
+(Proposition~\ref{base:profiles}). Later sections use mainly
+Propositions~\ref{base:operator} and \ref{base:profiles}, and
+Section~\ref{sec:entry} uses Corollary~\ref{base:early-profiles}.
+
+Unless a statement says otherwise, the provisional bounds
+$\mathrm{PB}_M(\delta)$ hold on $[s_0,T]$ together with the entry history,
+$t\in[s_0,T]$, and $L$ is sufficiently large. Constants are uniform in $L$
+and $T$. The evolution equations are exact and hold at every subcritical
+time.
+
+The operator on functions of vertices whose kernel is the two-point function is
+studied, on nonamenable graphs, in \cite{Hutchcroft2020L2}. The operators
+considered here act on functions of clusters. For the properties of
+Hilbert--Schmidt and trace class operators used in this section and the next two,
+see \cite{Simon2005}.
+
+\subsection{Spatial profile and operator transport}
+\label{sec:operator}
+
+Exposing the middle cluster in $T_k^2$ gives two independent exterior
+clusters. Exposing instead its two neighbours gives
+\eqref{eq:alternating-kernel}, and by \eqref{ana:boundary-form}
+the ratio of their boundary probabilities
+is $e^{-\beta W(C,A\cap A')}$. Thus, with the positive measure
+$\mathcal M$ and the boundary mass $\epsilon$ of
+Section~\ref{ana:common-section},
+\begin{equation}\label{eq:boundary-bounded}
+ |(f,(T_k^2-\mathcal B_k)g)|\le
+          \epsilon\|f\|_\infty\|g\|_\infty.
+\end{equation}
+Lemma~\ref{ana:common-mass}, whose proof uses only scalar comparison,
+attachment variance, and small-seed exploration, and
+$G\ge c\lambda^{0.287}$ give
+\begin{equation}\label{eq:primitive-boundary}
+ \epsilon\le C\lambda^{3/5},\qquad \epsilon/G\le C\lambda^{1/8}.
+\end{equation}
+No operator approximation is used in that lemma.
+
+Resolve the marked vertices in the susceptibility loss to obtain the
+positive measure $\mathcal R=\mathcal P+2\mathcal Q$ of
+Section~\ref{sec:foundations}. Set
+\[
+ R_k=\frac{\widehat{\mathcal R}(k)}{G^2\chi^3},\qquad
+ \omega_k=\widehat\sigma(k)=r_k\varphi_k .
+\]
+The merger calculation of Proposition~\ref{base:forcings}, applied to the
+additive marks $F(A)=\sum_{x\in A}e^{ik\cdot x}$, gives
+\[
+ \partial_\beta^2\widehat\tau(k)
+ =2\Bigl\langle\sum_{B\ne C,\ B,C\ne A}W(A,B)W(A,C)
+       \overline{F(B)}F(C)\Bigr\rangle-\widehat{\mathcal P}(k)
+ =2G^2\chi^3\|T_kX_k\|_2^2-\widehat{\mathcal R}(k).
+\]
+In the second equality one conditions on the middle cluster $A$; the
+difference between $|\mathbb E^A\sum_BW(A,B)F(B)|^2$ and the expectation over
+distinct clusters $B,C$ is the transform of the exterior deficit, and
+contributes $2\widehat{\mathcal Q}(k)$. Since
+$\omega_k=\partial_\beta\widehat\tau(k)/(G\chi^2)$ and
+$\partial_\beta=G\chi\partial_t$, we obtain
+\begin{equation}\label{eq:fourier-second-flow}
+ \varphi_k'=\omega_k-\varphi_k,\qquad
+ \omega_k'=2\|T_kX_k\|_2^2-R_k-(2+g)\omega_k,
+ \qquad |R_k|\le R_0=2\eta_1-g.
+\end{equation}
+The last bound uses that $\mathcal R$ is positive, and
+\eqref{eq:g-forcing}. Under the provisional bounds
+$R_0\le(5+\delta)\lambda\le6\lambda$.
+In particular, for $a_k=\omega_k/\varphi_k^2$, the identity
+$\|T_kX_k\|_2^2=\omega_k^2/\varphi_k+A_k$ gives
+\begin{equation}\label{eq:reciprocal-flow}
+ a_k'=\frac{2A_k-R_k-g\omega_k}{\varphi_k^2},\qquad
+ (\varphi_k^{-1}-1)'=(\varphi_k^{-1}-1)+(1-a_k).
+\end{equation}
+When $|k|\xi$ is not too large, both equations have small forcing. If $a_k$
+were identically one,
+$\varphi_k^{-1}-1$ would grow like $e^t$, just as $\xi^2$ does up to small
+corrections. The next lemma makes this precise.
+
+\begin{lemma}[A scalar comparison]\label{op:scalar}
+Under the provisional bounds, write $d=\lambda(t)$ and
+$R=\max(1,|k|\xi(t))$. Uniformly for $R\le4d^{-1/128}$,
+\begin{align}
+ \left|\varphi_t(k)^{-1}-1-\frac{|k|^2\xi(t)^2}{12}\right|
+       &\le CR^4\sqrt d,\label{eq:scalar-reciprocal}\\
+ |a_k(t)-1|&\le CR^4d\log(1/d).\label{eq:scalar-a}
+\end{align}
+Consequently $\varphi_k\asymp\psi(k\xi)$ and
+$|r_k|\le C\psi(k\xi)$ on this ball.
+\end{lemma}
+\begin{proof}
+Put $H=\log(1/d)$ and $\rho_l=|k|^2\xi(l)^2/12$. We integrate
+\eqref{eq:reciprocal-flow} over windows of length $H/2$, starting from
+times at which $|k|\xi$ is so small that a Taylor expansion is accurate.
+
+\emph{The window.} On $[t-H,t]$ one has $\lambda\le2d$, $\rho_l\le\rho_t$,
+and $\xi(l)^2/\xi(t)^2=e^{l-t}(1+O(dH))$.
+
+\emph{Early times.} Let $l\in[t-H,t-H/2]$. Then
+$\rho_l\le CR^2\sqrt d=o(1)$. The uniform fourth moments of $\mu$ and
+$\sigma$ in Proposition~\ref{base:spatial-moments} give
+\[
+ \varphi_l=1-\rho_l+O(\rho_l^2),\qquad
+ \omega_l=1-(2+u(l))\rho_l+O(\rho_l^2).
+\]
+The linear terms cancel in $\omega_l-\varphi_l^2$ up to $u(l)\rho_l$, so
+\begin{equation}\label{eq:scalar-initial}
+ \varphi_l^{-1}-1=\rho_l+O(\rho_l^2),\qquad
+ a_k(l)-1=O(d\rho_l+\rho_l^2).
+\end{equation}
+
+\emph{The crossing.} Let $t'\in[t-H/2,t]$ be the first time at which
+$\varphi^{-1}=2(1+R^2/12)$, if there is one, and $t'=t$ otherwise. By
+\eqref{eq:scalar-initial} we have $\varphi^{-1}<2$ before $t-H/2$, so
+$\varphi^{-1}\le2(1+R^2/12)$ on $[t-H,t']$. Since $A_k\le\lambda$,
+$|R_k|\le6\lambda$, $|g|\le10\lambda$ and $|\omega_k|\le1$,
+\eqref{eq:reciprocal-flow} gives $|a_k'|\le CR^4d$ on $[t-H,t']$.
+
+For $l\in[t-H/2,t']$ put $y=l-H/2$, which is an early time. The
+variation-of-constants formula is
+\[
+ \varphi_l^{-1}-1=e^{l-y}(\varphi_y^{-1}-1)
+           +\int_y^l e^{l-v}(1-a_k(v))\,dv,\qquad e^{l-y}=d^{-1/2}.
+\]
+We compare each term with $\rho_l$. By \eqref{eq:scalar-initial} and
+$\rho_y=\sqrt d\,\rho_l(1+O(dH))$, the first is
+\[
+ d^{-1/2}(\rho_y+O(\rho_y^2))=\rho_l+O(R^2dH)+O(R^4\sqrt d).
+\]
+In the second, $|1-a_k(v)|\le C(d\rho_y+\rho_y^2)+CR^4d(v-y)$ and
+$\int_y^le^{l-v}(v-y)\,dv\le e^{l-y}$, so it is also $O(R^4\sqrt d)$. Hence
+\[
+ |\varphi_l^{-1}-1-\rho_l|\le CR^4\sqrt d,\qquad t-H/2\le l\le t'.
+\]
+Since $\rho_l\le R^2/12$ and $R^2\sqrt d=o(1)$, the right side of
+$\varphi_{l}^{-1}\le1+\rho_l+CR^4\sqrt d$ is
+strictly smaller than $2(1+R^2/12)$ at $l=t'$. Thus no crossing
+occurs, $t'=t$, and \eqref{eq:scalar-reciprocal} is the case $l=t$.
+Integrating the bound for $a_k'$ over $[t-H/2,t]$, with
+\eqref{eq:scalar-initial} at the initial time, proves
+\eqref{eq:scalar-a}. In the stated range both $R^2\sqrt d$ and
+$R^4d\log(1/d)$ tend to zero, so the comparison with $\psi$ follows, and
+$r_k=a_k\varphi_k$ gives the last assertion.
+\end{proof}
+
+
+We now turn to the orthogonal part of the operator, and prove an estimate
+with its dependence on the length $h$ of the
+time interval. It is the only mixing estimate needed below.
+For $s<t$, write $y=e^s$, $x=e^t$, $h=t-s$, $\vartheta=e^{-h}$ and
+$\delta\beta=\beta_x-\beta_y$. A subscript $z\in\{x,y\}$ on a percolation
+quantity means that it is evaluated at susceptibility $z$; thus
+$\mathcal K_z$ is the kernel $\mathcal K$ with $\tau_z$, and $S_{1,z}(A)$ is
+the attachment $S_1(A)$ at that susceptibility. For nonempty finite sets $A,C$ put
+\[
+ R_A^z=\frac{S_{1,z}(A)}{z|A|},\qquad
+ K_{y,x}(k;A,C)=\frac1{xac}\sum_v e^{ik\cdot v}
+                              \mathcal K_x(A,C+v),
+\]
+with $a=|A|$, $c=|C|$. Thus $R_A^z=G_zD_1(A)$ if $D_1$ is taken at
+susceptibility $z$. We regard $K_{y,x}(k)$ as the kernel of an operator from
+$L^2(\widehat\pi_x)$ to $L^2(\widehat\pi_y)$: its left argument is an earlier
+cluster and its right argument a later one, but the connection between them
+is always at the later time. All norms below refer to these spaces.
+Dropping the deletion of $C$ or of $A$ and summing the translations gives
+\begin{equation}\label{eq:mixed-kernel-bound}
+ |K_{y,x}(k;A,C)|\le K_{y,x}(0;A,C)
+           \le\min(R_A^x,R_C^x).
+\end{equation}
+In particular $K_{x,x}(k)=G_x^2\mathcal B_k$.
+
+The kernel $K_{y,x}$ has a part which is bounded from $L^2$ to $L^\infty$, and
+transport to time $t$ will contract the orthogonal part of its
+range. The remainder has small Hilbert--Schmidt norm. The decomposition
+comes from revealing the connection at time $t$ as a path of clusters of
+time $s$, joined by bonds which open between $s$ and $t$. If every cluster
+on the path has attachment rate close to one, the sum over paths is a
+geometric series with ratio close to $1-\vartheta$.
+
+\begin{lemma}[Mixed kernel]\label{op:mixed}
+Assume the provisional bounds. Let $G=G(t)$, $d=\lambda(t)$, and
+$0<h\le\frac12\log(1/d)$.
+Then $K_{y,x}=K^+_{y,x}+K^-_{y,x}$, with kernels dominated in modulus
+by their positive zero-frequency kernels, such that
+\[
+ \|K^+_{y,x}\|\le C_0G^2,\qquad
+ \|K^+_{y,x}\|_{2\to\infty}\le C_0G^{3/2},\qquad
+ \|K^-_{y,x}\|_{\mathrm{HS}}^2\le Ce^{4h}Gd.
+\]
+The constant $C_0$ is independent of $h$. If
+$S(y,x,x)=\widehat{\mathbb E}_y\widehat{\mathbb E}_xK_{y,x}(0)$,
+then
+\begin{equation}\label{eq:mixed-mass}
+ \frac{[S(y,x,x)-S(x,x,x)]_+}{G^3}
+ \le C\left[\frac{\epsilon(t)}G
+   +\frac{(1+h)\sqrt d}{G\vartheta}
+   +\frac d{G^2\vartheta^3}
+   +\frac{hd}{G^{5/2}\vartheta^2}\right].
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{Step 1: notation.} Put
+\[
+ \rho=\delta\beta\,G(s)y,\qquad
+ \overline G=\frac{1-\vartheta}{\delta\beta\,y},\qquad
+ \gamma=1+\frac\vartheta4,\qquad
+ U(A)=\frac{D_{s,t}(A)-\vartheta}{1-\vartheta}.
+\]
+By Lemma~\ref{base:window}, $\delta\beta=\int_s^te^{-l}G(l)^{-1}dl$ equals
+$(1-\vartheta)(1+O(dh))/(G(s)y)$. Hence
+\begin{equation}\label{eq:mixed-ratio}
+ \rho=(1-\vartheta)(1+O(dh)),\qquad
+ \overline G=G(s)(1+O(dh)),\qquad 1-\rho\gamma\ge\vartheta/2,
+\end{equation}
+the last because $\vartheta\ge\sqrt d$ and $dh=o(\sqrt d)$. In this proof
+$D$ without a time argument denotes $D_1$ at time $s$. Call an earlier
+cluster admissible if $D\le\gamma$.
+
+For $n\ge1$ let $\mathsf M_n$ be the measure on ordered
+paths $(A_0,A_1,\ldots,A_n)$ of distinct clusters at susceptibility $y$,
+with one contact between consecutive clusters and a uniform volume
+mark in each end cluster $A_0,A_n$, normalized by $G(s)^ny^{n+1}$. Thus
+$\mathsf M_1$ is the joining-pair law. For $m\le n$ let
+$E_m$ be the event that $A_1,\ldots,A_m$ are admissible. The first cluster
+$A_0$ is not required to be admissible.
+
+\emph{Step 2: complete admissible paths.} The quantity $S(y,x,x)$ is a sum
+over $A$, distributed as a cluster at $y$, over $C$, distributed as an
+independent cluster at $x$, and over connections at $x$ off $A\cup C$. If
+two vertices are connected at time $t$, there is a sequence of distinct
+clusters $A_1,\ldots,A_m$, $m\ge1$, of time $s$ leading from one to the
+other, such that a bond between each two consecutive ones opens between $s$
+and $t$. Such a bond exists with probability at most
+$\delta\beta W(A_i,A_{i+1})$. Suppose first that the $A_i$ are all
+admissible, and put $A_0=A$ and
+$\mathcal H=A_1\cup\cdots\cup A_m$. We would like to expose $A_0,\dots,A_m$
+as clusters of one configuration, and $C$ off $\mathcal H$, rather than
+$A_1,\dots,A_m$ off $A\cup C$. Only the boundary bonds between
+$\mathcal H$ and $C$ are affected, and the change of weight is
+\begin{equation}\label{eq:mixed-exposure}
+ \exp[\beta_yW(\mathcal H,C\setminus A)-\beta_xW(\mathcal H,C)]
+ =\exp[-\delta\beta W(\mathcal H,C)-\beta_yW(\mathcal H,A\cap C)].
+\end{equation}
+At the last contact use
+\[
+ W(A_m,C)e^{-\delta\beta W(\mathcal H,C)}
+ \le\frac{1-e^{-\delta\beta W(A_m,C)}}{\delta\beta}.
+\]
+Restore the deleted set $\mathcal H\setminus A_m$ and sum over $C$ with its
+volume weight. By \eqref{eq:future-exterior} this gives the expected
+future volume of $A_m$ minus
+its initial volume, that is, $(x/y)(1-\vartheta)|A_m|U(A_m)$.
+Collecting the normalizations, and writing $m+1$ for the number of
+clusters after $A_0$, the contribution of complete admissible paths is at
+most
+\begin{equation}\label{eq:mixed-complete}
+ G(s)\overline G\,\vartheta
+       \sum_{m\ge0}\rho^m\int\mathbf1_{E_{m+1}}U(A_{m+1})\,d\mathsf M_{m+1}.
+\end{equation}
+
+\emph{Step 3: paths which meet an inadmissible cluster.} If there is no
+admissible path, choose any path and stop it at its
+first inadmissible cluster $A_{m+1}$. The rest of the connection starts in
+$A_{m+1}$ and avoids $A_1,\ldots,A_m$, so given the earlier clusters it is
+independent of the bonds used by the prefix. Change the exposure of $C$ as
+before; the factor is again at most one. Restoring
+all deleted sets bounds the probability that the connection reaches a vertex
+$v$ by the chance that $v$ lies in the future cluster of $A_{m+1}$. The sum
+over $C$ with a contact at $v$ is then at most $x$. The additional
+upper bound is
+\begin{equation}\label{eq:mixed-prefix}
+ G(s)\sum_{m\ge0}\rho^m
+   \int\mathbf1_{E_m}\mathbf1_{\{D(A_{m+1})>\gamma\}}
+                       D_{s,t}(A_{m+1})\,d\mathsf M_{m+1}.
+\end{equation}
+The bounds \eqref{eq:mixed-complete} and \eqref{eq:mixed-prefix} are for the
+mass, that is, after averaging over $A$ and $C$. The union bound over paths
+from which they come holds for fixed $A$ and $C$ and fixed incident vertices. In
+Step~6 we sum it over only one of the two end clusters.
+
+\emph{Step 4: peeling.} Let $f\ge0$. Sum a path over $A_0$, then over $A_1$,
+and so on. By domain monotonicity the sum over $A_{i-1}$ costs at most
+$G(s)y|A_i|D(A_i)$, and $D(A_i)\le\gamma$ for each admissible cluster. Hence
+\begin{equation}\label{eq:mixed-peeling}
+ \int\mathbf1_{E_{n-1}}f(A_n)\,d\mathsf M_n
+       \le\gamma^{n-1}\widehat{\mathbb E}_s[D f],\qquad f\ge0.
+\end{equation}
+For the fully admissible mass itself we need a bound closer to one. Remove
+only $A_0$, and write $D(A_1)\le1+(D(A_1)-1)_+$. The first term leaves the
+mass of paths with one contact fewer. In the second, peel from the
+other end; this gives at most
+$\gamma^{n-2}\widehat{\mathbb E}_s[D(D-1)_+]\le C\gamma^{n-2}\sqrt d$.
+As $\mathsf M_1$ has mass one, induction gives
+\[
+ \int\mathbf1_{E_n}\,d\mathsf M_n\le1+C\sqrt d\sum_{i=0}^{n-2}\gamma^i .
+\]
+
+\emph{Step 5: the mass.} Lemma~\ref{base:future-volume} bounds the $L^1$ and
+$L^2$ norms of $D_{s,t}-1$ by $Ch\sqrt d$ and $Ch\sqrt{d/G}$.
+Since $1-\vartheta\ge ch/(1+h)$,
+\begin{equation}\label{eq:mixed-future}
+ \widehat{\mathbb E}_s[D|U-1|]\le C(1+h)\sqrt d,\qquad
+ \widehat{\mathbb E}_s(U-1)^2\le C(1+h)^2\frac dG .
+\end{equation}
+If $D>\gamma$ then $D\le(5/\vartheta)(D-1)$, so
+$\widehat{\mathbb E}_s[D\mathbf1_{D>\gamma}]
+\le\widehat{\mathbb E}_s[D^2\mathbf1_{D>\gamma}]\le Cd/\vartheta^2$. With
+Cauchy--Schwarz this gives
+\[
+ \widehat{\mathbb E}_s[D\mathbf1_{D>\gamma}D_{s,t}]
+       \le C\left(\frac d{\vartheta^2}
+                    +\frac{hd}{\vartheta\sqrt G}\right).
+\]
+Insert these bounds in \eqref{eq:mixed-complete} and
+\eqref{eq:mixed-prefix}. By \eqref{eq:mixed-ratio}, $\vartheta/(1-\rho)=1+O(dh/\vartheta)$,
+$\sum_m(\rho\gamma)^m\le2/\vartheta$ and
+$\sum_m\rho^m\sum_{i<m}\gamma^i\le C/\vartheta^2$. The result is
+\begin{equation}\label{eq:mixed-sums}
+ S(y,x,x)\le G^2\Bigl[1+\frac{C(1+h)\sqrt d}\vartheta\Bigr]
+   +C\Bigl[\frac{Gd}{\vartheta^3}+\frac{h\sqrt G\,d}{\vartheta^2}\Bigr].
+\end{equation}
+On the other hand \eqref{ana:boundary-form} at $k=0$ with $f=g=1$ gives
+\[
+ S(x,x,x)=G^2(1,\mathcal B_01)=G^2(\|T_01\|_2^2-\epsilon)
+         =G^2(1+\eta_1-\epsilon).
+\]
+Subtract and divide by $G^3$ to obtain \eqref{eq:mixed-mass}.
+
+\emph{Step 6: the bounded part.} Let $K^+$ be the part of the kernel in
+which the connection has an admissible
+path, the final cluster $A_m$ of this path satisfies $U(A_m)\le2$, and the
+endpoints satisfy
+\begin{equation}\label{eq:mixed-endpoints}
+ D(A)\le2,\qquad R_C^y\le2G(s),\qquad R_C^x\le2G.
+\end{equation}
+The connection event is counted
+once, even if it has several witnessing paths; the final cluster is the same
+for all of them. To bound a row, fix $A$ and use the computation of Step~2
+with $U\le2$. Now peel from $A_m$ down to $A$:
+\[
+ \int K^+(0;A,C)\,d\widehat\pi_x(C)
+ \le\frac{2G(s)\overline G\vartheta}{1-\rho\gamma}D(A)\le CG^2 .
+\]
+To bound a column, fix $C$ and integrate over $A$. Exchanging
+the exposures of $A$ and of $\mathcal H$ costs the factor
+$\exp[-\beta_yW(\mathcal H,A\cap C)]\le1$. Peel from $A$ up to $A_m$, whose
+contact with $C$ gives $S_{1,y}(C)$:
+\[
+ \int K^+(0;A,C)\,d\widehat\pi_y(A)
+ \le\frac{\vartheta G(s)\gamma}{1-\rho\gamma}R_C^y\le CG^2 .
+\]
+The Schur test \cite{Grafakos2014} proves the operator bound. The entries of $K^+(0)$ are at most
+$R_C^x\le2G$, so by Cauchy--Schwarz in each row the $2\to\infty$ norm is at
+most $(2G\cdot CG^2)^{1/2}$. No constant here depends on $h$.
+
+\emph{Step 7: an exceptional set of right endpoints.}
+Among the conditions \eqref{eq:mixed-endpoints} the second concerns the rate
+at the earlier time of a cluster at the later time. We show that
+\begin{equation}\label{eq:earlier-rate-tail}
+ \widehat\pi_x(R_C^y>2G(s))\le C(1+h)^2d/G .
+\end{equation}
+Put
+$f(C)=(R_C^y/G(s)-3/2)_+$ and $Y(l)=\widehat{\mathbb E}_lf$. Since
+$|C|R_C^y=S_{1,y}(C)/y$ is subadditive under mergers, so is $|C|f(C)$. A
+merger of $A$ and $B$ therefore increases $\sum_A|A|^2f(A)$ by at most
+$|A||B|(f(A)+f(B))$. The generator and the pair marginal give
+\[
+ Y'\le\widehat{\mathbb E}_l[(D_1(l)-1)f]
+       \le\sqrt{\eta_1(l)Y/G(s)},
+\]
+where we used $f\le1/G(s)$. Initially
+$Y(s)=\widehat{\mathbb E}_s(D-\frac32)_+\le\eta_1(s)$. Integrating the
+inequality for $\sqrt Y$ gives
+$Y(t)\le C(1+h)^2d/G$, and \eqref{eq:earlier-rate-tail} follows from
+Markov's inequality, since $f>1/2$ on the event in question.
+
+\emph{Step 8: the remainder.} Let $K^-=K-K^+$. It is dominated by the
+part of the positive kernel $K(0)$ in which one of the requirements
+defining $K^+$ fails, and we bound the square of each part in turn, using
+\eqref{eq:mixed-kernel-bound}.
+\begin{enumerate}
+\item If $R_C^x>2G$, then $(R_C^x)^2\le4(R_C^x-G)^2$, and the contribution is at
+most $4G^2\eta_1(t)\le4G^2d$.
+\item If $R_C^x\le2G$ but $R_C^y>2G(s)$ or $D(A)>2$, bound the square by $4G^2$.
+These events have probability at most $C(1+h)^2d/G$ and $\eta_1(s)\le2d$, so
+the contribution is at most $C(1+h)^2Gd$.
+\item On the remaining endpoints bound one factor of $K(0)$ by
+$2G$, and the other by its mass. If there is no admissible path, the mass is
+at most the second bracket in \eqref{eq:mixed-sums}. This contributes
+\[
+ C\Bigl[\frac{G^2d}{\vartheta^3}+\frac{hG^{3/2}d}{\vartheta^2}\Bigr]
+ \le Ce^{4h}Gd .
+\]
+\item If there is an admissible path but $U>2$ at its final cluster, then
+$U\mathbf1_{U>2}\le2(U-1)^2$ and $D\le G(s)^{-1}$. By
+\eqref{eq:mixed-complete}, \eqref{eq:mixed-peeling} and
+\eqref{eq:mixed-future} the mass is at most
+$CG\,\widehat{\mathbb E}_s(U-1)^2\le C(1+h)^2d$, and the contribution is at
+most $C(1+h)^2Gd$.
+\end{enumerate}
+Together these give $\|K^-\|_{\mathrm{HS}}^2\le Ce^{4h}Gd$.
+\end{proof}
+
+Let $\mathcal L_{s,t}$ transport an earlier mark forward by averaging it
+over the earlier clusters contained in the present one:
+\[
+ (\mathcal L_{s,t}f)(A')=\frac1{|A'|}\,
+ \mathbb E\Bigl[\sum_{A\subset A'}|A|f(A)\Bigm|A'\text{ is a cluster at time }t
+ \Bigr],
+\]
+where $A$ runs over the clusters of time $s$. It is an averaging
+operator: it is positive and $\mathcal L_{s,t}1=1$. It sends $X_k$ to $X_k$,
+because $|A|X_k(A)$ is additive. Finally, it is adjoint to
+$\mathcal P_{s,t}$ under the hatted laws:
+\begin{align*}
+ \widehat{\mathbb E}_t[\overline g\,\mathcal L_{s,t}f]
+ &=\frac1x\Bigl\langle|A'|\,\overline{g(A')}
+      \sum_{A\subset A'}|A|f(A)\Bigr\rangle_{\!t}\\
+ &=\frac1x\Bigl\langle|A|f(A)\,
+     \mathbb E\bigl[|A_t|\,\overline{g(A_t)}\bigm|A_s=A\bigr]\Bigr\rangle_{\!s}
+  =\widehat{\mathbb E}_s[\overline{\mathcal P_{s,t}g}\,f],
+\end{align*}
+where the subscript on the bracket is the time, and the last step is the
+definition of $\mathcal P_{s,t}$. With $g=1$ this reads
+\begin{equation}\label{eq:averaging-density}
+ \widehat{\mathbb E}_t\mathcal L_{s,t}f=\widehat{\mathbb E}_s[D_{s,t}f].
+\end{equation}
+Averaging therefore introduces the density $D_{s,t}$, which is bounded only by
+$C/G(s)$. This has to be taken into account below.
+
+\begin{lemma}[Operator transport]\label{op:transport}
+Under the hypotheses of Lemma~\ref{op:mixed}, suppose on $[t-h,t]$
+that $\varphi_k\ge c>0$ and
+$\|(1-\Pi_k)\mathcal B_k(1-\Pi_k)\|\le1/16$. Then
+\begin{align}\label{eq:operator-transport}
+ \|(1-\Pi_k)\mathcal B_k(t)\|^2
+ \le{}&C_0'e^{-h/2}
+  +Ce^{4h}\left[\sqrt{d/G^3}+\epsilon(t)/G\right]\\
+ &+\frac C{cG}\int_{t-h}^te^{-(t-l)/2}\epsilon(l)\,dl.\notag
+\end{align}
+The constant $C_0'$ is independent of $h$.
+If $\|\mathcal B_k\|\le1/16$ on the window, the same bound holds for
+the full operator, with $c=1$ and without a lower bound on $\varphi_k$.
+\end{lemma}
+\begin{proof}
+Decompose
+\begin{equation}\label{eq:transport-decomposition}
+ G^2\mathcal B_k(t)=K_{x,x}
+ =\mathcal L_{s,t}K^+_{y,x}+\mathcal L_{s,t}K^-_{y,x}
+  +\bigl(K_{x,x}-\mathcal L_{s,t}K_{y,x}\bigr),
+\end{equation}
+where $\mathcal L_{s,t}$ acts on the left variable. We show that the last two
+terms have small Hilbert--Schmidt norm, and that the orthogonal part of the
+first is contracted.
+
+\emph{Step 1: comparison of the kernels.}
+Split a present left cluster $A'$ into its earlier subclusters $A$. Since
+$J_{A'}=\sum_{A\subset A'}J_A$, the kernel
+$\mathcal L_{s,t}K_{y,x}(k;A',C)$ differs from $K_{x,x}(k;A',C)$ only because
+the connection for the subcluster $A$ avoids $A$ and not all of $A'$.
+Restoring the pieces $A'\setminus A$ gives
+a positive kernel difference at frequency zero. The absolute value of the
+difference
+at any frequency is bounded by that at frequency zero, which in turn is at most
+$\mathcal L_{s,t}K_{y,x}(0)\le R_C^x$. Bound one factor of the square by
+$R_C^x$. With
+\[
+ b_x^2=\widehat{\mathbb E}_x(R_C^x)^2=G^2(1+\eta_1),\qquad
+ \bar f=\frac{K_{y,x}(0)R^x}{b_x^2},\qquad
+ \bar f_t=\frac{K_{x,x}(0)R^x}{b_x^2},
+\]
+\eqref{eq:averaging-density} gives
+\begin{equation}\label{eq:kernel-difference}
+ \frac{\|K_{x,x}-\mathcal L_{s,t}K_{y,x}\|_{\mathrm{HS}}^2}{G^4}
+ \le \frac{b_x^2}{G^4}\bigl\{\widehat{\mathbb E}_s[(D_{s,t}-1)\bar f]
+   +\widehat{\mathbb E}_s\bar f-\widehat{\mathbb E}_t\bar f_t\bigr\}.
+\end{equation}
+
+For the covariance term, Lemma~\ref{op:mixed} at $k=0$ gives
+\[
+ \|\bar f\|_2\le\|K_{y,x}(0)\|/b_x\le G[C_0+Ce^{2h}\sqrt{d/G^3}],
+\]
+while $\|D_{s,t}-1\|_2\le Ch\sqrt{d/G}$. The contribution to
+\eqref{eq:kernel-difference} is at most $Ce^{4h}\sqrt{d/G^3}$.
+
+To compare the means write $R_C^x=G+(R_C^x-G)$. The constant part contributes
+$G^{-3}[S(y,x,x)-S(x,x,x)]$, which \eqref{eq:mixed-mass} bounds by
+$Ce^{4h}[\sqrt{d/G^3}+\epsilon(t)/G]$, because $\sqrt d/G$, $d/G^2$ and
+$d/G^{5/2}$ are all at most $\sqrt{d/G^3}$. For the other part use
+$\|R^x-G\|_2=G\sqrt{\eta_1}\le G\sqrt d$. In the term with $K_{y,x}$ this and
+the operator norm of $K_{y,x}(0)$ give
+$G^{-4}\cdot CG^2e^{2h}\cdot G\sqrt d$. In the term with
+$K_{x,x}(0)=G^2\mathcal B_0$ note that
+$0\le(f,\mathcal B_0g)\le(T_0f,T_0g)$ for $f,g\ge0$, by
+\eqref{ana:boundary-form}. Hence
+\[
+ \widehat{\mathbb E}_x\widehat{\mathbb E}_xK_{x,x}(0)|R^x_C-G|
+ \le G^2(T_0D_1,|R^x-G|)\le CG^3\sqrt d ,
+\]
+since $\|T_0D_1\|_2\le\|D_1\|_2+\|T_0\|\sqrt{\eta_1}\le C$; here
+$T_01=D_1$ and $\|T_0\|\le G^{-1}$ by the Schur test. Both terms are at most
+$Ce^{2h}\sqrt d/G$. Altogether
+\[
+ G^{-4}\|K_{x,x}-\mathcal L_{s,t}K_{y,x}\|_{\mathrm{HS}}^2
+ \le Ce^{4h}[\sqrt{d/G^3}+\epsilon(t)/G].
+\]
+
+\emph{Step 2: transport of the remainder.} Put
+$q_-(A)=\widehat{\mathbb E}_x|K^-_{y,x}(A,\cdot)|^2$. Jensen's inequality and
+\eqref{eq:averaging-density} give
+$\|\mathcal L_{s,t}K^-_{y,x}\|_{\mathrm{HS}}^2
+\le\widehat{\mathbb E}_s[D_{s,t}q_-]$.
+By \eqref{eq:mixed-kernel-bound}, $q_-\le b_x^2\le2G^2$. With
+$U=(D_{s,t}-\vartheta)/(1-\vartheta)$ as in the previous proof,
+\[
+ D_{s,t}\le1+U_+\le3+(U-1)^2 .
+\]
+The Hilbert--Schmidt bound for $K^-$ and \eqref{eq:mixed-future} therefore give
+\[
+ \|\mathcal L_{s,t}K^-_{y,x}\|_{\mathrm{HS}}^2
+ \le3\|K^-_{y,x}\|_{\mathrm{HS}}^2+2G^2\,\widehat{\mathbb E}_s(U-1)^2
+ \le Ce^{4h}Gd .
+\]
+After division by $G^4$ this is at most $Ce^{4h}\sqrt{d/G^3}$, since
+$d/G^3\le1$.
+
+\emph{Step 3: a dissipation identity.}
+For a unit vector $f_0\in L^2(\widehat\pi_x)$ let
+$F_s(A)=|A|(K^+f_0)(A)$, and for $s\le l\le t$ let
+$F_l=|\cdot|\,\mathcal L_{s,l}(K^+f_0)$ be its conditional additive transport.
+Then $|F_l(A)|\le C_0G^{3/2}|A|$. Let $H_l$ be $F_l$, or
+the projection of $F_l$ orthogonal to the additive Fourier mark
+$E(A)=|A|X_k(A)$ in the scalar product $\langle\overline fg\rangle$. Then
+\begin{equation}\label{eq:backward-dissipation}
+ \partial_\beta\langle|H_l|^2\rangle
+ =\langle H_l,\mathsf T H_l\rangle
+ -\frac12\left\langle\sum_BW(A,B)
+       |H_l(A\cup B)-H_l(A)-H_l(B)|^2\right\rangle.
+\end{equation}
+Here $\mathsf T H(A)=\mathbb E^A\sum_BW(A,B)H(B)$ is the
+unnormalized attachment operator.
+To check this for $H_l=F_l$, test the transported conditional mean against
+a fixed function $\varpi$. Only the cluster containing a given earlier one
+matters, so
+\[
+ \partial_\beta\langle\overline\varpi F_l\rangle
+ =\Bigl\langle F_l(A)\sum_BW(A,B)
+      [\overline{\varpi(A\cup B)}-\overline{\varpi(A)}]\Bigr\rangle .
+\]
+For a fixed function $\Theta$ on clusters the generator \eqref{eq:generator}
+gives
+\[
+ \partial_\beta\langle\Theta\rangle
+ =\frac12\Bigl\langle\sum_BW(A,B)[\Theta(A\cup B)-\Theta(A)-\Theta(B)]
+   \Bigr\rangle .
+\]
+Taking $\varpi=F_l$ in the first identity, and subtracting the derivative of the
+cluster weights, which is the second identity with $\Theta=|F_l|^2$, we obtain
+\begin{align*}
+ \partial_\beta\langle|F_l|^2\rangle
+ ={}&2\operatorname{Re}\Bigl\langle F_l(A)\sum_BW(A,B)
+      [\overline{F_l(A\cup B)}-\overline{F_l(A)}]\Bigr\rangle\\
+ &-\frac12\Bigl\langle\sum_BW(A,B)
+   [|F_l(A\cup B)|^2-|F_l(A)|^2-|F_l(B)|^2]\Bigr\rangle .
+\end{align*}
+Symmetrize the first line in $A,B$ and complete the square; this is
+\eqref{eq:backward-dissipation}. The function $E$ is additive, so subtracting
+a constant multiple of $E$ from $F_l$ does not affect the argument. The
+derivative of the projection coefficient contributes a multiple of
+$\operatorname{Re}\langle\overline{H_l}E\rangle=0$.
+
+\emph{Step 4: contraction.}
+Set $\mathcal N(l)=\langle|H_l|^2\rangle/e^l$, which is the squared norm of
+$f_l=H_l/|\cdot|$ in $L^2(\widehat\pi)$ at time $l$. Dropping the negative
+term in \eqref{eq:backward-dissipation},
+\[
+ \mathcal N'\le(f_l,T_kf_l)-\mathcal N .
+\]
+The projection coefficient is
+$(X_k,F_l/|\cdot|)/\varphi_k$, of modulus at most
+$c^{-1/2}\|F_l/|\cdot|\|_\infty$, so
+$\|f_l\|_\infty\le(1+c^{-1/2})C_0G^{3/2}$. By \eqref{eq:boundary-bounded}
+and the hypothesis on the projected operator,
+\[
+ (f_l,T_kf_l)\le\|f_l\|_2\|T_kf_l\|_2
+ \le\mathcal N^{1/2}\bigl(\tfrac1{16}\mathcal N
+        +\epsilon\|f_l\|_\infty^2\bigr)^{1/2}
+ \le\frac{\mathcal N}4+C c^{-1/2}G^{3/2}\sqrt{\epsilon\mathcal N}.
+\]
+By Young's inequality,
+$\mathcal N'+\mathcal N/2\le Cc^{-1}G^3\epsilon$. Moreover
+$\mathcal N(s)\le\|K^+f_0\|_2^2\le C_0^2G^4$.
+Integrate from $s$ to $t$, divide by $G^4$, and take the supremum over
+$f_0$. This bounds
+$G^{-4}\|(1-\Pi_k)\mathcal L_{s,t}K^+_{y,x}\|^2$ by the first and last terms
+in \eqref{eq:operator-transport}. The other two terms of
+\eqref{eq:transport-decomposition} were bounded in Steps~1 and~2.
+
+For the full operator take $H_l=F_l$ throughout. The hypothesis
+$\|\mathcal B_k\|\le1/16$ replaces the one on the projected operator, and no
+projection coefficient occurs.
+\end{proof}
+
+
+\begin{proposition}[Coarse operator approximation]\label{base:operator}
+For each $\tau>0$, if $L$ is sufficiently large, the provisional bounds
+imply, uniformly on the stopped interval,
+\[
+ |\Delta/\lambda-1|\le\tau,\qquad
+ \sup_k\|\mathcal B_k-\psi(k\xi)^2\Pi_k\|\le\tau.
+\]
+For a fixed sufficiently large $L$ on an infinite provisional interval,
+both errors tend to zero as $t\to\infty$. Moreover, with
+$\Omega_+=\lambda^{-1/128}$ and $e=1/288$, for sufficiently large $L$,
+\begin{align}
+ \sup_{|k|\xi\le2\Omega_+}
+       \|\mathcal B_k-\psi(k\xi)^2\Pi_k\|&\le C\lambda^e,
+       \label{eq:wide-operator}\\
+ \sup_{|k|\xi>\Omega_+}\|\mathcal B_k\|&\le C\lambda^e,
+       \label{eq:wide-tail}\\
+ \sup_k\|\mathcal B_k\|&\le33/32,\qquad
+ \int\|\mathcal B_k\|_{\mathrm{HS}}^2\,d\nu(k)\le CG^{-4}.
+       \label{eq:operator-global}
+\end{align}
+\end{proposition}
+\begin{proof}
+Lemma~\ref{op:transport} improves a weak bound on the orthogonal part of
+$\mathcal B_k$ over a window to a strong one at its end. We use it in a
+continuity argument, which must also control the square $\Delta$, since
+high frequencies are not covered by Lemma~\ref{op:scalar}.
+
+\emph{Step 1: the stopping conditions.}
+We may assume $\tau\le1/2$. Fix $R_{\rm c}$ with $\psi(R_{\rm c})^2<1/1000$, and stop at
+the first time at which one of
+\begin{equation}\label{eq:operator-stops}
+ |\Delta/\lambda-1|\le\tau,\quad
+ \sup_k\|(1-\Pi_k)\mathcal B_k(1-\Pi_k)\|\le\tfrac1{16},\quad
+ \sup_{|k|\xi\ge R_{\rm c}}\|\mathcal B_k\|\le\tfrac1{100}
+\end{equation}
+is an equality. By item (H2) of the entry history these inequalities are strict
+on $[s_0/32,s_0]$. Each of the three left sides is a continuous function of
+$t$. For the first this follows as in Lemma~\ref{base:continuity}. For the
+others represent $\mathcal B_k$ on the sequence space of anchored shapes, by the
+matrix
+$\widehat\pi(A)^{1/2}\mathcal B_k(A,C)\,\widehat\pi(C)^{1/2}$. On a compact
+subcritical time interval the kernel is bounded, and the shapes with more than
+$n$ vertices have $\widehat\pi$-mass tending to zero uniformly as
+$n\to\infty$. Hence matrices supported on finitely many shapes approximate
+$\mathcal B_k$ in Hilbert--Schmidt norm, uniformly in $k$ and $t$, and their
+entries are continuous in $(k,t)$ by the exponential decay of $\tau$. Since
+$\varphi_k>0$, $\Pi_k$ is jointly continuous too, and suprema over compact sets
+of $k$ which vary continuously with $t$ are continuous. It
+therefore suffices to improve the three bounds strictly before the stop.
+
+Two facts will be used. Testing \eqref{eq:boundary-bounded}
+with $X_k$, and using $\|T_kX_k\|_2^2=r_k^2\varphi_k+A_k$, gives
+\begin{equation}\label{eq:rayleigh}
+ \left|(u_k,\mathcal B_ku_k)-r_k^2\right|
+                      \le(A_k+\epsilon)/\varphi_k.
+\end{equation}
+Also, $u\le0$ on the available history, so
+\begin{equation}\label{eq:frequency-window}
+ e^{-(t-l)}\le\xi(l)^2/\xi(t)^2\le1\qquad(l\le t).
+\end{equation}
+
+\emph{Step 2: the two operator conditions.}
+Fix $h$. On $|k|\xi(t)\le R_{\rm c}e^{h/2}$, Lemma~\ref{op:scalar} gives
+$\varphi\to\psi$ and $r\to\psi$ uniformly as $L\to\infty$, and in particular a
+lower bound $\varphi_k\ge c(h)$ on $[t-h,t]$. Apply the first version of
+Lemma~\ref{op:transport} there. If $|k|\xi(t)>R_{\rm c}e^{h/2}$, then by
+\eqref{eq:frequency-window} $|k|\xi(l)>R_{\rm c}$ throughout the window, and
+$\|\mathcal B_k\|\le1/100$ allows the full version. In both cases the
+error is $C_0'e^{-h/2}$ plus a quantity which tends to zero as $L\to\infty$, by
+\eqref{eq:primitive-boundary} and $\sqrt{d/G^3}\to0$. Since $\mathcal B_k$ is
+self-adjoint, a bound for $(1-\Pi_k)\mathcal B_k$ controls every part of
+$\mathcal B_k$ except $\Pi_k\mathcal B_k\Pi_k$, and \eqref{eq:rayleigh} gives
+\[
+ \|\mathcal B_k-\psi(k\xi)^2\Pi_k\|
+ \le2\|(1-\Pi_k)\mathcal B_k\|+|(u_k,\mathcal B_ku_k)-\psi(k\xi)^2| .
+\]
+Choose first $h$ large, depending on $\tau$, and then $L$ large. This proves
+the asserted operator approximation at all frequencies: beyond $R_{\rm c}e^{h/2}$
+both $\mathcal B_k$ and $\psi^2\Pi_k$ are small. It strictly improves the last two
+conditions in \eqref{eq:operator-stops}, since $\psi(R_{\rm c})^2<1/1000$.
+
+\emph{Step 3: small values of $\varphi$.}
+It remains to control the high-frequency part of the square.
+Let $x_0=e^{s_0/2}$ be the susceptibility at the beginning of the available
+history. We claim that, for $m\ge0$,
+\begin{equation}\label{eq:square-sublevel}
+ \int_{\varphi_t\le m}\varphi_t^4\,d\nu_t
+                 \le C[x_0/e^t+m/G(t)].
+\end{equation}
+Set $f_x=\widehat\tau_{\beta_x}=x\varphi$ and
+$a_x=x^3/\xi_x^6=S^{-3}$, which is nondecreasing since $u\le0$. Norms of
+functions of $k$ are taken with $dk/(2\pi)^6$, so that
+\[
+ \int\varphi_t^4\,d\nu_t=\frac{\xi_x^6}{x^4}\|f_x\|_4^4
+                        =\frac{\|f_x\|_4^4}{x\,a_x}.
+\]
+Before the stop, and on $[s_0/2,s_0]$ by item (H2), the left side is
+$C_4\Delta/\lambda\le2C_4$. Hence
+$\|f_z\|_4^4\le Cza_z$ for $x_0\le z\le x$. By \eqref{eq:first-merger-bound}
+and Parseval's identity,
+\[
+ \|\partial_\beta f_z\|_2\le\|\tau_z*J*\tau_z\|_{\ell^2}
+ \le\|f_z^2\|_2=\|f_z\|_4^2\le C\sqrt{za_z}.
+\]
+Since $d\beta=dz/(G_zz^2)$, and $a_z$ is nondecreasing and $G$ nonincreasing,
+integration gives, for $x_0\le y\le x$,
+\begin{equation}\label{eq:pivotal-difference}
+ \|f_x-f_y\|_2\le\frac{C\sqrt{a_x}}{G_x}\int_y^xz^{-3/2}\,dz
+ \le\frac{C\sqrt{a_x}}{G_x\sqrt y}.
+\end{equation}
+Now split $\{f_x\le mx\}$ according to whether $f_x\le2f_y$.
+The first part contributes at most $16\|f_y\|_4^4/(xa_x)\le Cy/x$.
+On the second, $f_x\le2|f_x-f_y|$ and so $f_x^4\le4m^2x^2|f_x-f_y|^2$, which
+contributes at most $Cm^2x/(G^2y)$.
+If $m\le G$ and $x_0\le x$, take $y=\max(x_0,mx/G)$. If $m>G$, use the whole
+square bound. This proves \eqref{eq:square-sublevel}.
+
+\emph{Step 4: the square at high frequency.}
+Set $m=100\sup_{[t-h,t]}\epsilon$. For $|k|\xi(t)\ge R_{\rm c}e^{h/2}$,
+\eqref{eq:boundary-bounded} and Cauchy--Schwarz give, throughout the window,
+\[
+ \omega_k^2=(X_k,T_kX_k)^2\le\varphi_k\|T_kX_k\|_2^2
+ \le\|\mathcal B_k\|\varphi_k^2+\epsilon\varphi_k .
+\]
+Whenever $\varphi_k\ge m$ the right side is at most $\varphi_k^2/50$, so
+$|\omega_k|\le\varphi_k/6$ and $\varphi_k'\le-5\varphi_k/6$. In particular,
+once $\varphi_k\le m$ this remains true. Hence either $\varphi_t(k)\le m$ or
+$\varphi_t(k)\le e^{-5h/6}\varphi_{t-h}(k)$. For the first set use
+\eqref{eq:square-sublevel}. For the second,
+$d\nu_t=(\xi(t)/\xi(t-h))^6d\nu_{t-h}\le e^{3h}d\nu_{t-h}$ by
+\eqref{eq:frequency-window}, and
+$e^{-10h/3+3h}=e^{-h/3}$. We conclude that
+\begin{equation}\label{eq:square-tail}
+ \int_{|k|\xi(t)\ge R_{\rm c}e^{h/2}}\varphi_t^4\,d\nu_t
+ \le C\left[e^{-h/3}+x_0/e^t+
+                   G(t)^{-1}\sup_{[t-h,t]}\epsilon\right].
+\end{equation}
+Lemma~\ref{op:scalar} gives $\varphi_t\to\psi(k\xi)$ uniformly on the
+complementary ball. Since $\int\psi^4\,dw/(2\pi)^6=C_4$, choosing $h$ and then $L$ large
+improves the first condition in \eqref{eq:operator-stops}. The stops
+therefore never occur, which proves the first assertion. At fixed $L$ on an
+infinite provisional interval, $\lambda(t)\to0$ and $x_0/e^t\to0$ as
+$t\to\infty$. All the error terms above tend to zero as $t\to\infty$ with $h$
+fixed, and then as $h\to\infty$. This proves the limiting assertion.
+
+\emph{Step 5: the quantitative estimates.}
+Take $h=\log(1/d)/72$ in \eqref{eq:operator-transport}. This makes
+$e^{-h/2}=d^{1/144}$ and $e^{4h}=d^{-1/18}$; the latter must be compensated by
+$\sqrt{d/G^3}$, and $G\ge cd^{0.287}$ gives $\sqrt{d/G^3}\le Cd^{0.0695}$, where
+$0.0695>1/18+1/144$. On the ball $|k|\xi(t)\le2\Omega_+$,
+Lemma~\ref{op:scalar} applies at every time of the window and gives
+$c^{-1}\le C\Omega_+^2=Cd^{-1/64}$. The squared
+error is therefore bounded by
+\[
+ C\left[d^{1/144}
+       +d^{-1/18}(d^{0.0695}+d^{1/8})
+       +\Omega_+^2d^{1/8}\right]\le Cd^{1/144}.
+\]
+By \eqref{eq:rayleigh}, \eqref{eq:scalar-reciprocal} and
+\eqref{eq:scalar-a} the error in the scalar entry is
+\[
+ C\Omega_+^2(d+d^{3/5})+C\Omega_+^4\sqrt d+C\Omega_+^4d\log(1/d),
+\]
+which is smaller. This proves \eqref{eq:wide-operator}.
+If $|k|\xi(t)>\Omega_+$, then $|k|\xi(l)$ remains larger than
+$\Omega_+e^{-h/2}=d^{-1/1152}>R_{\rm c}$ on this
+window; use the full version of the lemma to obtain \eqref{eq:wide-tail}.
+The global norm bound follows from the coarse result with $\tau=1/32$, since
+$\psi\le1$.
+
+Finally, drop the deletion in $\mathcal K$. For $\kappa=J*\tau*J$,
+\[
+ \frac{\mathcal K(A,C+z)}{ac}\le
+ \frac1{ac}\sum_{\alpha\in A,\,\gamma\in C}\kappa(\gamma+z-\alpha),
+\]
+an average over independent uniform vertices of $A$ and $C$. Square it, sum
+over $z$, and average over the shapes. The differences of two independent
+uniform vertices of $A$, and of $C$, each have law $\mu$. By Parseval's identity
+in $k$,
+\begin{align*}
+ \int\|\mathcal B_k\|_{\mathrm{HS}}^2d\nu(k)
+ &\le\frac{\xi^6}{G^4\chi^2}(\kappa*\kappa*\mu*\mu)(0)
+ =\frac{\xi^6}{G^4\chi^4}(J^{*4}*\tau^{*4})(0)\\
+ &\le\frac{\xi^6}{G^4\chi^4}\,\square
+ =G^{-4}\int\varphi_k^4\,d\nu(k)\le CG^{-4}.
+\end{align*}
+The second inequality holds because $\tau^{*4}$ has a nonnegative Fourier
+transform and is therefore largest at the origin. The last is the square bound.
+\end{proof}
+
+\subsection{Volume-marked profiles}
+\label{sec:profiles}
+
+The nearly rank-one operator also determines the few volume marks needed
+on a cycle. The method is the same for each marked quantity. Divide it by the
+powers of $\varphi$ which make the leading part of its evolution trivial.
+The quotient then satisfies a linear equation, with small error and with
+known initial value at a time earlier by $\log(1/\lambda)$.
+All moment orders in the following argument are fixed before
+the range $L$ is chosen.
+
+\begin{lemma}[Polynomial attachment tests]\label{base:polynomial-forms}
+Fix an integer $m\ge0$ and assume the provisional bounds. Suppose $|f|,|g|\le1+Z^m$ and
+$|k|\xi\le2\lambda^{-1/128}$, with $\varphi_k\ge c>0$. Then
+\[
+ \left|(f,T_kg)-a_k(f,X_k)(X_k,g)\right|
+             \le C_m c^{-1}\lambda^{1/600}.
+\]
+\end{lemma}
+\begin{proof}
+\emph{Bounded marks.} First suppose the marks are bounded. Decompose them into
+their projections on $X_k$ and their orthogonal complements, denoted
+$f_\perp,g_\perp$. Since
+$(X_k,T_kX_k)=\omega_k=a_k\varphi_k^2$, the parallel
+term is exactly $a_k(f,X_k)(X_k,g)$. Since $T_kX_k=r_kX_k+N_k$, the two cross
+terms are bounded by $C c^{-1/2}\sqrt{A_k}\,\|f\|_2\|g\|_2$.
+For the remaining term, the boundary identity gives
+\[
+ \|T_kg_\perp\|_2^2
+ \le\|(1-\Pi_k)\mathcal B_k(1-\Pi_k)\|\|g_\perp\|_2^2
+           +\epsilon\|g_\perp\|_\infty^2,
+\]
+and projection multiplies the supremum by at most $1+c^{-1/2}$. Now use
+\eqref{eq:wide-operator}, \eqref{eq:primitive-boundary}, and
+$A_k\le\lambda$.
+
+\emph{Polynomial marks.} Truncate at $Z\le\Lambda$, where
+$\Lambda=\lambda^{-1/[1000(m+1)]}$. The $L^2$ norms of the marks are bounded by
+Proposition~\ref{base:moments}, and the truncated supremum is at most
+$2\Lambda^m$. The Schur bound $\|T_k\|\le G^{-1}$ and a sufficiently
+high fixed volume moment bound the removed terms by
+\[
+ C_mG^{-1}\Lambda^{-1000(m+1)}=C_mG^{-1}\lambda\le C_m\lambda^{0.7}.
+\]
+This includes the change in the main term, because
+$|a_k(f,X_k)(X_k,g)|\le|r_k|\|f\|_2\|g\|_2$. The remaining error is bounded by
+\[
+ C_m c^{-1}
+   [\lambda^{1/576}+\lambda^{3/10}\Lambda^m+\sqrt\lambda]
+   +C_m\lambda^{0.7}
+ \le C_m c^{-1}\lambda^{1/600}.
+\]
+\end{proof}
+
+Put
+\[
+ \Phi_k=\widehat{\mathbb E}[Z^2|X_k|^2],\qquad
+ Q(k_1,k_2,k_3)=\widehat{\mathbb E}[ZX_{k_1}X_{k_2}X_{k_3}],
+ \quad k_1+k_2+k_3=0.
+\]
+
+\begin{lemma}[Marked evolution]\label{base:marked-flow}
+At a fixed lattice frequency and every subcritical time,
+\begin{align}
+ \left(\frac{\widehat q}{\varphi^2}\right)'
+   &=-v\frac{\widehat q}{\varphi^2}+\frac{e_1}{\varphi^2},
+       \label{eq:q-ratio-flow}\\
+ \left(\frac\Phi{\varphi^2}\right)'
+      +(1+2v)\frac\Phi{\varphi^2}
+   &=\frac{(1+v/3)\widehat q+2(ZX_k,T_kZX_k)+e_2}{\varphi^2},
+       \label{eq:Phi-flow}
+\end{align}
+where
+\begin{align*}
+ e_1&=\widehat{\mathbb E}[Z(D_1-1)|X_k|^2]
+                         +2\operatorname{Re}(ZX_k,N_k),\\
+ e_2&=2\widehat{\mathbb E}[Z^2(D_1-1)|X_k|^2]
+     +\widehat{\mathbb E}[Z(D_2-1-v/3)|X_k|^2]
+                         +2\operatorname{Re}(Z^2X_k,N_k).
+\end{align*}
+Under the provisional bounds, $|e_1|+|e_2|\le C\sqrt\lambda$.
+Moreover, at every subcritical time and with a constant depending only on an
+upper bound for $\widehat{\mathbb E}Z^2$,
+\begin{equation}\label{eq:three-point-flow}
+ \left|\left(\frac{Q(k_1,k_2,k_3)}
+                    {\varphi_{k_1}\varphi_{k_2}\varphi_{k_3}}\right)'\right|
+ \le C\frac{|v|+\sqrt{A_{k_1}}+\sqrt{A_{k_2}}+\sqrt{A_{k_3}}}
+               {\varphi_{k_1}\varphi_{k_2}\varphi_{k_3}}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $F(A)=aX_k(A)$. The marked numerators are
+$m_2\widehat q=\langle a|F|^2\rangle$ and
+$\chi\zeta^2\Phi=\langle a^2|F|^2\rangle$.
+In a merger $a$ and $F$ add. Expanding these two polynomials, conditioning
+on either cluster, and using the pair law gives
+\begin{align*}
+ \partial_t(m_2\widehat q)
+ &=m_2\{\widehat{\mathbb E}[ZD_1|X_k|^2]
+                             +2\operatorname{Re}(ZX_k,T_kX_k)\},\\
+ \partial_t(\chi\zeta^2\Phi)
+ &=\chi\zeta^2\{2\widehat{\mathbb E}[Z^2D_1|X_k|^2]
+       +\widehat{\mathbb E}[ZD_2|X_k|^2]\\
+ &\qquad\qquad
+       +2\operatorname{Re}(Z^2X_k,T_kX_k)+2(ZX_k,T_kZX_k)\}.
+\end{align*}
+The normalizations have logarithmic derivatives
+\[
+ (\log m_2)'=3+v,\qquad (\log\chi\zeta^2)'=5+2v,\qquad
+ (\log\varphi_k)'=r_k-1 .
+\]
+Substitute $T_kX_k=r_kX_k+N_k$. The terms with $r_k$ cancel, and
+the two equations follow. Cauchy--Schwarz, the fixed volume moments,
+$\widehat{\mathbb E}D_2=1+v/3$
+and $\eta_1+\eta_2+\sup A_k\le\lambda$ bound the errors.
+
+For three marks, $m_2Q=\langle F_1F_2F_3\rangle$ with
+$F_i(A)=\sum_{z\in A}e^{ik_i\cdot z}$.
+Its merger equation has three terms, in each of which one mark lies in the
+exterior cluster. Replace the corresponding attachment by
+$r_{k_i}X_{k_i}+N_{k_i}$.
+The three parallel terms cancel the derivatives of the three $\varphi$'s, and
+the remaining normalization contributes $-vQ$, with
+$|Q|\le\widehat{\mathbb E}Z=1$. Since $|X_{k_i}|\le1$, the errors are at most
+$(\widehat{\mathbb E}Z^2)^{1/2}\sqrt{A_{k_i}}$. This gives
+\eqref{eq:three-point-flow}.
+\end{proof}
+
+\begin{proposition}[The profiles used on cycles]\label{base:profiles}\label{base:three-point}
+Assume the provisional bounds, and fix
+\[
+ \alpha_0=10^{-6},\qquad \kappa_*=2\cdot10^{-5},\qquad
+ \Omega_0=\lambda^{-\alpha_0}.
+\]
+Uniformly for $|k|\xi\le2\Omega_0$,
+\begin{align*}
+ &\left|\varphi_k^{-1}-1-|k\xi|^2/12\right|
+ +|a_k-1|+|\widehat q(k)/\varphi_k^2-1|\\
+ &\hspace{25mm}
+ +|\Phi_k/\varphi_k^2-1-2\psi(k\xi)|
+ +\|\mathcal B_k-\psi(k\xi)^2\Pi_k\|
+       \le C\lambda^{\kappa_*}.
+\end{align*}
+In particular, writing $p_f=(u_k,fu_k)$,
+\[
+ |p_Z-\psi(k\xi)|+
+ |p_{Z^2}-\psi(k\xi)(1+2\psi(k\xi))|
+       \le C\lambda^{\kappa_*}.
+\]
+For $k_1+k_2+k_3=0$ and $|k_i|\xi\le2\Omega_0$,
+\begin{equation}\label{eq:three-point-profile}
+ \left|Q(k_1,k_2,k_3)-\prod_{i=1}^3\psi(k_i\xi)\right|
+       \le C\lambda^{\kappa_*}.
+\end{equation}
+Finally,
+\begin{equation}\label{eq:square-rate}
+ |\Delta/\lambda-1|\le C\lambda^{\alpha_0/4}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The exponents need only be positive and ordered. The error in the
+polynomial attachment tests is $\lambda^{1/600}$, and $\alpha_0$ is chosen
+so small that the powers of $\Omega_0$ lost in dividing by $\varphi$ do not
+matter.
+
+\emph{Unmarked quantities.} These conclusions follow from
+Lemma~\ref{op:scalar} and
+Proposition~\ref{base:operator}. Put $d=\lambda(t)$ and
+$H=\log(1/d)$. On $[t-H,t]$, Lemma~\ref{op:scalar} gives
+$\varphi_k\ge c\Omega_0^{-2}$. We compare each marked quantity at time $t$
+with its value at $t-H$, where $|k|^2\xi^2\le C\Omega_0^2d$.
+
+\emph{The marked two-point function.}
+The tree-graph inequality \eqref{eq:tree-graph} bounds the probability that
+$0,x,w$ are connected by $\sum_z\tau(z)\tau(x-z)\tau(w-z)$. Summing over $w$
+and then over $x$ with weight $|x|^2$, and using symmetry of $\tau$,
+\[
+ \sum_x|x|^2q(x)\le\frac{\chi}{m_2}\sum_{x,z}|x|^2\tau(z)\tau(x-z)
+ =\frac{2\chi^3\xi^2}{\chi^3V}=\frac{2\xi^2}V .
+\]
+Hence, at every subcritical time,
+\begin{equation}\label{eq:q-initial}
+ 0\le1-\widehat q(k)\le\frac{|k|^2\xi^2}{6V}.
+\end{equation}
+Together with $V\ge cG^2$ this makes the
+error in $\widehat q/\varphi^2$ at time $t-H$ at most
+$C\Omega_0^2 d/G^2$. Equation \eqref{eq:q-ratio-flow} bounds the
+derivative by $C\Omega_0^4\sqrt d$, so the final error is at most
+$C[\Omega_0^2d/G^2+\Omega_0^4H\sqrt d]\le Cd^{1/32}$. This holds, with the
+same proof, at every time of the window $[t-H,t]$.
+
+\emph{Two volume marks.}
+Apply Lemma~\ref{base:polynomial-forms} with $f=g=ZX_k$ at every time on
+the window. It gives
+\[
+ (ZX_k,T_kZX_k)=a_k\widehat q(k)^2
+                       +O(\Omega_0^2d^{1/600}).
+\]
+By the bounds already proved, $\widehat q/\varphi^2=1+O(d^{1/32})$ and
+$a_k\widehat q^2/\varphi^2=\varphi^2(1+O(d^{1/32}))$. Equation
+\eqref{eq:Phi-flow}, with $y=\Phi/\varphi^2$, becomes
+\[
+ y'+y=1+2\varphi^2+O(\Omega_0^6d^{1/600}+d^{1/32}).
+\]
+Here $|y|\le C\Omega_0^4$ by the bounded volume moment, so the term
+$2vy$ is included in the error. The initial value is damped by $e^{-H}=d$.
+By the scalar profile, $\varphi_{t-h}(k)$ is close to $\psi(we^{-h/2})$ with
+$w=k\xi(t)$. Variation of constants and
+\[
+ \int_0^\infty e^{-h}\psi(we^{-h/2})^2\,dh
+       =\int_0^1\frac{ds}{(1+s|w|^2/12)^2}=\psi(w)
+\]
+prove the asserted formula for $y$. All exponents are larger than
+$\kappa_*$ after the factors $\Omega_0^6$ and the logarithmic window.
+Since $p_Z=\widehat q/\varphi$ and $p_{Z^2}=\Phi/\varphi$, multiplying by
+$\varphi$ proves the two matrix-element formulas.
+
+\emph{The three-point function.}
+Rooting at the third marked vertex gives
+\[
+ m_2Q=\mathbb E\sum_{x,w\in K}e^{i(k_1\cdot x+k_2\cdot w)} .
+\]
+Each of $x$ and $w$
+has marginal law $q$ after division by $m_2$. By reflection
+symmetry $Q$ is real, so $|1-Q|\le C(|k_1|^2+|k_2|^2)\xi^2/V$. At time $t-H$ the
+ratio of $Q$ to the three $\varphi$'s therefore differs from one by at most
+$C\Omega_0^2d/G^2$. Integrating \eqref{eq:three-point-flow} costs
+at most $C\Omega_0^6H\sqrt d$. This proves
+\eqref{eq:three-point-profile}.
+
+\emph{The square.} Recall that $C_4\Delta/\lambda=\int\varphi_k^4\,d\nu$, and
+split the integral at $|k|\xi=\Omega_0$.
+The compact error is at most $C\Omega_0^6d^{\kappa_*}$ and the
+continuum tail is at most $C\Omega_0^{-2}$.
+Use \eqref{eq:square-tail} with $h=\alpha_0H$ for the remaining
+tail; its cutoff $R_{\rm c}e^{h/2}=R_{\rm c}d^{-\alpha_0/2}$ is smaller than $\Omega_0$.
+The resulting error is $C[d^{\alpha_0/3}+d^{1/8}+x_0/e^t]$.
+Since $x_0/e^t\le e^{-s_0/2}e^{-(t-s_0)}$ and $\lambda(t)^{-1}\le C(D_L+t)$,
+item (H0) of the entry history bounds the last term by any prescribed fixed
+power of $d$. Each error is at most $Cd^{\alpha_0/4}$, since
+$\kappa_*-6\alpha_0>\alpha_0/4$.
+\end{proof}
+
+The three-point profile also controls a frequency change through a
+volume-marked vertex. Whenever the three frequencies $p,k,p+k$ lie in the
+coefficient ball $\{|\cdot|\xi\le2\Omega_0\}$,
+\begin{equation}\label{eq:mixed-frequency-vertex}
+ (u_{p+k},ZX_ku_p)
+  =\psi(k\xi)\sqrt{\psi(p\xi)\psi((p+k)\xi)}
+                         +O(\Omega_0^2\lambda^{\kappa_*}).
+\end{equation}
+Indeed the numerator is $Q(-p-k,k,p)$, and the denominator is
+$\sqrt{\varphi_{p+k}\varphi_p}\ge c\Omega_0^{-2}$.
+
+Finally, we need these profiles at the end of the initial regime, before the
+provisional bounds are available. There $G$ and $V$ are of order one and
+the drifts are known only up to a constant, while $j=D_L^{-1}$ is the natural
+small parameter. The proofs above did not use the values of the leading
+coefficients of $g,v,u$, and they apply with $j$ in the sense of
+Remark~\ref{base:rerun}.
+
+\begin{corollary}[Profiles on an initial interval]\label{base:early-profiles}
+The conclusions of Proposition~\ref{base:profiles} also hold at a time $t$ of
+an initial interval, if the following hypotheses hold throughout
+$[t-K\log(1/j),t]$ for a sufficiently large fixed $K$:
+\[
+ \lambda\asymp j,\quad G,V\asymp1,\quad
+ |g|+|v|+|u|\le Cj,\quad |\lambda'|\le Cj^2,
+ \quad \eta_1+\eta_2+\sup_kA_k\le Cj,
+\]
+bounded fixed volume and spatial moments, that is,
+$z_n\le C_n$ and $M_{2n}+M_{2n}^\sigma\le C_n\xi^{2n}$ for finitely many $n$,
+the boundary bound $\epsilon\le Cj^{3/5}$,
+a bounded rescaled square $\int\varphi_k^4\,d\nu$, and the operator estimates
+\eqref{eq:wide-operator}--\eqref{eq:operator-global} with $j$ in
+place of $\lambda$ in their error powers and frequency radii. In the
+conclusions, $j$ replaces $\lambda$ in all error powers, and
+$\Omega_0=j^{-\alpha_0}$.
+The normalizations retain the actual coupling $\lambda$; in particular
+the square conclusion is $|\Delta/\lambda-1|\le Cj^{\alpha_0/4}$.
+The constants may depend on the fixed bounds
+in these hypotheses.
+\end{corollary}
+The bound on $M_{2n}^\sigma$ is not an additional requirement when
+$\max_{J(z)>0}|z|\le\xi$. By \eqref{eq:sigma-pivotal} and unit masses it follows
+from that on $M_{2n}$:
+\[
+ M_{2n}^\sigma\le3^{2n-1}G^{-1}\Bigl(\sum_z|z|^{2n}J(z)+2M_{2n}\Bigr)
+ \le C_n(\xi^{2n}+M_{2n}).
+\]
+\begin{proof}
+Put $H=\log(1/j)$. We go through the four proofs in turn. All of them look
+back at most $3H$ in total, except for a comparison over a time $KH$ in the
+last step, so every window lies in the history if $K\ge3$. Integrating
+the drifts over such a window gives
+\[
+ \frac{\xi(l)^2}{\xi(t)^2}=e^{l-t}(1+O(jH)),\qquad
+ \xi(l)\le\xi(t)\quad(l\le t).
+\]
+
+\emph{The scalar comparison.} We repeat the proof of Lemma~\ref{op:scalar} with
+$d=j$ and $R\le4j^{-1/128}$. Its inputs are replaced as follows. The scale
+comparison is the display above. The Taylor expansions at the early times use
+the bounded fourth moments of $\mu$ and $\sigma$ and $|u|\le Cj$, and give
+\eqref{eq:scalar-initial} with $d=j$. The derivative bound needs
+\[
+ 2A_k+|R_k|+|g||\omega_k|\le2A_k+(2\eta_1-g)+|g|\le Cj ,
+\]
+so that $|a_k'|\le CR^4j$ before the crossing. With these three facts the
+first-crossing argument is word for word the same, because $R^2\sqrt j=o(1)$.
+Hence \eqref{eq:scalar-reciprocal} and \eqref{eq:scalar-a} hold with $j$, at
+every time at distance at least $H$ from the beginning of the history.
+
+\emph{Polynomial attachment tests.} The proof of
+Lemma~\ref{base:polynomial-forms} uses the operator estimate
+\eqref{eq:wide-operator}, the bound on $\epsilon$, the bound $A_k\le Cj$,
+finitely many volume moments, and $\|T_k\|\le G^{-1}$. The first four are
+hypotheses here, with $j$, and $G^{-1}\le C$. Truncating at
+$\Lambda=j^{-1/[1000(m+1)]}$ gives the error $C_mc^{-1}j^{1/600}$. The lower
+bound $\varphi_k\ge cj^{2\alpha_0}$ needed in its application comes from the
+scalar comparison.
+
+\emph{Marked quantities.} The evolution equations \eqref{eq:q-ratio-flow},
+\eqref{eq:Phi-flow}, the inequality \eqref{eq:three-point-flow} and the
+initial estimate \eqref{eq:q-initial} hold at every subcritical time. The
+variance hypotheses and bounded moments give $|e_1|+|e_2|\le C\sqrt j$, and
+$|v|\le Cj$. At time $t-H$ the errors from one in $\widehat q/\varphi^2$ and $Q/\prod_i\varphi_{k_i}$ are at most $C\Omega_0^2j/V\le C\Omega_0^2j$. The initial value of $\Phi/\varphi^2$ is bounded there, since $\varphi$ is close to one and $\widehat{\mathbb E}Z^2$ is bounded. Its contribution at $t$ is $O(e^{-H})=O(j)$. The scalar profile and the polynomial
+tests have just been established on $[t-H,t]$. With these inputs the three
+variation-of-constants computations in the proof of
+Proposition~\ref{base:profiles} are unchanged, with $d=j$.
+
+\emph{The square.} Fix $R_{\rm c}$ with $\psi(R_{\rm c})^2<1/1000$. The operator
+estimates with $j$ give
+\[
+ \|\mathcal B_k\|\le\psi(R_{\rm c})^2+Cj^{1/288}\le\tfrac1{100}
+ \qquad(|k|\xi\ge R_{\rm c}),
+\]
+from \eqref{eq:wide-operator} up to $|k|\xi=2j^{-1/128}$ and
+\eqref{eq:wide-tail} beyond.
+We repeat Steps~3 and~4 of the proof of Proposition~\ref{base:operator}, with
+$x_0=e^{t-KH}$, where $t$ is the time at which the square is estimated. The
+interval $[t-KH,t]$ lies in the history, and the rescaled square is bounded on
+it. The monotonicity of
+$G$ and of $S$ was used there; it is replaced as follows. In
+\eqref{eq:pivotal-difference} it suffices that $G\asymp1$ and that
+\[
+ a_z=z^3/\xi_z^6\le e^{Cj|\log(z/x)|}a_x\le2a_x ,
+\]
+since $|\log(z/x)|\le KH$ for $x_0\le z\le x$. In the choice of frequencies, replace the cutoff
+$R_{\rm c}e^{h/2}$ by $R_{\rm c}e^{(1+Cj)h/2}$, so that $|k|\xi$ stays outside $R_{\rm c}$ throughout
+the window. The rescaling of $d\nu$ costs $e^{3(1+Cj)h}$ in place of
+$e^{3h}$. The resulting tail bound is
+\[
+ C[e^{-h/3+Cjh}+e^{-K\log(1/j)}+j^{1/8}],
+\]
+where the second term is $x_0/e^t=j^K$ and the last bounds $\epsilon/G$.
+Take $h=\alpha_0H$; the cutoff is then smaller than $\Omega_0$ for large $L$.
+With $K$ large, the argument for \eqref{eq:square-rate} gives
+$|\int\varphi_k^4\,d\nu-C_4|\le Cj^{\alpha_0/4}$. Since
+$\Delta/\lambda=C_4^{-1}\int\varphi_k^4\,d\nu$ exactly, this is the stated
+square rate. None of these steps uses a prescribed leading value
+for a scalar drift.
+\end{proof}

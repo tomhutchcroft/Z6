@@ -1,0 +1,1455 @@
+\section{Initialization of the flow}
+\label{sec:entry}
+
+This section constructs the entry history of
+Definition~\ref{base:entry-history}. It is a statement about percolation at
+large range $L$ and at susceptibilities between a power of $L$ and
+$e^{s_0}$. At these scales the model is close to a branching random walk, and
+the loop corrections, though already of relative order $j=D_L^{-1}$, have not
+accumulated. As the range tends to infinity with $\beta$ fixed, the percolation
+probability tends to the survival probability of a branching process with Poisson
+offspring \cite{Penrose1993}. The argument has three stages.
+\begin{enumerate}
+\item Up to $\beta_{\rm e}=1-j^{1/100}$ everything is compared with the
+Green function of the walk with step law $J$. The comparison controls the
+square $\|J*\tau^{*4}\|_\infty$, the deletion losses and the variances
+(Lemmas~\ref{entry:walk}--\ref{entry:variance}).
+\item From there a stopping argument runs to $t=s_0$. After an initial
+transient, whose length is a fixed multiple of $1+\log(1/j)$, it gives the
+\emph{coarse regime}: $G,V=1+o(1)$ and all slopes are $O(j)$, with no
+information on their leading constants (Proposition~\ref{entry:coarse}). At
+$\beta_{\rm e}$ itself the slope $u$ of $\log(\xi^2/\chi)$ is of the larger
+order $\chi^{-1}\asymp j^{1/100}$. The coarse regime is enough to repeat
+the operator and concentration estimates of
+Sections~\ref{sec:operator-profiles} and~\ref{sec:concentration} with $j$ in
+place of $\lambda$ (Lemmas~\ref{entry:operator} and~\ref{entry:analytic}).
+\item The contact hierarchies then forget their initial values, and
+Corollary~\ref{loss:early-calibration} gives the leading constants. The slopes
+follow from the scalar equations (Proposition~\ref{base:entry}).
+\end{enumerate}
+No result proved on a stopped interval is applied here. When a proof from an
+earlier section is repeated, in the sense of Remark~\ref{base:rerun}, we state
+which inputs replace the stopped hypotheses.
+
+\subsubsection*{Notation}
+Recall that $j=D_L^{-1}$, $R=1+\log(1/j)$ and $s_0=R^2$, and that
+$q_J=\sum_x|x|^2J(x)$; thus $q_J\asymp L^2$ and $jq_J^3\asymp1$. We use
+\[
+ h(x)=\mathbb E[|K|\mathbf1_{\{x\in K\}}],\qquad
+ h_2(x)=\mathbb E[|K|^2\mathbf1_{\{x\in K\}}],
+\]
+\[
+ H=\|J*\tau^{*3}\|_\infty,\qquad
+ U=\chi^{-1}\|J*\tau^{*4}\|_\infty,\qquad
+ K_r=J*\tau^{*r} .
+\]
+The tree-graph bound \eqref{eq:tree-graph} with one and two summed volume marks
+gives
+\begin{equation}\label{entry:h-bounds}
+ h\le\chi\tau^{*2},\qquad h_2\le\chi^3\tau^{*2}+2\chi^2\tau^{*3}.
+\end{equation}
+For the second formula the four marks have three trivalent tree shapes: one
+gives the first term and two give the second.
+
+The estimates in this section are uniform as \(L\) tends to infinity.
+Only finitely many moment and cycle orders are used at a time; these
+orders are chosen before \(L\). Since $R=O(\log L)$, any fixed power of $R$ is
+smaller than any fixed power of $j^{-1}$. In particular
+\begin{equation}\label{entry:length}
+ 1+s_0=1+(1+\log D_L)^2\le D_L=j^{-1},\qquad
+ \frac{s_0}{\log D_L}\to\infty .
+\end{equation}
+The first inequality holds for every $L\ge1$: here $D_L\ge728$, the function
+$x\mapsto e^x-1-(1+x)^2$ is increasing for $x\ge3$, and at $x=\log728$ its
+value is positive.
+
+
+\subsection{Walk bounds and early concentration}
+
+
+The next lemma contains a local estimate for the walk with step law $J$. For
+estimates of this kind see \cite{LawlerLimic2010}, and for spread-out step laws
+\cite{HaraHofstadSlade2003}.
+
+\begin{lemma}[The initial walk comparison]\label{entry:walk}
+There is an absolute constant \(C\) such that
+\[
+ \|J^{*n}\|_\infty\le Cj n^{-3}\quad(n\ge1),\qquad
+ \int_{\mathbb T^6}|\widehat J(k)|\,\frac{dk}{(2\pi)^6}
+       \le CjR^6 .
+\]
+Writing \(d(k)=1-\widehat J(k)\), one has
+\[
+ d(k)\asymp L^2|k|^2\quad (|k|\le c/L),\qquad
+ d(k)\ge c\quad (|k|\ge c/L),
+\]
+after changing the positive constants in the two occurrences of \(c\).
+Fix \(a=1/100\), set \(\beta_{\mathrm e}=1-j^a\), and let
+\(t_{\mathrm e}=\log\chi(\beta_{\mathrm e})\). Then, throughout
+\(0\le\beta\le\beta_{\mathrm e}\),
+\begin{align}
+ \chi&\asymp(1-\beta)^{-1},&
+ 1-G&\le Cj\{1+\log(1-\beta)^{-1}\}, \label{entry:initial-G}\\
+ \|J*\tau^{*4}\|_\infty&\le Cj\chi,&
+ \sum_x|x|^4\mu(x)&\le C(q_J\chi)^2. \label{entry:initial-square}
+\end{align}
+At \(\beta_{\mathrm e}\),
+\[
+ G,V\longrightarrow1,\qquad S/q_J\longrightarrow1,\qquad
+ |v|+|u|\longrightarrow0.
+\]
+\end{lemma}
+\begin{proof}
+For the uniform law on \(\{-L,\ldots,L\}\), the characteristic
+function is
+\[
+ b_L(\theta)=
+ \frac{\sin((2L+1)\theta/2)}{(2L+1)\sin(\theta/2)}.
+\]
+Consequently
+\(\widehat J(k)=\{(2L+1)^6\prod_i b_L(k_i)-1\}/D_L\).
+Taylor expansion at zero gives the stated quadratic comparison.
+On a fixed annulus in the variables \(Lk_i\), the absolute value of
+the product is bounded strictly below one. Outside a sufficiently
+large such box, use
+\(|b_L(\theta)|\le\min(1,C/(L|\theta|))\).
+These observations give an absolute spectral gap away from a
+neighbourhood of zero. For \(n\ge2\), integrate
+\(|\widehat J|^n\): the neighbourhood contributes \(CL^{-6}n^{-3}\),
+and its complement contributes
+\(\rho^{n-2}\int|\widehat J|^2=\rho^{n-2}j\), for some \(\rho<1\).
+This proves the convolution bound, including \(n=1\).
+Integrating the product bound one coordinate at a time proves the
+\(L^1\) Fourier estimate.
+
+The path bound gives
+\(\tau\le\mathsf G_\beta:=\sum_{n\ge0}\beta^nJ^{*n}\), and in particular
+$\chi\le(1-\beta)^{-1}$, when \(\beta<1\). Hence $t_{\rm e}$ is well defined.
+The heat-kernel estimate therefore yields
+\begin{equation}
+ \|J*\mathsf G_\beta^{*3}\|_\infty
+       \le Cj\{1+\log(1-\beta)^{-1}\},\qquad
+ \|J*\mathsf G_\beta^{*4}\|_\infty\le Cj(1-\beta)^{-1}.
+ \label{entry:walk-loops}
+\end{equation}
+Indeed the coefficient of \(J^{*(n+1)}\) in \(J*\mathsf G_\beta^{*r}\)
+is \(\binom{n+r-1}{r-1}\beta^n\).
+
+We next prove the deletion estimate that supplies the reverse susceptibility
+comparison. Put \(\mathcal D=J*\tau^{*2}-\partial_\beta\tau\). It is
+nonnegative by \eqref{eq:first-merger-bound}. By the pivotal formula
+\eqref{eq:pivotal-formula} and conditioning on $K_0$,
+\[
+ \mathcal D(z)=\sum_{u,v}J(v-u)\,
+ \mathbb E\bigl[\mathbf1_{\{u\in K_0\}}
+   \{\tau(v,z)-\tau^{K_0}(v,z)\}\bigr],
+\]
+and we claim that
+\begin{equation}
+ 0\le\mathcal D\le
+       \tau^{*2}*\{\tau(J*\tau^{*2})\}.
+ \label{entry:first-loss}
+\end{equation}
+To verify it, expose \(K_0\). A connection from \(v\) to \(z\) lost
+on deleting \(K_0\) has a first deleted vertex \(w\).
+Its two remaining arms have disjoint witnesses. The other event is
+that \(0,u,w\) belong to \(K_0\), with boundary weight \(J(v-u)\).
+Insert its three-point tree, sum \(u,v\), and then its branch point.
+The result is the right side of \eqref{entry:first-loss}.
+This also covers a deleted endpoint, using a zero-length arm.
+Taking masses proves
+\[
+ 0\le1-G\le(J*\tau^{*3})(0).
+\]
+Since \(\partial_\beta(\chi^{-1})=-G\) and $\chi(0)=1$, integration of
+\eqref{entry:walk-loops} gives
+\[
+ 1-\beta\le\chi^{-1}\le1-\beta+Cj,
+\]
+because $\log(1-\beta)^{-1}$ is integrable on $[0,1]$. For
+$\beta\le\beta_{\rm e}$ the last term is at most $\frac12(1-\beta)$ when $L$ is
+large. This proves \eqref{entry:initial-G} and the square estimate.
+The walk fourth moment is at most
+\(Cq_J^2(1-\beta)^{-3}\); divide by \(\chi\) to obtain the
+second assertion of \eqref{entry:initial-square}.
+
+We now bound the initial derivatives and the spatial scale directly; none
+of them can be inferred by differentiating an asymptotic equivalence.
+The hypotheses of the next lemma have just been verified on
+$[0,\beta_{\rm e}]$, and its proof does not use the rest of the present one.
+Its conclusion \eqref{entry:weighted-loop} gives
+\[
+ \sum_x|x|^2\tau(x)(J*\tau^{*2})(x)\le Cjq_J\chi.
+\]
+By symmetry and \eqref{entry:first-loss},
+\[
+ \sum_x|x|^2\mathcal D(x)
+ \le2\chi^2\xi^2(J*\tau^{*3})(0)+Cjq_J\chi^3.
+\]
+Since \(S=\chi^{-2}\sum_x|x|^2\tau(x)=\xi^2/\chi\), and the second moment of
+$J*\tau^{*2}$ is $\chi^2(q_J+2\xi^2)$,
+\[
+ \partial_\beta S=q_J+2\xi^2(1-G)
+       -\chi^{-2}\sum_x|x|^2\mathcal D(x).
+\]
+Moreover $\xi^2\le Cq_J\chi$, by comparison with $\mathsf G_\beta$. As
+$\partial_\beta=G\chi\partial_t$, it follows that
+\[
+ \left|S'-\frac{q_J}{G\chi}\right|
+       \le Cjq_J(1+t).
+\]
+Here $d\beta=dt/(G\chi)$, so the integral of \(q_J/(G\chi)\) in
+susceptibility time is exactly \(q_J\beta\). Thus
+\begin{equation}
+ S=q_J\beta+O(jq_J(1+t)^2),\qquad
+ u=O(\chi^{-1}+j(1+t))
+ \quad\hbox{when }\beta\ge\tfrac12.
+ \label{entry:initial-S}
+\end{equation}
+The universal bounds \(V\le1\), from \eqref{eq:tree-volume}, and
+\(V\ge\beta^2G^2\), from Lemma~\ref{base:score}, imply
+\(V(\beta_{\mathrm e})\to1\).
+For its derivative, recall $S_2(A)=\mathbb E^A\sum_CW(A,C)|C|^2$.
+A first deleted vertex in the tree joining its root and two volume
+marks gives
+\begin{equation}
+ 0\le |A|m_2-S_2(A)\le
+ \sum_{x,y\in A}k_2(y-x),\qquad
+ k_2=2(m_2J*\tau+\chi J*h).
+ \label{entry:lost-two}
+\end{equation}
+The two choices of the lost volume mark give the coefficient two. Since
+$\partial_\beta m_2=3\mathbb ES_2(K)$ and $v=\partial_t\log m_2-3$,
+\[
+ v=3(G^{-1}-1)-\frac3{G\chi m_2}\,\mathbb E[|K|m_2-S_2(K)] .
+\]
+By \eqref{entry:lost-two} and the three-point tree bound, the last expectation
+is at most $\chi(k_2*\tau^{*2})(0)$. Insert \(h\le\chi\tau^{*2}\) and
+$m_2=V\chi^3$. This yields, at \(\beta_{\mathrm e}\),
+\begin{equation}\label{entry:initial-v}
+ |v|\le C\left(\|J*\tau^{*3}\|_\infty+
+                       \frac{\|J*\tau^{*4}\|_\infty}{\chi}\right)=o(1).
+\end{equation}
+\end{proof}
+
+\begin{lemma}[Positive scale decomposition]\label{entry:dyadic}
+Suppose, at every susceptibility \(1\le y\le x\), that
+\[
+ G_y\ge c>0,\qquad
+ \sum_z|z|^4\mu_y(z)\le C(q_Jy)^2,\qquad
+ \|J*\tau_y^{*4}\|_\infty\le Cjy.
+\]
+For a fixed nonnegative integer \(p\) and \(1\le r\le3\), the kernel
+\(J^{*p}*\tau_x^{*r}\) is bounded by a sum of positive pieces
+indexed by \(Y=1,2,4,\ldots\), \(Y\le x\), with
+\begin{equation}
+ \|b_{Y,r}\|_1\le CY^r,\quad
+ \|b_{Y,r}\|_\infty\le CjY^{r-3},\quad
+ \sum_z|z|^{2m}b_{Y,r}(z)\le CY^r(q_JY)^m,\quad m=1,2.
+ \label{entry:pieces}
+\end{equation}
+When \(p=0\), an additional atom at zero is allowed.
+In particular, for \(1\le r,s\le3\), nonnegative integers \(p,p'\),
+\(m\in\{1,2\}\), and \(r+s+m>3\),
+\begin{equation}
+ \sum_z|z|^{2m}(J^{*p}*\tau^{*r})(z)
+                         (J^{*p'}*\tau^{*s})(z)
+       \le Cjq_J^m x^{r+s+m-3}.
+ \label{entry:weighted-loop}
+\end{equation}
+For the kernels \(K_r=J*\tau^{*r}\),
+\begin{align}
+ \|K_1\|_\infty+\|K_2\|_\infty&\le Cj,&
+ \|K_3\|_\infty&\le Cj(1+\log x),\label{entry:K-sup}\\
+ \|K_3\|_4&\le C(jx)^{3/4},&
+ \sum_zK_1(z)K_3(z)^2&\le Cj^2x,\label{entry:K-three}\\
+ \sum_zK_2(z)K_3(z)^2&\le Cj^2x^2.&&\label{entry:K-square}
+\end{align}
+\end{lemma}
+\begin{proof}
+Since $\partial_y\beta_y=(G_yy^2)^{-1}$, the pivotal inequality
+\eqref{eq:first-merger-bound} gives
+\[
+ \partial_y(J^{*p}*\tau_y^{*r})
+       \le(r/c)y^{-2}J^{*(p+1)}*\tau_y^{*(r+1)}.
+\]
+Integrate repeatedly until the convolution order is four.
+Apart from the initial kernels, the result is bounded by
+\[
+ C_r\int_1^x y^{r-5}J^{*(p+4-r)}*\tau_y^{*4}\,dy.
+\]
+Each previous integration of \(s^{-2}\) above \(y\) contributes at
+most \(1/y\). Splitting the last integral over dyadic intervals
+proves \eqref{entry:pieces}; its moment bound is the moment of a
+sum of a fixed number of symmetric increments with laws \(\mu_y,J\).
+For two pieces at \(Y\le Z\), use the spatial moment of the first
+and the height of the second. Their contribution is at most
+\(Cjq_J^mY^{r+m}Z^{s-3}\). Sum first over \(Y\), then \(Z\);
+interchange the roles for \(Z<Y\). The atoms have zero weighted
+moment. This proves \eqref{entry:weighted-loop}.
+
+The height sums give \eqref{entry:K-sup}.
+Interpolation between the mass and height of a piece of \(K_3\)
+gives its \(L^4\) norm at most \(Cj^{3/4}Y^{3/4}\);
+sum in \(Y\) to obtain the first bound in \eqref{entry:K-three}.
+For the second, order the three scales \(Y_1\le Y_2\le Y_3\),
+use the mass at the first and the heights at the other two.
+If the \(K_1\) piece is first, the summand is \(Cj^2Y_1\);
+if it is second, it is \(Cj^2Y_1^3Y_2^{-2}\);
+if it is last, it is \(Cj^2Y_1^3Y_3^{-2}\).
+In all three cases the successive geometric sums are bounded by
+\(Cj^2x\). Finally
+\(\|K_2\|_2^2=(J^{*2}*\tau^{*4})(0)\le Cjx\).
+Hölder with \(\|K_3\|_4^2\) proves \eqref{entry:K-square}.
+\end{proof}
+
+
+For a symmetric kernel \(b\ge0\), put
+\[
+ E_b(A)=\frac1{|A|}\sum_{x,y\in A}b(y-x),\qquad t_b=b*\tau^{*2}.
+\]
+Rerooting one endpoint of the first pair, and applying the four-point
+tree bound to the two pairs, gives
+\begin{equation}
+ \widehat{\mathbb E}E_b^2
+ \le t_b(0)^2+\frac2\chi\sum_x\tau(x)t_b(x)^2
+ \le3\|t_b\|_\infty^2.
+ \label{entry:energy-tree}
+\end{equation}
+Indeed its three tree shapes pair the two prescribed pairs, or pair
+one endpoint of each. Their summed values before division by \(\chi\)
+are respectively \(\chi t_b(0)^2\) and twice
+\(\sum_x\tau(x)t_b(x)^2\).
+
+\begin{lemma}[Deletion spectrum]\label{entry:deletion-spectrum}
+Recall \(H=\|J*\tau^{*3}\|_\infty\) and \(U=\|J*\tau^{*4}\|_\infty/\chi\).
+Then
+\[
+ |r_k-\widehat J(k)\varphi_k/G|\le(H+2U)/G,
+\]
+and the centred vectors in the variance equations satisfy
+\begin{equation}
+ |\langle N_k,T_kN_k\rangle|
+       \le(H+2U)A_k/G,\qquad
+ \|T_0n_2\|_2\le(H+2U)\sqrt{\eta_2}/G.
+ \label{entry:centered-spectrum}
+\end{equation}
+At any time with \(G,V\ge1/2\),
+\begin{equation}
+ A_k+\eta_2\le C(H+2U)^2 .
+ \label{entry:spectral-initial}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the unnormalized shape space of functions satisfying
+\(F(A+x)=e^{ik\cdot x}F(A)\) and \(F(\varnothing)=0\), with norm
+\(\|F\|^2=\langle|F(A)|^2\rangle\).
+Let \(\widehat Z_k(A)=\sum_{x\in A}e^{ikx}\) and
+\(\mathsf TF(A)=\mathbb E^A\sum_CW(A,C)F(C)\).
+It is self-adjoint and has norm at most \(\chi\): apply
+Cauchy--Schwarz in the exterior sum with weight \(|C|\), then
+exchange its two ends. Define
+\[
+ \mathsf DF=\widehat J(k)\widehat Z_k\langle \widehat Z_k,F\rangle-\mathsf TF.
+\]
+The independent full-cluster mean and rerooting give
+\[
+ \mathsf DF(A)=\sum_yJ_A(y)
+            \mathbb E[F(K_y)-F(K_y^A)].
+\]
+Suppose that the increments of \(F\) under inclusion are bounded
+in modulus by the increments of
+\(P_b(A)=|A|E_b(A)\). The increments of \(\mathsf DF\) are then
+bounded by those of \(P_{b'}\), where
+\begin{equation}
+ b'=J*\{\chi t_b(0)\tau+2\tau*(\tau t_b)\}.
+ \label{entry:increment-kernel}
+\end{equation}
+Here is the full decomposition. For \(B\subset C\), the new boundary
+vertices lie in \(C\setminus B\); their lost pair of marks has a
+three-arm tree meeting \(C\). The old boundary vertices lie in \(B\);
+their newly lost pair has such a tree meeting \(C\setminus B\).
+A deleted point on the root arm gives \(\chi t_b(0)\tau\);
+on either marked arm it gives \(\tau*(\tau t_b)\).
+BK bounds each arm in the smaller domain by the full \(\tau\).
+The resulting ordered boundary and deleted vertices are precisely
+the pairs in \(C^2\setminus B^2\), proving \eqref{entry:increment-kernel}.
+
+Convolution with \(\tau^{*2}\), with \(K_3=J*\tau^{*3}\), gives
+\[
+ \chi^{-1}t_{b'}=K_3\,t_b(0)+2K_3*(\mu t_b),
+ \qquad \|t_{b'}\|_\infty\le\chi(H+2U)\|t_b\|_\infty .
+\]
+By \eqref{entry:energy-tree},
+\(\|P_b\|\le\sqrt{3\chi}\|t_b\|_\infty\).
+Iterating proves
+\(\|\mathsf D^mF\|\le\sqrt{3\chi}\|t_b\|_\infty
+[\chi(H+2U)]^m\).
+The spectral theorem therefore puts the spectral measure at \(F\)
+inside \([-\chi(H+2U),\chi(H+2U)]\).
+Take \(b=\delta_0\) for \(F=\widehat Z_k\), and \(b\equiv1\) for \(F=|A|^2\);
+monotone truncation justifies the latter kernel.
+The centred residuals belong to the sum of these invariant spectral
+subspaces. On vectors perpendicular to \(\widehat Z_k\), \(\mathsf T=-\mathsf D\).
+Division by their defining normalizations gives
+\eqref{entry:centered-spectrum}.
+For \eqref{entry:spectral-initial}, apply the same support bound
+to \(\widehat Z_k\) and \(|A|^2\), using
+\(\|\widehat Z_k\|^2\le\chi\), \(\||A|^2\|^2=m_3\le3\chi^5\),
+and \(m_2=V\chi^3\).
+\end{proof}
+
+\begin{lemma}[Early damping]\label{entry:variance}
+Suppose the hypotheses of Lemma~\ref{entry:dyadic} hold, and on
+\([t_{\mathrm e},T]\)
+\[
+ G,V\ge99/100,\qquad |g|+|v|\le1/100,\qquad H\le1/1000.
+\]
+Then
+\begin{align}
+ \sup_kA_k(t)&\le Ce^{-c(t-t_{\mathrm e})}j^2R^2+Cj^2,
+       \label{entry:A-damping}\\
+ \eta_2(t)&\le Ce^{-c(t-t_{\mathrm e})}j^2R^4+Cj^2R^2.
+       \label{entry:eta-damping}
+\end{align}
+\end{lemma}
+\begin{proof}
+\emph{The variance of the attachment rate.}
+Use the unnormalized identity from the proof of
+Lemma~\ref{base:variance-evolution}, keeping its mixed loss before it is split
+into pair tests. With
+\(n=\mathsf T\widehat Z_k-\langle\widehat Z_k,\mathsf T\widehat Z_k\rangle
+\widehat Z_k/\langle|\widehat Z_k|^2\rangle\),
+it reads
+\[
+ \partial_\beta\langle|n|^2\rangle
+ =2G\chi r_k\langle|n|^2\rangle+3\langle n,\mathsf Tn\rangle
+  -2\operatorname{Re}\langle\overline n\mathcal H_n\rangle+\mathcal Y_n,
+ \qquad \langle|n|^2\rangle=G^2\chi^3A_k .
+\]
+Here $\mathcal H_n$ is bounded in modulus by the positive row
+\[
+ \mathcal H(A)=\mathbb E^A\sum_CW(A,C)
+                 [\ell_{1,A}(C)+2\ell_{1,C}(A)],
+\]
+and $\mathcal Y_n\ge0$ is at most
+$\frac12\langle\sum_CW(A,C)(\ell_{1,A}(C)+\ell_{1,C}(A))^2\rangle$.
+A connection lost on deleting $C$ has a first deleted vertex. Summing over it
+gives
+\[
+ \ell_{1,A}(C)\le\chi\sum_{x\in A,\,y\in C}(J*\tau)(y-x),
+\]
+and hence
+\[
+ \mathcal H(A)\le3\chi |A|E_{J^{*2}*\tau^{*2}}(A).
+\]
+The contracted kernel $t_b$ for $b=J^{*2}*\tau^{*2}$ is
+\(J^{*2}*\tau^{*4}\), whose supremum is at most $\chi U$. Equation
+\eqref{entry:energy-tree} and Cauchy--Schwarz therefore bound the mixed term,
+after division by $G^3\chi^4$, by \(CU\sqrt{A_k}\).
+The squared merger loss is at most
+\[
+ 2\chi^2\sum_xK_2(x)K_3(x)^2.
+\]
+To see this, expand its three boundary edges. BK separates the two
+clusters, and a three-point tree in each leaves the displacement
+between their branch points. The first edge gives \(K_2\), and
+the other two give \(K_3\).
+By \eqref{entry:K-square}, its normalized value is at most \(Cj^2\).
+
+Now divide by $G^3\chi^4$ and use $\partial_\beta=G\chi\partial_t$. The
+normalization contributes $3+2g$, so
+\[
+ A_k'+(3+2g-2r_k)A_k
+ \le\frac{3(H+2U)}{G}A_k+CU\sqrt{A_k}+Cj^2,
+\]
+where the centred pair term was bounded by \eqref{entry:centered-spectrum}.
+By Lemma~\ref{entry:deletion-spectrum}, \(r_k\le(1+H+2U)/G\). Under the
+hypotheses, and since $U\le Cj$, the total damping is bounded below
+by a positive absolute constant. Young's inequality gives
+\[
+ A_k'+cA_k\le Cj^2.
+\]
+At \(t_{\mathrm e}\), \eqref{entry:spectral-initial} and
+\eqref{entry:walk-loops} give \(A_k\le Cj^2R^2\).
+This proves \eqref{entry:A-damping}, uniformly in \(k\).
+
+\emph{The marked variance.}
+Use \(k_2\) from \eqref{entry:lost-two}.
+The row containing its three mixed losses, before taking absolute
+values, is bounded after division by \(|A|\) by
+\[
+ 3E_{J*k_2*\tau}(A)+2\chi E_{J*(J*\tau)*h}(A).
+\]
+Since \(h\le\chi\tau^{*2}\), \(m_2\asymp\chi^3\), and
+\(\|J*\tau^{*r}\|_\infty\le Cj\chi^{r-3}\) for \(r\ge4\),
+\eqref{entry:energy-tree} gives row \(L^2\) norm at most \(Cj\chi m_2\).
+The squared loss is bounded by
+\[
+ 2\sum_xK_2(x)(k_2*\tau^{*2})(x)^2\le Cj^2\chi^2m_2^2.
+\]
+Indeed \(\|k_2*\tau^{*2}\|_4\le Cm_2(j\chi)^{3/4}\),
+using \eqref{entry:K-three} and
+\(\|K_4\|_4\le\|K_4\|_\infty^{3/4}\|K_4\|_1^{1/4}
+\le C\chi(j\chi)^{3/4}\).
+
+The tree volume bound and \(V\ge99/100\) give a uniform exponential
+moment of \(Z=|A|/\zeta\) under \(\widehat{\mathbb P}\).
+Since \(|n_1|\le C\), splitting at \(Z=CR\) yields
+\[
+ \widehat{\mathbb E}[Z^2n_1^2]\le CR^2\eta_1+Cj^2.
+\]
+Use this estimate in the last centred cross term of
+\eqref{eq:eta-evolution}, and use \eqref{entry:centered-spectrum}
+for its pair term. Cauchy--Schwarz and Young give
+\[
+ \eta_2'+c\eta_2\le C(R^2\eta_1+j^2).
+\]
+Its initial value is at most \(Cj^2R^2\) by
+\eqref{entry:spectral-initial}. Insert \eqref{entry:A-damping}
+at \(k=0\), where \(A_0=\eta_1\), and integrate.
+\end{proof}
+
+
+The initial regime needs upper bounds on the losses, with no evaluation
+of their leading constants. We record the underlying contractions
+explicitly. Put $\square_{JJ}=(J^{*2}*\tau^{*4})(0)$.
+
+\begin{lemma}[Positive tree contractions]\label{entry:positive-losses}
+At every subcritical intensity,
+\begin{align}
+ P+2Q&\le3\chi^2\square_{JJ},\label{eq:early-scalar-loss}\\
+ 3P_2+6\langle a q_{11}+q_{12}\rangle
+  &\le9\chi^4\square_{JJ}
+            +24\chi^3(J^{*2}*\tau^{*5})(0),\label{eq:early-volume-loss}\\
+ 0\le\mathcal R
+  &\le\tau^{*2}*
+       [(J*\tau^{*2})^2+2\tau(J^{*2}*\tau^{*3})].\label{eq:early-spatial-kernel}
+\end{align}
+Products inside the square brackets are pointwise.
+Consequently, if $G,V$ are bounded below, $\xi^2\asymp q_J\chi$,
+$\|J*\tau^{*4}\|_\infty\le Cj\chi$, and the spatial dyadic bounds
+of Lemma~\ref{entry:dyadic} hold, then
+\[
+ \frac{P+2Q}{G^2\chi^3}
+ +\frac{3P_2+6\langle a q_{11}+q_{12}\rangle}{G^2\chi^3\zeta}
+ +\frac{\sum_z|z|^2\mathcal R(z)}{G^2\chi^3\xi^2}
+ \le Cj.
+\]
+\end{lemma}
+\begin{proof}
+We use the tree bounds \eqref{entry:h-bounds}.
+For any deleted set $\mathsf S$, condition on $A=K_u^{\mathsf S}$. The exterior
+deficit equals
+\[
+ q_{1m}^{\mathsf S}(u,v)
+ =\mathbb E^{\mathsf S}\left[|A|
+             \{m_m^{\mathsf S}(v)-m_m^{\mathsf S\cup A}(v)\}\right].
+\]
+A connection lost on deleting $A$ has a first visit to $A$.
+For $m=1$, BK at that visit gives the bound
+$\chi\sum_{w\in A}\tau(v-w)$. With the factor $|A|$, this gives
+\[
+ q_{11}^{\mathsf S}(u,v)\le\chi(h*\tau)(v-u).
+\]
+For $m=2$, join the root and its two volume marks by a minimal tree.
+The first deleted vertex is on its root arm or one of its two marked
+arms. The summed bounds on the three arms are respectively
+$m_2\tau$ and twice $\chi h$. Thus
+\[
+ q_{12}^{\mathsf S}(u,v)
+       \le[2\chi(h*h)+m_2(h*\tau)](v-u).
+\]
+These bounds are uniform in $\mathsf S$ because restoring deleted vertices
+only enlarges the three connecting trees.
+
+Root the two contacts in $P$ at the endpoints of one contact and
+apply BK between the two distinct clusters. This gives
+$P\le(J^{*2}*h*h)(0)$; with one extra volume mark it gives
+$P_2\le(J^{*2}*h*h_2)(0)$.
+For $Q$ sum the preceding deficit bound against $J_A(x)J_A(y)$.
+The per-site average of the two vertices in $A$ contributes $\tau$;
+with the additional factor $a$ it contributes $h$. Hence
+\begin{align*}
+ Q&\le(J^{*2}*\tau*[\chi h*\tau])(0),\\
+ \langle a q_{11}+q_{12}\rangle
+ &\le(J^{*2}*h*[\chi h*\tau])(0)
+      +(J^{*2}*\tau*[2\chi h*h+m_2h*\tau])(0).
+\end{align*}
+Substitute the two tree bounds and $m_2\le\chi^3$.
+The coefficients of the four- and five-propagator terms in the
+volume loss are $3+6=9$ and $6+6+12=24$, respectively. This proves
+\eqref{eq:early-scalar-loss}--\eqref{eq:early-volume-loss}.
+
+Retain the displacement between the two volume marks. For the repeated
+contact, BK separates the two clusters. In each, its two contact
+endpoints and its volume mark form a three-point tree. If the two
+branch points differ by $w$, the contacts sum to
+$(J*\tau^{*2})(w)^2$, while the outer volume arms give
+$\tau^{*2}(z-w)$.
+For the exterior deficit, its vertex-resolved version satisfies
+\[
+ D^{\mathsf S}(u,z;v,y)\le\sum_w
+       \mathbb P^{\mathsf S}(u,z,w\text{ connected})
+                         \tau(v-w)\tau(y-w).
+\]
+This follows by exposing $K_u^{\mathsf S}$: a connection between $v,y$ lost
+on deleting this cluster has a first deleted vertex $w$, and its two
+remaining arms have disjoint witnesses. Root averaging on the
+middle cluster and the three-point tree bound then give the loop
+$\tau(w)(J^{*2}*\tau^{*3})(w)$ and the same two outer arms.
+The coefficient two in $\mathcal R$ proves
+\eqref{eq:early-spatial-kernel}.
+
+The bracketed kernel has mass $3\square_{JJ}$. The second moment of
+$\tau^{*2}$ is $2\chi^2\xi^2$, and symmetry removes the cross term.
+Therefore
+\begin{align*}
+ \sum_z|z|^2\mathcal R(z)
+ \le{}&6\chi^2\xi^2\square_{JJ}\\
+ &+\chi^2\sum_z|z|^2
+       [(J*\tau^{*2})(z)^2+2\tau(z)(J^{*2}*\tau^{*3})(z)].
+\end{align*}
+The dyadic estimate bounds the last weighted sum by $Cjq_J\chi^2$.
+Also $\square_{JJ}\le Cj\chi$ and
+$(J^{*2}*\tau^{*5})(0)\le\chi\|J*\tau^{*4}\|_\infty
+\le Cj\chi^2$. Divide by the displayed normalizations and use
+$\zeta=V\chi^2$ and $\xi^2\asymp q_J\chi$.
+\end{proof}
+
+\begin{corollary}[Coarse early forcing]\label{entry:coarse-forcing}
+Under the hypotheses of Lemma~\ref{entry:positive-losses}, suppose
+also that $G\ge1/2$, the normalized fourth spatial moments are
+bounded, and that, for some $1\le\rho\le R$,
+\[
+ \eta_1+\sup_k A_k\le Cj^2\rho^2,
+ \qquad \eta_2\le Cj^2R^2\rho^2.
+\]
+Then $|g|\le Cj$ and $|F_V|+|F_S|\le C\rho j$.
+\end{corollary}
+\begin{proof}
+For the volume variance,
+\[
+ \operatorname{Var}_{[2]}D_1
+ \le\widehat{\mathbb E}[Z(D_1-1)^2]
+ \le(\widehat{\mathbb E}Z^2)^{1/2}
+               (\widehat{\mathbb E}(D_1-1)^4)^{1/2}
+ \le C\sqrt{\eta_1}\le C\rho j,
+\]
+since $D_1\le2$ and the tree bound gives
+$\widehat{\mathbb E}Z^2\le3/V^2$. The other covariance is at most
+$\sqrt{\eta_1\eta_2}\le Cj^2R\rho^2$. For the spatial variance use the exact
+curvature identity of Lemma~\ref{base:curvature}, with
+$F(w)=\varphi_kA_k$ at $k=we_1/\xi$. Its proof and the
+bounded fourth moments give $\|F^{(4)}\|_\infty\le C$, while
+$\|F\|_\infty\le Cj^2\rho^2$. Lemma~\ref{base:interpolation}, with
+$m=2$, gives $|F''(0)|\le C\rho j$.
+Thus $|\Gamma_S|/(G^2\chi^3\xi^2)\le C\rho j$.
+Now apply the exact forcing identities, Proposition~\ref{base:forcings}, and
+the positive loss bounds. In \eqref{eq:g-forcing} the centred term is only
+$2\eta_1\le Cj^2\rho^2\le Cj$.
+\end{proof}
+
+
+
+\subsection{The coarse flow and its calibration}
+
+
+\begin{proposition}[Coarse early regime]\label{entry:coarse}
+There is a fixed \(C_{\mathrm b}\) such that, uniformly for
+\(C_{\mathrm b}R\le t\le s_0\),
+\begin{gather}
+ G,V=1+o(1),\qquad S/q_J=1+o(1),\qquad
+ \lambda\asymp j,\qquad |g|+|v|+|u|\le Cj, \label{entry:coarse-scalars}\\
+ \sup_kA_k+\eta_1\le Cj^2,\qquad \eta_2\le Cj^2R^2,\qquad
+ \varphi_t(k)\le\frac C{1+\chi_t d(k)},\qquad
+ \|J*\tau_t^{*4}\|_\infty\le Cj\chi_t. \label{entry:coarse-spatial}
+\end{gather}
+Every fixed normalized volume and spatial moment is bounded there.
+Moreover the volume-marked energy \(I=\xi^6\|q\|_2^2\) and the
+scaled weak \(L^{3/2}\) norm of \(J*\mu\) are bounded.
+In addition, on the whole interval $[t_{\rm e},s_0]$,
+\begin{equation}\label{entry:intensity-range}
+ 1-j^a\le\beta\le1+Cj^a,\qquad\text{in particular }
+ \tfrac12\le\beta\le\tfrac32,
+\end{equation}
+and on $[C_{\rm b}R,s_0]$,
+\begin{equation}\label{entry:range-scale}
+ \xi^2\ge cL^2\chi\ge\max_{J(x)>0}|x|^2 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+The plan is a stopping argument from $t_{\rm e}$. We assume bounds on the
+scalars and on the square, with a large constant $C_*$ in the latter. The first
+three steps recover the scalar bounds with room; the fourth recovers the
+square bound with a constant which does not depend on $C_*$. In this proof
+$C$ does not depend on $C_*$, whereas constants written $C'_*$ may.
+
+\emph{Step 1: the stopping conditions.}
+Start at \(t_{\mathrm e}\). Stop at the first failure of
+\begin{equation}
+ |G-1|+|V-1|+|S/q_J-1|\le\epsilon_0,\quad
+ |g|+|v|+|u|\le\epsilon_0,\quad
+ \|J*\tau^{*4}\|_\infty\le C_*j\chi,
+ \label{entry:coarse-stop}
+\end{equation}
+or at \(s_0\), where \(\epsilon_0>0\) is a sufficiently small fixed
+constant. Denote this stopping time by \(T\). The initial assertions of Lemma~\ref{entry:walk} make
+these stops strict after choosing \(C_*\) large.
+For the initial \(g\) bound, combine
+\eqref{entry:spectral-initial}, the initial square estimate,
+and \eqref{eq:g-forcing} with Lemma~\ref{entry:positive-losses};
+they give \(|g(t_{\mathrm e})|\le Cj\).
+On the stopped interval $d\beta/dt=(G\chi)^{-1}\le2e^{-t}$, so
+\[
+ 0\le\beta(t)-\beta_{\mathrm e}
+\le2e^{-t_{\mathrm e}}\le Cj^a .
+\]
+This is \eqref{entry:intensity-range} up to the stopping time.
+
+\emph{Step 2: spatial and volume moments.}
+The pivotal inequality
+\(\mu'\le G^{-1}J*\mu^{*2}-\mu\) bounds the normalized fourth
+moment \(N_4=\sum|x|^4\mu(x)/(q_J\chi)^2\) by
+\[
+ N_4'+(3-2/G)N_4\le C.
+\]
+The coefficient is positive on \eqref{entry:coarse-stop}; the
+lower-order terms are bounded by the stopped second moment.
+Thus \(N_4\) is uniformly bounded, independently of \(C_*\).
+More generally, for one coordinate set
+\[
+ \mathsf N_m=\frac{\sum_x x_1^{2m}\mu(x)}
+               {(2m)!(q_J\chi)^m}.
+\]
+Expansion of the same pivotal inequality gives
+\[
+ \mathsf N_m'+(m+1-2/G)\mathsf N_m
+ \le G^{-1}\!\!\sum_{\substack{i+p+l=m\\p,l<m}}
+        J_i\mathsf N_p\mathsf N_l,\qquad
+ J_i=\frac{\sum_xx_1^{2i}J(x)}{(2i)!(q_J\chi)^i}\le C_0^i .
+\]
+The odd mixed terms vanish by symmetry.
+The same inequalities hold on the preceding walk interval, and
+\(\mathsf N_m(0)=0\) for every \(m\ge1\).
+For $m=1$ use $\mathsf N_1=S/(12q_J)$, which is bounded by
+\eqref{entry:coarse-stop}, and by \eqref{entry:initial-S} on the preceding
+interval; for $m\ge2$ the coefficient $m+1-2/G$ is positive.
+Induction bounds every fixed \(\mathsf N_m\). Choosing a large fixed
+\(K\), the same induction with \(\mathsf N_m\le K^m/32\) bounds the
+whole series and gives
+\(\sum_xe^{c|x|/\sqrt{q_J\chi}}\mu(x)\le C\). In particular all orders are
+controlled by one threshold on $L$.
+The volume tree bound with \(V\ge1-\epsilon_0\) similarly bounds
+every fixed volume moment and its exponential series.
+For mixed marks, expand the connecting tree through the fixed
+number of volume and spatial marks. Sum its volume-only arms,
+and use the preceding spatial moment on each of the remaining
+arms. This proves their normalized bounds as well.
+
+\emph{Step 3: the scalar conditions.}
+Lemma~\ref{entry:dyadic} now applies on the whole past interval.
+Taking masses in \eqref{entry:first-loss} and using \eqref{entry:K-sup},
+\begin{equation}\label{entry:coarse-G}
+ 0\le1-G\le H\le C'_*j(1+t)=o(1),
+\end{equation}
+so Lemma~\ref{entry:variance} applies. Before its initial transient
+has decayed it gives
+\[
+ \sup A_k\le C'_*j^2R^2,\qquad \eta_2\le C'_*j^2R^4.
+\]
+Corollary~\ref{entry:coarse-forcing} with $\rho=R$
+gives \(|g|\le C'_*j\) and
+\(|F_V|+|F_S|\le C'_*jR\).
+The damped scalar equations \eqref{eq:v-flow}--\eqref{eq:u-flow}
+therefore give
+\[
+ |v|+|u|\le
+ Ce^{-c(t-t_{\mathrm e})}j^a+C'_*jR.
+\]
+Here $|v|+|u|\le Cj^a$ at $t_{\rm e}$ by \eqref{entry:initial-v} and
+\eqref{entry:initial-S}, as $\chi(\beta_{\rm e})\asymp j^{-a}$.
+The integrals of these bounds up to \(s_0=R^2\), and the integral of \(g\),
+tend to zero. They strictly improve the first two stops.
+After a fixed sufficiently long multiple of \(R\), the transients
+in \eqref{entry:A-damping}--\eqref{entry:eta-damping} have died
+out. Corollary~\ref{entry:coarse-forcing} with $\rho=1$ then improves the
+forcing to \(C'_*j\), and after a further fixed multiple of \(R\) we have
+\(|g|+|v|+|u|\le C'_*j\). This is the drift bound in
+\eqref{entry:coarse-scalars}, since \(C_*\) is fixed in Step~4.
+
+\emph{Step 4: the infrared bound and the square.}
+It remains to improve the square stop with a constant independent
+of \(C_*\). By \eqref{eq:omega-identity} and the deletion-spectrum estimate,
+Lemma~\ref{entry:deletion-spectrum},
+\begin{equation}
+ (\log\varphi)'=r_k-1
+ \le-1+\varphi+E(t),\qquad
+ E=(G^{-1}-1)+(H+2U)/G\ge0.
+ \label{entry:logistic}
+\end{equation}
+This holds back to \(\beta_*=1/2\), with
+\(t_* =\log\chi(\beta_*)\). The walk bounds and the coarse stop give
+\[
+ \int_{t_*}^T E(l)\,dl\le C'_*jR^4=o(1).
+\]
+We obtain a frequency-independent starting gap from clusters of two
+vertices. For each \(x\) in the support of \(J\),
+\[
+ \mathbb P_{\beta_*}(K=\{0,x\})
+       =(1-e^{-\beta_*j})e^{-\beta_*(2-2j)}\ge cj.
+\]
+For $K=\{0,x\}$ the cluster representation of $\varphi$ has
+$1-|X_k(K)|^2=\frac12(1-\cos k\cdot x)$. Keeping only these clusters, summing
+over $x$, and using \(\chi(\beta_*)\le2\), we obtain
+\(1-\varphi_{t_*}(k)\ge c\,d(k)\).
+
+Choose a small fixed \(\rho_0>0\). If
+\(\chi(t_*)d(k)\ge\rho_0\), start at \(s=t_*\).
+Otherwise start at the first time \(s\) for which
+\(\chi(s)d(k)=\rho_0\). At this crossing the second and fourth moments,
+together with \(1-\cos z\ge z^2/2-z^4/24\), give
+\(1-\varphi_s(k)\ge c\rho_0\). The lower second-moment bound is valid
+on the walk interval by \eqref{entry:initial-S} and subsequently by
+the coarse stop. Thus in both cases \(\varphi_s(k)\le1-c\rho_0\).
+
+Put \(z=\varphi^{-1}\) and \(A(s,t)=\int_s^tE\).
+Equation \eqref{entry:logistic} implies
+\[
+ z'\ge(1-E)z-1,
+ \qquad
+ z(t)\ge e^{t-s-A(s,t)}\{z(s)-e^{A(s,t)}\}.
+\]
+For large enough \(L\), the bracket is at least a fixed positive
+multiple of \(\rho_0\). Consequently
+\(\varphi_t(k)\le C e^{s-t}\le C/(\chi(t)d(k))\).
+For frequencies whose crossing has not occurred use \(\varphi\le1\).
+We have proved, with a constant independent of \(C_*\),
+\[
+ \varphi_t(k)\le\frac C{1+\chi(t)d(k)}.
+\]
+
+Fourier inversion now gives
+\[
+ \|J*\tau^{*4}\|_\infty
+ \le C\chi^4\int
+      \frac{|\widehat J(k)|}{(1+\chi d(k))^4}\,\frac{dk}{(2\pi)^6}
+ \le Cj\chi+CjR^6.
+\]
+The low-frequency integral is bounded by \(Cj\chi\) after
+the change of variables \(w=L\sqrt\chi\,k\); the complement
+uses the \(L^1\) estimate of Lemma~\ref{entry:walk}.
+Since \(\chi\ge\chi(\beta_{\mathrm e})\asymp j^{-a}\), the second
+term is \(o(j\chi)\). Choose \(C_*\) larger than twice the
+resulting absolute constant, and then choose \(L\) large.
+This improves the last stop. All the quantities in the stopping conditions are
+continuous in $t$: for the scalars this is Lemma~\ref{base:continuity}, and for
+$\|J*\tau^{*4}\|_\infty=\sup_x (J*\tau^{*4})(x)$ it follows by truncating the subcritical cluster
+sums. Hence no stop occurs before $s_0$.
+
+\emph{Step 5: the remaining assertions.}
+The bound \eqref{entry:intensity-range} now holds up to $s_0$. Since
+$\xi^2=S\chi$, $S/q_J=1+o(1)$, $q_J\asymp L^2$, and the support of $J$ lies in
+$\{|x|^2\le6L^2\}$, the bound \eqref{entry:range-scale} holds as soon as
+$\chi\ge e^{C_{\rm b}R}$ is larger than an absolute constant.
+Also $\lambda=C_4V^2/S^3\asymp q_J^{-3}\asymp j$.
+
+Next, \(q\le V^{-1}\mu^{*2}\), by $h\le\chi\tau^{*2}$. Also
+\(\tau^{*4}\le\delta_0+4\beta J*\tau^{*4}\), by
+\(\tau-\delta_0\le\beta J*\tau\) and a telescoping expansion.
+Consequently
+\[
+ I\le C\frac{\xi^6}{\chi^4}(\tau^{*4})(0)
+       \le C\{\xi^6\chi^{-4}+q_J^3j\}
+       \le C\{1+(j\chi)^{-1}\},
+\]
+which is bounded on the stated interval after enlarging
+\(C_{\mathrm b}\).
+For \(J*\mu\), the pieces in \eqref{entry:pieces} have, in
+scaled units, mass \(Cv\) and height \(Cv^{-2}\), where
+\(v=Y/\chi\). For \(1\le\ell\le\chi^2\), splitting their sum at a fixed
+multiple of \(v=\ell^{-1/2}\) proves
+\(\xi^{-6}\#\{x:\xi^6(J*\mu)(x)>\ell\}\le C\ell^{-3/2}\). For
+\(\ell<1\) the bound follows from the unit mass of \(J*\mu\). For
+\(\ell>C\chi^2\) the set is empty, and between \(\chi^2\) and \(C\chi^2\)
+only the constant changes.
+This is the claimed weak \(L^{3/2}\) estimate.
+\end{proof}
+
+
+\begin{lemma}[Early alternating operator]\label{entry:operator}
+Uniformly on \(C_{\mathrm b}R\le t\le s_0\),
+\begin{equation}\label{entry:operator-raw}
+ \epsilon\le Cj^2,\qquad
+ \|\mathcal B_k-\widehat J(k)^2\varphi_k^2G^{-2}\Pi_k\|
+       \le C\sqrt{1-G+j^2}.
+\end{equation}
+For each fixed finite list of profile estimates and logarithmic
+lookbacks, there is a constant \(C\) such that, on \([CR,s_0]\),
+all the scalar and unmarked operator profile bounds
+\eqref{eq:scalar-reciprocal}--\eqref{eq:operator-global} hold
+with \(j\) in place of \(\lambda\) in the error powers and frequency
+radii, and every required lookback lies
+in the coarse interval. In particular these bounds are available on
+\([s_0/32,s_0]\) for all sufficiently large \(L\).
+\end{lemma}
+\begin{proof}
+\emph{The common boundary and the rank-one approximation.}
+The difference between the two boundary weights in \(T_0^2\)
+and \(\mathcal B_0\) is
+\(1-e^{-\beta W(B,A\cap C)}\).
+Use \(1-e^{-z}\le z\), root at the middle cluster \(B\), and
+expand its common boundary vertex. The two end clusters are
+independent off \(B\). Dropping their deletions and applying
+their marked tree bounds gives, before normalization,
+\[
+ \beta\chi^2\sum_x(J*\tau)(x)(J*\tau^{*3})(x)^2.
+\]
+There are three arms in \(B\); the two volume-marked end
+connections each give \(\chi\tau^{*2}\).
+Lemma~\ref{entry:dyadic} bounds this expression by \(Cj^2\chi^3\).
+Division by \(G^2\chi^3\) proves the assertion for \(\epsilon\).
+
+Restore the middle domain in the alternating kernel and denote
+the resulting operator by \(\mathcal B_k^{\rm full}\).
+Its Fourier transform is the rank-one operator
+\(\widehat J(k)^2\varphi_k^2G^{-2}\Pi_k\).
+At zero frequency its positive kernel is at most \(G^{-2}\),
+and has total mass \(G^{-2}\). The total mass of
+\(\mathcal B_0\) is \(1+\eta_1-\epsilon\), by the exact
+common-boundary identity. Square the kernel difference by
+bounding one factor by \(G^{-2}\). At every frequency this gives
+\[
+ \|\mathcal B_k^{\rm full}-\mathcal B_k\|_{\rm HS}^2
+ \le G^{-2}\{G^{-2}-1-\eta_1+\epsilon\}
+ \le C(1-G+j^2).
+\]
+This proves \eqref{entry:operator-raw}.
+
+\emph{The scalar profile.}
+We repeat the proof of Lemma~\ref{op:scalar} at a time $t\ge CR$, with
+$H_j=\log(1/j)$ in place of the logarithm there. It used the following facts.
+\begin{itemize}
+\item The reciprocal identities, which are exact.
+\item The scale comparison. By $|u|\le Cj$,
+$\xi(l)^2/\xi(t)^2=e^{l-t}(1+O(jH_j))$ for $t-H_j\le l\le t$.
+\item Fourth spatial moments, and $|g|+|v|+|u|\le Cj$: both are in
+Proposition~\ref{entry:coarse}.
+\item The bound $|a_k'|\le C\varrho_k^4\lambda$ with $\varrho_k=\max(1,|k|\xi)$. It came from $A_k\le\lambda$,
+$|\omega_k|\le1$ and a bound on the loss term; here $A_k\le Cj^2$, and the
+loss mass is at most $Cj$ by Lemma~\ref{entry:positive-losses}.
+\end{itemize}
+The windows $[t-H_j,t]$ lie in the coarse interval when $C>C_{\rm b}+1$. The
+first-crossing argument and the variation-of-constants formula are then
+unchanged, and give \eqref{eq:scalar-reciprocal} and \eqref{eq:scalar-a} with
+$j$. In particular, on \(|k|\xi\le4j^{-1/128}\), the reciprocal error is
+\(C\varrho_k^4\sqrt j\).
+
+\emph{The operator profile.}
+The deterministic factor \(\widehat J(k)\) differs from one
+by \(O(|k|^2L^2)=O(j^{-1/64}/\chi)\) on this ball.
+Equation \eqref{entry:operator-raw}, with
+\(1-G\le Cj(1+t)\le CjR^2\), now gives the stated operator profile
+inside the ball, with error at most
+$C(j^{1/2-1/32}+j^{1/2}R)$. Outside it, the global envelope of
+Proposition~\ref{entry:coarse} gives
+\(\varphi\le Cj^{1/64}\), and \eqref{entry:operator-raw}
+gives $\|\mathcal B_k\|\le C(j^{1/32}+j^{1/2}R)$. These rates are stronger than
+\(j^{1/288}\). Since $\|\mathcal B_k\|\le G^{-2}+C\sqrt{1-G+j^2}\to1$, the
+global norm bound $33/32$ also holds.
+As in the last display of the proof of
+Proposition~\ref{base:operator}, dropping deletions and applying Parseval
+gives
+\[
+ \int\|\mathcal B_k\|_{\rm HS}^2\,d\nu(k)
+ \le\frac{\xi^6}{G^4\chi^4}(J^{*4}*\tau^{*4})(0)
+ \le Cq_J^3\chi^{-1}\|J*\tau^{*4}\|_\infty\le Cq_J^3j\le C .
+\]
+Here the coarse bounds on $G$ and on the square replace the provisional ones.
+
+\emph{The square.}
+Recall that \(C_4\Delta/\lambda=\int\varphi_k^4\,d\nu\).
+Inside \(|k|\le c/L\) the global envelope
+has the integrable scaled majorant \(C(1+|k|^2\xi^2)^{-4}\).
+The complement contributes at most \(C/(j\chi)\), which is
+smaller than every specified power of \(j\) on the later
+intervals used below. Compact scalar convergence and this
+tail bound prove the square profile.
+\end{proof}
+
+We turn to the estimates of Section~\ref{sec:concentration}. On a stopped
+interval they were proved under $\mathrm{PB}_M(\delta)$, where $G$ may be as
+small as $\lambda^{0.287}$. On the present interval $G$ and $V$ are close to
+one, so the same proofs have more room; what has to be checked is that no step
+used signed information on the slopes.
+
+\begin{lemma}[Analytic bounds in the early regime]\label{entry:analytic}
+Fix any finite list of the contact, marked-profile, and cycle orders
+used in this paper. On
+\[
+ s_0/32\le t\le s_0,
+\]
+the spatial, common-boundary, large-contact, mixed-return, positive pair, and
+triple-contact estimates hold with \(j\) in place of \(\lambda\),
+uniformly after their fixed logarithmic lookbacks. So do the marked profiles
+and the quantitative square rate of Corollary~\ref{base:early-profiles}.
+On the same interval the normalized quantities of the cycle and deficit
+families, including the cycles with two marks at one position, are bounded by
+a fixed power of \(j^{-1}\).
+\end{lemma}
+
+In terms of the earlier statements, the assertion covers
+Lemma~\ref{ana:global-pivotal}, the envelopes
+\eqref{ana:q-envelope}--\eqref{ana:phi-envelope} with $\alpha=2$,
+Lemmas~\ref{ana:exploration}, \ref{ana:positive-source} and~\ref{ana:row-tail},
+the rates \eqref{ana:spatial-rate}--\eqref{ana:earlier-rate},
+Proposition~\ref{ana:kappa}, Corollary~\ref{ana:final-envelope},
+Propositions~\ref{ana:large-contact-hs}, \ref{ana:mixed-return}
+and~\ref{ana:triple-contact}, Lemmas~\ref{cyc:pair-tails}
+and~\ref{cyc:shell-attachment}, and Propositions~\ref{cyc:weighted-contact}
+and~\ref{ana:pair-forcing}.
+
+\begin{proof}
+We first list the inputs which replace the stopped hypotheses. We then go
+through the estimates in an order in which each uses only its predecessors.
+Throughout, $K$ denotes a lookback constant which is fixed before $L$, and
+$\varepsilon>0$ is a fixed exponent which can be taken arbitrarily small.
+
+\emph{Step 0: the inputs.}
+A window of length $K\log(1/j)$ below $s_0/32=R^2/32$ stays above
+$C_{\rm b}R$ for large $L$. On these windows the following hold.
+\begin{enumerate}
+\item[(a)] By Proposition~\ref{entry:coarse}, $G,V=1+o(1)$ and $B\le2$;
+$|g|+|v|+|u|\le Cj$ and $|\lambda'|\le Cj^2$; all fixed volume and spatial
+moments are bounded; $I$ and the scaled weak $L^{3/2}$ norm of $J*\mu$ are
+bounded; and
+\[
+ \sup_kA_k+\eta_1\le Cj^2,\qquad \eta_2\le Cj^2R^2 .
+\]
+In particular all variances are at most $j$.
+\item[(b)] Integrating the drifts, for $y=rx$ in the window,
+\begin{equation}\label{entry:history-comparison}
+ \lambda_y\asymp j,\qquad
+ \xi_y^2/\xi_x^2=(y/x)\{1+O_K(jR)\},\qquad
+ G_y/G_x=1+O_K(jR).
+\end{equation}
+Since $d\beta/dt=(G\chi)^{-1}$, this gives
+\begin{equation}\label{entry:beta-window}
+ \frac{1-r}{2G_xrx}\le\beta_x-\beta_{rx}
+             \le\frac{2(1-r)}{G_xrx},\qquad 0<r<1 .
+\end{equation}
+These replace Lemma~\ref{base:window} and \eqref{ana:beta-window}.
+\item[(c)] $t\le s_0=R^2$, which replaces $t\le C/\lambda$.
+\item[(d)] $P+2Q\le CjG^2\chi^3$, by Lemma~\ref{entry:positive-losses}.
+\item[(e)] $\chi\ge e^{R^2/33}$ exceeds every fixed power of $j^{-1}$. By
+\eqref{entry:intensity-range} we have $a_\beta\le1/\beta\le2$, so
+$n_\chi=G\chi/a_\beta\ge c\chi$ and, for every fixed $A$,
+\[
+ n_\chi^{-1}+(D_LG\chi)^{-1}\le C_Aj^A .
+\]
+These are the endpoint and lattice errors in the pivotal and short-interval
+estimates. Moreover \eqref{entry:range-scale} holds.
+\item[(f)] The scalar and operator profiles hold with $j$, by
+Lemma~\ref{entry:operator}, and $\epsilon\le Cj^2$.
+\end{enumerate}
+The estimates of Section~\ref{ana:section} for an arbitrary deleted set and
+intensity, in particular Lemmas~\ref{ana:scores} and~\ref{base:pivotal-tail},
+have no provisional hypothesis and are used as they stand. Finally, wherever an
+exponent in Section~\ref{sec:concentration} contains
+$\theta$, from the bound $G\ge c\lambda^{\theta}$, the corresponding
+count here has $\theta=0$. In each case $\theta$ entered with a negative sign,
+so the exponent only increases. We record the resulting numbers where a
+comparison of several exponents is involved.
+
+\emph{Step 1: Fourier bounds.}
+For $|k|\le c/L$ the coarse bound gives $\varphi_k\le C(1+|k|\xi)^{-2}$, since
+$\xi^2\asymp L^2\chi$; for all other $k$ it gives $\varphi_k\le C/\chi$. Hence,
+for fixed $p>3$,
+\[
+ \int\varphi_k^p\,d\nu(k)\le C_p+\frac{C}{j}\chi^{3-p}\le C_p ,
+ \qquad \int\varphi_k^3\,d\nu(k)\le Cj^{-1}R^2 .
+\]
+This replaces \eqref{ana:late-fourier}. The bounded-energy argument of
+Proposition~\ref{ana:energy} is not needed, because $I$ is already bounded.
+
+\emph{Step 2: pivotal truncation.}
+The proof of Lemma~\ref{ana:global-pivotal} uses
+Lemma~\ref{base:pivotal-tail} and the number of volume shells. By~(c) the
+latter gives $\mathsf P(e^{cT})\le C(1+\log\zeta)\le CR^2$. The exceptional
+mass is at most $CBR\,j^{ca_P/4}$, which is any prescribed power of $j$ when
+$a_P$ is large.
+
+\emph{Step 3: envelopes and thresholds.}
+The $\varphi$-half of the envelope is contained in Step~1. For $\widehat q$ we
+repeat the second half of the proof of Lemma~\ref{ana:envelope}. Fix
+$\varsigma>0$ and a small $\varepsilon_1>0$. By Lemma~\ref{entry:deletion-spectrum} and
+\eqref{entry:coarse-G},
+\begin{equation}\label{entry:rayleigh-bound}
+ |r_k|\le G^{-1}(\varphi_k+H+2U)\le(1+o(1))\varphi_k+o(1),
+\end{equation}
+so there is a fixed $R_0\ge1$ with $|r_k|\le\varepsilon_1$ whenever $|k|\xi\ge R_0/2$.
+Fix $t$ and $k$. If $|k|\xi_t\le R_0$, the bound \eqref{entry:q-envelope} below
+follows from $\widehat q\le1$. Otherwise put
+\[
+ h=2\log\{\min(|k|\xi_t,j^{-1/4})/R_0\}.
+\]
+For large $L$ we have $0<h\le\tfrac12\log(1/j)$, and we look back over $[t-h,t]$.
+By \eqref{entry:history-comparison}, $|k|\xi_s\ge R_0/2$ throughout this window.
+In \eqref{ana:q-flow} the right side is at most, for a large fixed integer $m$,
+\[
+ C_m(A_k+\eta_1)^{1/2}\,\widehat q^{(1-1/m)/2}
+ \le\varepsilon_1\widehat q+C_{m,\varepsilon_1}j^{2m/(m+1)},
+\]
+by~(a) and Young's inequality. The damping on the window is therefore at least
+$2-4\varepsilon_1$. Since $\widehat q\le1$ at time $t-h$, integration gives
+\[
+ \widehat q_t(k)\le e^{-(2-4\varepsilon_1)h}
+       +C_{m,\varepsilon_1}j^{2m/(m+1)},
+\]
+and hence
+\begin{equation}\label{entry:q-envelope}
+ \widehat q(k)\le C_\varsigma\bigl[(1+|k|\xi)^{-4+\varsigma}
+       +j^{1-\varsigma}\bigr],
+\end{equation}
+if $\varepsilon_1$ is small and $m$ is large in terms of $\varsigma$. Unlike in
+Lemma~\ref{ana:envelope}, the window need not be stopped when $\varphi_k$ crosses
+a threshold, because \eqref{entry:rayleigh-bound} has no lower bound on
+$\varphi_k$ as a hypothesis. This is \eqref{ana:q-envelope} with
+$\alpha=2$, and hence also with $\alpha=3/5$. The two threshold statements
+\eqref{ana:thresholds} hold as well: by \eqref{entry:rayleigh-bound},
+$|r_k|\le1+o(1)$ for every $k$, and $A_k\le Cj^2$ for every $k$ by~(a). The
+refined tree norms \eqref{ana:tree-refined} require in addition that $V$ times
+the square of the scaled radius of the test be at most one, which is of no use
+here because $V=1+o(1)$. They are not used below.
+
+\emph{Step 4: sources, rows and heights.}
+The positive source decomposition, Lemma~\ref{ana:positive-source}, uses
+\eqref{ana:russo-pivotal}, the truncation of Step~2, the first-edge bound for
+$\mu$, bounded $I$, the bounds of Step~1 and the comparison
+\eqref{entry:history-comparison}. The tree norms of Lemma~\ref{ana:tree-norms}
+use volume moments and $\int\varphi^{q_0}d\nu\le C$. The proof of
+Lemma~\ref{ana:exploration} uses in addition~\eqref{entry:beta-window} and
+the crude bounds \eqref{ana:crude-norms-eq}, up to a fixed power of $j^{-1}$;
+these hold by~(c) and Step~1.
+
+The row trace \eqref{ana:row-trace} now follows directly from
+\eqref{ana:row-crude}, whose right side is at most
+\[
+ G^{-2}I^{1/2}\Bigl(\int\varphi_k^4\,d\nu\Bigr)^{1/2}\le C .
+\]
+For the high-frequency energy, use \eqref{ana:energy-flow} beyond
+$R_1=j^{-3/20}$ over a backward window of length $4\log(1/j)$, as in the proof
+of Lemma~\ref{ana:row-tail}. The initial energy is bounded by~(a). The squared
+centred forcing is at most $Cj^{2}$, the squared direct forcing at most
+$Cj^{3/5-\varsigma}$, and the cutoff forcing $O(j^{3/10-2\varsigma})$. Between
+$j^{-1/8}$ and $2R_1$ the polynomial part of \eqref{entry:q-envelope}
+contributes $O(j^{1/4-\varsigma})$ and its floor
+$O(j^{2-2\varsigma-9/10})$. Therefore, as in \eqref{ana:high-frequency-energy},
+\begin{equation}\label{entry:energy-tail}
+ \int_{|k|\xi>j^{-1/8}}\widehat q(k)^2\,d\nu(k)\le Cj^{0.14}.
+\end{equation}
+The splitting \eqref{ana:q-split} of $q$, and with it the two-source norms
+\eqref{ana:two-source-norms}, follow as in Lemma~\ref{ana:row-tail} from \eqref{entry:q-envelope} and
+\eqref{entry:energy-tail}. With the sources split in this way, the tree norms and
+Lemma~\ref{ana:exploration} give the rates \eqref{ana:spatial-rate} and
+\eqref{ana:earlier-rate}, by the argument which follows those displays.
+
+\emph{Step 5: the common boundary.}
+In the proof of Proposition~\ref{ana:kappa}, the unnormalized prefactor is
+$Cj^2/(G^2V^3)\le Cj^2$. The norm $\|R_\chi(\Phi)\|_{100}$ is bounded there by
+a sum of positive powers of $h_i,G,V\le1$, up to the factor
+$Cj^{-\varepsilon}$, from the rates of Step~4 and the source decomposition. The
+entry pieces of the decomposition have a gain $j^{K/2-2-\varepsilon}$ with
+$K=48$, and the exceptional part of an exterior row gains any prescribed power
+of $j$, by \eqref{ana:exceptional-row}. Hence $\|\kappa\|_{100}\le Cj^{2-\varepsilon}\le Cj^{1/20}$. The
+centred contraction \eqref{ana:centered-contraction} follows from
+\eqref{ana:kappa-form} and~(f), since for $A\le Cj$ the extra term is at most
+$Cj^{2-\varepsilon}A^{99/100}\le Cj^{1+1/40}$.
+
+\emph{Step 6: mixed returns.}
+In the proof of Proposition~\ref{ana:mixed-return}, the three bounds
+\eqref{ana:mixed-three} hold by Step~4, and their interpolation is at most
+$Cj^{-\varepsilon}$. The prefactor is $Cj^{2-1/155-3/10^5}/(GV^2)$. The
+resulting exponent is close to $2$, so the finer frequency splitting in that
+proof, which was needed only for small $G$, is not needed. The discarded small
+part of $f$ contributes at most $Cj^{1+1/155}$. The volume marks and the case
+$m=2$ are treated as in that proof, at a cost of at most $j^{-6\cdot10^{-4}}$,
+and \eqref{ana:mixed-return-eq} follows since $1/155-6\cdot10^{-4}>1/200$.
+
+\emph{Step 7: large contacts.}
+In the proof of Proposition~\ref{ana:large-contact-hs} take
+$\ell=\sqrt G\,j^{1/40}$. The volume tail is $C_Nj^{N/100}$, by~(a). On the
+remaining volumes the low-frequency part of $W$ is at most
+$C\chi j^{1/2-1/50}<\frac12\ell G\chi$, because
+$\frac12-\frac1{50}>\frac1{40}$. The integral of $\widehat q^{\,2}$ over
+$|k|\xi>j^{-1/12}$ is at most $Cj^{0.14}$, by \eqref{entry:q-envelope} up to
+$j^{-1/8}$ and \eqref{entry:energy-tail} beyond. This gives
+\[
+ \|H_\ell\|_{\rm HS}^2\le C_Nj^{N/100}+Cj^{1+0.14-1/40}\le Cj^{1/10}.
+\]
+
+\emph{Step 8: triple contacts.}
+The transport argument of Proposition~\ref{ana:triple-contact} starts from
+$h(y)=0$ at $y=\chi j^{2\kappa_{\rm w}}$, and so has no initial data. It uses the
+following inputs: the first moment $p_2\le Cj$, from~(d), and with it
+\eqref{ana:pair-interpolation}; the bounds \eqref{ana:marked-pivotal} and
+\eqref{ana:marked-interval}, with $B\le2$; the comparison
+\eqref{entry:beta-window}; $I_J\le I\le C$; $n_z^{-1}\le j^{20}$, from~(e);
+and, for the damping, $|\gamma_G|\le Cj$. The sign
+of $v$ was used only for \eqref{ana:zeta-window}. Here $|v|\le Cj$ gives
+$\zeta_z/\zeta_x\ge\frac12(z/x)^2$ on the window, which costs only a constant
+factor. The gains $E_1=0.00439$ and $E_2=0.00473$ do not involve $\theta$, and $E_3$ is
+larger here than on a stopped interval. All exceed $1/250$.
+
+\emph{Step 9: weighted contacts and pair forcing.}
+Lemma~\ref{cyc:pair-tails} uses volume moments, $\eta_1\le j$, $B\le2$ and the
+pivotal moments. Lemma~\ref{cyc:shell-attachment} uses these pair tails,
+Lemma~\ref{base:small-seed} and \eqref{entry:beta-window}.
+Proposition~\ref{cyc:weighted-contact} then follows from Step~8, the variance
+bounds in~(a), and
+$\mathbb E_{\rm p}L_1=\eta_1-\frac12(\gamma_G+P/(G^2\chi^3))\le Cj$.  The proof of
+Proposition~\ref{ana:pair-forcing} uses only the weighted contacts, the mixed
+return of Step~6, the deletion identities, pair tails and the variance bounds.
+It therefore applies too.
+
+\emph{Step 10: marked profiles.}
+The hypotheses of Corollary~\ref{base:early-profiles} are the drift, moment and
+variance bounds in~(a), the operator estimates and
+$\epsilon\le Cj^2\le Cj^{3/5}$ in~(f), and a bounded rescaled square, which was
+shown in the proof of Lemma~\ref{entry:operator}. The corollary gives the marked
+profiles and the quantitative square rate on the same windows.
+
+\emph{Step 11: initial data.}
+Fix $t$ in $[s_0/32,s_0]$. Consider first a genuine cycle of rank $r\ge2$ with
+$p$ volume marks, $2\le p\le4$, and at most two marks at each position. For
+$p=2$ both may be at the same position. Resolve the contacts into bonds and the
+marks into vertices. By Lemma~\ref{cyc:sequential} the distinct clusters may be
+replaced by independent ones. After summation over the marked
+vertices, a cluster with no, one or two marks contributes at most $\tau$, $h$ or
+$h_2$, respectively, between its two contact ends. Insert
+\eqref{entry:h-bounds}. If the term $\chi^3\tau^{*2}$ of $h_2$ is used at $d$ of
+the doubly marked positions, and the term $2\chi^2\tau^{*3}$ at the others, the
+contribution is at most
+\[
+ C_r\chi^{p+d}(J^{*r}*\tau^{*(r+p-d)})(0)
+ \le C_r\chi^{r+2p-3}\|J*\tau^{*3}\|_\infty
+ \le C_rj(1+t)\chi^{r+2p-3},
+\]
+by \eqref{entry:K-sup}. Here $r+p-d\ge3$, because $d\le p/2$, and the remaining
+factors were summed in mass. The unit is
+$U_r\zeta^{p-2}=G^rV^{p-2}\lambda\chi^{r+2p-3}$, with the same power of $\chi$.
+Since $G$ and $V$ are bounded below and $\lambda\asymp j$, by~(a) and~(b), the
+normalized cycle is at most $C_r(1+t)$.
+
+In a spatial cycle there are two marks, and the weight is the squared
+displacement between them. In the tree diagrams just used, the two marked
+vertices are joined by a path which consists of the two arms ending at the marks
+and, possibly, of contact bonds and $\tau$-edges of the loop. The weight is at
+most $C_r$ times the sum of the squared displacements along this path. On an arm
+such a factor costs $\chi\xi^2$ in place of $\chi$, and on a contact at most
+$\xi^2$, by \eqref{entry:range-scale}. If it falls on an edge of the loop, sum
+this edge in mass, again at cost $\chi\xi^2$. Three $\tau$-edges must then remain
+in the loop. This is the case, since the loop has $r+2\ge4$ of them, except in
+the term $\chi^3\tau^{*2}$ of a double mark. In that term the two arms meet
+outside the loop, and the path contains no edge of the loop. After division by
+$U_r\xi^2$ the bound is again $C_r(1+t)$.
+
+For a path of rank $n$ use Lemma~\ref{loss:collapse}, bound a mark on the path
+by the volume of the collapsed cluster, and use $q_{11}\le\chi^2$ and
+$q_{12}\le\chi^2\zeta$. Then \eqref{loss:rooted-crude}, and
+\eqref{loss:positive-spatial-terms} for the spatial quantity, bound the
+normalized deficit quantities by
+$C_n\lambda^{-1}G^{-2}B^{n-1}\le C_nj^{-1}$. These two estimates use only the
+pivotal, volume and spatial moments. Finally $1+t\le j^{-1}$ by
+\eqref{entry:length}.
+
+None of the steps used the leading coefficient of a drift, the final
+concentration theorem or the one-loop coefficients. For a time below $s_0$, the
+bounds in~(a) are themselves stronger than the conclusion of
+Theorem~\ref{ana:concentration}.
+\end{proof}
+
+
+\begin{lemma}[Negligible centred forcing]\label{entry:centered-gain}
+On \(C_{\mathrm b}R\le t\le s_0\),
+\[
+ \operatorname{Var}_{[2]}D_1+
+       |\widehat{\operatorname{Cov}}(D_1,D_2)|\le Cj^2R,\qquad
+ \frac{|\Gamma_S|}{G^2\chi^3\xi^2}\le Cj^{4/3}.
+\]
+In particular all centred terms in the three scalar forcing
+identities are \(o(j)\).
+\end{lemma}
+\begin{proof}
+The exponential moment of \(Z\), and \(|n_1|\le C\), give
+\[
+ \operatorname{Var}_{[2]}D_1
+ \le\widehat{\mathbb E}(Zn_1^2)
+ \le CR\eta_1+Cj^3\le Cj^2R,
+\]
+by splitting at a sufficiently large fixed multiple of \(R\).
+The covariance is at most \(\sqrt{\eta_1\eta_2}\le Cj^2R\).
+For the spatial term let \(F(w)=\varphi_kA_k\), \(k=we_1/\xi\). Then
+\[
+ F=\varphi_k\|T_kX_k\|_2^2-(r_k\varphi_k)^2,
+\]
+a difference of the Fourier transforms of two positive measures. Dropping all
+deletions, $r_k\varphi_k$ is the transform of a positive measure dominated by
+$G^{-1}J*\mu^{*2}$, by \eqref{eq:omega-identity} and
+\eqref{eq:first-merger-bound}. In the same way $\|T_kX_k\|_2^2$ is dominated by
+$G^{-2}J^{*2}*\mu^{*3}$: one factor $\mu$ is the displacement of the two attaching
+vertices in the volume-biased cluster, and the other two are those in the
+attached clusters. Hence the signed measure of $F$ is dominated in total
+variation by \(2G^{-2}J^{*2}*\mu^{*4}\). The sixth spatial moment proved in
+Proposition~\ref{entry:coarse}, together with \eqref{entry:range-scale},
+therefore gives
+\(\|F^{(6)}\|_\infty\le C\), whereas
+\(\|F\|_\infty\le Cj^2\).
+Lemma~\ref{base:interpolation}, with \(m=3\), gives
+\( |F''(0)|\le Cj^{4/3}\).
+The exact curvature identity then proves the stated bound for
+\(\Gamma_S\). Finally \(2\eta_1=O(j^2)\) is the centred term
+in the equation for \(g\).
+\end{proof}
+
+\begin{proposition}[Entry estimates]\label{base:entry}
+For every fixed \(\delta>0\), and every finite list of moment,
+profile, and cycle orders, all sufficiently large \(L\) have the
+following properties. Uniformly on
+\([s_0/4,s_0]\),
+\begin{gather}
+ \left|\frac g\lambda+3\right|
+ +\left|\frac v\lambda+6\right|
+ +\left|\frac u\lambda+\frac12\right|
+ +\left|\frac{\lambda'}{\lambda^2}+\frac{21}{2}\right|
+       \le\delta/4,\label{entry:calibrated}\\
+ \eta_1+\eta_2+\sup_kA_k\le Cj^2R^2=o(\lambda),\qquad
+ B=1+o(1),\qquad
+ \lambda=(C_4/q_J^3)(1+o(1))\asymp j.\label{entry:strict}
+\end{gather}
+The positive losses satisfy \(p_2\le6\lambda\) and
+\(Q/(G^2\chi^3)\le3\lambda\) throughout this history.
+The energies, every specified finite moment and the scaled weak
+\(L^{3/2}\) norm of \(J*\mu\) are bounded there, and so are the atom terms
+\(S^{3/p}\chi^{3/p-1}\), for fixed \(p>3\), and
+\(S^{3(1-1/p)}\chi^{2-3/p}\), for fixed \(1<p<3/2\).
+Uniformly on \([s_0/2,s_0]\), all specified quantitative
+unmarked and marked profiles hold, including their fixed
+logarithmic lookbacks. In particular, if \(\delta\le10^{-8}\), the
+provisional bounds \(\mathrm{PB}_M(\delta)\) start strictly at \(s_0\),
+for every fixed \(M\ge2\).
+\end{proposition}
+\begin{proof}
+\emph{Step 1: the calibration applies.}
+We use Corollary~\ref{loss:early-calibration} on \([a,b]=[s_0/16,s_0]\), with
+$K_0=1$. Its hypotheses are verified as follows.
+\begin{itemize}
+\item The bounds \eqref{loss:coarse-scalars}, the drift and variance bounds in
+\eqref{loss:coarse-drifts}, and the volume and spatial moments are in
+Proposition~\ref{entry:coarse}. The bound on $P+Q$ is
+Lemma~\ref{entry:positive-losses}.
+\item The bound \eqref{loss:coarse-length} is $1+t\le1+s_0\le D_L=j^{-1}$, which
+is \eqref{entry:length}.
+\item $1/2\le\beta\le2$ and $\xi\ge\max_{J(x)>0}|x|$ are
+\eqref{entry:intensity-range} and \eqref{entry:range-scale}.
+\item $n_\chi^{-1}+(D_LG\chi)^{-1}\le j^{20}$ is item~(e) in the proof of
+Lemma~\ref{entry:analytic}.
+\item The pivotal moments and the small-seed comparison,
+Lemmas~\ref{base:pivotal-tail} and~\ref{base:small-seed}, are valid at every positive
+subcritical intensity, the latter for intensities in the present range.
+\item The scalar and operator profiles, and the bound of
+Lemma~\ref{ana:common-mass}, are in Lemma~\ref{entry:operator}. The marked
+profiles and the square rate, the common-boundary, large-contact,
+triple-contact and pair-forcing estimates, and the polynomial bounds for the
+initial data, are in Lemma~\ref{entry:analytic}.
+\end{itemize}
+Consequently, for each tolerance, the seven quantities in
+Corollary~\ref{loss:one-loop} are within that tolerance of their limits after a
+fixed multiple of $R$. On $[s_0/8,s_0]$ this holds for every fixed tolerance
+once $L$ is large, since $s_0/16=R^2/16$ exceeds any fixed multiple of $R$. In
+other words the discrepancies tend to zero uniformly there.
+
+\emph{Step 2: the forcings.}
+By Lemma~\ref{entry:centered-gain} the centred terms in the exact forcing
+identities are \(o(j)=o(\lambda)\). The three combinations of positive losses
+are given by \eqref{loss:three-coefficients}. Hence, uniformly on
+$[s_0/8,s_0]$,
+\begin{equation}\label{entry:forcing-calibration}
+ g=-3\lambda+o(\lambda),\qquad
+ F_V=-15\lambda+o(\lambda),\qquad
+ F_S=-\tfrac{13}{2}\lambda+o(\lambda).
+\end{equation}
+
+\emph{Step 3: the slopes.}
+Put \(e_V=v+6\lambda\) and $e_S=u+\lambda/2$. In \eqref{eq:v-flow} the forcing
+is $F_V-3g=-6\lambda+o(\lambda)$, and in \eqref{eq:u-flow} it is
+$F_S-2g=-\frac12\lambda+o(\lambda)$. Using
+\(|v|+|g|+|u|\le Cj\) and \(\lambda'=O(j\lambda)\), we get
+\[
+ e_V'+(1+O(j))e_V=o(\lambda),\qquad
+ e_S'+(1+O(j))e_S=o(\lambda).
+\]
+Their values at $s_0/8$ are \(O(j)\), and the transients $O(je^{-s_0/9})$ from
+there are negligible on \([s_0/4,s_0]\).
+Since \(\lambda\asymp j\), and $\lambda$ varies by a factor \(1+O(jR^2)\)
+on the whole interval, damped integration proves
+\(v/\lambda\to-6\) and \(u/\lambda\to-1/2\), uniformly.
+Then \(\lambda'=(2v-3u)\lambda\) gives
+$\lambda'/\lambda^2\to-12+\frac32=-\frac{21}2$. This proves
+\eqref{entry:calibrated} for large $L$.
+
+\emph{Step 4: the remaining assertions.}
+Proposition~\ref{entry:coarse} gives the variance bound in
+\eqref{entry:strict}, $B=\sqrt V/G=1+o(1)$ and
+$\lambda=C_4V^2/S^3=(C_4/q_J^3)(1+o(1))$. By Step~1, $p_2/\lambda\to1$ and
+$Q/(\lambda G^2\chi^3)\to1$, which are strictly below six and three. The
+energies, the moments and the weak $L^{3/2}$ norm of $J*\mu$ are bounded by
+Proposition~\ref{entry:coarse}. The two atom terms come from the atom
+$\mu(0)=\chi^{-1}$ in \eqref{ana:first-edge}. Each is a power $S^{b}\chi^{-c}$
+with fixed $b,c>0$, and tends to zero because $S\le CL^2$ and $\chi$ exceeds
+every fixed power of $L$.
+Every prescribed logarithmic lookback from
+\([s_0/2,s_0]\) lies above \(s_0/4\) for large \(L\);
+its entire history is therefore already calibrated, and the profiles hold there
+by Lemmas~\ref{entry:operator} and~\ref{entry:analytic}. The bounds
+$\eta_1+\eta_2+\sup_kA_k=o(\lambda)$, $B=1+o(1)<M$ and \eqref{entry:calibrated}
+are strict versions of $\mathrm{PB}_M(\delta)$ at $s_0$.
+\end{proof}
+
+We collect what has been proved in the form in which it is used by the other
+sections.
+
+\begin{corollary}[The entry history]\label{entry:history}
+Fix $0<\delta\le10^{-8}$ and finite lists of moment orders, profile orders,
+ranks and lookback lengths. For all sufficiently large $L$, items (H0)--(H5) of
+Definition~\ref{base:entry-history} hold, with constants independent of $L$.
+In addition, on $[s_0/32,s_0]$ the envelopes
+\eqref{ana:q-envelope}--\eqref{ana:phi-envelope} hold with $\alpha=2$, and so do
+the weighted contact and pair-tail estimates of Section~\ref{sec:contacts}, all
+with $j$ in place of $\lambda$.
+\end{corollary}
+\begin{proof}
+Item~(H0) is \eqref{entry:length}. Item~(H1) is
+Proposition~\ref{entry:coarse}, with \eqref{entry:intensity-range} and
+\eqref{entry:range-scale}. Item~(H2) is Lemma~\ref{entry:operator}, together
+with the square rate in Lemma~\ref{entry:analytic}. Item~(H3) and the additional
+assertions are Lemma~\ref{entry:analytic} and its proof. Item~(H4) is
+Proposition~\ref{base:entry}.
+
+For item~(H5) apply clauses (i) and (ii) of
+Corollary~\ref{loss:early-calibration}, for the prescribed finite range of ranks,
+on $[s_0/16,s_0]$; its hypotheses were verified in the preceding proof. The times $a_*$ and
+$a_*+K_2\log(1/j)$ there are $s_0/16+O(R)$, and hence less than $s_0/8$. On
+$[s_0/8,s_0]$ clause~(i) gives, for some $d>0$ depending only on the range, the
+equations of Propositions~\ref{cyc:generator} and~\ref{cyc:spatial-remainder} and
+\eqref{loss:normalized-H}--\eqref{loss:normalized-spatial}, with all errors at
+most $Cj^d$ in the natural units; the bounds $C_\nu j^{-\nu}$, for every fixed
+$\nu>0$, for the normalized cycle and deficit quantities in them; and the bound
+of Corollary~\ref{loss:boundary}, with $j$ in place of $\lambda$, at every odd
+rank $N\ge2701$ in the range. Clause~(ii) gives the scalar and spatial cycle laws
+of Theorems~\ref{cyc:fixed-rank} and~\ref{cyc:spatial-cycle} with errors at most
+$Cj^d$. This is item~(H5). Applied with the largest prescribed rank as target
+rank and tolerance one, the corollary also bounds the normalized quantities at
+all prescribed ranks by a constant depending on the range.
+\end{proof}
+

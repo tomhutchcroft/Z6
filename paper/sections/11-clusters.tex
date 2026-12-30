@@ -1,0 +1,718 @@
+\section{Cluster measures in the critical window}
+\label{sec:cluster-limits}
+
+In this section we prove Theorem~\ref{main:ise}. The range $L$ is a fixed
+admissible range in the sense of Definition~\ref{boot:admissible}, so the
+provisional bounds hold for all $t\ge s_0$, and Theorem~\ref{amp:amplitudes}
+is available. No further threshold on $L$ is introduced below.
+
+The proof has two parts. In Subsection~\ref{sec:occupation} we work strictly
+below $\beta_c$, under the volume-biased law. Since $A_k\to0$ and $\|\mathcal B_k-\psi(k\xi)^2\Pi_k\|\to0$ uniformly on bounded sets of rescaled frequencies, the mergers of marked clusters factorize asymptotically. The Fourier transforms of the moment
+measures of the occupation measure therefore satisfy a closed limiting
+hierarchy, which is solved by a sum over finite binary trees. The same sums
+are the moment measures of integrated super-Brownian excursion with a random
+mass, and moment measures determine the law. In
+Subsection~\ref{sec:critical-window} we remove the volume bias, which gives
+the theorem for $w>0$, and use the exploration score of
+Lemma~\ref{base:score} to compare intensities in a window of width
+$n^{-1/2}$. This last step reaches $\beta_c$ itself, and it also shows that
+there is no infinite cluster there.
+
+\subsection{Moment measures and the continuum tree}
+\label{sec:occupation}
+
+By Theorem~\ref{boot:continuation} and Lemma~\ref{base:window},
+$\lambda\to0$ and $u,v\to0$ as $t\to\infty$, and by the assertion for fixed $L$ in
+Proposition~\ref{base:operator} the
+operator approximation holds, with an error tending to zero, on every fixed
+scaled ball.
+One point about quantifiers has to be settled first. In
+Proposition~\ref{base:moments} the threshold for $L$ depends on the order of
+the moment, whereas the method of moments, for which see
+\cite{Billingsley1999} and, for random measures, \cite{Zessin1983}, uses every finite order at one
+fixed $L$. The following lemma replaces the condition on $L$ by a condition
+on $t$.
+
+\begin{lemma}[Eventual moments at fixed range]\label{ise:eventual-moments}
+For each fixed admissible $L$ and each integer $n\ge0$, there are
+$t_{n,L}<\infty$ and $C_{n,L}<\infty$ such that
+\[
+ \sup_{t\ge t_{n,L}}\widehat{\mathbb E}_t Z^n\le C_{n,L}.
+\]
+No further increase of $L$ is required as $n$ increases.
+\end{lemma}
+\begin{proof}
+Write $z_k=\widehat{\mathbb E}Z^{k-1}$, so $z_1=z_2=1$ and we may suppose
+$n\ge2$. All $z_k(t)$ are finite at each finite $t$, by
+\eqref{eq:tree-volume}. We repeat the proof of
+Proposition~\ref{base:moments}. There, large $L$ served only to make certain
+positive powers of $\lambda(t)$ small. At fixed $L$ we use large $t$ instead,
+and we check that this is legitimate for each input. In this proof constants
+may depend on $L$ and on
+$N:=\max(n+1,6)$, and ``eventually'' means for all $t$ above a finite time
+depending on $L$ and $N$.
+
+\emph{Step 0: inputs.}
+For a terminal time $t$ put
+\[
+ d=\lambda(t),\qquad y=d^{10(N+1)}e^t,\qquad s=\log y,\qquad
+ h=t-s=10(N+1)\log(1/d).
+\]
+By Lemma~\ref{base:window}, $\lambda(t)^{-1}\le\lambda_*^{-1}+11(t-s_0)$.
+Hence $h=O(\log t)$, and eventually $s\ge s_0$. The whole window $[s,t]$ then
+lies in the range where the provisional bounds hold, and the entry history is
+not used. The same lemma gives, eventually and on this window,
+\[
+ \lambda\le2d,\qquad \frac{G(s)}{G(t)}=1+O(dh),\qquad
+ G\ge cd^{0.287},\qquad \tfrac12\le\beta\le2 .
+\]
+The remaining inputs are the two-seed bound \eqref{eq:moment-pair-upper}, the
+seed bound \eqref{eq:seed-volume-bound}, the inequality $0\le D_k\le G^{-1}$
+of \eqref{eq:domain-monotone}, and
+\[
+ z_k\le C_kV^{-(k-1)}\le C_kG^{-2(k-1)},
+\]
+which follows from \eqref{eq:tree-volume} and Lemma~\ref{base:score}. None of
+these requires a condition on $L$. We write $G=G(s)$ below.
+
+\emph{Step 1: a polynomial bound.}
+The first stage of the proof of Proposition~\ref{base:moments} gives, for
+$i,j$ below $N$,
+\begin{align*}
+ \mathbb E_{\mathrm p,t}Z_A^i
+ &\le\left[1+C(1+h)\sqrt{d/G^3}\right]z_{i+1}(t)+Cd,\\
+ \mathbb E_{\mathrm p,t}Z_A^iZ_B^j
+ &\le CG^{-1}z_{i+1}(t)z_{j+1}(t)+Cd\qquad(i,j\ge1).
+\end{align*}
+Here $\sqrt{d/G^3}\le Cd^{0.0695}$, so the first bracket tends to one.
+In \eqref{eq:z-flow} the two pure terms, $i=1$ and $i=k$, have total
+coefficient $k+1$. Moving them to the left leaves a damping
+\[
+ 2k-1+(k-1)v-(k+1)(1+o(1))=k-2+o(1),
+\]
+which for $3\le k\le N$ is eventually at least $(k-2)/2$. Suppose that
+$z_i\le CG^{2-i}$ eventually, for $2\le i<k$. The mixed terms are then at most
+$CG^{-1}G^{2-i}G^{2-(k+1-i)}+Cd\le CG^{2-k}$. Integrate the resulting
+inequality for $z_k$ from a finite time at which it starts to hold. The
+initial value is finite, and it is multiplied by a decaying exponential. As
+$G$ is decreasing, this gives $z_k\le CG^{2-k}$ eventually, for
+$2\le k\le N$.
+
+\emph{Step 2: orders three to six.}
+We have $\widehat{\mathbb E}D_2=1+v/3$, and
+$|n_2|\le CG^{-1}$, so for $2\le j\le5$
+\[
+ \widehat{\mathbb E}|n_2|^j\le CG^{-(j-2)}\eta_2
+      \le C\lambda^{1-3(0.287)}\longrightarrow0 .
+\]
+Thus $\|D_2\|_j$ is bounded for $j\le5$. By pair symmetry and log-convexity,
+every mixed moment $\mathbb E_{\rm p}Z_A^{i-1}Z_B^{k-i}$, $2\le i\le k-1$, in
+\eqref{eq:z-flow} is at most
+\[
+ \widehat{\mathbb E}[Z^{k-2}D_2]
+       \le z_k^{(k-2)/(k-1)}\,\|D_2\|_{k-1},\qquad 3\le k\le6 .
+\]
+At $k=3$, for instance, the single mixed term is
+$3\mathbb E_{\rm p}Z_AZ_B\le3z_3^{1/2}\|D_2\|_2$. Young's inequality absorbs a
+small multiple of $z_k$ in the damping, which leaves
+\[
+ z_k'+\tfrac{k-2}4z_k\le C .
+\]
+Hence $z_3,\ldots,z_6$ are bounded.
+
+\emph{Step 3: all orders.}
+Since $z_3$ is bounded,
+$\|Z(D_1-1)\|_1\le\sqrt{z_3\eta_1}\le C\sqrt d$ on the window. The equation
+for the future of one volume mark in the proof of
+Proposition~\ref{base:moments} therefore gives, as there,
+\[
+ \|U_1(s,t)-1\|_1\le2e^{-h/2}+C(1+h)\sqrt d,\qquad
+ \|D_{s,t}-1\|_1\le C(1+h)\sqrt d .
+\]
+Split \eqref{eq:moment-pair-upper} at the event $D_1(s)>2$, whose pair
+probability is at most $2\eta_1(s)$, and use \eqref{eq:seed-volume-bound} on
+the other end. For $j\in\{0,1\}$ and $i<N$,
+\[
+ \mathbb E_{\mathrm p,t}Z_A^iZ_B^j
+ \le(1+Cd^{1/5})z_{i+1}(t)+Cd ,
+\]
+because the relative error is at most
+\[
+ C\left[\frac{(1+h)\sqrt d}G+\frac d{G^2}+hd\right]
+ \le C\left[(1+h)d^{0.213}+d^{0.426}+hd\right]
+\]
+and $h=O(\log(1/d))$. Log-convexity interpolates a mixed term
+$\mathbb E_{\rm p}Z_A^{i-1}Z_B^{k-i}$ between the exponents $(k-2,1)$ and
+$(1,k-2)$, and bounds it by $Cz_{k-1}+Cd\le Cz_{k-1}$; note that $z_{k-1}\ge1$
+by Jensen's inequality. The pure terms are estimated with $j=0$. Eventually,
+for $3\le k\le N$,
+\[
+ z_k'+\frac{k-2}{2}z_k\le C_{k,L}z_{k-1}.
+\]
+Induction on $k$ and variation of constants give the asserted bounds. The
+initial values are finite and are multiplied by a decaying exponential, so
+they need no uniformity in $n$.
+\end{proof}
+
+\begin{lemma}[Factorization of marked mergers]\label{ise:factorization}
+Fix an admissible $L$, an integer $m\ge0$ and $R<\infty$. As $t\to\infty$, uniformly for
+$|k|\xi\le R$ and for tests $f,g$ with
+$f(A+x)=e^{ik\cdot x}f(A)$, similarly for $g$, and $|f|,|g|\le1+Z^m$,
+\[
+ (f,T_kg)-(f,X_k)(X_k,g)\longrightarrow0.
+\]
+\end{lemma}
+\begin{proof}
+\emph{Bounded tests.} Suppose first that $|f|,|g|\le H$. By
+Lemma~\ref{op:scalar}, eventually $\varphi_k\ge c_R>0$ on the ball. Write
+\[
+ f=\frac{(X_k,f)}{\varphi_k}X_k+f_\perp,\qquad f_\perp\perp X_k,
+\]
+and similarly for $g$. With $r_k=a_k\varphi_k$, the parallel term is
+\[
+ \frac{(f,X_k)(X_k,g)}{\varphi_k^2}(X_k,T_kX_k)=a_k(f,X_k)(X_k,g),
+\]
+and $a_k\to1$ by Lemma~\ref{op:scalar}. In the cross terms only the part
+$N_k$ of $T_kX_k$ orthogonal to $X_k$ contributes, so they are at most
+$C\varphi_k^{-1/2}\sqrt{A_k}\,\|f\|_2\|g\|_2\to0$. Finally
+$\|g_\perp\|_\infty\le H(1+c_R^{-1/2})$, and \eqref{eq:boundary-bounded}
+gives
+\[
+ |(f_\perp,T_kg_\perp)|^2\le\|f\|_2^2\|T_kg_\perp\|_2^2
+ \le\|f\|_2^2\bigl[(g_\perp,\mathcal B_kg_\perp)
+             +\epsilon\|g_\perp\|_\infty^2\bigr].
+\]
+Here $\epsilon\to0$ by \eqref{eq:primitive-boundary}, and
+$(g_\perp,\mathcal B_kg_\perp)\to0$ by the fixed-$L$ part of
+Proposition~\ref{base:operator}, since $\Pi_kg_\perp=0$. All these limits are
+uniform for fixed $H$ and $R$.
+
+\emph{Polynomial tests.}
+To truncate uniformly in $t$, use the pair law rather
+than the operator norm of $T_k$, which is only known to be at most $G^{-1}$.
+On translation-invariant functions, such as $|f|^2$ and $|g|^2$, each marginal
+of the pair law is $D_1\,d\widehat{\mathbb P}$. For any two tests, therefore,
+\[
+ |(f,T_kg)|\le
+  (\widehat{\mathbb E}D_1|f|^2)^{1/2}
+  (\widehat{\mathbb E}D_1|g|^2)^{1/2}
+ \le(1+\eta_1)^{1/2}
+       (\widehat{\mathbb E}|f|^4)^{1/4}
+       (\widehat{\mathbb E}|g|^4)^{1/4}.
+\]
+Replace $f,g$ by $f\mathbf1_{\{Z\le H\}},g\mathbf1_{\{Z\le H\}}$.
+Lemma~\ref{ise:eventual-moments}, with $n=4m+1$, bounds the
+resulting change by a quantity which tends to
+zero as $H\to\infty$, uniformly for all sufficiently large $t$.
+The same applies to $(f,X_k)(X_k,g)$. First let $t$ and
+then $H$ tend to infinity.
+\end{proof}
+
+
+\paragraph{The marked hierarchy.}
+For $k\ge2$ and frequencies $h_1+\cdots+h_k=0$, define
+\[
+ \mathcal F_k(h_1,\ldots,h_k)
+ =\frac1{\chi\zeta^{k-2}}
+       \mathbb E\sum_{z_2,\ldots,z_k\in K}
+                       e^{i\sum_{j=2}^k h_j\cdot z_j}.
+\]
+Here the first label sits at the origin. Rerooting makes $\mathcal F_k$
+symmetric in its $k$ labels. We have
+$\mathcal F_2(-h,h)=\varphi_h$ and
+$\mathcal F_k(0)=\widehat{\mathbb E}Z^{k-2}$; in particular
+$\mathcal F_3(0)=1$. For a nonempty set of labels $I$, put
+\[
+ h_I=\sum_{i\in I}h_i,\qquad
+ X_I(A)=\frac1{a\zeta^{|I|-1}}
+                   \prod_{i\in I}\sum_{z\in A}e^{ih_i\cdot z}.
+\]
+The normalization $\chi\zeta^{k-2}$ has logarithmic derivative
+$1+(k-2)(2+v)$. The merger generator \eqref{eq:generator}, with every mark
+assigned to its side of the joining bond, therefore gives the exact equation
+\begin{equation}\label{eq:marked-hierarchy}
+ \mathcal F_k'+[1+(k-2)(2+v)]\mathcal F_k
+       =\sum_{\{I,J\}}\mathbb E_{\mathrm p}[X_I(A)X_J(B)].
+\end{equation}
+The sum is over unordered partitions of the labels into two nonempty sets.
+Each term
+has its indicated coefficient one: ordering the two clusters cancels
+the factor $1/2$ in the merger generator.
+
+The function $\overline{X_I}$ transforms with frequency $-h_I=h_J$, as does
+$X_J$, so
+$\mathbb E_{\rm p}[X_I(A)X_J(B)]=(\overline{X_I},T_{h_J}X_J)$.
+Lemma~\ref{ise:factorization} applies because
+$|X_I|\le Z^{|I|-1}$. Its two scalar products are
+\[
+ (\overline{X_I},X_{h_J})=\mathcal F_{|I|+1}((h_i)_{i\in I},-h_I),\qquad
+ (X_{h_J},X_J)=\mathcal F_{|J|+1}((h_i)_{i\in J},-h_J).
+\]
+Let $k\ge3$, so that at most one of $I,J$ is a singleton. If $I=\{i\}$, the
+first factor is $\varphi_{h_i}$ and the second is $\mathcal F_k$. By
+Lemma~\ref{op:scalar}, $\varphi_{h_i}=\psi(\xi h_i)+o(1)$ locally uniformly
+in the rescaled frequencies, and
+\[
+ |\mathcal F_k|\le\widehat{\mathbb E}Z^{k-2}
+\]
+is eventually bounded by Lemma~\ref{ise:eventual-moments}. Hence, locally
+uniformly for rescaled frequencies,
+\begin{align}\label{eq:factorized-hierarchy}
+ \mathcal F_k'+[1+(k-2)(2+v)]\mathcal F_k
+ ={}&\mathcal F_k\sum_{i=1}^k\psi(\xi h_i)\\
+ &+\sum_{\substack{\{I,J\}\\|I|,|J|\ge2}}
+    \mathcal F_{|I|+1}((h_i)_{i\in I},-h_I)
+    \mathcal F_{|J|+1}((h_i)_{i\in J},-h_J)+o(1).\notag
+\end{align}
+
+Let $\mathcal T_k$ be the finite set of trees with $k$ labelled leaves
+and all other vertices of degree three. For $k\ge3$ such a tree has $2k-3$
+edges, of which $k$ are pendant, that is, adjacent to a leaf, and $k-3$ are
+internal. The only element of $\mathcal T_2$ is a single edge joining the two
+leaves.
+For an edge $e$, let $w_e$
+be the sum of the leaf frequencies on either side; its sign is
+irrelevant because $\psi$ is even.
+
+\begin{proposition}[Tree moment measures]\label{ise:tree-moments}
+Fix an admissible $L$. For every fixed $k\ge3$, locally uniformly on
+$w_1+\cdots+w_k=0$, as $t\to\infty$,
+\[
+ \mathcal F_k(w_1/\xi,\ldots,w_k/\xi)
+       \longrightarrow\sum_{T\in\mathcal T_k}\prod_{e\in T}\psi(w_e).
+\]
+In particular,
+$\widehat{\mathbb E}Z^j\to(2j-1)!!$ for every $j\ge0$.
+\end{proposition}
+
+The proof is by induction on $k$. We divide by the contribution of the
+pendant edges. For $k\ge4$ the resulting equation is damped, and its solution
+is an integral of products of lower orders, in which we recognize the sum
+over trees. For $k=3$ there is no damping, and we use a modulus of continuity
+at zero frequency instead.
+
+\begin{proof}
+\emph{Step 1: the pendant edges.}
+Put
+$P_k=\prod_i\psi(\xi h_i)$ and $Y_k=\mathcal F_k/P_k$.
+Since $\partial_t\xi^2=(1+u)\xi^2$ and $|w|^2\psi(w)/12=1-\psi(w)$, we have
+\[
+ \partial_t\log\psi(\xi h)=-(1+u)(1-\psi(\xi h)).
+\]
+Therefore \eqref{eq:factorized-hierarchy} becomes
+\begin{align}\label{eq:pendant-equation}
+ Y_k'+\left[k-3+(k-2)v-u\sum_i(1-\psi(\xi h_i))\right]Y_k
+  =P_k^{-1}\left[
+       \sum_{|I|,|J|\ge2}\mathcal F_{|I|+1}\mathcal F_{|J|+1}+o(1)
+                \right].
+\end{align}
+Indeed $1+2(k-2)-\sum_i\psi(\xi h_i)-\sum_i(1-\psi(\xi h_i))=k-3$.
+
+Fix terminal rescaled frequencies $w$ in a compact set and take
+$h_i=w_i/\xi(t)$. On a preceding interval of fixed length $H$ we have, since
+$u\to0$,
+\[
+ \xi(t-l)/\xi(t)\longrightarrow e^{-l/2}\qquad\hbox{uniformly for }0\le l\le H .
+\]
+In particular the rescaled frequencies $\xi(t-l)h_i$ stay in a compact set,
+$P_k$ is bounded below, and \eqref{eq:pendant-equation} is uniform.
+
+\emph{Step 2: the case $k=3$.}
+In the law of $(z_2,z_3)$ with transform $\mathcal F_3$, which has mass
+$\mathcal F_3(0)=1$, the
+probability that at least one of the two vertices lies
+outside the ball of radius $R\xi$ is at most twice
+\begin{align*}
+ \widehat{\mathbb E}\left[
+     Z\,\frac1{|K|}\sum_{z\in K}\mathbf1_{\{|z|>R\xi\}}\right]
+ &\le(\widehat{\mathbb E}Z^2)^{1/2}
+  \left(\widehat{\mathbb E}\,\frac1{|K|}\sum_{z\in K}
+             \mathbf1_{\{|z|>R\xi\}}\right)^{1/2}\\
+ &=(\widehat{\mathbb E}Z^2)^{1/2}
+       \left(\chi^{-1}\sum_{|z|>R\xi}\tau(z)\right)^{1/2}
+ \le\frac{(\widehat{\mathbb E}Z^2)^{1/2}}R ,
+\end{align*}
+by the Cauchy--Schwarz inequality and by Chebyshev's inequality with
+$\sum_z|z|^2\tau(z)=\xi^2\chi$. The second moment is eventually bounded. This
+gives a common modulus of continuity at zero, for all large $t$, for the
+rescaled three-point transforms.
+
+For $k=3$ the sum on the right of \eqref{eq:pendant-equation} is empty and
+the coefficient of $Y_3$
+tends to zero. Hence $Y_3(t)-Y_3(t-H)\to0$ for each fixed $H$.
+At time $t-H$ the rescaled frequencies have size $O(e^{-H/2})$, where the
+common
+modulus of continuity and $\mathcal F_3(0)=1$ show that $Y_3$ is close to one.
+Letting first
+$t$ and then $H$ tend to infinity gives $Y_3\to1$. As
+$\mathcal T_3$ consists of the single tree with three pendant edges, this is
+the assertion for $k=3$.
+
+\emph{Step 3: the case $k\ge4$.}
+Put $m=k-3$, and suppose the assertion holds for all smaller orders. Solve
+\eqref{eq:pendant-equation} on $[t-H,t]$ by variation of constants. Since $Y_k$
+is bounded, the
+initial term is $O(e^{-mH})$. In the integral, $|I|+1$ and $|J|+1$ are
+smaller than $k$ and at least three, so the induction hypothesis gives the
+limit of the integrand at time $t-l$. A partition $\{I,J\}$ together with
+trees in $\mathcal T_{|I|+1}$ and $\mathcal T_{|J|+1}$
+determines a tree $T\in\mathcal T_k$ with a distinguished internal
+edge $e$, by joining the two extra leaves. This is a bijection: removing a
+distinguished internal edge recovers the partition and the two trees. The two
+pendant edges which are joined both carry the frequency $w_e$ and contribute
+$\psi(\sqrt r\,w_e)^2$, where $r=e^{-l}$. The other pendant edges are
+cancelled by $P_k^{-1}$. For each $T$ the limiting integrand with respect to
+$dl=-dr/r$ is thus
+\[
+ r^m\prod_{e\text{ internal}}\psi(\sqrt r\,w_e)
+                         \sum_{e\text{ internal}}\psi(\sqrt r\,w_e),
+\]
+and with respect to $dr$ it has $r^{m-1}$ in place of $r^m$. There
+are $m$ internal edges, and $r\partial_r\log\psi(\sqrt r\,w)
+=-(1-\psi(\sqrt r\,w))$, so
+\[
+ \frac{d}{dr}\Bigl[r^m\prod_{e\text{ internal}}\psi(\sqrt r\,w_e)\Bigr]
+ =r^{m-1}\prod_{e\text{ internal}}\psi(\sqrt r\,w_e)
+         \sum_{e\text{ internal}}\psi(\sqrt r\,w_e).
+\]
+Let $t\to\infty$ and then $H\to\infty$. The integral of the last display from
+$r=0$ to $r=1$ is
+$\prod_{e\text{ internal}}\psi(w_e)$, and restoring the pendant factors gives
+the claimed tree formula. The convergence is uniform on compact
+frequency sets at each induction step. At zero frequency there are
+$|\mathcal T_k|=(2k-5)!!$  trees, giving the moment assertion with $k=j+2$ for
+$j\ge1$; the case $j=0$ is trivial.
+\end{proof}
+
+
+\paragraph{Integrated super-Brownian excursion.}
+We next compute the moment measures of $\mathcal I$. Let $\mathbf T$ be the
+Brownian continuum random tree in the normalization coded by twice a standard
+Brownian excursion, with its root and its mass probability measure. Given
+$\mathbf T$, let $(\mathsf B_x)_{x\in\mathbf T}$ be Brownian motion indexed by
+$\mathbf T$, started at the origin at the root, with covariance $\frac16I_6$
+per unit length. It has a continuous version, because the coding function is
+almost surely H\"older continuous, and $\mathcal I$ is the image of the mass
+measure under $x\mapsto\mathsf B_x$. Thus $\mathcal I$ is a random probability
+measure on $\mathbb R^6$. For these objects see \cite{Aldous1993ISE,LeGall1999}. We use their existence
+and the line-breaking description of the subtrees of $\mathbf T$ spanned by
+random points \cite{Aldous1991,Aldous1993}, and nothing else.
+
+For a random finite measure $\nu$ on $\mathbb R^6$, its $q$th moment measure is
+$\mathbb E\,\nu^{\otimes q}$, a measure on $(\mathbb R^6)^q$. The moments of
+superprocesses are expressed through binary trees by Dynkin \cite{Dynkin1988}.
+Integrated super-Brownian excursion is obtained as the scaling limit of a
+mean-field model of lattice trees in \cite{BorgsChayesHofstadSlade1999}, and for
+percolation see \cite{HaraSlade2000}.
+
+\begin{lemma}[Moment measures of $\mathcal I$]\label{ise:characterization}
+For $q\ge1$ and $k_1,\ldots,k_q\in\mathbb R^6$,
+\begin{equation}\label{ise:excursion-moments}
+ \mathbb E\prod_{i=1}^q\int e^{ik_i\cdot x}\,\mathcal I(dx)
+ =\sum_{T\in\mathcal T_{q+1}}\int_{(0,\infty)^{2q-1}}
+   s\,e^{-s^2/2}\prod_{e\in T}e^{-\ell_e|k_e|^2/12}\,d\ell_e,
+ \qquad s=\sum_e\ell_e ,
+\end{equation}
+where the leaves of $T$ are the root, carrying frequency $-\sum_ik_i$, and
+$q$ leaves carrying $k_1,\ldots,k_q$, and $k_e$ is the sum of the frequencies
+on either side of $e$. The law of $\mathcal I$ is the only law of a random
+probability measure on $\mathbb R^6$ with these moment measures.
+\end{lemma}
+\begin{proof}
+Conditionally on $\mathbf T$, choose $q$ independent points from its mass
+measure. The reduced subtree spanned by the root and these points is almost
+surely binary, with $2q-1$ edges, and
+on each labelled binary shape its edge lengths have joint density
+\begin{equation}\label{eq:crt-density}
+ s e^{-s^2/2}\prod_{e=1}^{2q-1}d\ell_e,\qquad
+ s=\sum_e\ell_e,\quad\ell_e>0.
+\end{equation}
+To see this, use the line-breaking construction \cite{Aldous1991}. The successive total lengths are the arrivals of a
+Poisson process on $(0,\infty)$ with intensity $s\,ds$, and each new branch is
+attached
+at a point uniform along the existing length. The first length has density
+$s e^{-s^2/2}$. At the next step, given total length $s$, the new total length
+$s'$ has density
+$s' e^{-(s'^2-s^2)/2}\,ds'$, and the attachment point has density $1/s$ with
+respect to length.
+Multiplication gives $s' e^{-s'^2/2}$; the change to the new edge
+lengths has Jacobian one. Induction proves the formula, including its
+normalization over the labelled shapes. As a check, the total mass over the
+$(2q-3)!!$ shapes is
+\[
+ (2q-3)!!\int_0^\infty se^{-s^2/2}\frac{s^{2q-2}}{(2q-2)!}\,ds
+ =\frac{(2q-3)!!\,(2q-2)!!}{(2q-2)!}=1 .
+\]
+That this construction gives the reduced subtrees of the tree coded by twice
+the excursion is the standard identification of the continuum
+random tree \cite{Aldous1993,LeGall1993}.
+
+Given the reduced subtree, the increments of $\mathsf B$ along its edges are
+independent centred Gaussians with covariance $\frac{\ell_e}6I_6$, and the
+increment along $e$ occurs in $\sum_ik_i\cdot\mathsf B_{x_i}$ with coefficient
+$\pm k_e$. Hence the conditional characteristic function is
+$\prod_ee^{-\ell_e|k_e|^2/12}$, and \eqref{ise:excursion-moments} follows.
+
+For uniqueness, let $\nu$ be a random probability measure with the same
+moment measures. A finite measure is determined by its Fourier transform, so
+\eqref{ise:excursion-moments} determines
+$\mathbb E\prod_{i=1}^q\int f_i\,d\nu$ for all bounded continuous $f_i$. For
+any finite family $f_1,\ldots,f_p$ the vector
+$(\int f_i\,d\nu)_{i\le p}$ takes values in a bounded set and is determined in
+law by its mixed moments. These finite-dimensional laws determine the law of
+$\nu$.
+\end{proof}
+
+This lemma is the only description of $\mathcal I$ used below: the limit in
+Theorem~\ref{main:ise} is identified through its tree moment measures.
+Convergence through the subtrees spanned by sampled points is studied for metric
+measure spaces  in \cite{GrevenPfaffelhuberWinter2009}.
+
+\paragraph{The biased limit.}
+Under the volume-biased law set
+\[
+ \widehat\mu_\chi=\frac1\zeta\sum_{z\in K}\delta_{z/\xi}.
+\]
+Its total mass is $Z$. Its $j$th moment measure has Fourier transform
+\[
+ \mathcal F_{j+2}\left(-\frac{\sum_iw_i}{\xi},
+               \frac{w_1}{\xi},\ldots,\frac{w_j}{\xi},0\right).
+\]
+The final zero-frequency leaf accounts for the volume bias.
+
+\begin{proposition}\label{ise:biased-limit}
+At each fixed admissible $L$, as $t\to\infty$, in law for the weak topology on
+finite measures,
+\[
+ \widehat\mu_\chi\ \Longrightarrow\ M_*D_{M_*^{1/4}}\mathcal I,
+\]
+where $M_*$ is the square of a standard Gaussian and is independent
+of $\mathcal I$.
+\end{proposition}
+\begin{proof}
+\emph{Step 1: tightness and uniqueness.}
+The mean measures $\widehat{\mathbb E}\widehat\mu_\chi$ have mass one, and by
+Proposition~\ref{ise:tree-moments} at $k=3$ their transforms converge to
+$\psi(w)^2$, which is continuous at zero. Thus the mean measures are tight.
+Markov's inequality, applied
+to the masses of the complements of a sequence of increasing compact sets and
+to the total mass, gives
+tightness of the random finite measures in the weak topology
+\cite{Kallenberg2017}.
+All moments of $Z$ are eventually bounded, so for each fixed $j$ the $j$th
+powers of the integrals of bounded continuous functions are uniformly
+integrable. Every subsequential limit $\nu$ therefore has the
+moment transforms given by Proposition~\ref{ise:tree-moments}.
+
+These determine the law of $\nu$. The mass moments $(2j-1)!!$ are those of
+$M_*$, for which $\mathbb Ee^{\theta M_*}<\infty$ when $\theta<\frac12$, so
+the law of the mass is that of $M_*$. For bounded continuous
+$f_1,\ldots,f_p$, each $\int f_i\,d\nu$
+is bounded
+in modulus by $\|f_i\|_\infty$ times the total mass, so the vector of these
+integrals has a finite exponential moment near zero and is determined by its
+mixed moments \cite{Petersen1982}. Hence there is at most one
+possible limit.
+
+\emph{Step 2: moment measures of the proposed limit.}
+Let $\nu_*=M_*D_{M_*^{1/4}}\mathcal I$. For its $j$th moment measure,
+condition on $M_*=m$, sample $j$ mass points of $\mathbf T$
+and an additional point carrying frequency zero; the additional point does not
+change the transform. Then $q=j+1$ in
+\eqref{eq:crt-density}, and the shapes are the elements of
+$\mathcal T_{j+2}$, with $2j+1$ edges. Dilation by $m^{1/4}$ has the same
+effect on the Gaussian displacements as multiplying all tree lengths by
+$\sqrt m$. In terms of the new lengths, again denoted $\ell_e$ with sum $s$,
+the density \eqref{eq:crt-density} becomes
+\[
+ \frac s{\sqrt m}\,e^{-s^2/(2m)}\,m^{-(2j+1)/2}\prod_ed\ell_e .
+\]
+Weight by $m^j$ and mix with the density
+$(2\pi m)^{-1/2}e^{-m/2}$ of $M_*$. The total power of $m$ is
+$j-\frac12-\frac{2j+1}2-\frac12=-\frac32$, and the joint density of the
+$2j+1$ edge lengths, for each shape, is
+\[
+ \frac{s}{\sqrt{2\pi}}
+       \int_0^\infty m^{-3/2}
+                 e^{-(m+s^2/m)/2}\,dm
+       =e^{-s}=\prod_e e^{-\ell_e}.
+\]
+The integral follows by differentiating in $s$ the Gaussian integral
+\[
+ \frac1{\sqrt{2\pi}}\int_0^\infty m^{-1/2}e^{-(m+s^2/m)/2}\,dm=e^{-s}.
+\]
+Thus the edges have independent exponential lengths of mean
+one, with unit unnormalized mass for each shape. An edge of frequency $w$
+contributes
+\[
+ \int_0^\infty e^{-l}e^{-l|w|^2/12}\,dl=\psi(w).
+\]
+The $j$th moment transform of $\nu_*$ is therefore
+$\sum_{T\in\mathcal T_{j+2}}\prod_e\psi(w_e)$, the limit in
+Proposition~\ref{ise:tree-moments}. Step 1 proves the assertion.
+\end{proof}
+
+
+\subsection{Removing the bias and reaching criticality}
+
+\label{sec:critical-window}
+
+We complete the proof of Theorem~\ref{main:ise}. Write
+$\ell_n=(\tfrac12\log n)^{2/7}$, so that $\eta_n=\ell_n/\sqrt{c_Vn}$.
+We treat a positive window parameter first, then prove a volume tail bound at
+$\beta_c$, and use it to pass to $w=0$.
+
+\paragraph{Positive window parameter.}
+Suppose that $w>0$. Then $\beta_n<\beta_c$ for large $n$, and
+$\varepsilon_n=\beta_c-\beta_n$ satisfies
+\[
+ \varepsilon_n\sim\frac{\sqrt{c_V}}{c_G}\sqrt{\frac wn},\qquad
+ |\log\varepsilon_n|\sim\tfrac12\log n .
+\]
+Corollary~\ref{amp:intensity} gives, at $\beta_n$,
+\[
+ \zeta/n\longrightarrow1/w,\qquad
+ \xi/r_n\longrightarrow w^{-1/4},\qquad
+ \chi/(\zeta\eta_n)\longrightarrow\sqrt w.
+\]
+On $\{|K|<\infty\}$ we have $\mu_n=\frac\zeta nD_{\xi/r_n}\widehat\mu_\chi$.
+For a bounded continuous function $F$ of a finite measure, the definition of
+the biased law gives
+\[
+ \frac1{\eta_n}\mathbb E_{\beta_n}
+       [\mathbf1_{|K|\ge sn}F(\mu_n)]
+ =\frac\chi{\zeta\eta_n}\widehat{\mathbb E}_{\beta_n}
+       \left[\frac{\mathbf1_{Z\ge sn/\zeta}}Z
+        F\left(\frac\zeta nD_{\xi/r_n}\widehat\mu_\chi\right)\right].
+\]
+The reciprocal is bounded on this event. Total mass is continuous in the weak
+topology, multiplication and dilation are jointly continuous in the scale and
+the measure, and the limiting mass has no atom at
+$sw$. Proposition~\ref{ise:biased-limit} therefore gives the limit
+\[
+ \sqrt w\int_{sw}^\infty\frac{e^{-m/2}}{m\sqrt{2\pi m}}\,
+   \mathbb EF\Bigl(\frac mwD_{(m/w)^{1/4}}\mathcal I\Bigr)\,dm
+ =\int_s^\infty\frac{e^{-wu/2}}{\sqrt{2\pi}\,u^{3/2}}
+       \mathbb E F(uD_{u^{1/4}}\mathcal I)\,du,
+\]
+where $m=wu$. This is the assertion of the theorem for $w>0$.
+For later use, note that the same argument with
+$\mathbf1_{sn\le|K|\le An}$, $s<A<\infty$, gives the integral over $[s,A]$.
+
+\paragraph{The volume tail at criticality.}
+The exploration score provides uniform control across the last
+$n^{-1/2}$ intensity interval. Let $X_m=|K|\wedge m$, obtained by
+exploring the cluster and stopping after $m$ discoveries. Because the degree
+$D_L$ is finite, this
+uses at most $mD_L$ queries, at every intensity, including those at and above
+criticality. In particular $\mathbb E_\beta X_m$ is differentiable through
+$\beta_c$. Lemma~\ref{base:score}, the Cauchy--Schwarz inequality and
+$X_m^2\le mX_m$ give
+\[
+ |\partial_\beta\mathbb E_\beta X_m|
+ \le\beta^{-1}\bigl(\mathbb E_\beta X_m^2\bigr)^{1/2}
+              \bigl(\mathbb E_\beta X_m\bigr)^{1/2}
+                       \le\beta^{-1}\sqrt m\,\mathbb E_\beta X_m.
+\]
+For $0<\beta<\beta_c$ compare \cite[(III.2.5)]{Hutchcroft2025III}, where the power of $\beta$ is different. 
+At $\beta_c-m^{-1/2}$ this mean is at most $\chi$, which
+Corollary~\ref{amp:intensity} bounds
+by $C\sqrt m\,\ell_m$ for large $m$. The derivative of
+$\log\mathbb E_\beta X_m$ is at most $C\sqrt m$ on the remaining interval of
+length $m^{-1/2}$. Integration yields, for all large $m$,
+\begin{equation}\label{eq:critical-tail-bound}
+ \mathbb E_{\beta_c}(|K|\wedge m)\le C\sqrt m\,\ell_m,
+ \qquad
+ \mathbb P_{\beta_c}(|K|\ge m)\le C\ell_m/\sqrt m,
+\end{equation}
+the second by Markov's inequality. Here $C$ may depend on $L$.
+Let $m\to\infty$ in the second bound. It follows that
+\[
+ \mathbb P_{\beta_c}(|K|=\infty)=0 .
+\]
+This is part of what Theorem~\ref{main:ise} asserts at $\beta_n=\beta_c$,
+since $\mu_n$ is considered on finite clusters while the event $|K|\ge n$
+contains $|K|=\infty$. The absence of an infinite cluster at $\beta_c$ is also
+proved, by a different method and for every $L\ge1$, in the preprint
+\cite{Pei2026}, which uses the approach of Kozma and Nitzan \cite{KozmaNitzan2024};
+see Section~\ref{sec:related-work}.
+
+Under the coupling of all intensities by independent bond clocks, $|K|$ is
+nondecreasing in $\beta$. Both bounds in
+\eqref{eq:critical-tail-bound} therefore hold, with the same constant, at every
+$\beta\le\beta_c$.
+
+\paragraph{Zero window parameter.}
+Now let $w=0$, and let $F$ be continuous with $|F|\le1$, which is no loss of
+generality. Fix $A>s$ and put
+\[
+ Y=F(\mu_n)\mathbf1_{\{sn\le|K|\le An\}} .
+\]
+It is determined by the exploration
+stopped at $m=\lfloor An\rfloor+1$ discoveries, including the vertex
+positions.
+Lemma~\ref{base:score} and \eqref{eq:critical-tail-bound} give,
+uniformly on a fixed interval $[\beta_c-\epsilon_0,\beta_c]$ and for large $n$,
+\[
+ |\partial_\beta\mathbb E_\beta Y|
+ \le\beta^{-1}\sqrt{
+      \mathbb P_\beta(|K|\ge sn)\,\mathbb E_\beta X_m}
+ \le C\left(\frac{\ell_{sn}}{\sqrt{sn}}\cdot
+                   \sqrt{An}\,\ell_{An}\right)^{1/2}
+ \le C_{s,A}\ell_n.
+\]
+Let $w'>0$ and let $\beta_n'<\beta_c$ be the intensity with
+$n(\beta_c-\beta_n')^2c_G^2/c_V=w'$. The intensities $\beta_n$ and $\beta_n'$
+are within $o(n^{-1/2})$ and $C\sqrt{w'/n}$ of $\beta_c$, respectively, and
+$\ell_nn^{-1/2}\le C\eta_n$. Integrating the derivative bound,
+\[
+ \eta_n^{-1}\bigl|\mathbb E_{\beta_n}Y-\mathbb E_{\beta_n'}Y\bigr|
+ \le C_{s,A}\sqrt{w'}+o(1).
+\]
+The case already proved evaluates $\eta_n^{-1}\mathbb E_{\beta_n'}Y$, and hence
+\[
+ \limsup_{n\to\infty}\left|\eta_n^{-1}\mathbb E_{\beta_n}Y
+  -\int_s^A\frac{e^{-w'u/2}}{\sqrt{2\pi}\,u^{3/2}}
+       \mathbb E F(uD_{u^{1/4}}\mathcal I)\,du\right|
+ \le C_{s,A}\sqrt{w'} .
+\]
+Let $w'\downarrow0$ at fixed $s,A$. The exponential tends to one, by dominated
+convergence. Finally remove the upper cutoff $An$. By
+\eqref{eq:critical-tail-bound} at $\beta_n\le\beta_c$, for each fixed $A$ the
+cutoff costs at most
+\[
+ \eta_n^{-1}\mathbb P_{\beta_n}(|K|>An)
+       \le\frac{C\ell_{An}}{\ell_n\sqrt A},
+\]
+whose limsup is at most $C/\sqrt A$. The part $u>A$ of
+the limiting integral is also at most $C/\sqrt A$. Letting $A\to\infty$
+proves the first assertion of the theorem at $w=0$.
+
+\paragraph{The critical tail and the conditional law.}
+Take $F=1$, $s=1$ and $\beta_n=\beta_c$. Then
+\[
+ \eta_n^{-1}\mathbb P_{\beta_c}(|K|\ge n)\longrightarrow
+ \int_1^\infty\frac{du}{\sqrt{2\pi}\,u^{3/2}}=\sqrt{\frac2\pi},
+\]
+which is the stated tail asymptotic, because
+$\eta_n=\ell_n/\sqrt{c_Vn}$.
+
+For the conditional law, let $n\ge2$, so that $r_n>0$, and put $U_n=|K|/n$. On
+$\{n\le|K|<\infty\}$,
+\[
+ \frac1{|K|}\sum_{x\in K}\delta_{x/r_{|K|}}
+ =\frac1{U_n}\,D_{r_n/r_{|K|}}\mu_n,\qquad
+ \frac{r_{\lfloor un\rfloor}}{r_n}\longrightarrow u^{1/4}
+ \quad\hbox{locally uniformly for }u>0 .
+\]
+On $\{1\le U_n\le A\}$ the normalized measure is therefore, up to a dilation by
+a factor tending uniformly to one, the image of $\mu_n$ under the map
+$\nu\mapsto|\nu|^{-1}D_{|\nu|^{-1/4}}\nu$, where $|\nu|$ is the total mass.
+This map is continuous on $\{\nu:1\le|\nu|\le A\}$ and sends the limiting
+measure
+$uD_{u^{1/4}}\mathcal I$ to $\mathcal I$, for every $u$. Conditionally on
+$1\le U_n\le A$, the normalized measure thus converges in law to
+$\mathcal I$. The conditional probability of $U_n>A$ given
+$|K|\ge n$ has limsup at most $C/\sqrt A$, by the same tail bound, and
+$A\to\infty$ proves the last
+assertion. This completes the proof of Theorem~\ref{main:ise}.

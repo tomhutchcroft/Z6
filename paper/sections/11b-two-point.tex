@@ -1,0 +1,1444 @@
+\section{The two-point function}
+\label{sec:two-point}
+
+In this section we prove Theorem~\ref{main:two-point}. The results of the
+previous sections control sums of $\tau$ over many vertices. Here we need the
+connection probability at \emph{every} vertex of large norm, at an intensity
+which may vary with the vertex. We bound the derivative of $\tau_\beta(x)$ at
+the prescribed vertex $x$ and integrate it over time.
+
+By \eqref{eq:pivotal-formula} the derivative is a contact between the clusters
+of $0$ and $x$. In mean square, the contact between two clusters is close to a
+Gaussian average over pairs of their vertices
+(Lemma~\ref{tp:square}). If the two clusters were independent, this average
+would be a smoothing of $\mu*\mu$, whose profile we know. Three estimates make
+the comparison possible at a fixed $x$. The first is an exponential moment of
+$\mu$ on the scale $\xi$. It is obtained from a last-exit bound at two
+intensities, Proposition~\ref{tp:exit}, which needs no finiteness assumption at
+the later intensity. The second bounds the error made in treating the two
+clusters as independent, by a truncation of their volumes at the two prescribed
+vertices (Proposition~\ref{tp:loss}). The third is a single switch of a pivotal
+bond, which bounds the contribution of small clusters
+(Lemma~\ref{tp:small}). Interpolating between two estimates for the derivative
+\emph{before} integrating gives an error which is integrable at both ends of
+the time interval, \eqref{eq:tp-crude}.
+
+\paragraph{Notation.}
+Throughout $r=|x|$ and $\rho=r/\xi$. At $\beta=0$ and $\beta=\beta_c$ we use
+$\xi=0$ and $\xi=\infty$, so that for $r>0$ one has $\rho=\infty$ and $\rho=0$,
+respectively. A subscript $t$ means evaluation at the intensity $\beta(t)$ with
+$\log\chi=t$. Bonds of rate zero are almost surely all closed, and we discard them:
+paths and clusters are considered in the graph of the bonds with $J>0$. The function $F$ of Theorem~\ref{main:two-point}, extended by $F(\infty)=0$, is
+\begin{equation}\label{eq:tp-profile}
+ F(z)=\frac{27}{\pi^3}\int_0^\infty s^{-3}e^{-3/s-z^2s}\,ds
+ \qquad(0\le z<\infty),
+\end{equation}
+and we put
+\[
+ \mathcal U(r)=r^{-4}(2\log r)^{1/21}\qquad(r\ge2).
+\]
+In this section $A,B,C$ denote clusters or finite sets, and the letters
+$C,c$ also denote constants as before. The quantity $B=\sqrt V/G$ of the earlier
+sections does not occur, and the attachment rate is always written $D_1$.
+Sums over $B$ inside $\langle\ \rangle$ and $\mathbb E^A$ are over the distinct
+clusters of one configuration. We write
+\[
+ (\mathcal Tf)(A)=\frac1{G\chi|A|}\,\mathbb E^A\sum_B|B|W(A,B)f(B)
+\]
+for the formula which defines the operators $T_k$. It does not involve $k$, and
+we also apply it to functions with other behaviour under translation. We allow $f\ge0$, with
+values in $[0,\infty]$, and for signed or complex $f$ we require
+$\mathbb E^A\sum_B|B|W(A,B)|f(B)|<\infty$. Thus $\mathcal TX_k=T_kX_k$ and
+$\mathcal T1=D_1$.
+
+\subsection{Two estimates at every range}
+\label{sec:tp-statements}
+
+The next two propositions hold for \emph{every} $L\ge1$.
+
+\begin{proposition}[Propagation of a tilt]\label{tp:exit}
+Let $0<\beta<\beta_c$, $\beta\le\gamma<\infty$, let $e$ be a signed coordinate
+direction, $b\ge0$ and $w(y)=e^{b\,e\cdot y}$. Suppose that
+$m=\sum_y\mu(y)w(y)<\infty$, where $\mu=\tau_\beta/\chi$ and $G$, $\chi$ are taken at $\beta$. Set
+\begin{gather*}
+ X_\pm(A)=\frac1{|A|}\sum_{u\in A}w(\pm u),\qquad
+ D_-=\mathcal TX_-,\qquad J_b=\sum_yJ(y)w(y),\\
+ \kappa=\frac{1-e^{-(\gamma-\beta)j}}j,\qquad p=\kappa G\chi .
+\end{gather*}
+For every $c_0\ge0$ the mean $\eta=\widehat{\mathbb E}[X_+(D_--c_0X_-)_+]$ is
+finite, and
+\begin{equation}\label{eq:tp-criterion}
+ d_0:=1-pc_0-p\kappa J_b\chi\eta>0
+ \quad\Longrightarrow\quad
+ \sum_yw(y)\tau_\gamma(y)\le\chi\,\frac{m+p\eta}{d_0}.
+\end{equation}
+\end{proposition}
+
+In the proof only the later path is confined to a box about its target. The
+whole earlier cluster is exposed, and the exit bound can be summed
+before anything is known about finiteness at $\gamma$. Note that
+\eqref{eq:tp-criterion} involves only the mean of the positive part of the error.
+
+\begin{proposition}[Total loss at two fixed vertices]\label{tp:loss}
+For $0\le\beta<\beta_c$ and $x,u,v\in\mathbb Z^6$ put
+\[
+ \Delta_x(u,v)=\mu(u)\mu(x-v)
+ -\chi^{-2}\,\mathbb P_\beta(u\in K,\ v\in K_x,\ K\ne K_x).
+\]
+Then $\Delta_x(u,v)\ge0$, and for every $b>0$,
+\begin{equation}\label{eq:tp-loss}
+ \sum_{u,v}\Delta_x(u,v)
+ \le\frac1{2b}+b^2\left(\frac\zeta\chi\right)^2\tau_\beta(x).
+\end{equation}
+\end{proposition}
+
+In the notation of Section~\ref{sec:foundations},
+$\chi^2\Delta_x(u,v)=D^{\varnothing}(0,u;x,v)$ is a vertex-resolved deficit. The
+proposition bounds its sum over $u,v$ at a fixed displacement $x$, and so
+bounds the loss against every bounded kernel.
+
+\subsection{The derivative as a contact between clusters}
+\label{sec:tp-inputs}
+
+In this subsection and the next we only require $L\ge1$. By
+Lemma~\ref{base:divergence}, $t$ ranges over $[0,\infty)$. We first
+record in the form needed here some facts from
+Section~\ref{sec:foundations}.
+
+\begin{lemma}[Dependence on the intensity]\label{tp:limits}
+For all $L\ge1$ and all $x$, $\tau_\beta(x)$ is nondecreasing in $\beta$ and
+left continuous at every finite positive intensity. For each $\beta_2<\beta_c$
+there are $c,C>0$, depending on $L,\beta_2$, with
+$\tau_\beta(x)\le Ce^{-c|x|}$ for all $0\le\beta\le\beta_2$ and all $x$. The expectation of a
+fixed function of the finite cluster $K$ and its internal bonds which
+is bounded by a polynomial in $|K|$ is smooth in $\beta$ on $(0,\beta_c)$ and continuous at
+zero.
+\end{lemma}
+\begin{proof}
+\emph{Step 1: monotonicity and left continuity.}
+In the coupling of all intensities by bond clocks the cluster is nondecreasing
+in $\beta$, which gives the first assertion. The probability that $0$ and $x$
+are connected inside $[-n,n]^6$ is a polynomial in $1-e^{-\beta j}$, hence
+continuous in $\beta$, and it increases to $\tau_\beta(x)$ as $n\to\infty$. A supremum of
+continuous functions is lower semicontinuous, and a nondecreasing lower
+semicontinuous function is left continuous.
+
+\emph{Step 2: exponential decay.}
+By \eqref{eq:tree-volume}, $\mathbb E_\beta e^{\theta|K|}$ is bounded uniformly in
+$\beta\le\beta_2$ for some $\theta=\theta(\beta_2)>0$, since $\chi$ is monotone. If $x\in K$
+then $|x|\le\sqrt6\,L|K|$, and the bound follows from Markov's inequality.
+
+\emph{Step 3: smoothness.}
+The event that $K$ is a given finite set with given open internal bonds
+prescribes the states of at most $D_L|K|$ bonds of positive rate. On a compact
+subinterval of $(0,\beta_c)$ the $m$th derivative of its probability is at most
+$C_m(1+|K|)^m$ times the probability, by the product rule and the positive
+lower bounds on the probabilities of the two states of a bond. There are finitely many
+such sets of a given size. The uniform exponential moment of Step~2 makes the
+differentiated sums converge uniformly. The undifferentiated sum converges
+uniformly down to $\beta=0$.
+\end{proof}
+
+By this lemma $\chi$, $\zeta$ and $\xi^2$ are smooth on
+$(0,\beta_c)$ and continuous at $0$, since $|x|\le\sqrt6\,L|K|$ for $x\in K$. We
+use the averages $\langle\ \rangle$ and the normalized volume $Z_A=|A|/\zeta$ of
+Section~\ref{sec:foundations}. When a sum over $A$ and $B$ is written in
+$\langle\ \rangle$ it is over ordered pairs of distinct clusters.
+
+\begin{lemma}[Rooting and exposure]\label{tp:root}
+Let $0\le\beta<\beta_c$. A nonnegative translation-invariant sum over labelled
+distinct clusters may be rooted at any one of the clusters, with its volume as a
+divisor, or at any one distinguished vertex, with that vertex placed at the
+origin and no divisor. The summand may depend on the clusters, on their internal
+bonds, and on distinguished vertices in them. Conditionally on finitely many specified disjoint
+clusters, the configuration off their union is independent percolation. In
+particular, the probability that each of finitely many given nonempty finite
+groups of vertices is connected, in clusters which are distinct for distinct
+groups, is at most the product of the probabilities that the individual groups are
+connected.
+\end{lemma}
+\begin{proof}
+\emph{Step 1: rooting.}
+Expand the sum over finite sets, labels and their translates. Translations act
+freely, because the sets are nonempty and finite. In an orbit exactly $|A|$
+translates have $0\in A$, and exactly one has a distinguished vertex at $0$. The
+probabilities are translation invariant. All clusters are finite almost surely,
+so countably many sets suffice and the rearrangement follows from Tonelli's
+theorem. For signed summands the same holds when the sum converges absolutely.
+
+\emph{Step 2: exposure.}
+The event that given disjoint finite sets are clusters specifies the states only of
+bonds touching them. The other bonds are independent of these and keep their law.
+
+\emph{Step 3: separate groups.}
+We use induction on the number of groups, in the graph with an arbitrary finite
+set $U$ deleted. If a group meets $U$ the probability is zero, and for one group
+there is nothing to prove. Otherwise reveal the cluster $A$ of a vertex of the first group
+in the complement of $U$. It has to contain the first group and to miss
+the others. By Step~2 the conditional probability of the remaining event given $A$ is the
+same quantity for the remaining groups in the complement of $U\cup A$. By
+induction it is at most the product of their connection probabilities there, and
+these increase when $A$ is restored. The resulting bound does not depend on $A$.
+The probabilities of the allowed sets $A$ sum to at most the connection probability
+of the first group in the complement of $U$, since we may drop the requirement that $A$
+miss the other groups. Take $U=\varnothing$.
+\end{proof}
+
+Summing over additional vertices in a group gives the corresponding bounds with
+any powers of the volumes. Identities for arbitrary nonnegative functions are
+understood in $[0,\infty]$, with $0\cdot\infty=0$. Below criticality, contact sums weighted by powers of the volumes
+are finite. Indeed, given one cluster
+$A$, a contact is one of at most $D_L|A|$ bonds, the cluster at its other end
+has at most the moments of $K$ by \eqref{eq:domain-monotone}, a further factor $W(A,B)$ is
+at most $|A|$, and \eqref{eq:tree-volume} applies.
+
+\begin{proof}[Proof of Proposition~\ref{tp:loss}]
+The sign follows from Lemma~\ref{tp:root}, applied to the groups $\{0,u\}$ and
+$\{x,v\}$. By Tonelli's theorem the total loss is
+$1-\chi^{-2}\mathbb E[|K||K_x|;K\ne K_x]$. Put $R=b\zeta$ and
+$U_z=|K_z|\wedge R$. This is a bounded increasing function of the
+configuration. It depends on finitely many bonds only, since a cluster of $z$ with
+at least $R$ vertices contains at least $R$ vertices which are connected to $z$ within
+distance $L\lceil R\rceil$ of $z$ in the supremum norm. Harris's inequality
+\cite{Harris1960} therefore gives $\mathbb E[U_0U_x]\ge(\mathbb EU_0)^2$, and
+\[
+ \mathbb E[|K||K_x|;K\ne K_x]
+ \ge\mathbb E[U_0U_x]-\mathbb E[U_0U_x;K=K_x]
+ \ge(\mathbb EU_0)^2-R^2\tau_\beta(x).
+\]
+Since $(a-R)_+\le a^2/(4R)$ for $a\ge0$, we have
+$\chi-\mathbb EU_0\le\mathbb E|K|^2/(4R)=\chi\zeta/(4R)$. Together with $\chi+\mathbb EU_0\le2\chi$ this gives
+\[
+ \sum_{u,v}\Delta_x(u,v)
+ \le1-\frac{(\mathbb EU_0)^2}{\chi^2}+\frac{R^2}{\chi^2}\tau_\beta(x)
+ \le\frac\zeta{2R}+\frac{R^2}{\chi^2}\tau_\beta(x),
+\]
+which is \eqref{eq:tp-loss}. No lower bound on $R$ was used.
+\end{proof}
+
+\paragraph{Switching a pivotal bond.}
+Recall $a_\beta=j/(e^{\beta j}-1)$, $n_\chi=G\chi/a_\beta$ and the law $\sigma$
+of Section~\ref{sec:spatial}. A separating bond for $0$ and $x$ is an open bond whose closure destroys an existing
+connection between them. As before, $N(0,x)$ is the number of these bonds; it is zero, and sums over them are empty,
+when $x\notin K$. We write $\omega_e$ for the configuration
+$\omega$ with the bond $e$ closed, and $N_\omega$ when the configuration has to be
+specified.
+
+\begin{lemma}[The derivative as a contact]\label{tp:switch}
+Let $L\ge1$ and $0<\beta<\beta_c$. Then $G>0$, $n_\chi>0$ and
+$dt/d\beta=G\chi$. For every $x$,
+\begin{equation}\label{eq:tp-join}
+ \sigma(x)=\frac{\partial_t\tau(x)}\chi
+ =\frac{\mathbb E[N(0,x)\mathbf1_{\{x\in K\}}]}{\chi n_\chi}
+ =\frac{\mathbb E[W(K,K_x)\mathbf1_{\{K\ne K_x\}}]}{G\chi^2}
+ \le G^{-1}(\mu*J*\mu)(x),
+\end{equation}
+and $\mu$ and $\sigma$ have mass one. When $x\in K$, orient every separating bond
+from its origin side to its $x$ side. For every nonnegative measurable function
+$g$ of a configuration and an ordered pair of vertices,
+\begin{equation}\label{eq:tp-cut}
+ \frac1{\chi n_\chi}\,\mathbb E\!\!\sum_{e=(u,v)\ {\rm separating}}\!\!
+ g(\omega_e,u,v)
+ =\frac1{G\chi^2}\,\mathbb E\biggl[\mathbf1_{\{K\ne K_x\}}
+ \sum_{u\in K,\,v\in K_x}J(v-u)\,g(\omega,u,v)\biggr].
+\end{equation}
+\end{lemma}
+\begin{proof}
+Lemma~\ref{base:divergence} gives $G>0$, and $dt/d\beta=G\chi$ is the
+definition of $G$. The first relation in \eqref{eq:tp-join} follows from the definition of
+$\sigma$ and the change of time. The last follows for every $L\ge1$ from
+\eqref{eq:first-merger-bound} with $U=\varnothing$, divided by $G\chi^2$. The second is Lemma~\ref{base:switching}, and
+the third is \eqref{eq:pivotal-formula}. The mass of $\sigma$ is one because $\sum_x\partial_\beta\tau(x)=\partial_\beta\chi$.
+
+For \eqref{eq:tp-cut}, closing an open bond which separates $0$ from $x$ leaves
+distinct clusters of $0$ and $x$, one containing each end of the bond. Conversely,
+opening a bond between distinct clusters of $0$ and $x$ makes it a separating
+bond. Hence for each bond $e$ of rate $j$ the change of weight in
+Lemma~\ref{base:switching} gives
+\[
+ a_\beta\,\mathbb E[g(\omega_e,u,v);\,e=(u,v)\text{ separating}]
+ =j\,\mathbb E[g(\omega,u,v);\,u\in K,\ v\in K_x,\ K\ne K_x].
+\]
+Sum over $e$ and its two orientations and use $a_\beta/(G\chi^2)=1/(\chi n_\chi)$.
+\end{proof}
+
+\paragraph{The law of the two clusters at a contact.}
+Let $0<\beta<\beta_c$. The pair law of Lemma~\ref{base:moment-generator} is
+\[
+ \mathbb E_{\mathrm p}f(A,B)=\frac1{G\chi^2}
+ \Bigl\langle\sum_{A,B}|A||B|W(A,B)f(A,B)\Bigr\rangle .
+\]
+If, given the two clusters, independent uniform vertices are chosen on the two
+sides, their displacement has law $\sigma$; this is \eqref{eq:tp-join} with the
+first vertex placed at the origin by Lemma~\ref{tp:root}. For $f,g$ bounded
+by polynomials in the volume and such that $\overline{f(A)}g(B)$ is invariant
+under joint translations of $A$ and $B$,
+\begin{equation}\label{eq:tp-inner}
+\begin{gathered}
+ \widehat{\mathbb E}[\overline f\,\mathcal Tg]
+   =\mathbb E_{\mathrm p}[\overline{f(A)}g(B)],\qquad
+ \widehat{\mathbb E}|X_k|^2=\varphi_k,\\
+ \widehat{\mathbb E}[Z|X_k|^2]=\widehat q(k),\qquad
+ \widehat{\mathbb E}[\overline{X_k}\,T_kX_k]=\widehat\sigma(k)=\omega_k .
+\end{gathered}
+\end{equation}
+For the first identity condition on the first cluster. The left side is
+\[
+ \frac1{G\chi^2}\,\mathbb E\Bigl[\overline{f(K)}\sum_{B\ne K}|B|W(K,B)g(B)\Bigr],
+\]
+which is the right side, because the root divisor $|A|$ cancels the factor
+$|A|$. The other identities are those of Section~\ref{sec:foundations} and
+\eqref{eq:omega-identity}. In particular the first marginal of the pair law has
+density $\mathcal T1=D_1$ relative to $\widehat{\mathbb P}$, and by
+\eqref{eq:domain-monotone}
+\begin{equation}\label{eq:tp-marginal}
+ D_1\le G^{-1}.
+\end{equation}
+This and the finiteness of all moments of $|K|$ give absolute
+convergence in \eqref{eq:tp-inner}. If $f,g\ge0$ and $f(A)g(B)$ is invariant, the
+first identity holds in $[0,\infty]$ without any growth condition, by Tonelli's
+theorem, and the symmetry of the pair law gives
+\begin{equation}\label{eq:tp-exchange}
+ \widehat{\mathbb E}[f\,\mathcal Tg]=\widehat{\mathbb E}[g\,\mathcal Tf].
+\end{equation}
+Here $f$ and $g$ may carry opposite exponential weights.
+
+\subsection{A last exit at two intensities}
+\label{sec:tp-exit}
+
+Let $L\ge1$, $0<\beta<\beta_c$ and $\beta\le\gamma<\infty$. Take independent
+configurations $\omega$ of intensity $\beta$ and $\omega'$ of intensity
+$\gamma-\beta$, which we call old and fresh. A bond of rate $J$ is closed in both
+with probability $e^{-\beta J}e^{-(\gamma-\beta)J}=e^{-\gamma J}$, so the union
+$\omega\vee\omega'$ is percolation of intensity $\gamma$. A bond from $u$ to $v$
+is open in $\omega'$ with probability $\kappa J(v-u)$, where $\kappa$ is as in
+Proposition~\ref{tp:exit}.
+
+For a finite set $B$, let $\omega^B$ be $\omega$ with all bonds touching $B$
+closed. An event is called \emph{incident to $B$} if it is determined by the
+states of the bonds which touch $B$.
+
+\begin{lemma}[Exterior of a finite set]\label{tp:outside}
+Let $0\le\beta\le\gamma<\infty$, let $B$ be finite, let $E,E'$ be measurable
+events incident to $B$, and let $f$ be a nonnegative measurable function of a
+configuration. For independent $\omega,\omega'$ of intensities
+$\beta,\gamma-\beta$,
+\[
+ \mathbb E\bigl[\mathbf1_E(\omega)\mathbf1_{E'}(\omega')
+      f((\omega\vee\omega')^B)\bigr]
+ =\mathbb P_\beta(E)\,\mathbb P_{\gamma-\beta}(E')\,\mathbb E_\gamma f(\omega^B).
+\]
+\end{lemma}
+\begin{proof}
+Split each of $\omega,\omega'$ into the states of the bonds which touch $B$ and
+those of the bonds which do not. The four families are independent. The first
+factor depends on the first family of $\omega$, the second on the first family
+of $\omega'$, and the third on the two other families. The union
+of these two has intensity $\gamma$ on the bonds which do not touch $B$.
+\end{proof}
+
+We shall use two events incident to $B$. The first is $\{K_x^A=B\}$ for a finite
+deleted set $A$: when $x\in B$ and $B\cap A=\varnothing$, it says that $B$ is connected by its open internal bonds and
+that all bonds from $B$ to the complement of $A\cup B$ are closed. The second is
+$\{K=B,\ N(0,u)\ge n\}$ for $u\in B$, since $N(0,u)$ is determined by the internal
+bonds of the cluster.
+
+\paragraph{The target box.}
+For finite $A$, $R\in\mathbb N$ and $x,y\in\mathbb Z^6$, let $P_R^A(x,y)$ be the
+probability at intensity $\gamma$ that $x$ and $y$ are connected by a path in
+$(y+[-R,R]^6)\setminus A$. It is zero if $x$ or $y$ is not in this set. In
+contrast, $K_x^A$ below is the old cluster in all of $\mathbb Z^6\setminus A$, and
+it may leave the box.
+
+\begin{lemma}[Last exit in a box]\label{tp:boxexit}
+For all $L\ge1$ and $\beta,\gamma,A,R,x,y$ as above with $x\notin A$,
+\begin{equation}\label{eq:tp-box}
+\begin{gathered}
+ P_R^A(x,y)\le\mathbb E_\beta^AH_R(K_x^A,y),\\
+ H_R(B,y)=\mathbf1_{\{y\in B\}}+
+ \kappa\sum_{u\in B,\,v\notin B}J(v-u)P_R^B(v,y).
+\end{gathered}
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{Step 1: the old cluster.}
+The left side is the probability that $\omega\vee\omega'$ contains such a path.
+The old cluster $K_x^A$ is contained in $K_x$, hence it is finite almost surely.
+Partition according to the event $E=\{K_x^A=B\}$, where $x\in B$ and $B\cap A=\varnothing$. If
+$y\in B$ we use the bound $\mathbb P_\beta(E)$. The part of $B$ outside the box is
+not restricted.
+
+\emph{Step 2: the last exit.}
+Suppose $y\notin B$. A path from $x$ to $y$ has a last edge $(u,v)$ with $u\in B$,
+and then $v\notin A\cup B$. This bond is closed in $\omega$ on $E$, so it is open in
+$\omega'$. The rest of the path joins $v$ to $y$ in the box, off $B$; we no
+longer require that it avoids $A$. For each fixed $(u,v)$ apply
+Lemma~\ref{tp:outside} with $E'$ the event that the bond is open in $\omega'$, and
+$f$ the indicator that $v$ and $y$ are connected in the box. Since $v,y\notin B$, the
+joint probability is exactly $\mathbb P_\beta(E)\,\kappa J(v-u)P_R^B(v,y)$.
+
+\emph{Step 3: summation.}
+Sum over all $u\in B$ and $v\notin B$, including $v\in A$, and then over $B$. In
+the union bound over $(u,v)$ no conditioning on the last exit is
+involved. The sum converges since $H_R(B,y)\le1+\kappa|B|$.
+\end{proof}
+
+\paragraph{Averaging the exit bound.}
+\begin{proof}[Proof of Proposition~\ref{tp:exit}]
+\emph{Step 1: finiteness.}
+Under $\widehat{\mathbb P}$, two independent uniform vertices of the cluster have a displacement
+of law $\mu$. Hence $\widehat{\mathbb E}[X_-X_+]=m$. Restoring the
+deleted set in the definition of $D_-$, the exterior sum at $v$ is at most
+$\sum_y\tau(y-v)w(-y)=w(-v)\chi m$ by reflection, and
+$\sum_vJ(v-u)w(-v)=J_bw(-u)$. Thus
+\begin{equation}\label{eq:tp-seed}
+ D_-\le G^{-1}J_bm\,X_-,
+\end{equation}
+and in particular $\eta\le G^{-1}J_bm^2<\infty$. For $R\in\mathbb N$ set
+\[
+ U_R^A(x)=\sum_yw(y)P_R^A(x,y),\qquad U_R=U_R^\varnothing(0),\qquad
+ h_R(B)=\frac1{|B|}\sum_yw(y)H_R(B,y)
+\]
+for nonempty finite $B$. These are finite sums, because $P_R^A(x,y)=0$ unless
+$\|y-x\|_\infty\le R$. Restoration of $A$ and translation give
+$U_R^A(x)\le w(x)U_R$, and hence
+\begin{equation}\label{eq:tp-Y}
+ h_R(B)=X_+(B)+\frac\kappa{|B|}\sum_{u\in B,\,v\notin B}
+ J(v-u)U_R^B(v)\le(1+\kappa J_bU_R)X_+(B).
+\end{equation}
+
+\emph{Step 2: a renewal inequality.}
+Multiply \eqref{eq:tp-box} by $w(y)$ and sum over $y$. For $x\notin A$,
+\begin{equation}\label{eq:tp-summed}
+ U_R^A(x)\le\mathbb E_\beta^A\bigl[|K_x^A|\,h_R(K_x^A)\bigr].
+\end{equation}
+Take first $A=\varnothing$ and $x=0$. Since $h_R(B+a)=w(a)h_R(B)$, expanding
+\[
+ |B|^2X_-(B)h_R(B)=\sum_{a\in B}|B|\,h_R(B-a)
+\]
+and placing $a$ at the origin gives
+\[
+ U_R\le\mathbb E_\beta[|K|h_R(K)]=\chi\,\Xi_R,\qquad
+ \Xi_R:=\widehat{\mathbb E}[X_-h_R].
+\]
+Now use \eqref{eq:tp-summed} in \eqref{eq:tp-Y}, with $A=B$ and $x=v$. For a
+fixed $B$, grouping the vertices $v$ according to their cluster $C$ in the
+complement of $B$ gives
+\[
+ h_R(B)\le X_+(B)+\frac\kappa{|B|}\,
+     \mathbb E_\beta^B\sum_CW(B,C)|C|h_R(C)
+ =X_+(B)+p\,(\mathcal Th_R)(B).
+\]
+This is finite by \eqref{eq:tp-Y} and the analogue of \eqref{eq:tp-seed}
+for $X_+$.
+
+\emph{Step 3: exchanging the two earlier clusters.}
+Multiply by $X_-$ and take the mean. The product $X_-(B)h_R(C)$ is
+invariant under joint translations, so \eqref{eq:tp-exchange} gives
+$\widehat{\mathbb E}[X_-\mathcal Th_R]=\widehat{\mathbb E}[D_-h_R]$. By
+\eqref{eq:tp-seed} and \eqref{eq:tp-Y} this is finite. Use $D_-\le c_0X_-+(D_--c_0X_-)_+$, then
+\eqref{eq:tp-Y} in the term with the positive part, and finally $U_R\le\chi\Xi_R$. This gives
+\[
+ \Xi_R\le m+p\,\widehat{\mathbb E}[D_-h_R]
+ \le m+pc_0\Xi_R+p\eta(1+\kappa J_bU_R)
+ \le m+p\eta+(1-d_0)\Xi_R .
+\]
+All terms are finite, so $d_0\Xi_R\le m+p\eta$ and $U_R\le\chi(m+p\eta)/d_0$.
+Every connection has a finite path, which lies in a sufficiently large
+box about its target. Monotone convergence as $R\to\infty$ proves
+\eqref{eq:tp-criterion}.
+\end{proof}
+
+\subsection{Late-time estimates}
+\label{sec:tp-stops}
+
+From here on $L$ is a fixed admissible range in the sense of
+Definition~\ref{boot:admissible}, except where another assumption is stated.
+The finitely many ranks and orders used below, namely the rank $r=2$ in
+Theorem~\ref{cyc:fixed-rank}, the order $m=1$ in
+Lemma~\ref{base:polynomial-forms} and the volume moments up to order three, are included in the
+choices that precede the choice of $L$. As explained after
+Definition~\ref{boot:admissible}, the stopped estimates then hold for all $t\ge s_0$,
+with constants independent of $t$. \emph{Late} means $t\ge t_0$ for a
+sufficiently large $t_0=t_0(L)$. Constants may depend on $L$ and on the fixed
+parameters, and are uniform in time, vertices and directions.
+
+By Theorem~\ref{amp:amplitudes},
+\begin{equation}\label{eq:tp-amplitudes}
+ G\sim c_Gt^{-2/7},\qquad V\sim c_Vt^{-4/7},\qquad S\sim c_St^{-1/21},\qquad
+ \lambda\sim\frac2{21t}\qquad(t\to\infty).
+\end{equation}
+
+\begin{lemma}[Scales]\label{tp:clock}
+At late times $\frac13\le(\log\xi_t)'\le\frac23$, $n_\chi\asymp\sqrt\zeta$ and
+\[
+ M_*:=\frac{\chi\xi^6}{\zeta^2}=\frac{C_4}\lambda\asymp t .
+\]
+For all large $r$ there is a unique $T=T(r)>0$ with $\xi_T=r$. As $r\to\infty$,
+\[
+ T=2\log r+O(\log\log r),\qquad S_T(2\log r)^{1/21}\longrightarrow c_S .
+\]
+\end{lemma}
+\begin{proof}
+By \eqref{eq:spatial-moment-flow}, $(\log\xi)'=\frac12(1+u)$ with $u=\gamma_S$,
+and $|u|\le10\lambda\to0$ by Lemma~\ref{base:window}. Since $\xi^2=S\chi$ and
+$\zeta=V\chi^2$, one has $M_*=S^3/V^2=C_4/\lambda$. Moreover
+$n_\chi/\sqrt\zeta=G/(a_\beta\sqrt V)$ converges to a positive limit, because
+$a_\beta\to j/(e^{\beta_cj}-1)>0$.
+
+Thus $\xi$ is eventually strictly increasing and tends to infinity. It is
+continuous on $[0,\infty)$ by Lemma~\ref{tp:limits}, hence bounded on every compact interval, and $T$ exists
+and is unique for large $r$. Taking logarithms in $r^2=\xi_T^2=S_Te^T$ gives
+$2\log r=T-\frac1{21}\log T+O(1)$. This gives first $T\sim2\log r$ and then the
+two assertions.
+\end{proof}
+
+The next proposition collects the estimates of the earlier sections that we use.
+Recall that $a_k=\omega_k/\varphi_k^2$ and $r_k=a_k\varphi_k$.
+
+\begin{proposition}[Late-time inputs]\label{tp:stops}
+Let $L$ be admissible. There are $c_*>0$ and $C<\infty$ such that the
+following holds at all late times, with $H_\lambda=1+\log(1/\lambda)$.
+\begin{enumerate}
+\item[(a)] $\sup_k\|T_kX_k-r_kX_k\|_2^2\le\lambda$ and
+$\widehat{\mathbb E}Z^2\le C$.
+\item[(b)] If $R=\max(1,|k|\xi)\le4\lambda^{-1/128}$, then
+$\varphi_k\ge\psi(k\xi)/C$ and
+\[
+ \left|\varphi_k^{-1}-1-\frac{|k|^2\xi^2}{12}\right|\le CR^4\sqrt\lambda,
+ \qquad |a_k-1|\le CR^4\lambda H_\lambda .
+\]
+\item[(c)] If $|k|\xi\le2\lambda^{-1/1000000}$, then
+$|\widehat q(k)/\varphi_k^2-1|\le C\lambda^{1/32}$.
+\item[(d)] Let $|k|\xi\le2\lambda^{-1/128}$ and $0<c\le\varphi_k$. If
+$f(A+x)=e^{ik\cdot x}f(A)$ and $g(A+x)=e^{ik\cdot x}g(A)$ for all $x$, and $|f|,|g|\le1+Z$, then
+\[
+ \left|\widehat{\mathbb E}[\overline f\,T_kg]
+ -a_k\widehat{\mathbb E}[\overline fX_k]\,
+     \widehat{\mathbb E}[\overline{X_k}g]\right|\le Cc^{-1}\lambda^{1/600}.
+\]
+\item[(e)] One has
+\begin{equation}\label{eq:tp-square}
+ \left|\frac{\langle\sum_{A,B}|A||B|W(A,B)^2\rangle}
+ {\chi(G\chi)^2\lambda}-1\right|\le C\lambda^{c_*} .
+\end{equation}
+\item[(f)] One has $\int\widehat q(k)^2\,d\nu(k)\le C$, and for every finite
+$E\subset\mathbb Z^6$,
+\[
+ \sum_{x\in E}(J*\mu)(x)\le CH_\lambda^{4/3}\left(\frac{|E|}{\xi^6}\right)^{1/3}.
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+By Theorem~\ref{boot:continuation} the provisional bounds hold for all
+$t\ge s_0$, and by Lemma~\ref{base:window} $\lambda$ decreases to zero.
+The first part of (a) is one of the provisional bounds, and the second is
+Proposition~\ref{base:moments} with $n=3$. Part~(b) is Lemma~\ref{op:scalar}, part~(d) is
+Lemma~\ref{base:polynomial-forms} with $m=1$, and (e) is
+Theorem~\ref{cyc:fixed-rank} for $r=2$ and marks on the two different
+clusters: in this case $k_2=1$, the unit is $\chi(G\chi)^2\lambda$, and the cycle is
+the numerator in \eqref{eq:tp-square}, which is the loss $P$ by
+\eqref{loss:rank-one-identities}. Part~(f) is
+Proposition~\ref{ana:energy}, written out with the definition of the weak
+norm.
+
+It remains to prove (c), which is contained in the proof of
+Proposition~\ref{base:profiles} with this exponent. Fix a late $t$ and put
+\[
+ d=\lambda(t),\qquad H=\log(1/d),\qquad \Omega=d^{-1/1000000},\qquad
+ y=\widehat q(k)/\varphi_k^2 .
+\]
+On $[t-H,t]$ Lemma~\ref{base:window} gives $d\le\lambda\le2d$, and there $|k|\xi$ is at most its
+value at time $t$. So Lemma~\ref{op:scalar} gives $\varphi_k\ge c\Omega^{-2}$ on
+this window. At time $t-H$ we have $|k|^2\xi^2\le C\Omega^2d$. Since
+$V\ge\beta^2G^2$, $\beta\ge\frac12$ and $G\ge c\lambda^{0.287}$ by
+Lemma~\ref{base:window}, \eqref{eq:q-initial} and \eqref{eq:small-frequency}
+give
+\[
+ |y(t-H)-1|\le C\Omega^2d/V\le C\Omega^2d^{0.426}.
+\]
+In \eqref{eq:q-ratio-flow} one has $|v|\le10\lambda$, $|e_1|\le C\sqrt\lambda$ and
+$0\le y\le\varphi_k^{-2}\le C\Omega^4$, so $|y'|\le C\Omega^4\sqrt d$ on the window.
+Altogether $|y(t)-1|\le C(\Omega^2d^{0.426}+\Omega^4H\sqrt d)\le Cd^{1/32}$.
+\end{proof}
+
+\paragraph{Consequences for smoothing.}
+\begin{lemma}[Plancherel]\label{tp:lattice}
+For a probability $q$ on $\mathbb Z^6$,
+\[
+ \int_{\mathbb T^6}|\widehat q(k)|^2\,\frac{dk}{(2\pi)^6}=\sum_xq(x)^2 .
+\]
+\end{lemma}
+\begin{proof}
+Expand the square and integrate termwise, which absolute
+convergence permits. Only the diagonal terms have a nonzero integral.
+\end{proof}
+
+\begin{lemma}[Long displacements]\label{tp:long}
+Let $\mu$ be a probability on $\mathbb Z^6$, $a>0$, $\Lambda\ge0$, and suppose that
+\begin{equation}\label{eq:tp-weak}
+ \sum_{u\in E}\mu(u)\le\Lambda\left(\frac{|E|}a\right)^{1/3}
+ \quad\text{for every finite }E.
+\end{equation}
+Let $r,D,\delta,\varepsilon>0$ and let $0\le\varrho\le\mu$ have total mass at most $\delta$. Suppose
+that $a\mu(u)\le D$ for $|u|\ge r/3$, and that the total $\mu$-mass of these $u$
+is at most $\varepsilon$. For every $|y|\ge2r/3$,
+\begin{align*}
+ a(\varrho*\mu)(y)&\le D\delta+(1+\Lambda)D^{3/4}\delta^{1/4},\\
+ a(\mu*\mu)(y)&\le2(1+\Lambda)D^{3/4}\varepsilon^{1/4}.
+\end{align*}
+\end{lemma}
+\begin{proof}
+\emph{Step 1.}
+Let $\varrho'\ge0$ have total mass at most $z>0$ and satisfy $a\varrho'\le D$. Split
+$a(\varrho'*\mu)(y)=a\sum_u\varrho'(u)\mu(y-u)$ according to whether
+$a\mu(y-u)\le s$, where $s=(D/z)^{3/4}$. The part with $a\mu(y-u)\le s$ is at most $zs$. At most
+$a/s$ values of $y-u$ remain, since $\mu$ has mass one, and by
+\eqref{eq:tp-weak} they contribute at most $D\Lambda s^{-1/3}$. The sum of the
+two bounds is $(1+\Lambda)D^{3/4}z^{1/4}$.
+
+\emph{Step 2.}
+One of $u$ and $y-u$ has norm at least $r/3$. For the first inequality apply
+Step~1 to the restriction of $\varrho$ to $|u|\ge r/3$, with $z=\delta$. For the
+other $u$ use $a\mu(y-u)\le D$. For the second inequality apply Step~1 to the
+restriction of $\mu$ to $|u|\ge r/3$, with $z=\varepsilon$, twice, exchanging the
+roles of $u$ and $y-u$.
+\end{proof}
+
+\begin{lemma}[Profiles in powers of time]\label{tp:profiles}
+There is $C=C(L)$ such that, for all late $t$ and
+$w=k\xi$ with $|w|\le t^{1/2000000}$,
+\begin{gather}
+ |\varphi_k-\psi(w)|+|\widehat q(k)-\psi(w)^2|\le Ct^{-1/40},\nonumber\\
+ \left|\mathbb E_{\mathrm p}\bigl[\overline{Z_AX_k(A)}\,Z_BX_k(B)\bigr]
+       -\psi(w)^4\right|\le Ct^{-1/700},\label{eq:tp-mix}\\
+ \widehat{\mathbb E}|T_kX_k-\psi(w)X_k|\le Ct^{-0.45}
+ \quad\text{if }|w|\le1.\nonumber
+\end{gather}
+Moreover $\xi^6\sum_xq(x)^2\le C$, and \eqref{eq:tp-weak} holds for $\mu$ with
+$a=\xi^6$ and $\Lambda=C(1+\log t)^2$.
+\end{lemma}
+\begin{proof}
+\emph{Step 1: the transforms.}
+Since $\lambda\asymp1/t$, the conditions on $k$ in
+Proposition~\ref{tp:stops} hold at late times. Multiply the first bound in (b) by
+$\varphi_k\psi(w)\le1$, and then use (c). In (d) take $f=g=ZX_k$ and
+$c=\varphi_k$. The left side of (d) is then
+\[
+ \left|\mathbb E_{\mathrm p}\bigl[\overline{Z_AX_k(A)}\,Z_BX_k(B)\bigr]
+   -a_k\widehat q(k)^2\right|\le C\,t^{-1/600+1/1000000},
+\]
+by \eqref{eq:tp-inner} and $\varphi_k^{-1}\le Ct^{1/1000000}$. Since
+$a_k=1+O(t^{-1+4/2000000}\log t)$ and $1/600-1/1000000>1/700$, this proves
+\eqref{eq:tp-mix}. For $|w|\le1$, (a), the Cauchy--Schwarz inequality,
+$r_k=a_k\varphi_k$ and (b) bound the last quantity by
+$C(\sqrt\lambda+\lambda\log(1/\lambda))$.
+
+\emph{Step 2: sums over the lattice.}
+The bound on $\sum q^2$ follows from Lemma~\ref{tp:lattice} and
+(f), since $d\nu(k)=\xi^6\,dk/(2\pi)^6$. Let $v$ be a fixed vertex with $J(v)=j$. Then
+$(J*\mu)(x+v)\ge j\mu(x)$ for every $x$. Apply (f) to the translate $E+v$. This
+gives \eqref{eq:tp-weak} with $\Lambda\le C(1+\log t)^{4/3}$.
+\end{proof}
+
+\subsection{Exponential moments on the correlation-length scale}
+\label{sec:tp-tilt}
+
+We now apply Proposition~\ref{tp:exit}. The profiles give estimates at real
+frequencies, and we reach the imaginary frequencies which correspond to
+exponential weights by polynomial interpolation.
+
+\begin{lemma}[Exponential moment]\label{tp:tilt}
+There are $a_0,C>0$, depending only on $L$, such that at every late $t$
+\[
+ \sum_x\mu_t(x)e^{a_0|x|/\xi_t}\le C .
+\]
+\end{lemma}
+
+Two estimates are used for the time step in the proof.
+\begin{lemma}[Interpolation]\label{tp:interp}
+Let $s\ge e^{50}$, $b>0$ and $b_1=be^{-100}$. On a probability space with
+expectation $\mathbf E$ let $g(z)=\sum_{m\ge0}g_mz^m$ for $|z|\le b$, with
+$\sum_m\mathbf E|g_m|\,b^m\le Cs^{2/7}$. If $\mathbf E|g(x)|\le Cs^{-0.45}$ for
+every real $|x|\le b_1$, then $\mathbf E|g(z)|\le C's^{-0.40}$ for every complex
+$|z|\le b_1$, where $C'$ depends only on $C$.
+\end{lemma}
+\begin{proof}
+Let $l=\lfloor(\log s)/50\rfloor\ge1$. For $|z|\le b_1$ the terms of the series
+with $m>l$ contribute at most
+$Cs^{2/7}e^{-100(l+1)}\le Cs^{2/7-2}$ to $\mathbf E|g(z)|$. Interpolate the
+remaining polynomial at the $l+1$ points $-b_1+2b_1i/l$, $0\le i\le l$. The
+numerator of the $i$th basis polynomial is at most $(2b_1)^l$ on the disc, so the basis
+polynomial is at most $l^l/(i!(l-i)!)$ there. The sum of these bounds is
+$(2l)^l/l!\le(2e)^l$. Since $-0.45+\log(2e)/50<-0.40$, the triangle inequality
+at the nodes and at $z$ gives the claim.
+\end{proof}
+
+For a signed coordinate direction $e$ and $z\ge0$ let
+\[
+ E_t(z)=\sum_x\mu_t(x)e^{z\,e\cdot x/\xi_t}.
+\]
+At a time $s$ and for complex $z$ write in this subsection
+\[
+ X(z)(A)=\frac1{|A|}\sum_{u\in A}e^{iz\,e\cdot u/\xi_s},\qquad
+ D(z)=\mathcal TX(z),
+\]
+whenever the second expression converges absolutely. For real $z$ these are
+$X_k$ and $T_kX_k$ with $k=ze/\xi_s$.
+
+\begin{lemma}[Tilted attachment]\label{tp:row}
+Let $s$ be late and $0<a\le1$ with $E_s(a)\le2$. If
+$0\le\vartheta\le ae^{-100}/4$, then for $X_\pm=X(\mp i\vartheta)$ and
+$D_-=D(i\vartheta)$,
+\[
+ \widehat{\mathbb E}_s\left[X_+\,
+ \left|D_--\frac{X_-}{1-\vartheta^2/12}\right|\right]\le Cs^{-0.40}.
+\]
+The constant and the condition on $s$ are uniform in $e,a,\vartheta$.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{tp:interp} with $b=a/4$ to
+\[
+ g(z)=X(-z)\bigl[(1+z^2/12)D(z)-X(z)\bigr].
+\]
+For real $|z|\le b$ we have $|X(-z)|\le1$, and the required bound is the last estimate in
+Lemma~\ref{tp:profiles}.
+
+For the coefficients, combine the exponentials before expanding. In
+$X(-z)D(z)$ the exponent is $iz\,e\cdot(y-u)/\xi_s$, where $u$ is a uniform vertex
+of the cluster $A$ and $y$ is a vertex of an exterior cluster, which is entered from
+$u'\in A$ through a bond $(u',v)$. The sum of the absolute values of the terms of
+this exponential series at $|z|=b$ is $\exp(b|e\cdot(y-u)|/\xi_s)$. Split
+\[
+ |e\cdot(y-u)|\le|e\cdot(y-v)|+L+|e\cdot(u'-u)|
+\]
+and restore $A$ in the exterior connection. By symmetry of $\mu_s$, the sum over $y$ divided by
+$\chi_s$ is at most
+\[
+ \sum_x\mu_s(x)e^{b|e\cdot x|/\xi_s}
+ \le2\sum_x\mu_s(x)\cosh(b\,e\cdot x/\xi_s)\le2E_s(a)\le4 .
+\]
+The remaining average is
+\[
+ \widehat{\mathbb E}_s\left[\frac1{|K|^2}
+   \sum_{u,u'\in K}e^{b|e\cdot(u'-u)|/\xi_s}\right]\le4,
+\]
+because $u'-u$ has law $\mu_s$. So the coefficients of $X(-z)D(z)$
+contribute at most $16e^{bL/\xi_s}/G_s\le Cs^{2/7}$ to the sum in
+Lemma~\ref{tp:interp}, those of $X(-z)X(z)$ contribute at most $4$, and the factor
+$1+z^2/12$ costs at most $1+b^2/12$. For every fixed finite $A$ the exterior series
+converges absolutely by the same bound, so Tonelli's theorem justifies the
+expansion.
+
+Finally, take $z=i\vartheta$, so that $X(-z)=X_+$, $D(z)=D_-$, $X(z)=X_-$ and $1+z^2/12=1-\vartheta^2/12$, and
+divide by $1-\vartheta^2/12\ge\frac12$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{tp:tilt}]
+\emph{Step 1: one time step.}
+Fix $\varepsilon=e^{-240}$, and for late $s$ let $t=s+240$, $\beta=\beta(s)$ and
+$\gamma=\beta(t)$. By \eqref{eq:tp-amplitudes},
+$\xi_s/\xi_t\to\sqrt\varepsilon$ as $s\to\infty$, and $\kappa/(\gamma-\beta)\to1$, since
+$\gamma-\beta\to0$. Since $d\beta/dt=(G\chi)^{-1}$,
+\[
+ p=\kappa G_s\chi_s=\frac\kappa{\gamma-\beta}
+ \int_0^{240}e^{-u}\frac{G_s}{G_{s+u}}\,du
+     \longrightarrow1-\varepsilon .
+\]
+Suppose that $E_s(a)\le2$ for some $0<a\le1$. In Proposition~\ref{tp:exit} take
+$b=a/\xi_t$. Then $w(y)=e^{\vartheta e\cdot y/\xi_s}$ with
+\[
+ \vartheta=\frac{a\xi_s}{\xi_t}\le2\sqrt\varepsilon\,a\le\frac{ae^{-100}}4 .
+\]
+The functions $X_\pm$ and $D_-$ of the proposition are
+those of Lemma~\ref{tp:row}. H\"older's inequality gives
+$m=E_s(\vartheta)\le2^{\vartheta/a}\le1.1$. Take $c_0=(1-\vartheta^2/12)^{-1}$.
+Since $\vartheta^2\le2\varepsilon$ eventually, $c_0\le1+\varepsilon/4$.
+
+\emph{Step 2: the criterion.}
+By Lemma~\ref{tp:row}, $\eta\le Cs^{-0.40}$, and $J_b\le e^{bL}$. Since
+$\kappa\chi_s=p/G_s$,
+\[
+ p\kappa J_b\chi_s\eta=\frac{p^2J_b\eta}{G_s}=O(s^{2/7-0.40})\longrightarrow0 .
+\]
+Hence $\liminf_{s\to\infty}d_0\ge1-(1-\varepsilon)(1+\varepsilon/4)\ge3\varepsilon/4$,
+uniformly in $e$ and $a$. For all sufficiently late $s$ therefore
+$d_0\ge2\varepsilon/3$ and $m+p\eta\le1.2$. Divide \eqref{eq:tp-criterion} by
+$\chi_t=\chi_s/\varepsilon$, to obtain
+\[
+ E_t(a)\le\frac{1.2\,\varepsilon}{2\varepsilon/3}=1.8<2 .
+\]
+
+\emph{Step 3: iteration.}
+Let $s_1$ be a time after which Step~2 applies. On $[s_1,s_1+240]$ the
+length $\xi_s$ is bounded below by a positive constant $\xi_{\min}$, and
+Lemma~\ref{tp:limits} gives for every direction $e$
+\[
+ |E_s(a)-1|\le C\sum_xe^{-c|x|}\bigl(e^{a|x|/\xi_{\min}}-1\bigr),
+\]
+which tends to zero as $a\downarrow0$ by dominated convergence. So there is one
+$0<a\le1$ with $E_s(a)\le2$ for all twelve directions and all $s$ in this interval.
+By Step~2 the bound propagates in steps of length $240$ to all $t\ge s_1$. Sum
+over the twelve directions and use $\max_i|x_i|\ge|x|/\sqrt6$. This proves the lemma
+with $a_0=a/\sqrt6$.
+\end{proof}
+
+\subsection{Gaussian smoothing and the radial profile}
+\label{sec:tp-gauss}
+
+The multiplier $\psi^2$ will give the limit of the derivative. A representation by
+heat kernels identifies its integral in time, and also gives the
+normalization of the contact square. For $s,d>0$ and $y\in\mathbb R^6$ set
+\begin{gather*}
+ p_s(y)=\left(\frac3{\pi s}\right)^3e^{-3|y|^2/s},\qquad
+ g_d(y)=p_{6d^2}(y),\\
+ H(y)=\int_0^\infty se^{-s}p_s(y)\,ds\quad(y\ne0).
+\end{gather*}
+For $v>0$ we write $H(v)$, and similarly $H_d(v)$ for the function defined in \eqref{eq:tp-Hd} below,
+for the value of these radial functions at radius $v$.
+
+\begin{lemma}[Gaussian formulas]\label{tp:gauss}
+For $s,l>0$ the function $p_s$ has integral one, Fourier transform
+$e^{-s|w|^2/12}$ and the corresponding inversion formula, and $p_s*p_l=p_{s+l}$.
+Moreover, for $0<d\le1$ in the second formula and all $d>0$ in the third,
+\begin{gather}
+ \int\psi(w)^4\frac{dw}{(2\pi)^6}=C_4,\qquad
+ \int\bigl(1-e^{-d^2|w|^2/2}\bigr)^2\psi(w)^4\frac{dw}{(2\pi)^6}\le Cd^2,
+ \label{eq:tp-g4}\\
+ H_d(y):=\int e^{-iw\cdot y-d^2|w|^2/2}\psi(w)^2\frac{dw}{(2\pi)^6}
+ =\int_0^\infty se^{-s}p_{s+6d^2}(y)\,ds .\label{eq:tp-Hd}
+\end{gather}
+\end{lemma}
+\begin{proof}
+The statements on $p_s$ are the standard ones for a centred Gaussian vector in
+$\mathbb R^6$ whose coordinates have variance $s/6$. The first formula in \eqref{eq:tp-g4} is
+\eqref{eq:continuum-integrals} at $r=4$. For the second, the squared difference
+is at most $\min(d^4|w|^4,1)$. The unit ball contributes $O(d^4)$, and a shell
+$R\le|w|\le2R$ with $R\ge1$ contributes at most $CR^{-2}\min(d^4R^4,1)$. Sum over
+dyadic $R$, separating $R\le1/d$ from $R>1/d$. Finally
+\[
+ \psi(w)^2=\int_0^\infty se^{-s}e^{-s|w|^2/12}\,ds .
+\]
+Insert this in $H_d$ and integrate first over $w$; the factor
+$e^{-d^2|w|^2/2}=e^{-6d^2|w|^2/12}$ gives absolute convergence.
+\end{proof}
+
+\begin{lemma}[Inversion and domination]\label{tp:heat}
+For $y\ne0$ and $0<d\le1$,
+\[
+ 0<H_d(y)\le e^{6d^2}H(y),\qquad 0<H(y)\le C|y|^{-2}e^{-c|y|}.
+\]
+The function $H$ is continuous off the origin, and $H_d\to H$ as $d\to0$, uniformly on
+compact subsets of $\mathbb R^6\setminus\{0\}$. The function $F$ is continuous on
+$[0,\infty]$, strictly positive at finite arguments, and decreasing, and
+\[
+ 2\int_z^\infty v^3H(v)\,dv=F(z)\quad(0\le z<\infty),\qquad F(0)=\frac3{\pi^3}.
+\]
+\end{lemma}
+\begin{proof}
+Substitute $u=s+6d^2$ in \eqref{eq:tp-Hd}. The ratio of the integrand to that of
+$H$ is $e^{6d^2}(1-6d^2/u)_+$. This gives the first bound, and also uniform
+convergence, since on a compact set off the origin the integrand of $H$ is dominated by an
+integrable function of $u$. For the bound on $H$ write the exponent $s+3|y|^2/s$
+as twice its half. One half is at least $\sqrt3\,|y|$, and the other
+is at least $3|y|^2/(2s)$, where
+$\int_0^\infty s^{-2}e^{-3|y|^2/(2s)}\,ds=2/(3|y|^2)$. Continuity follows by
+dominated convergence.
+
+For the last assertion put $s=v^2l$ in the definition of $H(v)$. For any unit vector $e$,
+\[
+ v^2H(v)=\int_0^\infty l\,p_l(e)e^{-v^2l}\,dl .
+\]
+Multiply by $2v$ and integrate over $v\ge z$. The inner integral is $e^{-z^2l}/l$, and
+$p_l(e)=27\pi^{-3}l^{-3}e^{-3/l}$ gives $F(z)$. The substitution $u=3/l$ gives
+$F(0)=3\pi^{-3}\int_0^\infty ue^{-u}\,du=3/\pi^3$. The other properties of $F$
+follow from \eqref{eq:tp-profile} by domination by the integrand at $z=0$.
+\end{proof}
+
+\begin{lemma}[Mesh and truncation]\label{tp:mesh}
+Let $0<\epsilon\le d\le1$ and $b\in\mathbb R^6$. For $f=g_d$ and for
+$f=g_d(\cdot)\,g_d(\cdot+b)$,
+\[
+ \Bigl|\epsilon^6\sum_{v\in\epsilon\mathbb Z^6}f(v)-\int f\Bigr|\le C\epsilon d^{-13},
+\]
+uniformly in $b$. For $M\ge1$,
+$\int_{|w|>M}e^{-d^2|w|^2/2}\,dw\le Cd^{-6}e^{-d^2M^2/4}$.
+\end{lemma}
+\begin{proof}
+On the cube of side $\epsilon$ centred at $v$ the gradient of $f$ is at most
+$Cd^{-13}e^{-|v|^2/(8d^2)}$. To see this, differentiate the Gaussians, absorb the linear
+factor in half of the exponent, and use $|y|^2\ge|v|^2/2-|y-v|^2$ and
+$|y-v|\le\sqrt6\,d/2$. For the second factor in the product we use only that it and
+its gradient are at most $Cd^{-6}$ and $Cd^{-7}$. The exponential
+$e^{-|v|^2/(8d^2)}$ is at most $Ce^{-|y|^2/(16d^2)}$ on the cube. So the total error is at most
+$C\epsilon d^{-13}\int e^{-|y|^2/(16d^2)}\,dy\le C\epsilon d^{-7}$ for the product, and at most
+$C\epsilon d^{-1}$ for $g_d$, whose gradient is
+at most $Cd^{-7}e^{-|v|^2/(8d^2)}$. Both are at most $C\epsilon d^{-13}$. For the last bound take out half of the
+exponent at $|w|=M$ and integrate the rest.
+\end{proof}
+
+\subsection{The derivative at a prescribed displacement}
+\label{sec:tp-derivative}
+
+Put
+\[
+ \bar\mu(x)=\xi^6\mu(x),\qquad \bar\sigma(x)=\xi^6\sigma(x).
+\]
+With $c_*$ as in \eqref{eq:tp-square}, fix
+\begin{equation}\label{eq:tp-alpha}
+ 0<\alpha<\min(10^{-8},c_*/4),\qquad d=t^{-\alpha},\qquad h=d^{1/4}.
+\end{equation}
+The estimates hold for each such $\alpha$. For the bounds in which the constants depend only on $L$
+we take $\alpha=\frac12\min(10^{-8},c_*/4)$.
+Recall $Y(A,B)=W(A,B)/(G\chi)$, and set
+\[
+ \Gamma_d(A,B)=\zeta^{-2}\sum_{u\in A,\,v\in B}g_d\!\left(\frac{v-u}\xi\right).
+\]
+We shall approximate $M_*Y$ by $\Gamma_d$. By \eqref{eq:tp-amplitudes}, $\xi^{-1}$
+is smaller than every fixed negative power of $t$ at late times. The smoothed
+derivative for two independent clusters is
+\[
+ B_d(x)=\frac{\xi^6}{M_*\chi}\,\mathbb E\,\Gamma_d(K,K'_x),
+\]
+where $K'_x$ is the cluster of $x$ in an independent configuration of the same intensity.
+
+The next two lemmas are the comparison we need. Their error depends on a bound
+$D$ for $\bar\mu$ at distances at least $r/3$, which will be supplied in
+Section~\ref{sec:tp-upper}.
+
+\begin{lemma}[Independent smoothing and the upper comparison]\label{tp:smooth}
+For all late $t$ and every $x$,
+\begin{equation}\label{eq:tp-Bd}
+ B_d(x)=\sum_{u,v}\mu(u)\mu(v)\,g_d\!\left(\frac{x-u-v}\xi\right)
+       =H_d(x/\xi)+O(d^{-6}t^{-1/40}).
+\end{equation}
+Moreover, for every such $t$, every $x$ with $r=|x|>3\sqrt6\,L$, and every $D>0$ such that
+$\bar\mu(u)\le D$ whenever $|u|\ge r/3$,
+\begin{equation}\label{eq:tp-sup}
+ \bar\sigma(x)\le B_d(x)+Ct^{-\alpha/16}(1+D).
+\end{equation}
+Here $D$ may depend on $t$ and $x$, and $C$ does not depend on $D$.
+\end{lemma}
+
+\begin{lemma}[Lower comparison]\label{tp:lower}
+For all late $t$, every $x$ with $r=|x|>3\sqrt6\,L$ and $\rho=r/\xi\ge\sqrt d$, and
+every $D>0$ such that $\bar\mu(u)\le D$ whenever $|u|\ge r/3$,
+\[
+ \bar\sigma(x)\ge B_d(x)-Ct^{-\alpha/128}(1+D).
+\]
+\end{lemma}
+
+\paragraph{Approximating the contact between two clusters.}
+We begin with a mean-square estimate. Its three terms come from the rank-two
+cycle, from the marked transforms under the pair law, and from a comparison with
+independent clusters.
+
+\begin{lemma}[Contact square]\label{tp:square}
+For all late $t$,
+\[
+ \frac{\xi^6}{M_*^2}
+ \Bigl\langle\sum_{A,B}Z_AZ_B\bigl(M_*Y(A,B)-\Gamma_d(A,B)\bigr)^2\Bigr\rangle
+ \le Cd^2 .
+\]
+\end{lemma}
+\begin{proof}
+\emph{Step 1: the square of the contact and the mixed term.}
+The term with $(M_*Y)^2$ is
+\[
+ \frac{\xi^6}{\zeta^2(G\chi)^2}
+   \Bigl\langle\sum_{A,B}|A||B|W(A,B)^2\Bigr\rangle
+ =\frac{\xi^6\chi\lambda}{\zeta^2}(1+O(\lambda^{c_*}))
+ =C_4+O(\lambda^{c_*})
+\]
+by \eqref{eq:tp-square}. In the mixed term the constant is
+$\xi^6/(M_*\zeta^2G\chi)=1/(G\chi^2)$, so this term is $-2\mathbb E_{\mathrm p}\Gamma_d$.
+Fourier inversion for $g_d$ gives
+\[
+ \mathbb E_{\mathrm p}\Gamma_d=\int e^{-d^2|w|^2/2}\,
+   \mathbb E_{\mathrm p}\bigl[\overline{Z_AX_{w/\xi}(A)}\,Z_BX_{w/\xi}(B)\bigr]
+   \frac{dw}{(2\pi)^6}.
+\]
+The convergence is absolute, because the symmetry of the pair law, \eqref{eq:tp-marginal}
+and Proposition~\ref{tp:stops}(a) give
+\begin{equation}\label{eq:tp-ZZ}
+ \mathbb E_{\mathrm p}[Z_AZ_B]\le\mathbb E_{\mathrm p}Z_A^2
+ \le G^{-1}\widehat{\mathbb E}Z^2\le C/G .
+\end{equation}
+
+\emph{Step 2: the square of the smoothing.}
+In $\Gamma_d^2$ place the first vertex of the first kernel at the origin and
+its second vertex at $b$. Each of the two clusters carries two more labels, one for
+the second kernel and one from the volume factor $Z$. For every choice of the labels
+apply Lemma~\ref{tp:root}, and then sum over the volume labels. In each cluster this leaves the
+weight $\mathbb E[|K|\mathbf1_{\{u\in K\}}]=\chi\zeta q(u)$, and the constants combine to
+$\xi^6(\chi\zeta)^2/(M_*^2\zeta^6)=\xi^{-6}$. So this term is at most
+\[
+ \xi^{-6}\sum_{b\in\mathbb Z^6}g_d\!\left(\frac b\xi\right)
+    \mathbf E\,g_d\!\left(\frac{b+U'-U}\xi\right),
+\]
+where $U,U'$ are independent of law $q$ with expectation $\mathbf E$. By Lemma~\ref{tp:mesh} with mesh
+$\xi^{-1}$, uniformly in the shift $(U'-U)/\xi$, the sum may be replaced by an
+integral with an error $O(\xi^{-1}d^{-13})$. Convolution of the two
+Gaussians and Lemma~\ref{tp:gauss} turn the integral into
+\[
+ \int e^{-d^2|w|^2}\,|\widehat q(w/\xi)|^2\,\frac{dw}{(2\pi)^6}.
+\]
+
+\emph{Step 3: the profiles.}
+Restrict both integrals to $|w|\le t^{1/2000000}$. Since
+$\alpha\le10^{-8}$, $dt^{1/2000000}$ is at least a positive power of $t$, and by
+Lemma~\ref{tp:mesh} and \eqref{eq:tp-ZZ} the discarded parts are $o(d^2)$.
+On the remaining ball replace the two transforms by $\psi^4$, using
+Lemma~\ref{tp:profiles}. The cost is at most $Cd^{-6}t^{-1/700}=o(d^2)$. Then extend the
+integrals of $\psi^4$ to all of $\mathbb R^6$ at the same cost as before. The left side of the
+lemma is therefore at most
+\[
+ \int\bigl(1-2e^{-d^2|w|^2/2}+e^{-d^2|w|^2}\bigr)\psi(w)^4
+        \frac{dw}{(2\pi)^6}+O(\lambda^{c_*})+o(d^2),
+\]
+and this is $O(d^2)$ by \eqref{eq:tp-g4} and $2\alpha<c_*$.
+\end{proof}
+
+\begin{lemma}[Testing the square at a displacement]\label{tp:pin}
+For all late $t$ and every $x$, let
+$E=\{K\ne K_x,\ Z_K\ge h,\ Z_{K_x}\ge h\}$. Then
+\[
+ \frac{\xi^6}{M_*\chi}\,
+ \mathbb E\bigl[|M_*Y(K,K_x)-\Gamma_d(K,K_x)|\,\mathbf1_E\bigr]\le Cdh^{-2}.
+\]
+\end{lemma}
+\begin{proof}
+Let $I_x(A,B)=\#\{u\in A:u+x\in B\}$. By Lemma~\ref{tp:root} the expectation is
+\[
+ \Bigl\langle\sum_{A,B}I_x(A,B)\,|M_*Y(A,B)-\Gamma_d(A,B)|\,
+     \mathbf1_{\{Z_A,Z_B\ge h\}}\Bigr\rangle .
+\]
+In the square of $I_x$ place the first pair at $0,x$ and sum over the second,
+$u,u+x$. Lemma~\ref{tp:root}, with one volume mark on each side, gives
+\[
+ \Bigl\langle\sum_{A,B}I_x(A,B)^2Z_AZ_B\Bigr\rangle
+ \le\chi^2\sum_uq(u)^2\le\frac{C\chi^2}{\xi^6},
+\]
+the last step by Lemma~\ref{tp:profiles}. When $Z_A,Z_B\ge h$ one has
+$(Z_AZ_B)^{-1}\le h^{-4}Z_AZ_B$. By the Cauchy--Schwarz inequality and
+Lemma~\ref{tp:square} the left side of the lemma is at most
+\[
+ \frac{\xi^6}{M_*\chi}\cdot\frac{Ch^{-2}\chi}{\xi^3}\cdot\frac{CM_*d}{\xi^3}
+ =Cdh^{-2}. \qedhere
+\]
+\end{proof}
+
+\paragraph{A single switch for the small clusters.}
+\begin{lemma}[The largest component of the origin]\label{tp:prefix}
+Let $K$ be finite in $\omega$, let $x\in K$, and let $\mathcal S$ be a nonempty set of open bonds
+which separate $0$ from $x$. For $e\in\mathcal S$ let $P_e$ and $R_e$ be the
+clusters of $0$ and $x$ in $\omega_e$. Choose $e\in\mathcal S$ with $|P_e|$
+maximal, and let $u$ be its end in $P_e$. Then every
+$f\in\mathcal S\setminus\{e\}$ separates $0$ from $u$ in $\omega_e$. In
+particular $|\mathcal S|\le1+N_{\omega_e}(0,u)$.
+\end{lemma}
+\begin{proof}
+The sets $P_e$ and $R_e$ are disjoint subsets of $K$, and $e$ joins them. Let $f\in\mathcal S$ be different
+from $e$. It is open in $\omega_e$ and cannot touch both $P_e$ and
+$R_e$, so closing it in $\omega_e$ leaves at least one of these two clusters unchanged. If
+$P_e$ were unchanged, then reopening $e$ with $f$ still closed would connect $0$ to
+the other end of $e$, and $P_f$ would strictly contain $P_e$, which contradicts the
+choice of $e$. Hence $R_e$ is unchanged. If $0$ were still connected to $u$ after both
+closures, then reopening $e$ would connect $0$ to $x$ with $f$ closed, which is
+impossible because $f$ separates them in $\omega$. So $f$ separates $0$ from $u$ in $\omega_e$.
+\end{proof}
+
+\begin{lemma}[Small clusters]\label{tp:small}
+Set $R=h\zeta$, $\ell=n_\chi h^{1/4}$ and
+\[
+ \mu^{\rm piv}(u)=\chi^{-1}\,\mathbb P\bigl(u\in K,\ |K|\le R,\ N(0,u)\ge\ell/2\bigr).
+\]
+For all late $t$ one has $0\le\mu^{\rm piv}\le\mu$,
+$\sum_u\mu^{\rm piv}(u)\le Ct^{-20}$ and $\widehat{\mathbb P}(Z<h)\le Ch^{1/4}$.
+For every $x$, the contribution of $\min(Z_K,Z_{K_x})<h$ to
+$\bar\sigma(x)=\xi^6\,\mathbb E[W(K,K_x)\mathbf1_{\{K\ne K_x\}}]/(G\chi^2)$, see \eqref{eq:tp-join}, is at most
+\begin{equation}\label{eq:tp-small}
+ 2h^{1/4}\bar\mu(x)+2G^{-1}\xi^6(\mu^{\rm piv}*J*\mu)(x).
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{Step 1: many separating bonds in a small cluster.}
+Apply \eqref{ana:pivotal-exp} with $U=\varnothing$, $u=0$ and
+$R=h\zeta\ge2$. On $N(0,v)\ge\ell/2$ the exponential is at least
+$\exp(\beta a_\beta\ell/(8\sqrt R))$. By Lemma~\ref{tp:clock},
+$\beta a_\beta n_\chi\asymp\sqrt\zeta$, so
+\[
+ \sum_u\mu^{\rm piv}(u)
+ \le2e\exp\left(-\frac{\beta a_\beta\ell}{8\sqrt R}\right)
+ \le2e\exp(-ch^{-1/4})\le Ct^{-20},
+\]
+since $h^{-1/4}=t^{\alpha/16}$. The bound $\mu^{\rm piv}\le\mu$ is immediate.
+
+\emph{Step 2: few separating bonds.}
+We bound the contribution of distinct clusters with $|K|<R$. Consider
+first the part of the right side of \eqref{eq:tp-cut} in which $|K|<R$ and
+$N(0,u)<\ell/2$. On the left side these conditions are imposed on the
+configuration $\omega_e$. Suppose $x\in K$, and let $\mathcal S$ be the set
+of separating bonds $e$ which satisfy them. If $\mathcal S$ is not empty,
+Lemma~\ref{tp:prefix} gives $|\mathcal S|<1+\ell/2\le\ell$, as $\ell\ge2$ at late
+times. So this part contributes at most
+$\xi^6\ell\,\tau(x)/(\chi n_\chi)=h^{1/4}\bar\mu(x)$.
+
+\emph{Step 3: many separating bonds.}
+For the part with $N(0,u)\ge\ell/2$ use the right side of \eqref{eq:tp-cut}, and
+enlarge the condition on the volume to $|K|\le R$. For a fixed finite $B$ containing
+$0$ and $u$ and with $|B|\le R$, and for $x,v\notin B$, apply Lemma~\ref{tp:outside} with $\gamma=\beta$ to the event
+$\{K=B,\ N(0,u)\ge\ell/2\}$, which is incident to $B$, and to the indicator that $x$
+and $v$ are connected. The latter has probability at most $\tau(x-v)$ in the
+complement of $B$. Now drop the restriction $x,v\notin B$, which gives an upper bound. The
+probabilities of the events $\{K=B,\ N(0,u)\ge\ell/2\}$, summed over all $B$ which contain $0$ and $u$ and have $|B|\le R$, add up to
+$\chi\mu^{\rm piv}(u)$, so the scaled contribution is at most
+\[
+ \frac{\xi^6}{G\chi^2}\sum_{u,v}\chi\mu^{\rm piv}(u)J(v-u)\tau(x-v)
+ =G^{-1}\xi^6(\mu^{\rm piv}*J*\mu)(x).
+\]
+The reflection $z\mapsto x-z$ exchanges the two clusters, and gives the same
+bound when $|K_x|<R$. This proves \eqref{eq:tp-small}.
+
+\emph{Step 4: the volume-biased law.}
+Sum over $x$ and divide by $\xi^6$. Keep on the left only the contribution of
+$Z_K<h$. Every cluster $B\ne K$ occurs for $|B|$ values of $x$, so that
+\[
+ \widehat{\mathbb E}\bigl[\mathbf1_{\{Z<h\}}D_1\bigr]
+ \le2h^{1/4}+2G^{-1}\sum_u\mu^{\rm piv}(u).
+\]
+The last estimate in Lemma~\ref{tp:profiles} at $k=0$ is
+$\widehat{\mathbb E}|D_1-1|\le Ct^{-0.45}$. As $G^{-1}=O(t^{2/7})$, all terms other than $h^{1/4}$
+are negligible, and $\widehat{\mathbb P}(Z<h)\le Ch^{1/4}$ follows.
+\end{proof}
+
+\paragraph{Upper and lower comparisons.}
+\begin{proof}[Proof of Lemma~\ref{tp:smooth}]
+\emph{Step 1: the smoothed profile.}
+The first equality in \eqref{eq:tp-Bd} follows from
+$M_*\chi\zeta^2=\chi^2\xi^6$ and the symmetry of $\mu$. By Fourier inversion for $g_d$ the sum equals
+\[
+ \int e^{-iw\cdot x/\xi-d^2|w|^2/2}\,\varphi_{w/\xi}^2\,\frac{dw}{(2\pi)^6}.
+\]
+Restrict to $|w|\le t^{1/2000000}$ by Lemma~\ref{tp:mesh}, replace $\varphi^2$ by
+$\psi^2$ by Lemma~\ref{tp:profiles}, and restore the tail. The cost is
+$O(d^{-6}t^{-1/40})$.
+
+\emph{Step 2: comparison with the contact.}
+By \eqref{eq:tp-join} and the definitions of $Y$ and $M_*$,
+\begin{equation}\label{eq:tp-scaled}
+ \bar\sigma(x)=\frac{\xi^6}{M_*\chi}\,
+   \mathbb E\bigl[M_*Y(K,K_x)\mathbf1_{\{K\ne K_x\}}\bigr].
+\end{equation}
+Bound the part with $\min(Z_K,Z_{K_x})<h$ by Lemma~\ref{tp:small}, and in the
+other part replace $M_*Y$ by $\Gamma_d$ by Lemma~\ref{tp:pin}. In the
+resulting nonnegative sum drop the conditions on the volumes, and apply
+Lemma~\ref{tp:root} to the events $u\in K$, $v\in K_x$, $K\ne K_x$. The result
+is at most $B_d(x)$, so for all $x$
+\[
+ \bar\sigma(x)\le B_d(x)+Cdh^{-2}+2h^{1/4}\bar\mu(x)
+   +2G^{-1}\xi^6(\mu^{\rm piv}*J*\mu)(x).
+\]
+
+\emph{Step 3: the last term.}
+Let $r$ and $D$ be as in the second assertion. If $J(v)>0$, then
+$|x-v|\ge r-\sqrt6\,L\ge2r/3$. Apply the first bound of Lemma~\ref{tp:long} at $y=x-v$, with
+$\varrho=\mu^{\rm piv}$, $a=\xi^6$, $\Lambda=C(1+\log t)^2$ from
+Lemma~\ref{tp:profiles}, $\delta=Ct^{-20}$ from Lemma~\ref{tp:small} and
+$\varepsilon=1$. Averaging over $v$ with weight $J(v)$ gives
+\begin{equation}\label{eq:tp-paid}
+ G^{-1}\xi^6(\mu^{\rm piv}*J*\mu)(x)
+ \le G^{-1}\bigl(D\delta+(1+\Lambda)D^{3/4}\delta^{1/4}\bigr)
+ \le Ct^{-2}(1+D),
+\end{equation}
+since $G^{-1}\le Ct^{2/7}$ and $D^{3/4}\le1+D$. Finally $\bar\mu(x)\le D$,
+$dh^{-2}=d^{1/2}$ and $h^{1/4}=t^{-\alpha/16}$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{tp:lower}]
+\emph{Step 1: the loss from dependence.}
+In \eqref{eq:tp-scaled} keep only the clusters with $Z_K,Z_{K_x}\ge h$, and replace
+$M_*Y$ by $\Gamma_d$ at cost $Cdh^{-2}$ by Lemma~\ref{tp:pin}. If the conditions
+on the volumes are dropped, the resulting expression is exactly
+\[
+ B_d(x)-\sum_{u,v}\Delta_x(u,v)\,g_d\!\left(\frac{v-u}\xi\right),
+\]
+with $\Delta_x$ as in Proposition~\ref{tp:loss}, again by $M_*\chi\zeta^2=\chi^2\xi^6$. Take $b=d^{-8}$
+there. Since $g_d\le Cd^{-6}$ and
+$(\zeta/\chi)^2\tau(x)=\bar\mu(x)/M_*$, the subtracted sum is at most
+\[
+ Cd^{-6}\left(d^8+d^{-16}\frac{\bar\mu(x)}{M_*}\right)
+ \le C\left(d^2+\frac{d^{-22}D}t\right).
+\]
+
+\emph{Step 2: the loss from the volume conditions.}
+Put $\mu^{\rm sm}(u)=\chi^{-1}\mathbb P(u\in K,\ Z_K<h)$. Its mass is
+$\widehat{\mathbb P}(Z<h)\le Ch^{1/4}$ by Lemma~\ref{tp:small}. When $Z_K<h$,
+expose $K$ first and bound the connection of $x$ to $v$ off $K$ by $\tau(x-v)$. By
+reflection the same bound holds when $K_x$ is small. The two parts together are at most
+\[
+ 2\sum_{z\in\mathbb Z^6}g_d(z/\xi)\,(\mu^{\rm sm}*\mu)(x-z).
+\]
+One has $g_d(z/\xi)\le Cd^{-6}e^{-|z|^2/(2d^2\xi^2)}$ and $\rho^2\ge d$, and
+$\mu^{\rm sm}*\mu$ has mass at most one. Hence the terms with $|z|>r/3$
+contribute at most $Cd^{-6}e^{-1/(18d)}$. For $|z|\le r/3$ apply the first bound of Lemma~\ref{tp:long} at $y=x-z$, with
+$\varrho=\mu^{\rm sm}$, $a=\xi^6$, $\delta=Ch^{1/4}$, $\varepsilon=1$ and
+$\Lambda=C(1+\log t)^2$. This gives
+\[
+ \xi^6(\mu^{\rm sm}*\mu)(x-z)\le C(1+D)(1+\log t)^2d^{1/64},
+\]
+and $\xi^{-6}\sum_zg_d(z/\xi)$ is bounded by Lemma~\ref{tp:mesh}. Since
+$(1+\log t)^2d^{1/64}=O(d^{1/128})$ and $(22+\frac1{128})\alpha<1$, all errors are
+at most $Ct^{-\alpha/128}(1+D)$.
+\end{proof}
+
+\subsection{An integrable error and a uniform upper bound}
+\label{sec:tp-upper}
+
+For $r=|x|\ge2$ write $\rho_t=r/\xi_t$ and
+\[
+ f_x(t)=\frac{\tau_{\beta(t)}(x)}{\mathcal U(r)},\qquad
+ \mathcal A_t=\frac{\chi_t}{\xi_t^6\,\mathcal U(r)}
+   =\frac{\rho_t^4}{S_t(2\log r)^{1/21}} .
+\]
+Then $f_x=\mathcal A_t\bar\mu(x)$, and $f_x'=\mathcal A_t\bar\sigma(x)$ by \eqref{eq:tp-join}. For a finite
+late time $\bar t$ set
+\[
+ \mathcal D_{\bar t}=1+\sup_{|x|\ge2}f_x(\bar t),
+\]
+which is finite by Lemma~\ref{tp:limits}. We bound the error in the derivative
+in terms of $\mathcal D_{\bar t}$, and then integrate to bound
+$\mathcal D_{\bar t}$ itself.
+
+\begin{lemma}[Comparison of the derivative]\label{tp:crude}
+There are $C,c,\eta>0$, $t_1\ge1$ and $r_1\ge6$, depending only on $L$ and
+$\alpha$, such that for all $\bar t\ge t\ge t_1$ and $r\ge r_1$, with
+$d=t^{-\alpha}$ and $\rho=\rho_t$,
+\begin{align}
+ 0\le\mathcal A_tH_d(\rho)&\le C\rho^\eta e^{-c\rho},\nonumber\\
+ |f_x'(t)-\mathcal A_tH_d(\rho)|
+   &\le C\mathcal D_{\bar t}\,t^{-\eta}\rho^\eta e^{-c\rho}.
+ \label{eq:tp-crude}
+\end{align}
+\end{lemma}
+
+The proof uses the following elementary interpolation.
+\begin{lemma}[One integrable bound]\label{tp:tails}
+Let $b,c>0$ and $\eta=b/(2(4+b))$. There are $C,c'>0$, depending only on $b,c$,
+such that for $t\ge1$ and $z>0$,
+\begin{equation}\label{eq:tp-min}
+ \min\bigl(t^4ze^{-cz},\ t^{-b}(1+z^4)\bigr)\le Ct^{-b/2}z^\eta e^{-c'z}.
+\end{equation}
+For $\eta,k>0$ and every positive $C^1$ function $\rho$ on $[a,a']$ with
+$-(\log\rho)'\ge\frac13$,
+\begin{equation}\label{eq:tp-integrable}
+ \int_a^{a'}\rho_t^\eta e^{-k\rho_t}\,dt
+ \le C_{\eta,k}\min\bigl(\rho_a^\eta,\ e^{-k\rho_{a'}/2}\bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Bound the minimum by the first term to the power $\eta$ times the second to the power
+$1-\eta$. The exponent of $t$ is $4\eta-b(1-\eta)=-b/2$, and half of the
+exponential absorbs $(1+z^4)^{1-\eta}$.
+
+In \eqref{eq:tp-integrable} change variables to $v=\rho_t$. The integral is at
+most $3\int_{\rho_{a'}}^{\rho_a}v^{\eta-1}e^{-kv}\,dv$. For the first bound drop the
+exponential. For the second take out $e^{-k\rho_{a'}/2}$ and extend the
+integral to $(0,\infty)$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{tp:crude}]
+\emph{Step 1: the main term.}
+Put $b=\alpha/128$ and let $\eta$ be as in Lemma~\ref{tp:tails}. By
+\eqref{eq:tp-amplitudes},
+$\mathcal A_t\le C\rho^4\,(t/(2\log r))^{1/21}$, and $t\le4\log\xi_t$ at late
+times by Lemma~\ref{tp:clock}, so
+\[
+ \frac t{2\log r}\le2\left(1+\frac{(\log(1/\rho))_+}{\log r}\right).
+\]
+Hence
+\[
+ \mathcal A_t\le Ct^{1/21}\rho^4,\qquad
+ \mathcal A_t\le C(\rho^{7/2}+\rho^4),
+\]
+and Lemma~\ref{tp:heat} gives
+$\mathcal A_tH_d(\rho)\le C(\rho^{3/2}+\rho^2)e^{-c\rho}$. This implies the first
+assertion, with a smaller $c$.
+
+\emph{Step 2: large $\rho$.}
+Take $r_1>3\sqrt6\,L$, $r_1\ge6$. The function $\mathcal U$ satisfies
+$\sup_{z\ge r/3}\mathcal U(z)\le C\,\mathcal U(r)$ for $r\ge r_1$. By monotonicity in the intensity, for $|u|\ge r/3$,
+\begin{equation}\label{eq:tp-D}
+ \bar\mu_t(u)=\frac{\xi_t^6}{\chi_t}\tau_{\beta(t)}(u)
+ \le D:=\frac{C\mathcal D_{\bar t}}{\mathcal A_t}.
+\end{equation}
+By Lemma~\ref{tp:tilt} the $\mu_t$-mass of $|u|\ge r/3$ is at most
+$Ce^{-a_0\rho/3}$. Apply the second bound of Lemma~\ref{tp:long} at
+$x-v$ for every $v$ with $J(v)>0$, with $a=\xi^6$ and
+$\Lambda=C(1+\log t)^2$. By \eqref{eq:tp-join},
+\[
+ 0\le f_x'=\mathcal A_t\bar\sigma(x)
+ \le C\mathcal D_{\bar t}^{3/4}G^{-1}(1+\log t)^2
+      \mathcal A_t^{1/4}e^{-a_0\rho/12}.
+\]
+Since $G^{-1}\le Ct^{2/7}$ and $\mathcal A_t^{1/4}\le Ct^{1/84}\rho$, this and
+Step~1 give, for some $c_1>0$,
+\[
+ |f_x'-\mathcal A_tH_d(\rho)|\le C\mathcal D_{\bar t}\,t^4\rho e^{-c_1\rho}.
+\]
+In the term $\mathcal A_tH_d(\rho)$ we used $\rho^{3/2}+\rho^2\le C\rho e^{c_1\rho}$.
+
+\emph{Step 3: moderate $\rho$.}
+Use Lemma~\ref{tp:smooth} with the $D$ of \eqref{eq:tp-D}. As
+$d^{-6}t^{-1/40}\le t^{-b}$,
+\[
+ f_x'-\mathcal A_tH_d(\rho)\le Ct^{-b}(\mathcal A_t+\mathcal D_{\bar t}).
+\]
+If $\rho\ge\sqrt d$, Lemma~\ref{tp:lower} gives the opposite inequality with the
+same error. If $\rho<\sqrt d$, then $f_x'\ge0$ and Step~1 gives
+$\mathcal A_tH_d(\rho)\le Cd^{3/4}\le Ct^{-b}$. Hence in all cases
+$|f_x'-\mathcal A_tH_d(\rho)|\le C\mathcal D_{\bar t}\,t^{-b}(1+\rho^4)$. Combine
+this with Step~2 by \eqref{eq:tp-min}, and note that $\eta<b/2$.
+\end{proof}
+
+\begin{lemma}[Uniform upper bound]\label{tp:upper}
+There are $C,c>0$, depending only on $L$, such that $f_x(t)\le Ce^{-c\rho_t}$ for
+all late $t$ and all $r=|x|\ge2$. In particular $\mathcal D_t\le C$. With $\eta$ and $r_1$ as in
+Lemma~\ref{tp:crude}, for all late $t$ and $r\ge r_1$,
+\[
+ 0\le f_x(\infty)-f_x(t)\le C\rho_t^\eta,\qquad
+ f_x(\infty):=\frac{\tau_{\beta_c}(x)}{\mathcal U(r)}.
+\]
+\end{lemma}
+\begin{proof}
+\emph{Step 1: closing the estimate.}
+By Lemma~\ref{tp:clock}, $-(\log\rho_t)'\ge\frac13$ at late times. If $t_1$ in
+Lemma~\ref{tp:crude} is replaced by any later time, the lemma holds
+with the same $C,c,\eta,r_1$. So for all late $t_1$, all $\bar t\ge t_1$ and
+$r\ge r_1$, integration of \eqref{eq:tp-crude} over $[t_1,\bar t]$ with
+\eqref{eq:tp-integrable} gives
+\begin{equation}\label{eq:tp-close}
+ f_x(\bar t)\le f_x(t_1)
+   +C_1\bigl(1+t_1^{-\eta}\mathcal D_{\bar t}\bigr)e^{-c\rho_{\bar t}/2},
+\end{equation}
+with $C_1$ independent of $t_1$. Fix $t_1$ with $C_1t_1^{-\eta}\le\frac12$. By
+Lemma~\ref{tp:limits}, $f_x(t_1)\le C_2e^{-c_2\rho_{t_1}}$. For
+$2\le r<r_1$ we have $f_x\le1/\mathcal U(r)\le C$. Taking the supremum over $x$ gives
+$\mathcal D_{\bar t}\le C_3+\frac12\mathcal D_{\bar t}$, and since $\mathcal D_{\bar t}$ is
+finite, $\mathcal D_{\bar t}\le2C_3$.
+
+\emph{Step 2: conclusions.}
+Insert this in \eqref{eq:tp-close}. Since $\rho_{t_1}\ge\rho_{\bar t}$, the first
+assertion follows for $r\ge r_1$. For $r<r_1$ it holds because $\rho_{\bar t}$ is
+bounded. For the last assertion integrate \eqref{eq:tp-crude} over $[t,\bar t]$, using the other
+bound in \eqref{eq:tp-integrable}, and let $\bar t\to\infty$. By the left
+continuity in Lemma~\ref{tp:limits}, $f_x(\bar t)\to f_x(\infty)$.
+\end{proof}
+
+\subsection{Integration and the endpoints}
+\label{sec:tp-end}
+
+\begin{lemma}[Uniform asymptotics]\label{tp:integrate}
+Let $T=T(r)$ be as in Lemma~\ref{tp:clock}. As $r=|x|\to\infty$,
+\begin{equation}\label{eq:tp-master}
+ r^4S_T\,\tau_\beta(x)=F(\rho)+o(1),
+\end{equation}
+uniformly in $0\le\beta\le\beta_c$ and in the direction of $x$.
+\end{lemma}
+\begin{proof}
+\emph{Step 1: a window about $T$.}
+Fix $M>0$ and let $t=T+u$ with $|u|\le M$. As $r\to\infty$, uniformly in such $u$,
+\[
+ \frac{S_T}{S_t}\to1,\qquad
+ \rho_t=\frac{\xi_T}{\xi_t}=e^{-u/2}\sqrt{\frac{S_T}{S_t}}\to e^{-u/2},
+\]
+by \eqref{eq:tp-amplitudes}. By Lemma~\ref{tp:upper} $\mathcal D_t$ is bounded, and $\mathcal A_t$ is
+bounded below by a positive constant on this window. So \eqref{eq:tp-crude} with
+$\bar t=t$ gives $\bar\sigma(x)-H_d(\rho_t)\to0$, and by Lemma~\ref{tp:heat}
+\[
+ \frac d{dt}\bigl(r^4S_T\,\tau_{\beta(t)}(x)\bigr)
+ =\rho_t^4\,\frac{S_T}{S_t}\,\bar\sigma(x)=v^4H(v)+o(1),\qquad v=e^{-u/2}.
+\]
+Since $du=-2\,dv/v$, Lemma~\ref{tp:heat} also gives
+$\int_{-\infty}^uv(u')^4H(v(u'))\,du'=F(v(u))$, where $v(u')=e^{-u'/2}$. Integrate over
+$[-M,u]$ and use $F(\rho_t)-F(v)\to0$. The result is that the increment from
+$T-M$ to $t$ of $r^4S_T\tau_{\beta(\cdot)}(x)-F(\rho_\cdot)$ is $o(1)$ uniformly on
+the window.
+
+\emph{Step 2: earlier and later times.}
+Note that $r^4S_T\,\mathcal U(r)\to c_S$ by Lemma~\ref{tp:clock}. The slope bound
+$(\log\xi)'\ge\frac13$ gives $\rho_{T-M}\ge e^{M/3}$ and $\rho_{T+M}\le e^{-M/3}$.
+
+At $T-M$, Lemma~\ref{tp:upper} bounds $r^4S_T\tau$ by $C\exp(-ce^{M/3})$. By
+monotonicity in $\beta$ the same bound holds at all earlier times. There
+$F(\rho_t)\le F(e^{M/3})$ for large $r$: at late times this holds because
+$\xi$ is increasing, and on the remaining compact interval because $\xi$ is bounded.
+After $T+M$, Lemma~\ref{tp:upper} bounds all later increments of $r^4S_T\tau$,
+including the one to $\beta_c$, by $Ce^{-\eta M/3}$. The increments of $F(\rho_t)$
+are at most $F(0)-F(e^{-M/3})$. None of the constants depends on $M$. Let first
+$r\to\infty$ and then $M\to\infty$.
+\end{proof}
+
+\begin{lemma}[Small intensities]\label{tp:cold}
+Let $L\ge1$ and $0<\beta_1<\beta_c$. There are $c,C>0$, depending on $L$ and
+$\beta_1$, such that for $0\le\beta\le\beta_1$ and $r=|x|\ge2$
+\[
+ \tau_\beta(x)\le C\,\mathcal U(r)\left(1+\frac1\xi\right)^{-cr},
+\]
+where the last factor is zero at $\beta=0$. If $L\ge2$, there are no such constants with
+$e^{-cr/\xi}$ in place of the last factor.
+\end{lemma}
+\begin{proof}
+\emph{Step 1: $\beta\le\frac12$.}
+Let $0<\beta\le\frac12$. A self-avoiding path of length $m$ is open with
+probability at most $(\beta j)^m$, there are at most $D_L^m$ such paths from the
+origin, and one from $0$ to $x$ has at least $r/(\sqrt6\,L)$ steps. Hence
+\[
+ \tau_\beta(x)\le2\beta^{r/(\sqrt6L)},\qquad \chi\le2,\qquad
+ \xi^2\le6L^2\sum_{m\ge1}m^2\beta^m\le C\beta .
+\]
+The bonds at the origin give $\xi^2\ge(1-e^{-\beta j})/2\ge c\beta$, so
+$\log(1+1/\xi)\le C\log(1/\beta)$. Half of the exponent in the bound for
+$\tau_\beta(x)$ pays for $1/\mathcal U(r)$, and the other half gives the claim. At
+$\beta=0$ both sides vanish. If $L\ge2$, the bond from $0$ to $2e_1$ gives
+$\tau_\beta(2e_1)\ge c\beta$, whereas $e^{-2c/\xi}$ is smaller than every power of
+$\beta$ as $\beta\downarrow0$, since $\xi^2\le C\beta$.
+
+\emph{Step 2: $\frac12\le\beta\le\beta_1$.}
+On this interval, if it is not empty, $\xi$ is bounded below by a positive
+constant. Use the uniform exponential decay in Lemma~\ref{tp:limits}, and again half of
+the exponent to pay for $1/\mathcal U(r)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main:two-point}]
+Let $L$ be admissible. The existence and uniqueness of $T(r)$ and the
+asymptotics of $S_T$ are in Lemma~\ref{tp:clock}, with the constant $c_S$ of
+Theorem~\ref{amp:amplitudes}, which is that of Theorem~\ref{main:amplitudes}.
+
+\emph{Step 1: asymptotics.}
+Since $F$ is bounded and $S_T(2\log r)^{1/21}\to c_S$, the factor $S_T$ in
+\eqref{eq:tp-master} may be replaced by $c_S(2\log r)^{-1/21}$. Thus
+Lemma~\ref{tp:integrate} gives the uniform asymptotics below $\beta_c$. For fixed $M>0$ one has
+$F(\rho)\ge F(M)>0$ on $\rho\le M$, so $r^4S_T\tau_\beta(x)/F(\rho)\to1$ uniformly there as $r\to\infty$. At $\beta=\beta_c$ we have
+$\rho=0$ and $F(0)=3/\pi^3$, and therefore
+\begin{equation}\label{eq:tp-crit}
+ \tau_{\beta_c}(x)\sim\frac3{\pi^3S_Tr^4}
+ \sim\frac{3\cdot2^{1/21}}{\pi^3c_S}\,\frac{(\log r)^{1/21}}{r^4}.
+\end{equation}
+
+\emph{Step 2: bounds for all $r\ge2$.}
+Recall that $\mathcal U(r)$ is $2^{1/21}r^{-4}(\log r)^{1/21}$.
+By \eqref{eq:tp-crit}, $\tau_{\beta_c}(x)\ge c\,\mathcal U(r)$ for large $r$, and the
+finitely many other $x$ have $\tau_{\beta_c}(x)>0$ because $\beta_c>0$. For the
+upper bound, let $\beta_1$ be the intensity at the start of the late times in
+Lemma~\ref{tp:upper}. We claim that
+\begin{equation}\label{eq:tp-exp}
+ \tau_\beta(x)\le C\,\mathcal U(r)\left(1+\frac1\xi\right)^{-cr}
+ \qquad(0\le\beta\le\beta_c,\ r\ge2),
+\end{equation}
+where the last factor is zero at $\beta=0$ and one at $\beta_c$. For
+$\beta\le\beta_1$ this is Lemma~\ref{tp:cold}. For $\beta_1\le\beta<\beta_c$ it
+follows from Lemma~\ref{tp:upper} and $\log(1+1/\xi)\le1/\xi$, and at $\beta_c$
+from the left continuity in Lemma~\ref{tp:limits}. When $\xi\ge1$ one has
+$\log(1+1/\xi)\ge1/(2\xi)$, so the last factor is at most $e^{-cr/(2\xi)}$.
+\end{proof}

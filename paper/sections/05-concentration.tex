@@ -1,0 +1,2877 @@
+\section{Concentration of attachment}
+\label{sec:concentration}
+
+The purpose of this section is to improve the provisional bound
+$\eta_1+\eta_2+\sup_kA_k\le\lambda$ to a power
+$C\lambda^{1+c}$ with an absolute $c>0$
+(Theorem~\ref{ana:concentration}). In words, the normalized attachment
+rate of a volume-biased cluster is much closer to its mean than the
+bootstrap hypothesis assumes. In the scalar equations of
+Corollary~\ref{base:exact-flow} the variances and covariances of the
+attachment rates then become errors of higher order, and only the loss
+terms $P$, $Q$ and their marked and spatial versions remain. Those are
+evaluated in Sections~\ref{cyc:section} and~\ref{loss:section}.
+
+The variances satisfy damped equations
+(Lemma~\ref{base:variance-evolution}), so what must be shown is that the
+positive terms on the right of those equations are $O(\lambda^{1+c})$.
+There are two kinds of nonnegative pair terms. Some contain the normalized contact rate $Y$. Under the pair law one factor of $Y$ counts a second weighted contact. We gain a power by proving that the third-contact weight $\mathbb E_{\rm pair}Y^2$ is $O(\lambda^{1+1/250})$.
+Others contain the loss in one attachment caused by deleting the other
+cluster of the pair, and are small because an exterior connection rarely
+returns to that cluster. The provisional bounds alone do not suffice: by \eqref{eq:g-forcing} the
+means of the contact rate and of the loss are themselves only known to be of order
+$\lambda$. The work is to gain a further power, and the gain comes from
+spatial information.
+The argument has five parts.
+\begin{enumerate}
+\item We bound the volume-marked energy $I=\int\widehat q^{\,2}\,d\nu$, and
+deduce Fourier and weak $L^{3/2}$ bounds for the two-point function which
+lose only powers of $\log(1/\lambda)$ (Proposition~\ref{ana:energy}).
+\item We convert these bounds into moment bounds for the number of vertices
+near a given vertex, and for the rate at which an exterior cluster reaches a
+tested region, using an exploration from an earlier intensity
+(Lemma~\ref{ana:exploration}).
+\item We bound the two-point function in every deleted domain by a positive
+mixture of the kernels $q$ at earlier intensities, an initial term and a small
+error. This controls the
+boundary shared by two attachments and repeated visits to a cluster
+(Propositions~\ref{ana:kappa} and~\ref{ana:mixed-return}).
+\item We bound the second moment of $Y$ under the pair law, which measures
+third contacts, by transporting capped volume marks from an earlier intensity
+(Proposition~\ref{ana:triple-contact}).
+\item We insert these bounds in the variance equations and integrate them,
+first for $A_k$ and then for $\eta_2$.
+\end{enumerate}
+Later sections use the concentration theorem and its corollary, the
+positive pair estimates of Proposition~\ref{ana:pair-forcing}, the bound for
+third contacts of Proposition~\ref{ana:triple-contact}, the weighted
+contact bounds of Proposition~\ref{cyc:weighted-contact}, the tails of
+Lemmas~\ref{cyc:pair-tails} and~\ref{cyc:shell-attachment}, and
+Proposition~\ref{ana:large-contact-hs}. Sections~\ref{loss:section}
+and~\ref{sec:entry} also repeat some of the proofs with $j$ in place of
+$\lambda$.
+
+\medskip
+\noindent\textbf{Standing hypotheses.}
+Throughout the section the provisional bounds $\mathrm{PB}_M(\delta)$ hold
+on $[s_0,T]$ together with the entry history of
+Definition~\ref{base:entry-history}. As in Section~\ref{ana:section},
+$G\ge c\lambda^\theta$ with $\theta=\frac27+8\delta$, and
+$V\ge\beta^2G^2\ge G^2/4$. All moment orders and tolerances are fixed before
+the range. An estimate stated at time $t$ is often applied at earlier times
+$s\ge t-K\log(1/\lambda(t))$, with $K$ fixed. By Lemma~\ref{base:window}
+such times are at least $s_0/2$, we have $\lambda(s)\le2\lambda(t)$, and
+$G,V,\xi$ are comparable as stated there. At times $s\in[s_0,t]$ the
+estimate is the one being proved, or one proved before it. At times
+$s<s_0$ it is part of the entry history, with $\lambda(s)\asymp j$. We do
+not repeat this at each application, but we do name the item of the entry
+history when a hypothesis, and not only a conclusion, is needed below
+$s_0$. We write
+\[
+ H=H(t)=\log(1/\lambda(t)),
+\]
+and $C$ in an exponent $H^C$ denotes a constant depending only on the fixed
+orders. We also write $H_s=H(s)$, and $H_y=\log(1/\lambda_y)$ when the subscript
+is a susceptibility. The letter $\varsigma$ denotes a small positive exponent, and
+$\varepsilon$ an arbitrarily small loss.
+
+
+\subsection{Energy and spatial envelopes}
+
+
+We use weak Lebesgue norms, for which see \cite{Grafakos2014} and, for
+convolution, \cite{ONeil1963}. For a measurable function on a $\sigma$-finite
+measure space define
+\[
+ K_p(f)=\sup_{h>0}h\,m\{|f|>h\}^{1/p},\qquad
+ N_p(f)=\sup_{0<m(E)<\infty}
+       m(E)^{-1/p'}\int_E|f|\,dm .
+\]
+For $1<p<\infty$ one has $K_p\le N_p\le p'K_p$. The second expression is a
+norm, so that Minkowski's inequality may be used, while the first is
+convenient for computing with distribution functions. On the lattice we give
+each vertex mass $\xi^{-6}$ and use the profile $\xi^6f$. Then
+$\|f\|_{(p,\infty)}$ denotes $N_p$ of this profile. In the same way the norm
+$\|f\|_{(p)}=\xi^{6(1-1/p)}\|f\|_{\ell^p}$ is the $L^p$ norm of the
+profile. In these norms Young's and H\"older's inequalities read
+\[
+ \|f*g\|_{(r)}\le\|f\|_{(p)}\|g\|_{(p_1)}
+   \quad\Bigl(1+\frac1r=\frac1p+\frac1{p_1}\Bigr),\qquad
+ \|\xi^6fg\|_{(r)}\le\|f\|_{(p)}\|g\|_{(p_1)}
+   \quad\Bigl(\frac1r=\frac1p+\frac1{p_1}\Bigr),
+\]
+and the Hausdorff--Young inequalities are
+$\|\widehat f\|_{L^{p'}(\nu)}\le\|f\|_{(p)}$ and
+$\|f\|_{(p')}\le\|\widehat f\|_{L^p(\nu)}$ for $1\le p\le2$. A superscript
+indicates another scale: if $\xi_x\ge\xi_y$ then
+\begin{equation}\label{ana:scale-conversion}
+ \|f\|^x_{(p)}=(\xi_x/\xi_y)^{6(1-1/p)}\|f\|^y_{(p)},
+\end{equation}
+and likewise for the weak norms. On a logarithmic history the prefactor is
+at most $C(x/y)^{3(1-1/p)}$.
+
+\begin{lemma}[Weak convolution and positive mixtures]\label{ana:weak-mixture}
+If $f\in L^1\cap L^{3/2,\infty}$, $m=\|f\|_1$, and
+$K=K_{3/2}(f)$, then
+\begin{equation}\label{ana:weak-convolution}
+ \|f*f\|_2^2+\|f^{*4}\|_\infty\le CmK^3,\qquad
+ \|f^{*j}\|_\infty\le Cm^{j-3}K^3\quad(j\ge4).
+\end{equation}
+Suppose nonnegative probability kernels satisfy
+\[
+ F_x=(x_0/x)F_{x_0}+x^{-1}\int_{x_0}^x \mathsf H_y\,dy,\qquad
+ \|\mathsf H_y\|_1=1,\qquad
+ \xi_x/\xi_y\le C(x/y)^{1/2}\quad(x_0\le y\le x).
+\]
+If $\sup_y\|\mathsf H_y\|^y_{(12/7,\infty)}\le K$, then
+\begin{equation}\label{ana:positive-mixture}
+ \|F_x\|_{(3/2,\infty)}
+ \le C\|F_{x_0}\|^{x_0}_{(3/2,\infty)}+CK^{4/5}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The distribution estimate
+$m\{|f|>h\}\le\min(m/h,K^{3/2}h^{-3/2})$ gives, by layer cake,
+$\|f\|_{4/3}\le Cm^{1/4}K^{3/4}$.
+Young's inequality gives $\|f*f\|_2\le\|f\|_{4/3}^2$, Cauchy--Schwarz gives
+$\|f^{*4}\|_\infty\le\|f*f\|_2^2$, and convolution
+with the remaining $j-4$ factors gives the assertion for $j$.
+No symmetry of $f$ is required.
+
+For the mixture, let $0<u\le1$ and split the integral at $y=ux$.
+The earlier part has mass at most $u$. By \eqref{ana:scale-conversion} and
+Minkowski's inequality the later part has weak $12/7$ norm at most
+\[
+ CK\int_u^1v^{-5/4}\,dv\le CKu^{-1/4}.
+\]
+The distribution function of the integral at level $h$ is therefore at most
+\[
+ C\left[u/h+(Ku^{-1/4}/h)^{12/7}\right].
+\]
+If $K^{6/5}h^{-1/2}\le1$, take $u=K^{6/5}h^{-1/2}$. Both terms are
+then $CK^{6/5}h^{-3/2}$. Otherwise $h<K^{12/5}$, and the mass bound gives
+$h^{-1}=h^{1/2}h^{-3/2}\le K^{6/5}h^{-3/2}$. This is the claimed bound for
+the integral. For the entry piece, \eqref{ana:scale-conversion} with $p=3/2$
+costs the factor $(\xi_x/\xi_{x_0})^2\le Cx/x_0$, which is cancelled by the
+prefactor $x_0/x$. This proves \eqref{ana:positive-mixture}.
+\end{proof}
+
+The evolution of the two-point function is governed by the number of pivotal
+bonds. The next lemma allows us to replace this number, up to a logarithm
+and a negligible error, by a multiple of the square root of the cluster
+volume.
+
+\begin{lemma}[A global exponential pivotal bound]\label{ana:global-pivotal}
+Let $U$ be a deterministic deleted set, let
+$\mathsf P^U=\chi^{-1}\mathbb E^U\sum_{v\in K_u}$, and put
+\[
+ Z=|K_u|/\zeta,\qquad
+ T_v=\beta a_\beta N(u,v)/\sqrt{|K_u|}\quad(v\in K_u).
+\]
+There is an absolute $c>0$ such that
+\begin{equation}\label{ana:global-exp}
+ \mathsf P^U(e^{cT})\le C(1+\log\zeta)\le C/\lambda .
+\end{equation}
+For any fixed $P>0$, a constant $a_P$ can be chosen so that the
+part of $\sigma^U(u,\cdot)$ on $T>a_P\log(1/\lambda)$ has mass
+at most $C_{P,M}\lambda^P$, uniformly in the deleted set and in $u$.
+\end{lemma}
+\begin{proof}
+If $|K_u|=1$ then $T=0$, and this part contributes at most one. On a dyadic
+shell $r/2<|K_u|\le r$, $r=2^i$ with $i\ge1$, choose $c$ so that
+$2\sqrt2c\le1/4$. Then
+$2cT_v\le\beta a_\beta N(u,v)/(4\sqrt r)$, and \eqref{ana:pivotal-exp} bounds
+$\mathsf P^U[e^{2cT}\mathbf1_{\rm shell}]$ by $2e$.
+Since $\mathsf P^UZ\le m_2/(\chi\zeta)=1$, the shell mass is at most
+$\min(1,2\zeta/r)$. Cauchy--Schwarz bounds its contribution to
+$\mathsf P^U e^{cT}$ by $C\min(1,\zeta/r)^{1/2}$.
+There are $O(1+\log\zeta)$ shells with $r\le\zeta$, and the others sum
+geometrically. Moreover $\zeta\le\chi^2$ and $t\le C/\lambda$, by
+\eqref{eq:tree-volume} and Lemma~\ref{base:window}.
+
+The pivotal formula \eqref{eq:pivotal-formula} in the complement of $U$,
+and \eqref{ana:path-switch} with one contact, give
+$\partial_\beta\tau^U(u,v)=a_\beta\mathbb E^U[N(u,v)\mathbf1_{\{v\in K_u\}}]$.
+Divide by $\partial_\beta\chi=G\chi^2$ and use $\zeta=\chi^2V$ and
+$B=\sqrt V/G$. The result is the pointwise identity
+\begin{equation}\label{ana:russo-pivotal}
+ \sigma^U(u,v)=
+ \frac{B}{\beta\chi}
+    \mathbb E^U[\sqrt Z\,T_v\mathbf1_{\{v\in K_u\}}].
+\end{equation}
+By Cauchy--Schwarz, $\mathsf P^UZ\le1$, and
+$T^2\mathbf1_{\{T>a\}}\le C_ce^{cT}e^{-ca/2}$,
+the part with $T>a$ has mass at most
+$CB\lambda^{-1/2}e^{-ca/4}$. Take $a=a_P\log(1/\lambda)$ and
+$a_P\ge4(P+1)/c$.
+\end{proof}
+
+We next show that decay of the attachment operator at high frequencies
+produces decay of $\widehat\mu$ and $\widehat q$. The lemma is stated with a
+free exponent $\alpha$, because it is used twice: now with $\alpha=3/5$,
+which is what Lemma~\ref{ana:common-mass} provides, and with $\alpha=2$ in
+Corollary~\ref{ana:final-envelope}.
+
+\begin{lemma}[A contraction threshold gives an envelope]\label{ana:envelope}
+Let $\alpha>0$. Suppose that, outside a fixed scaled ball,
+$\varphi_k\ge C\lambda^\alpha$ implies $|r_k|\le\tau$,
+uniformly on logarithmic histories. For any $\varsigma>0$, if
+$\tau$ is sufficiently small, then
+\begin{align}
+ \widehat q(k)&\le C_\varsigma[
+ (1+|k|\xi)^{-4+\varsigma}
+       +\lambda^{\min(\alpha,1)-\varsigma}],\label{ana:q-envelope}\\
+ \varphi_k&\le C_\varsigma[
+ (1+\min(|k|\xi,\lambda^{-1/4}))^{-2+\varsigma}
+       +\lambda^\alpha].\label{ana:phi-envelope}
+\end{align}
+In particular these hold with $\alpha=3/5$; this case is called the
+\emph{preliminary envelope}.
+\end{lemma}
+\begin{proof}
+\emph{The hypothesis for $\alpha=3/5$.} Since
+$r_k\varphi_k=(X_k,T_kX_k)$ and $\|X_k\|_2^2=\varphi_k$, we have
+$r_k^2\varphi_k\le\|T_kX_k\|_2^2=(X_k,T_k^2X_k)$. By
+\eqref{ana:boundary-form} and $|X_k|\le1$ the right side is at most
+$(X_k,\mathcal B_kX_k)+\epsilon$, so that
+\[
+ r_k^2\le\|\mathcal B_k\|+\epsilon/\varphi_k .
+\]
+On $[s_0,T]$, Proposition~\ref{base:operator} makes $\|\mathcal B_k\|$ as
+small as desired outside a large fixed scaled ball, and
+$\epsilon\le C\lambda^{3/5}$ by Lemma~\ref{ana:common-mass}. Thus
+$|r_k|\le\tau$ when $\varphi_k\ge C_\tau\lambda^{3/5}$. Below $s_0$ the same
+two inputs hold with $j$ in place of $\lambda$, by (H2) and (H3).
+
+\emph{The bound for $\varphi$.} Fix $t,k$, let the hypothesis hold outside
+the ball of scaled radius $R_0/2$, and look back over $[t-h,t]$ with
+\[
+ h=2\log\max\{1,\min(|k|\xi,\lambda^{-1/4})/R_0\}\le\tfrac12 H .
+\]
+Take $R_0\ge1$. If $h=0$, then $|k|\xi\le R_0$ for large $L$ and both envelopes follow from $\varphi_k,\widehat q(k)\le1$ by increasing the constant. Henceforth $h>0$, so Lemma~\ref{base:window} gives $|k|\xi_s\ge R_0/2$ throughout the window. Put $b=2^\alpha C\lambda(t)^\alpha$. If
+$\varphi_k(t)\le b$ there is nothing to prove. Otherwise let $s_1$ be the
+left endpoint of the longest interval in $[t-h,t]$ which ends at $t$ and on
+which $\varphi_k\ge b$. On it \eqref{eq:omega-identity} gives
+\[
+ \partial_s\varphi_k=(r_k-1)\varphi_k\le-(1-\tau)\varphi_k .
+\]
+Either $s_1=t-h$ and $\varphi_k(t)\le e^{-(1-\tau)h}$, or
+$\varphi_k(t)\le\varphi_k(s_1)=b$. This proves
+\eqref{ana:phi-envelope} when $2\tau\le\varsigma$.
+
+\emph{The bound for $\widehat q$.} By \eqref{eq:q-ratio-flow} and
+$\partial_t\varphi_k=(r_k-1)\varphi_k$,
+\[
+ \partial_t\widehat q+(2+\gamma_V-2r_k)\widehat q
+ =2\operatorname{Re}(ZX_k,N_k)+
+ \widehat{\mathbb E}[Z(D_1-1)|X_k|^2].
+\]
+By Cauchy--Schwarz the right side is at most
+$C\sqrt{A_k+\eta_1}\,(\widehat{\mathbb E}Z^2|X_k|^2)^{1/2}$. For
+an integer $m\ge2$, H\"older's inequality and $|X_k|\le1$ give
+$\widehat{\mathbb E}Z^2|X_k|^2\le
+\widehat q^{\,1-1/m}(\widehat{\mathbb E}Z^{m+1})^{1/m}$. Since
+$A_k,\eta_1\le\lambda$, Young's inequality gives
+\[
+ |\text{right side}|
+ \le C_m\sqrt\lambda\,\widehat q^{\,(1-1/m)/2}
+ \le\tau\widehat q+C_{m,\tau}\lambda^{m/(m+1)}.
+\]
+Thus on the interval $[s_1,t]$ above, $\widehat q$ decays exponentially at
+rate at least $2-4\tau$, up to an error $C\lambda^{m/(m+1)}$. If
+$s_1=t-h$ we start from $\widehat q\le1$. If $\varphi_k(s_1)=b$, or if
+$\varphi_k(t)\le b$ already, we use at that time
+\[
+ \widehat q=\widehat{\mathbb E}Z|X_k|^2
+ \le(\widehat{\mathbb E}Z^m)^{1/m}\varphi_k^{1-1/m}
+ \le C_m\lambda^{\alpha(1-1/m)}.
+\]
+Choose $m$ large and $\tau$ small in terms of $\varsigma$. Since $h$ is
+capped at $\frac12H$, the decay from $\widehat q\le1$ gives
+$e^{-(2-4\tau)h}\le C(|k|\xi)^{-4+\varsigma}$ for
+$|k|\xi\le\lambda^{-1/4}$ and only $C\lambda^{1-\varsigma}$ beyond. This is
+the origin of the exponent $\min(\alpha,1)$ in \eqref{ana:q-envelope}.
+\end{proof}
+
+
+We now turn to physical space. Put
+\[
+ F=J*\mu,\qquad \overline q=J*q .
+\]
+Smoothing by one step is necessary at the
+endpoint exponent $3/2$: the atom $\mu(0)=1/\chi$ has scaled weak $3/2$ norm
+$\xi^2/\chi=S$, which is of order $q_J$ at entry and so is not bounded
+uniformly in $L$, whereas the corresponding norm of $F$ is bounded there.
+The next lemma bounds this norm of $F$ by the energy $I$. The energy is then
+bounded in Proposition~\ref{ana:energy} by means of the same lemma.
+
+\begin{lemma}\label{ana:endpoint-feedback}
+Fix $s_{\rm e}\in[s_0/4,s_0]$, and for $t\ge s_{\rm e}$ put
+$\mathcal J(t)=1+\sup_{s_{\rm e}\le s\le t}I(s)$. Then
+\begin{align}
+ \sup_{s_{\rm e}\le s\le t}
+       \bigl(\|J*\mu_s\|^s_{(3/2,\infty)}\bigr)^3
+ &\le C_M[1+H^4\mathcal J(t)],\label{ana:endpoint-feedback-eq}\\
+ \int\varphi_t^p\,d\nu_t
+ &\le C_{M,p}[1+H^4\mathcal J(t)]\qquad(p>3).
+       \label{ana:fourier-feedback}
+\end{align}
+The constants do not depend on $s_{\rm e}$, and $L$ is large in terms of $p$.
+\end{lemma}
+\begin{proof}
+On $[s_0/4,s_0]$ the entry history gives the following: the weak norm of
+$F$ and the energy are bounded and $S$ is close to $q_J$, by (H1); and the
+slope conditions hold with $\delta/4$, by (H4). These properties also give what
+Lemma~\ref{ana:global-pivotal} needs at such times: $B=\sqrt V/G$ is bounded,
+$G$ is bounded below, and $s\le s_0=R^2\le C/\lambda(s)$. By (H4) again, $S$ is
+nonincreasing on $[s_{\rm e},t]$, so that $\xi_x^2/\xi_y^2\le x/y$ for all
+$y\le x$ in this range, not only on logarithmic windows. This is why
+$s_{\rm e}$ is not taken below $s_0/4$. Denote by $\lambda_*$ the maximum of
+$\lambda$ on $[s_{\rm e},t]$, which is comparable to $j$, and by
+$\mathcal W$ the supremum over $s\in[s_{\rm e},t]$ of
+$\|F_s\|^s_{(3/2,\infty)}$. It is finite, since $F$ is a bounded probability
+kernel and $\xi$ is bounded on the interval.
+
+\emph{Good part.} Cut \eqref{ana:russo-pivotal} at $T=a_PH_s$ with a large
+fixed $P$. On the part $T\le a_PH_s$, Cauchy--Schwarz and
+$\mathbb E[|K_0|\mathbf1_{\{x\in K_0\}}]=\chi\zeta q(x)$, after restoring
+the deleted set in this factor, give
+\begin{equation}\label{ana:good-sigma}
+ \sigma_{\rm good}^U(u,v)
+ \le C_PM H_s\sqrt{\frac{\tau^U(u,v)}\chi\,q(v-u)} .
+\end{equation}
+For $U=\emptyset$, convolution with $J$ and Cauchy--Schwarz yield
+$J*\sigma_{\rm good}\le C_PM H_s\sqrt{F\overline q}$. Moreover
+$\|\sqrt{F\overline q}\|_{(12/7,\infty)}\le C\mathcal W^{1/2}I^{1/4}$.
+Indeed, for profiles and for $a,h>0$,
+\[
+ \{F\overline q>a^2\}\subset\{F>h\}\cup\{\overline q>a^2/h\}
+\]
+has measure at most
+$\mathcal W^{3/2}h^{-3/2}+Ih^2a^{-4}$, because
+$\|\overline q\|_{(2)}^2\le\|q\|_{(2)}^2=I$. The choice
+$h^{7/2}=\mathcal W^{3/2}a^4/I$ gives
+$C\mathcal W^{6/7}I^{3/7}a^{-12/7}$.
+
+\emph{Exceptional part.} By \eqref{eq:first-merger-bound}, for every deleted
+set,
+\begin{equation}\label{ana:pivotal-tree}
+ 0\le\sigma^U(u,v)\le G^{-1}(J*\mu*\mu)(v-u).
+\end{equation}
+After smoothing, $J*\sigma_{\rm bad}\le G^{-1}F*F$, whose scaled $L^2$ norm
+is at most $CG^{-1}\mathcal W^{3/2}$ by \eqref{ana:weak-convolution}. The
+mass of $\sigma_{\rm bad}$ is at most any prescribed power of $\lambda_s$ by
+Lemma~\ref{ana:global-pivotal}. Interpolate between $L^1$ and $L^2$.
+Since $\frac7{12}=\frac16+\frac56\cdot\frac12$, the $L^{12/7}$ norm of
+$J*\sigma_{\rm bad}$ is at most $C\lambda_s^{P_1}\mathcal W^{5/4}$, where
+$P_1$ is as large as desired once the pivotal cut is large.
+
+\emph{Closing the inequality.} The identity
+\[
+ F_x=(x_0/x)F_{x_0}+x^{-1}\int_{x_0}^x J*\sigma_y\,dy,\qquad
+ x_0=e^{s_{\rm e}},
+\]
+has nonnegative terms, and $J*\sigma_y$ has mass one. Apply
+Lemma~\ref{ana:weak-mixture} and take the supremum over the history. In the
+good term $H_s\le CH$. In the exceptional term we must use the maximal value
+$\lambda_*^{P_1}$ of its coefficient over the history, not the
+smaller terminal value. We obtain
+\[
+ \mathcal W\le C+
+ C_MH^{4/5}\mathcal W^{2/5}\mathcal J^{1/5}
+       +C\lambda_*^{4P_1/5}\mathcal W.
+\]
+For large $L$ the last term is absorbed, and then
+$\mathcal W\le C_M(1+H^{4/3}\mathcal J^{1/3})$. This is
+\eqref{ana:endpoint-feedback-eq}. The argument is algebraic, and
+requires no differentiability of a weak norm.
+
+\emph{Fourier norms.} If $0\leftrightarrow x\ne0$, the first bond of a simple
+open path and the rest of the path are disjoint witnesses. By BK and
+$1-e^{-\beta J}\le\beta J$ we have $\tau\le\delta_0+\beta J*\tau$, that is
+\begin{equation}\label{ana:first-edge}
+ \mu\le\chi^{-1}\delta_0+\beta F .
+\end{equation}
+For $1<r<3/2$, the bound $m\{F>h\}\le\min(1/h,\mathcal W^{3/2}h^{-3/2})$ for
+the profile gives $\|F\|_{(r)}\le C_r\mathcal W^{3(1-1/r)}$. Take
+$r=p/(p-1)$ and use Hausdorff--Young. The second term of
+\eqref{ana:first-edge} contributes at most $C_p\mathcal W^{3/p}$, and the
+atom contributes $\xi^{6/p}/\chi=S^{3/p}\chi^{3/p-1}$. The latter is bounded,
+since $p>3$, $S\le Cq_J\le CL^2$, and $\chi\ge e^{s_0/4}$ exceeds every fixed
+power of $L$ by (H0). Raising to the power $p$ proves
+\eqref{ana:fourier-feedback}.
+\end{proof}
+
+\begin{lemma}[The energy equation]\label{ana:energy-equation}
+Let
+\[
+ b_k=(ZX_k,T_kX_k),\quad
+ c_k=\widehat{\mathbb E}[Z(D_1-1)|X_k|^2],\quad
+ n_k=\widehat{\mathbb E}[Z|T_kX_k|^2].
+\]
+At fixed $k$,
+\begin{equation}\label{ana:q-flow}
+ \partial_t\widehat q+(2+\gamma_V-2r_k)\widehat q
+      =2\operatorname{Re}(ZX_k,N_k)+c_k.
+\end{equation}
+For a bounded radial multiplier $e(k,t)$ such that $e$ and $\partial_te$ are
+continuous in $(k,t)$,
+\begin{equation}\label{ana:energy-flow}
+ \partial_t\int e\widehat q^2\,d\nu
+ +(1+2\gamma_V-3\gamma_S)\int e\widehat q^2\,d\nu
+ =\int(\partial_te)\widehat q^2\,d\nu
+   +2\int e\widehat q c\,d\nu
+   +4\int e\widehat q\,\operatorname{Re}b\,d\nu.
+\end{equation}
+Moreover
+\begin{equation}\label{ana:row-crude}
+ |b_k|^2\le\widehat q(k)n_k,\qquad
+ \int n\,d\nu\le G^{-2}\int\widehat q\,\varphi^2\,d\nu.
+\end{equation}
+For a real even kernel $g$, put
+$E_g(A)=|A|^{-1}\sum_{x,y\in A}g(x-y)$.
+For $3<p\le4$,
+\begin{equation}\label{ana:four-vertex-test}
+ \left\|\frac{\xi^6E_g}{\zeta}\right\|_{L^2(\widehat{\mathbb P})}
+ \le C_pV^{-p/4}\|\varphi\|_{p,\nu}^{p/2}\|g\|_{(2)}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{The equations.}
+Write $e_k(A)=|A|X_k(A)=\sum_{x\in A}e^{ik\cdot x}$. Then
+$m_2\widehat q(k)=\langle|A||e_k(A)|^2\rangle$. A merger of $A,C$ changes
+$|A||e_k(A)|^2+|C||e_k(C)|^2$ by
+\[
+ |C||e_k(A)|^2+|A||e_k(C)|^2
+ +2(|A|+|C|)\operatorname{Re}(\overline{e_k(A)}e_k(C)).
+\]
+Apply the generator \eqref{eq:generator}, condition on $A$, and divide by
+$G\chi m_2$. The first two terms give
+$\widehat{\mathbb E}[ZD_1|X_k|^2]=c_k+\widehat q$, and the last gives
+$2\operatorname{Re}b_k$. Since $\partial_t\log m_2=3+\gamma_V$,
+\[
+ \partial_t\widehat q=-(2+\gamma_V)\widehat q+c_k+2\operatorname{Re}b_k .
+\]
+As $b_k=r_k\widehat q+(ZX_k,N_k)$, this is \eqref{ana:q-flow}.
+Multiply by $2e\widehat q$, integrate, and use that the density $\xi^6$ in
+$\nu$ satisfies $\partial_t\log\xi^6=3(1+\gamma_S)$. This gives
+\eqref{ana:energy-flow}.
+
+\emph{The bounds \eqref{ana:row-crude}.}
+Cauchy--Schwarz with weight $Z$ gives the first part. If
+$s_A(v)=\sum_iJ_A(i)\tau^A(i,v)$ is the attachment profile, then
+$(T_kX_k)(A)=(G\chi|A|)^{-1}\sum_vs_A(v)e^{ik\cdot v}$, and Parseval gives
+\begin{equation}\label{ana:row-parseval}
+ \int n\,d\nu=
+ \frac{\xi^6}{G^2\chi^2\zeta}
+ \widehat{\mathbb E}\left[\frac1{|A|}\sum_v s_A(v)^2\right].
+\end{equation}
+Use $s_A\le\mathbf1_A*J*\tau$, Parseval again, $|\widehat J|\le1$, and
+$\widehat{\mathbb E}[|e_k(A)|^2/|A|]=\zeta\widehat q(k)$.
+
+\emph{The test \eqref{ana:four-vertex-test}.}
+Replace $g$ by $|g|$ and split it at height
+$a\xi^{-6}$. The low part contributes at most $aZ$, whose
+$L^2$ norm is $O(a)$ because $z_3\le C$. For the high part $g^>$, rerooting
+gives
+\[
+ \widehat{\mathbb E}[E_{g^>}^2]
+ =\chi^{-1}\sum_{y,x',y'}\mathbb P(0,y,x',y'\text{ connected})
+   g^>(y)g^>(y'-x').
+\]
+Apply \eqref{eq:tree-graph} with $k=3$. There are three trees, according to
+which of $y,x',y'$ is joined to $0$ at the first branch point. Recall
+that $\widehat\tau\ge0$, and write the sum over all vertices as a Fourier
+integral. If the two tested pairs hang from different branch points, the
+middle edge has momentum zero and equals $\chi$. In the other two trees its
+momentum is the sum or difference of the two tested momenta, and it is at
+most $\chi$ in absolute value. In every case the four outer edges contribute
+$\widehat\tau(k)^2\widehat\tau(k')^2$. Hence
+\[
+ \widehat{\mathbb E}
+ \left[\left(\frac{\xi^6E_{g^>}}{\zeta}\right)^2\right]
+ \le3V^{-2}\left(\int|\widehat{g^>}|\varphi^2\,d\nu\right)^2.
+\]
+H\"older with $1/r=1-2/p$, followed by Hausdorff--Young (here $r\ge2$ since
+$p\le4$) and
+$\|g^>\|_{(p/2)}\le a^{1-4/p}\|g\|_{(2)}^{4/p}$, bounds the
+square root of the right side by
+\[
+ C V^{-1}\|\varphi\|_{p,\nu}^2
+   a^{1-4/p}\|g\|_{(2)}^{4/p}.
+\]
+This equals a constant times $a$ for
+$a=V^{-p/4}\|\varphi\|_{p,\nu}^{p/2}\|g\|_{(2)}$, which proves the claim.
+\end{proof}
+
+\begin{proposition}[Bounded energy]\label{ana:energy}
+There is a constant $K_I=K_I(M)$ such that $I\le K_I$
+throughout the stopped interval. Consequently
+\begin{equation}\label{ana:late-fourier}
+ \|J*\mu\|_{(3/2,\infty)}^3\le C(1+H^4),\qquad
+ \int\varphi^p\,d\nu\le C_p(1+H^4)\quad(p>3).
+\end{equation}
+\end{proposition}
+\begin{proof}
+At low frequencies the preliminary envelope bounds the energy. At high
+frequencies we use the damping in \eqref{ana:energy-flow}. The forcing there
+is controlled by $I$ itself through Lemma~\ref{ana:endpoint-feedback}, but
+with a coefficient which is a positive power of $\lambda$, so the energy
+cannot cross a fixed barrier.
+
+Let $R_1=\lambda^{-3/20}$ and
+$e=\mathsf h(|k|\xi/R_1)^2$, where $\mathsf h$ is smooth, $\mathsf h=0$ on
+$[0,1]$, $\mathsf h=1$ on $[2,\infty)$, and $0\le\mathsf h\le1$. Put
+$I_e=\int e\widehat q^2\,d\nu$. By \eqref{ana:q-envelope} with $\alpha=3/5$,
+\begin{equation}\label{ana:cutoff-costs}
+ I\le C_0+I_e,\qquad
+ \left|\int(\partial_te)\widehat q^2\,d\nu\right|
+ \le C\lambda^{3/10-2\varsigma},\qquad
+ \sup_{|k|\xi\ge R_1}\widehat q\le C\lambda^{3/5-\varsigma}.
+\end{equation}
+Indeed the polynomial part of the envelope has an integrable square, with
+tail $O(R_1^{-2+2\varsigma})$ beyond $R_1$, and the square of the floor
+contributes at most
+$C\lambda^{6/5-2\varsigma}R_1^6=C\lambda^{3/10-2\varsigma}$ on
+$|k|\xi\le2R_1$, where $\partial_te$ is bounded and supported.
+
+We apply Lemma~\ref{ana:endpoint-feedback} with $s_{\rm e}=s_0/4$; the energy
+is bounded on $[s_0/4,s_0]$ by (H1).
+
+\emph{The centred term.} Let $\widehat g=e\widehat q$. Since
+$\int\widehat g|X_k|^2\,d\nu=\xi^6E_g(A)/|A|$, Fourier inversion gives
+\[
+ \int e\widehat q c\,d\nu
+ =\widehat{\mathbb E}
+   \left[(D_1-1)\frac{\xi^6E_g}{\zeta}\right].
+\]
+Suppose that $I_e$ crosses a level $A\ge1$ upwards for the first time, where
+$A$ exceeds all entry values of $I_e$. At that time
+$\mathcal J\le C_0+1+A$. Apply Cauchy--Schwarz with $\eta_1\le\lambda$,
+then \eqref{ana:four-vertex-test} with $p=13/4$ and
+$\|g\|_{(2)}^2\le I_e$, then \eqref{ana:fourier-feedback}, and finally
+$V\ge G^2/4$. The centred term is at most
+\[
+ C H^2\lambda^{1/2-13\theta/8}
+                  \sqrt A\sqrt{1+A}.
+\]
+
+\emph{The direct term.} By \eqref{ana:row-crude} and Cauchy--Schwarz,
+\[
+ \int n\,d\nu
+ \le G^{-2}I^{1/2}\left(\int\varphi^4\,d\nu\right)^{1/2}
+ \le C G^{-2}H^2(1+A).
+\]
+Since $|b|\le\widehat q^{1/2}n^{1/2}$, a further application of
+Cauchy--Schwarz and the last bound of \eqref{ana:cutoff-costs} show that the
+direct term is at most
+\[
+ C\Bigl(\sup_{|k|\xi\ge R_1}\widehat q\Bigr)^{1/2}
+ I_e^{1/2}\Bigl(\int n\,d\nu\Bigr)^{1/2}
+ \le C H\lambda^{3/10-\theta-\varsigma/2}
+                    \sqrt A\sqrt{1+A}.
+\]
+
+\emph{The barrier.} At $\theta=2/7$ and $\varsigma=0$ the two exponents of
+$\lambda$ are $1/28$ and $1/70$. They remain positive for our $\delta$ and
+for small $\varsigma$. Since $\sqrt A\sqrt{1+A}\le2A$, for large $L$ both
+terms are at most $A/16$. The damping coefficient in
+\eqref{ana:energy-flow} is at least $3/4$, and the cutoff forcing is bounded.
+Hence $\partial_tI_e<0$ at the crossing time if $A$ is larger than a fixed
+constant, a contradiction. This proves bounded energy.
+Substitution into Lemma~\ref{ana:endpoint-feedback} proves
+\eqref{ana:late-fourier}.
+\end{proof}
+
+
+We next use the energy bound to count vertices near a given vertex.
+For $g\ge0$, a finite set $C$ and a vertex $w$, define
+\begin{align*}
+ H_g(C,w)&=\sum_{v\in C}g(v-w),\\
+ \Upsilon_y(C,w;g)&=
+ \sum_{i\notin C}J_C(i)\sum_v\tau_y^C(i,v)g(v-w),\qquad
+ R_y(g)=\frac{\xi^6}{\chi^3}\Upsilon_y(g).
+\end{align*}
+Thus $\Upsilon_y(C,w;g)$ is the rate, summed over the boundary bonds of $C$,
+at which the exterior cluster at susceptibility $y$ meets the region
+weighted by $g$ around $w$. In the norms below $(C,w)$ has the rooted law
+$\widetilde{\mathbb P}$, and we use repeatedly that
+\begin{equation}\label{ana:restoration}
+ \Upsilon_y(C,w;g)\le H_{J*\tau_y*g}(C,w).
+\end{equation}
+This holds because $\tau_y^C\le\tau_y$; we refer to such a step as restoring
+the deleted set.
+
+\begin{lemma}[Rooted tree norms]\label{ana:tree-norms}
+For fixed $1\le m<\infty$, $2<q_0\le4$, and $r\ge q_0/2$,
+\begin{align}
+ \|H_g\|_{L^m(\widetilde{\mathbb P})}
+ &\le C_m\frac{\chi^2}{\xi^6}
+           \|\varphi\|_{q_0,\nu}^2\|g\|_{(q_0/2)},\label{ana:tree-basic}\\
+ \|H_g\|_{L^m(\widetilde{\mathbb P})}
+ &\le C_{m,q_0}\frac{\chi^2}{\xi^6}
+ V^{1-q_0/(2r)}
+ \|\varphi\|_{q_0,\nu}^{q_0/r}\|g\|_{(r)}.
+       \label{ana:tree-interpolated}
+\end{align}
+Let $n\ge1$ be an integer, and suppose that on the ball of scaled radius $nR$,
+$R\ge1$,
+\[
+ \varphi(k)\le C(1+|k|\xi)^{-2+\varsigma},\qquad
+ \widehat q(k)\le C(1+|k|\xi)^{-4+2\varsigma},
+\]
+with $q_0(2-\varsigma)>6$.
+If $g\ge0$ is summable, $\widehat g$ is supported in the ball of scaled radius
+$R$, and $VR^2\le1$, then
+\begin{equation}\label{ana:tree-refined}
+ \|H_g\|_{L^n(\widetilde{\mathbb P})}
+ \le C_n(VR^2)^{1/2}\frac{\chi^2}{\xi^6}
+                           \|g\|_{(q_0/2)}.
+\end{equation}
+The gain in the $n$th moment comes from at least $\lceil n/2\rceil$
+three-point factors in each tree with $n$ tested leaves and a free volume
+leaf. A tree with $n$ tested leaves and no free leaf has at least
+$\lceil(n-1)/2\rceil$ such factors.
+\end{lemma}
+\begin{proof}
+It is enough to treat integer moments $m=n$ and, in the first two bounds, by
+monotone convergence, functions $g$ of finite support.
+
+\emph{Step 1: trees in Fourier space.} By rerooting,
+\[
+ \widetilde{\mathbb E}H_g^n
+ =\chi^{-1}\sum_{z,v_1,\ldots,v_n}
+   \mathbb P(0,z,v_1,\ldots,v_n\text{ connected})\prod_ig(v_i).
+\]
+Apply \eqref{eq:tree-graph} to these $n+2$ vertices. There are $(2n-1)!!$
+binary trees, each with $n$ branch points and $2n+1$ edges. The vertex $z$
+is not tested, and we call it the free leaf. On the torus with probability
+Haar measure put $E=|\widehat\tau|$ and $F_i=|\widehat g|$. The momentum of
+the edge to the $i$th tested leaf is $k_i$, with factor $E(k_i)F_i(k_i)$; the
+momentum of any other edge is the sum of the momenta of the tested leaves
+beyond it as seen from $0$, and the edge to the free leaf has momentum zero.
+
+Let $q_0'=q_0/(q_0-1)$. Consider first a branch, that is, a subtree with $l$
+tested leaves and no free leaf, including the edge which joins it to the rest
+of the tree. Its transform is $EF_i$ if $l=1$, and otherwise
+$b=E(b_1*b_2)$ with two smaller branches. H\"older and Young give
+\[
+ \|E(b_1*b_2)\|_{q_0'}
+ \le\|E\|_{q_0}\|b_1\|_{q_0'}\|b_2\|_{q_0'},
+ \qquad\text{hence}\qquad
+ \|b\|_{q_0'}\le\|E\|_{q_0}^{l-1}\prod_i\|EF_i\|_{q_0'}
+\]
+by induction. Now follow the path from the free leaf to the root $0$, and let
+$b_1,\ldots,b_l$ be the transforms of the branches attached along it. Put
+$p_1=b_1$ and $p_{j+1}=(Ep_j)*b_{j+1}$. The contribution of the tree is
+$E(0)\int Ep_l$. Since
+\[
+ \|(Ep_j)*b_{j+1}\|_{q_0'}\le\|Ep_j\|_1\|b_{j+1}\|_{q_0'}
+ \le\|E\|_{q_0}\|p_j\|_{q_0'}\|b_{j+1}\|_{q_0'},
+\]
+it is at most
+\[
+ E(0)\prod_{i=1}^n\|E\|_{q_0}\|EF_i\|_{q_0'}
+ \le\chi\,\bigl(\|\widehat\tau\|_{q_0}^2
+           \|\widehat g\|_{q_0/(q_0-2)}\bigr)^n .
+\]
+Finally
+$\|\widehat\tau\|_{q_0}=\chi\xi^{-6/q_0}\|\varphi\|_{q_0,\nu}$, and
+Hausdorff--Young, which applies because $q_0/2\le2$, gives
+$\|\widehat g\|_{q_0/(q_0-2)}\le\xi^{-6+12/q_0}\|g\|_{(q_0/2)}$. Division by
+$\chi$ proves \eqref{ana:tree-basic}.
+
+\emph{Step 2: interpolation.} We also have
+$H_g\le|C|\,\|g\|_\infty$, so that
+$\|H_g\|_m\le C_m\zeta\xi^{-6}\|g\|_{(\infty)}$.
+Split $g$ at height $h\xi^{-6}$. Bound the lower part by this
+volume estimate and the upper part by \eqref{ana:tree-basic} and
+$\|g^>\|_{(q_0/2)}
+\le h^{1-2r/q_0}\|g\|_{(r)}^{2r/q_0}$. Since $\zeta=V\chi^2$, the choice
+$h=V^{-q_0/(2r)}\|\varphi\|_{q_0,\nu}^{q_0/r}\|g\|_{(r)}$ equalizes the two
+bounds and gives \eqref{ana:tree-interpolated}.
+
+\emph{Step 3: the refinement.} Properly two-colour the $n$ branch points
+of each tree and retain the larger colour class, which has at least
+$\lceil n/2\rceil$ members. No two retained points are adjacent. Recall that
+the tree-graph inequality comes from the existence of $2n+1$ disjoint paths
+which realize the edges of some tree for some choice of its branch points. At
+a retained branch point the three incident paths together form a witness for
+the event that their three other endpoints are connected. We keep this
+event, and do not sum over the retained point. The three-point events and
+the remaining edge connections have disjoint witnesses, so BK applies, and
+the sum over the retained point has been replaced by a three-point function.
+If $k_1+k_2+k_3=0$, the transform of the latter is
+\[
+ \widehat\tau_3(k_1,k_2,k_3)
+ =m_2\widehat{\mathbb E}[ZX_{k_1}X_{k_2}X_{k_3}],
+ \qquad
+ |\widehat\tau_3|
+ \le m_2\min_{i\ne j}
+          \sqrt{\widehat q(k_i)\widehat q(k_j)},
+\]
+by $|X_k|\le1$ and Cauchy--Schwarz. Every momentum which occurs is a sum of
+at most $n$ tested momenta, so it lies in the ball of scaled radius $nR$. With
+$p(k)=(1+|k|\xi)^{-2+\varsigma}$ we have $\widehat q\le Cp^2$ and
+$1\le(1+nR)^2p$ there. As $m_2=V\chi^3$,
+\[
+ |\widehat\tau_3(k_1,k_2,k_3)|
+ \le CV(1+nR)^2\prod_{i=1}^3\chi p(k_i).
+\]
+Thus each retained point costs the factor $CV(1+nR)^2\le C_nVR^2$ relative to
+the tree with $E=C\chi p$ on all edges. The computation of Step 1 applies to
+the latter, since $\|p\|_{q_0,\nu}<\infty$ when $q_0(2-\varsigma)>6$. As
+$VR^2\le1$, the product of the retained factors is at most
+$C_n(VR^2)^{n/2}$, and the $n$th root is \eqref{ana:tree-refined}. Without the
+free leaf there are $n-1$ branch points, which gives the last assertion.
+\end{proof}
+
+The next lemma collects bounds on $\mu$ in strong norms. Those at the exponent
+$3/2$ lose a fixed power of $\lambda$, and are used only where another factor
+supplies a larger power.
+
+\begin{lemma}[Crude polynomial bounds]\label{ana:crude-norms}
+Throughout the history, with $\log_+=\max(\log,0)$,
+\begin{equation}\label{ana:crude-norms-eq}
+ \|J*\mu\|_{(3/2)}^{3}\le
+ CH^4\bigl(1+\log_+(\xi^6/D_L)\bigr)^2,\qquad
+ \|\mu\|_{(3/2)}\le C\lambda^{-1}.
+\end{equation}
+Moreover $\|\mu\|_{(p)}\le C_pH^{4(1-1/p)}$ for each fixed $1<p<3/2$.
+\end{lemma}
+\begin{proof}
+The profile $f=\xi^6(J*\mu)$ has integral one and is at most $\xi^6/D_L$,
+because $J\le1/D_L$. By \eqref{ana:late-fourier} its distribution function is
+at most $\min(1/h,CH^2h^{-3/2})$. Hence
+\[
+ \int f^{3/2}=\frac32\int_0^{\xi^6/D_L}h^{1/2}m\{f>h\}\,dh
+ \le C+CH^2\log_+(\xi^6/D_L),
+\]
+and squaring gives the first bound. We have $\xi^2=S\chi$,
+$t\le C/\lambda$ and $S^3=C_4V^2/\lambda\le C/\lambda$, so that
+$\log\xi^6\le C/\lambda$. In \eqref{ana:first-edge} the atom has
+$L^{3/2}$ norm $\xi^2/\chi=S\le C\lambda^{-1/3}$. Therefore
+$\|\mu\|_{(3/2)}^3\le CH^4\lambda^{-2}+C\lambda^{-1}\le C\lambda^{-3}$. For
+$1<p<3/2$ the same layer cake converges
+and gives $\|J*\mu\|_{(p)}\le C_pH^{4(1-1/p)}$, and the atom contributes
+$S^{3(1-1/p)}\chi^{2-3/p}$, which is bounded by (H0) as in the proof of
+Lemma~\ref{ana:endpoint-feedback}.
+\end{proof}
+
+For $3<q_0\le4$, restoration, \eqref{ana:tree-basic} and
+\eqref{ana:late-fourier} give
+$\|R_y(g)\|_m\le CH^C(y/\chi)\|g\|_{(q_0/2)}$. The next two lemmas improve
+this by a factor which is nearly $G$. The reason is as follows. A
+cluster at the final intensity is formed from clusters at the earlier
+intensity by opening bonds, and if the exterior rate $\Upsilon_y(g)$ were
+large then $H_g$ would be large at the final intensity. The increment of
+intensity between $y$ and $\chi\ge2y$ is at least of order $1/(Gy)$, so the
+typical value of $\Upsilon_y(g)$ is at most of order $GyH_g$. We first state
+exactly what is needed of the test $g$.
+
+\begin{lemma}[Exploration: the general estimate]
+\label{ana:exploration-general}
+Let $\lambda^K\chi\le y\le\chi/2$, $m\ge1$, and let $n\ge m$ be an integer.
+Suppose that $g\ge0$, $M_g>0$ and $\Lambda\ge1$ satisfy
+\begin{equation}\label{ana:exploration-tests}
+\begin{aligned}
+ &\text{\rm(a)}\quad\|H_g\|_n\le M_g,\qquad&
+ &\text{\rm(b)}\quad\widetilde{\mathbb E}\sum_iJ_C(i)
+             \mathbb E_y^C H_g(K_i,w)^n\le\Lambda\chi M_g^n,\\
+ &\text{\rm(c)}\quad\|\Upsilon_y(g)\|_{2m}\le\Lambda\chi M_g,\qquad&
+ &\text{\rm(d)}\quad\zeta\sum_v\tau(v)g(v)\le\Lambda\chi M_g,
+\end{aligned}
+\end{equation}
+all norms being taken under $\widetilde{\mathbb P}$ at susceptibility $\chi$.
+Then for every $\rho>0$,
+\begin{equation}\label{ana:exploration-general-eq}
+ \|\Upsilon_y(g)\|_m
+ \le CGyM_g\lambda^{-2\rho}
+   +C_{n,\rho}\Lambda^2\chi M_g
+                  \lambda^{(n-1)\rho/(2m)},
+\end{equation}
+where $C$ is absolute.
+\end{lemma}
+\begin{proof}
+\emph{Step 1: the exploration.} Reveal the configuration at $\beta_y$, and
+explore the cluster $C$ of $w=0$ at the final intensity $\beta$ by examining,
+one at a time and in a fixed order, the bonds between the earlier clusters
+already found and earlier clusters not yet found. If the bond is open, the
+earlier cluster at its far end is added to those found; its vertices are known,
+since the configuration at $\beta_y$ has been revealed. Conditionally on the configuration at
+$\beta_y$, each such bond, closed at $\beta_y$, is open at $\beta$
+independently with probability
+$p=1-\exp[-(\beta-\beta_y)/D_L]$.
+Fix a threshold $a>0$. For the $i$th test let $K^{(i)}$ be the earlier
+cluster at the far end of the bond, which is known before the test, let
+$X_i$ be the outcome, and put
+\[
+ v_i=\min(H_g(K^{(i)},w)/a,1),\qquad
+ P_k=\sum_{i\le k}pv_i,\qquad S_k=\sum_{i\le k}X_iv_i .
+\]
+There are finitely many tests, at most $D_L|C|$ in number, and we write
+$P_\infty,S_\infty$ for the final values.
+
+\emph{Step 2: the tail of $\frac12P_\infty-S_\infty$.} For exponential tail bounds for martingales with bounded increments in terms of their predictable quadratic variation, see Freedman \cite{Freedman1975}. Here the bound needed is obtained directly. The process
+\[
+ \prod_{i\le k}\frac{1-X_iv_i/2}{1-pv_i/2}
+\]
+is a positive martingale. Since $\log(1-z/2)\ge-z$ and $-\log(1-z/2)\ge z/2$
+on $[0,1]$, its logarithm increases over any stretch by at least the
+increment of $\frac12P_k-S_k$. Let $k_1$ be the first $k$ with $P_k\ge1$.
+Then $P_{k_1}\le2$, so $\frac12P_{k_1}-S_{k_1}\le1$. If
+$\frac12P_\infty-S_\infty>u$ with $u\ge1$, then $P_\infty>2$, so $k_1$
+exists, and after $k_1$ the martingale grows by a factor at least $e^{u-1}$.
+Conditionally on the past of $k_1$ this has probability at most $e^{1-u}$.
+Moreover $\mathbb P(k_1\text{ exists})\le\mathbb EP_\infty
+=\mathbb ES_\infty$. The earlier clusters found are disjoint subsets of $C$,
+so that
+\begin{equation}\label{ana:exploration-found}
+ aS_\infty\le H_g(C,w),
+\end{equation}
+and hence $\mathbb ES_\infty\le a^{-1}\sum_v\tau(v)g(v)$. Therefore
+\[
+ \mathbb P(\tfrac12P_\infty-S_\infty>u)
+ \le e^{1-u}a^{-1}\sum_v\tau(v)g(v)\qquad(u\ge1).
+\]
+
+\emph{Step 3: the exterior rate.} Every bond between $C$ and its complement
+was tested, exactly once, and failed. Conditionally on $C$, the configuration at $\beta_y$ off $C$
+has its original law. Let $\Upsilon_y^a$ be the rate in which
+$H_g(K_i,w)$ is replaced by $\min(H_g(K_i,w),a)$, that is
+\[
+ \Upsilon_y^a(C,w)=\sum_iJ_C(i)\,\mathbb E_y^C\min(H_g(K_i,w),a).
+\]
+Counting only the tests of these boundary bonds in $P_\infty$ gives
+$pD_L\Upsilon_y^a\le a\,\mathbb E[P_\infty\mid C]$. With
+\eqref{ana:exploration-found} we obtain
+\begin{equation}\label{ana:exploration-kept}
+ \tfrac12pD_L\Upsilon_y^a
+ \le H_g+a(u+\mathcal E_u),\qquad
+ \mathcal E_u=\mathbb E\bigl[(\tfrac12P_\infty-S_\infty-u)_+\bigm|C\bigr].
+\end{equation}
+By conditional Jensen and Step 2,
+$\mathbb E\mathcal E_u^2\le2e^{1-u}a^{-1}\sum_v\tau(v)g(v)$. As
+$\widetilde{\mathbb E}\mathcal E_u=\chi^{-1}\mathbb E[|K_0|\mathcal E_u]$ and
+$\mathbb E|K_0|^2=\chi\zeta$, Cauchy--Schwarz gives
+\[
+ \widetilde{\mathbb E}\mathcal E_u
+ \le3e^{-u/2}
+ \left(\frac{\zeta\sum_v\tau(v)g(v)}{\chi a}\right)^{1/2}.
+\]
+
+\emph{Step 4: conclusion.} Take $a=\lambda^{-\rho}M_g$ and
+$u=\lambda^{-\rho}$. By \eqref{ana:beta-window} and $y\le\chi/2$ we have
+$\beta-\beta_y\ge1/(4Gy)$. Since $1-e^{-z}\ge z/2$ on $[0,1]$, this gives
+$(pD_L)^{-1}\le8Gy$. On $\{\mathcal E_u\le1\}$, \eqref{ana:exploration-kept}
+and (a) bound the $L^m$ norm of $\Upsilon_y^a$ by $CGyM_g\lambda^{-2\rho}$. On
+$\{\mathcal E_u>1\}$ we use $\Upsilon_y^a\le\Upsilon_y(g)$, H\"older's
+inequality and (c). By (d) the probability of this event is at most
+$3\Lambda^{1/2}e^{-u/2}$, so the contribution is at most
+\[
+ \Lambda\chi M_g\bigl(3\Lambda^{1/2}e^{-u/2}\bigr)^{1/(2m)}
+ \le3\Lambda^2\chi M_g\,e^{-u/(4m)} .
+\]
+Since $u=\lambda^{-\rho}$ and $m\le n$, this is at most the second term of
+\eqref{ana:exploration-general-eq}. Finally, by (b) the omitted part
+$\Upsilon_y(g)-\Upsilon_y^a$ has mean at most
+$a^{1-n}\Lambda\chi M_g^n=\Lambda\chi M_g\lambda^{(n-1)\rho}$, and its
+$L^{2m}$ norm is bounded by (c). Interpolation between $L^1$, with weight
+$1/(2m-1)\ge1/(2m)$, and $L^{2m}$ bounds its $L^m$ norm by
+$\Lambda\chi M_g\lambda^{(n-1)\rho/(2m)}$.
+\end{proof}
+
+For $3<q_0\le4$ and $g\ge0$ with $0<\|g\|_{(q_0/2)}<\infty$, the tree bounds give (a)--(c) with $M_g=C_nH^{C_n}\chi^2\xi^{-6}\|g\|_{(q_0/2)}$ and $\Lambda$ a sufficiently large fixed power of $\lambda^{-1}$, as shown below. With these choices a test concentrated where $\mu$ is large may violate (d). For instance, if $g=\mathbf1_{\{0\}}$, then the left side of (d) is
+$\zeta$, whereas $\chi M_g$ is of order
+$\chi^3\xi^{-6}\|g\|_{(q_0/2)}=\chi^3\xi^{-12/q_0}$ up to logarithms, and the
+ratio is not bounded by a power of $\lambda^{-1}$. We therefore truncate the test
+before applying the lemma, at a height which is a fixed power of
+$\lambda^{-1}$ times its norm. The high part is so small in a lower norm that the
+crude bounds suffice for it.
+
+\begin{lemma}[Exploration at an earlier intensity]\label{ana:exploration}
+Fix $0<K<\infty$, $1\le m<\infty$, $\varepsilon>0$ and $3<q_0\le4$. For large $L$, every
+$y$ with
+$\lambda^K\chi\le y\le\chi/2$, and every kernel $g\ge0$ with
+$\|g\|_{(q_0/2)}<\infty$,
+\begin{equation}\label{ana:exploration-rate}
+ \|R_y(g)\|_{L^m(\widetilde{\mathbb P})}
+ \le C\lambda^{-\varepsilon}G(y/\chi)\|g\|_{(q_0/2)} .
+\end{equation}
+Suppose in addition that $g$ is summable, that $\widehat g$ is supported in the
+ball of scaled radius $R\ge1$, that $VR^2\le1$, and that the envelopes assumed in the second
+part of Lemma~\ref{ana:tree-norms} hold, at the scale of each time, on
+$[\log y,\log\chi]$ for the finitely many $n$ needed. Then the right side of
+\eqref{ana:exploration-rate} may be multiplied by $(VR^2)^{1/2}$.
+\end{lemma}
+\begin{proof}
+The result is immediate for $g=0$. Otherwise write $N=\|g\|_{(q_0/2)}$ and $p=q_0/2\in(3/2,2]$. The constants are chosen
+in the following order: $K$ is given; then $\mathsf B=2(K+2)$, which governs
+the truncation; then $\mathsf A$ and $\mathsf D$ below, which depend
+only on $K$ and $\mathsf B$; then
+$\rho=\varepsilon/4$; then $n$, large in terms of $K,m,\rho,\mathsf D$; and
+finally $L$. It is essential that $\mathsf D$ does not depend on $n$.
+
+\emph{Step 1: tests with a relative pairing bound.} Suppose first that
+\begin{equation}\label{ana:pairing-condition}
+ \xi^6\sum_v\mu(v)g(v)\le\lambda^{-\mathsf A}N .
+\end{equation}
+We verify the hypotheses of Lemma~\ref{ana:exploration-general} with
+\[
+ M_g=C_nH^{C_n}\chi^2\xi^{-6}N,\qquad \Lambda=\lambda^{-\mathsf D}.
+\]
+Hypothesis (a) is \eqref{ana:tree-basic}, with \eqref{ana:late-fourier}. For
+(b), restore $C$. By \eqref{eq:tree-graph} the inner expectation is then at most
+a tree sum at susceptibility
+$y$, with root $i$ and $n$ tested leaves, and $i$ is joined through $J$ to a
+vertex $b$ of the cluster of $w$. By \eqref{eq:tree-graph} again,
+\[
+ \widetilde{\mathbb E}\sum_{b\in C}f(b-w)
+ =\chi^{-1}\sum_{b,z}\mathbb P(0,b,z\text{ connected})f(b)
+ \le\sum_b(\tau*\tau)(b)f(b).
+\]
+With the branch bound in Step 1 of the proof of Lemma~\ref{ana:tree-norms},
+applied with $E=|\widehat\tau_y|$, the left side of (b) is at most
+\[
+ C_n\int\widehat\tau^{\,2}\,b
+ \le C_n\chi\|\widehat\tau\|_{q_0}\|b\|_{q_0'}
+ \le C_n\chi\frac{\|\widehat\tau\|_{q_0}}
+                  {\|\widehat\tau_y\|_{q_0}}
+ \left(\|\widehat\tau_y\|_{q_0}^2
+       \|\widehat g\|_{q_0/(q_0-2)}\right)^n .
+\]
+By \eqref{ana:late-fourier} at $y$ and
+$(\xi/\xi_y)^{12/q_0}\le C(\chi/y)^{6/q_0}$, the last bracket is at most
+\[
+ CH^C(y/\chi)^{2-6/q_0}\frac{\chi^2}{\xi^6}N\le CH^C\frac{\chi^2}{\xi^6}N .
+\]
+The ratio of norms is at most $CH^C\lambda^{-K}$. For its denominator we use
+$1-\varphi_y(k)\le|k|^2\xi_y^2/12$, which follows from coordinate symmetry and
+the definition of $\xi_y$, so that
+$\varphi_y\ge\frac12$ for $|k|\xi_y\le\sqrt6$ and
+$\|\varphi_y\|_{q_0,\nu_y}\ge c$. Thus (b) holds once
+$\mathsf D\ge K+1$. For (c), \eqref{ana:restoration}, \eqref{ana:tree-basic}
+and Young's inequality give
+\begin{equation}\label{ana:crude-return}
+ \|\Upsilon_y(g)\|_{2m}\le C_mH^{C}\chi^2\xi^{-6}\,yN .
+\end{equation}
+Finally $\zeta=V\chi^2$ and $\tau=\chi\mu$, so (d) is implied by
+$V\xi^6\sum\mu g\le\Lambda N$, which follows from
+\eqref{ana:pairing-condition} if $\mathsf D\ge\mathsf A+1$. With
+$\mathsf D=K+\mathsf A+1$, multiply \eqref{ana:exploration-general-eq} by
+$\xi^6\chi^{-3}$. The first term is at most
+$C_nH^{C_n}\lambda^{-2\rho}G(y/\chi)N$. The second is at most
+$C_{n,\rho}H^{C_n}\lambda^{-2\mathsf D+(n-1)\rho/(2m)}N$, and since
+$G(y/\chi)\ge c\lambda^{\theta+K}$, it is smaller than the first when $n$ is
+large. The powers of $H$ are absorbed in $\lambda^{-\varepsilon}$ by taking
+$L$ large.
+
+\emph{Step 2: general tests.} Truncate the profile $\xi^6g$ at
+$\lambda^{-\mathsf B}N$, and let $g^>$ and $g^\le$ be the two parts of $g$.
+For the high part, let $1/r=1/p+1/3$, so that $1\le r<p$. By Chebyshev,
+$\|g^>\|_{(r)}\le\lambda^{\mathsf B(p/r-1)}N=\lambda^{\mathsf Bp/3}N$. By
+\eqref{ana:restoration}, \eqref{ana:tree-basic}, Young's inequality with
+$1+1/p=1/r+2/3$, \eqref{ana:scale-conversion}, and \eqref{ana:crude-norms-eq}
+at $y$,
+\[
+ \|R_y(g^>)\|_m\le CH^C\chi^{-1}\|\tau_y\|_{(3/2)}\|g^>\|_{(r)}
+ \le CH^C\lambda^{-1+\mathsf Bp/3}N\le CH^C\lambda^{K+1}N .
+\]
+This is at most $CG(y/\chi)N$, because $\theta<1$.
+
+For the low part, $\xi^6\sum\mu g^\le\le\lambda^{-\mathsf B}N$. If
+$\|g^\le\|_{(p)}\le\lambda^{\mathsf B}N$, then \eqref{ana:crude-return}
+gives $\|R_y(g^\le)\|_m\le CH^C\lambda^{\mathsf B}N$, which is again at most
+$CG(y/\chi)N$. Otherwise $g^\le$ satisfies
+\eqref{ana:pairing-condition}, relative to its own norm, with
+$\mathsf A=2\mathsf B$, and Step 1 applies to it.
+
+\emph{Step 3: Fourier-supported tests.} The truncation in Step 2 would
+destroy the Fourier support, but it is not needed. By Fourier inversion and
+H\"older's inequality,
+\[
+ \xi^6\|g\|_\infty\le\int|\widehat g|\,d\nu
+ \le CR^{6/p}\|\widehat g\|_{L^{p'}(\nu)}\le CR^{6/p}N .
+\]
+Since $p>3/2$ and $VR^2\le1$, the right side is at most
+$CV^{-2}N\le C\lambda^{-4\theta}N$. As $\mu$ has mass one,
+\eqref{ana:pairing-condition} holds with $\mathsf A=2$. Repeat Step 1 with
+$M_g=C_n(VR^2)^{1/2}\chi^2\xi^{-6}N$. Hypothesis (a) is
+\eqref{ana:tree-refined}. In (b) the branch at susceptibility $y$ has $n$
+tested leaves and no free leaf. By Lemma~\ref{ana:tree-norms} it has at least
+$\lceil(n-1)/2\rceil$ retained three-point factors, each at most
+$C_nV_yR^2\le C_nVR^2$, because $\xi_y\le\xi$ and $V_y\le CV$. Compared with
+$M_g^n$ at most one factor $(VR^2)^{-1/2}\le V^{-1/2}\le C\lambda^{-\theta}$ is
+missing. In (c) and (d) the missing factor is $(VR^2)^{-1/2}$. All these are
+absorbed by increasing $\mathsf D$ by one, and the rest of Step 1 is
+unchanged. Both terms of \eqref{ana:exploration-general-eq} contain the
+factor $M_g$, so the second is again the smaller one when $n$ is large.
+\end{proof}
+
+
+The remaining ingredient is a decomposition of the two-point function into an
+initial term and positive sources. Up to a small error the sources are bounded
+by multiples of the kernels $q_y$ at earlier intensities. These have bounded
+energy, and so are better behaved than $\mu$ itself.
+
+\begin{lemma}[Positive source decomposition]\label{ana:positive-source}
+Fix $0<K,P<\infty$. Put $x=\chi$, $x_0=\lambda^Kx$, and
+$H=\log(1/\lambda)$. On this history there is an exact positive
+decomposition, for every deleted set and every pair of vertices,
+\begin{equation}\label{ana:variation-constants}
+ \tau_x^U=E_{x,x_0}^U\tau_{x_0}^U
+       +\int_{x_0}^x E_{x,y}^U b_y^U\,dy,\qquad
+ 1\le E_{x,y}^U\le2.
+\end{equation}
+The sources satisfy
+\[
+ 0\le b_y^U\le\sigma_y^U,\qquad
+ b_y^U(u,v)\le C_{P,M}H_y^4q_y(v-u)+e_y^U(u,v),
+\]
+where the exceptional part $e_y^U\ge0$ obeys
+\begin{equation}\label{ana:exceptional-row}
+\begin{gathered}
+ \|e_y^U(u,\cdot)\|_{(2)}^y+\sum_ve_y^U(u,v)\le C\lambda_y^P,\\
+ e_y^U(u,v)\le G_y^{-1}(J*\mu_y*\mu_y)(v-u).
+\end{gathered}
+\end{equation}
+Every dyadic source block
+$P_z^U=\int_{z/2}^zE_{x,y}^Ub_y^U\,dy$, with partial end
+blocks allowed, has both bounds
+\begin{equation}\label{ana:source-two-bounds}
+ 0\le P_z^U\le2(\tau_z^U-\tau_{z/2}^U)\le2\tau_z^U,
+ \qquad
+ P_{z,\rm good}^U(u,v)\le k_z(v-u),
+\end{equation}
+where $\|k_z\|_1+\|k_z\|_{(2)}^z\le CH^4z$.
+Uniformly in $U$ and $u$, the row
+\[
+ v\mapsto x^{-1}\int_{x_0}^x E_{x,y}^U(u,v)e_y^U(u,v)\,dy
+\]
+has scaled $L^2$ norm at $x$ at most $C\lambda^{P-K/2}$. The incoming full-space kernel satisfies
+\begin{equation}\label{ana:incoming-mixture}
+\begin{gathered}
+ \mu_x\le2v_0\mu_{v_0x}
+      +\int_{v_0}^1vq_{vx}\,d\varpi(v)+e,\qquad
+ v_0=\lambda^K,\\
+ \varpi([v_0,1])\le C_{K,P,M}H^5,\qquad
+ \|e\|_{(2)}+\|e\|_1\le C\lambda^{P-K/2}.
+\end{gathered}
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{The bound for $\sigma$.} Cut \eqref{ana:russo-pivotal} at a large
+multiple of $H_y$. The good part retains the deleted two-point function, by
+\eqref{ana:good-sigma}:
+\[
+ \sigma_{y,\rm good}^U(u,v)
+ \le C_PM H_y\sqrt{(\tau_y^U(u,v)/y)q_y(v-u)}
+ \le\frac{\tau_y^U(u,v)}{yH_y^2}+C_{P,M}H_y^4q_y(v-u).
+\]
+Let $e_y^U$ be the exceptional part. It is at most
+$G_y^{-1}J*\mu_y*\mu_y$ by \eqref{ana:pivotal-tree}, and its row mass is
+at most any prescribed power of $\lambda_y$ by
+Lemma~\ref{ana:global-pivotal}. By Lemma~\ref{ana:crude-norms},
+$\|\mu_y\|_{(10/7)}^y\le C H_y^{6/5}$, so Young's inequality bounds
+its $L^{5/2}$ norm by $CG_y^{-1}H_y^{12/5}$. Since
+$\frac12=\frac16+\frac56\cdot\frac25$, interpolation with the mass, with
+weights $1/6$ on the mass and $5/6$ on the $L^{5/2}$ norm, makes its $L^2$ norm
+as small as claimed when the prescribed power of the mass is large.
+
+\emph{Absorbing the diagonal term.} We have shown
+\[
+ \sigma_y^U\le \frac{\tau_y^U}{yH_y^2}
+                  +C_{P,M}H_y^4q_y+e_y^U.
+\]
+Where $\tau_y^U>0$, set
+\[
+ a_y^U=\min\{H_y^{-2},\,y\sigma_y^U/\tau_y^U\},\qquad
+ b_y^U=\sigma_y^U-a_y^U\tau_y^U/y .
+\]
+Where $\tau_y^U(u,v)=0$, no path in the complement of $U$ joins $u$ to $v$,
+so that $\sigma_y^U(u,v)=0$ as well, and we set $a=b=0$. If the minimum is the
+second term then $b=0$. In all cases $0\le b\le\sigma$ and
+$b\le C H_y^4q_y+e_y$.
+
+\emph{Variation of constants.} Since $\partial_y\tau_y^U=\sigma_y^U
+=a_y^U\tau_y^U/y+b_y^U$, we obtain \eqref{ana:variation-constants} with
+\[
+ E_{x,y}^U=\exp\!\left(\int_y^x a_z^U\,\frac{dz}z\right).
+\]
+On the fixed history $H_z\ge H-\log2$, so
+$\log E_{x,y}^U\le KH/(H-\log2)^2\le1/2$
+once $L$ is large. The first bound in
+\eqref{ana:source-two-bounds} holds since $b\le\sigma$.
+
+\emph{Blocks.} Divide $b$ between its two majorants in proportion to their
+sizes. The good part of a block is dominated by
+$k_z=\int_{z/2}^z2C H_y^4q_y\,dy$, and bounded energy and
+\eqref{ana:scale-conversion} give its mass and $L^2$ norm. The two parts of
+the block are positive and each is bounded by the whole block, so both bounds in
+\eqref{ana:source-two-bounds} apply to the same rows.
+For the normalized error, Minkowski's inequality gives
+\[
+ \left\|x^{-1}\int_{x_0}^xE_{x,y}^Ue_y^U\,dy\right\|_{(2)}
+ \le C\lambda^P\int_{\lambda^K}^1v^{-3/2}\,dv
+ \le C\lambda^{P-K/2}.
+\]
+Finally take $U=\emptyset$ and divide \eqref{ana:variation-constants} by $x$.
+With $y=vx$ and $d\varpi(v)=C H_{vx}^4\,dv/v$ this is
+\eqref{ana:incoming-mixture}. All constants are uniform in the
+deleted set, the two vertices, and the stopped endpoint.
+\end{proof}
+
+
+\subsection{Boundary rows and repeated contacts}
+
+
+We now estimate the three ways in which clusters return to one another. The
+first is the overlap of two boundaries, measured by the difference
+$T_k^2-\mathcal B_k$ (Proposition~\ref{ana:kappa}). The second is a
+connection that is lost when a cluster is deleted
+(Proposition~\ref{ana:mixed-return}). The third is a third contact between
+two clusters (Proposition~\ref{ana:triple-contact}). For the first two we
+decompose each connection by Lemma~\ref{ana:positive-source}. Every source
+block then has two bounds. One comes from its majorant $k_z$, and is good for
+$z$ close to $\chi$. The other comes from Lemma~\ref{ana:exploration}, and is
+good for small $z$. We interpolate between them. For this we need a
+slightly better integrability of $q$ than bounded energy, and this is supplied
+by the next lemma.
+
+\begin{lemma}[High-frequency energy and a splitting of $q$]
+\label{ana:row-tail}
+Throughout the stopped interval,
+\begin{equation}\label{ana:row-trace}
+ \int n_k\,d\nu\le C\lambda^{-1/1000}G^{-3/2},
+\end{equation}
+\begin{equation}\label{ana:high-frequency-energy}
+ \int_{|k|\xi>\lambda^{-1/8}}\widehat q^{\,2}\,d\nu\le C\lambda^{0.14},
+\end{equation}
+and there are nonnegative kernels $q^{(0)},q^{(1)}$ such that
+\begin{equation}\label{ana:q-split}
+ q=q^{(0)}+q^{(1)},\qquad
+ \|q^{(0)}\|_{(3)}\le C_\varsigma\lambda^{-\varsigma/8},
+ \qquad \|q^{(1)}\|_{(2)}\le C\lambda^{7/100}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The trace \eqref{ana:row-trace} improves the bound
+$CH^2G^{-2}$ used in the proof of Proposition~\ref{ana:energy}. This is what
+makes the exponent in \eqref{ana:high-frequency-energy} large enough.
+
+\emph{Step 1: an interpolation bound.} If $k\ge0$ is a kernel with mass
+$m=\|k\|_1$ and $N=\|k\|_{(2)}$, then the preliminary envelope implies
+\begin{equation}\label{ana:row-interpolation}
+ \int\widehat q|\widehat k|^2\,d\nu
+ \le C_\varsigma m^{(4-\varsigma)/3}N^{(2+\varsigma)/3}
+       +C_\varsigma\lambda^{3/5-\varsigma}N^2.
+\end{equation}
+If $m=0$ then $k=0$ and the estimate is immediate. Otherwise let $R=(N/m)^{1/3}$. Below scaled radius $R$ use
+$|\widehat k|\le m$ and integrate
+$(1+|w|)^{-4+\varsigma}$, and above it use Parseval.
+If $R<1$ then $N<m$, and Parseval alone gives
+$N^2\le m^{(4-\varsigma)/3}N^{(2+\varsigma)/3}$.
+
+\emph{Step 2: the mass of an earlier profile.}
+Apply Lemma~\ref{ana:positive-source} with $K=48$ and a sufficiently
+large fixed error power. For a block at $z=u\chi$, let
+$s_{A,z}(x)=\sum_iJ_A(i)P_z^A(i,x)$. We claim that
+\begin{equation}\label{ana:row-mass}
+ \widehat{\mathbb E}\sum_xs_{A,z}(x)
+ \le\Theta Gz\zeta,
+\end{equation}
+where $\Theta$ may be any fixed small power of $\lambda^{-1}$. Since
+$P_z^A\le2\tau_z^A$, the sum is at most $2\Upsilon_z(1)$, which does not
+depend on the root. For $u\le1/2$ apply
+Lemma~\ref{ana:exploration-general} with $g=1$, $m=1$, $M_g=C_n\zeta$ and
+$\Lambda=1$. Here $H_g=|C|$, so (a) is a volume moment; (b) follows from
+$\mathbb E_z|K|^n\le C_nz\zeta_z^{n-1}$ and
+$\widehat{\mathbb E}|A|\le C\zeta$; (c) from $\Upsilon_z(1)\le z|C|$; and (d)
+is an equality up to the constant. For large $n$ this gives
+\eqref{ana:row-mass}. For $u>1/2$, the function $\Upsilon_z(1)$ is at most
+the full attachment rate $S_1=G\chi|A|D_1$, and
+$\widehat{\mathbb E}[|A|D_1]=\zeta\widehat{\mathbb E}[ZD_1]\le C\zeta$.
+
+\emph{Step 3: the trace.} As in \eqref{ana:row-parseval}, write
+\[
+ t_z=\frac{\xi^6}{G^2\chi^2\zeta}
+ \widehat{\mathbb E}\left[
+       |A|^{-1}\sum_xs_{A,z}(x)^2\right].
+\]
+Restoring $A$, using $P_z^A\le2\tau_z^A$, Parseval, bounded
+energy, and \eqref{ana:late-fourier} with $p=4$ at the scale of $z$, we get
+\[
+ t_z\le \frac{4u^2}{G^2}\int\widehat q\,\varphi_z^2\,d\nu
+ \le CH^2G^{-2}u^{1/2}.
+\]
+This suffices for $u\le G$ and for the entry piece, where $u=\lambda^{48}$.
+
+For $u\ge G$, put $a=\max(1,u/\sqrt G)$, and split the common
+majorant $k_z$ at height $az\xi_z^{-6}$. If $a=1$, regard the whole majorant
+as the high part. If $a>1$, the low part of $s_{A,z}$ is bounded pointwise by
+$|A|az\xi_z^{-6}$, and \eqref{ana:row-mass} gives
+\[
+ t_z^{\rm low}\le\Theta a/(Gu)=\Theta G^{-3/2}.
+\]
+For the high part,
+\[
+ \|k_z^>\|_1\le\Theta z/a,\qquad
+ \|k_z^>\|_{(2)}\le\Theta z u^{-3/2},
+\]
+after enlarging $\Theta$; the first bound uses
+$\|k_z^>\|_1\le(az)^{-1}(\|k_z\|_{(2)}^z)^2$ if $a>1$.
+Restoration reduces its trace to
+$G^{-2}\chi^{-2}\int\widehat q|\widehat{k_z^>}|^2\,d\nu$.
+For $\varsigma=0$ and up to a power of $\Theta$,
+\eqref{ana:row-interpolation} bounds this by
+\[
+ G^{-2}ua^{-4/3}+\lambda^{3/5}G^{-2}u^{-1}.
+\]
+The first term is at most $G^{-3/2}$, both on $[G,\sqrt G]$, where $a=1$, and on
+$[\sqrt G,1]$, where it equals $G^{-4/3}u^{-1/3}$. The second, divided by
+$G^{-3/2}$, is at most $G^{-3/2}\lambda^{3/5}
+\le C\lambda^{3/5-3\theta/2}$, whose exponent is close to $6/35>0$.
+A small positive $\varsigma$ changes these powers
+of $\lambda$ by $O(\varsigma)$, because $u\ge G$. Use Minkowski's inequality
+for the $O(H)$ source blocks. By \eqref{ana:exceptional-row} the exceptional
+rows contribute an arbitrarily high power of $\lambda$. Choose the exploration
+loss and $\varsigma$ so that all losses, including the logarithms,
+are below $1/1000$. This proves \eqref{ana:row-trace}.
+
+\emph{Step 4: high frequencies.}
+Return to \eqref{ana:energy-flow} with the cutoff at $R_1=\lambda^{-3/20}$
+of Proposition~\ref{ana:energy}. The estimates there now read as follows.
+By \eqref{ana:four-vertex-test} and \eqref{ana:late-fourier} with
+$p=3.001$, bounded energy and $\eta_1\le\lambda$, the centred term is at most
+$CH^2(\lambda V^{-p/2})^{1/2}I_e^{1/2}$, where
+$\lambda V^{-p/2}\le C\lambda^{1-\theta p}$. By \eqref{ana:cutoff-costs} and
+\eqref{ana:row-trace}, the direct term is at most
+\[
+ C(\lambda^{3/5-\varsigma-1/1000}G^{-3/2})^{1/2}I_e^{1/2}.
+\]
+The cutoff
+forcing is $O(\lambda^{3/10-2\varsigma})$. The three exponents are close to
+$0.142$, $0.170$ and $0.3$, and all exceed $0.14$. By Young's inequality
+\[
+ \partial_tI_e+\tfrac12I_e\le C\lambda^{0.14}.
+\]
+Integrate over the backward interval of length $4H$. Its part below $s_0$, if any,
+lies in the entry history, where the same estimates hold with $j$ by (H3). The
+initial energy is bounded, so it contributes $O(e^{-2H})$, and
+$\lambda(s)\le2\lambda(t)$ on the interval. Hence
+$\int_{|k|\xi>2R_1}\widehat q^{\,2}\,d\nu\le C\lambda^{0.14}$.
+Between $\lambda^{-1/8}$ and $2R_1$, integrate the preliminary
+envelope. The polynomial part is $O(\lambda^{1/4-O(\varsigma)})$, and
+the floor contributes $O(\lambda^{3/10-O(\varsigma)})$. This proves
+\eqref{ana:high-frequency-energy}.
+
+\emph{Step 5: the splitting.} Let $b$ be the real kernel specified by
+$\widehat b(k)=\widehat q(k)\mathbf1_{\{|k|\xi\le\lambda^{-1/8}\}}$.
+Set $q^{(0)}=\min(q,|b|)$ and $q^{(1)}=q-q^{(0)}$.
+Then $0\le q^{(1)}\le|q-b|$, and its $L^2$ norm is bounded by
+\eqref{ana:high-frequency-energy}.
+Hausdorff--Young gives
+\[
+ \|q^{(0)}\|_{(3)}
+ \le\|b\|_{(3)}
+ \le\|\widehat q\mathbf1_{\{|k|\xi\le\lambda^{-1/8}\}}
+                       \|_{3/2,\nu}
+ \le C_\varsigma\lambda^{-\varsigma/8}.
+\]
+In the last step the polynomial part of the preliminary envelope is just
+barely not integrable to the power $3/2$, and its floor
+contributes $O(\lambda^{1/10-O(\varsigma)})$. This proves
+\eqref{ana:q-split}.
+\end{proof}
+
+We combine the last three lemmas into two bounds for the return rate of a
+source block. These bounds are the main tools for
+Propositions~\ref{ana:kappa} and~\ref{ana:mixed-return}.
+Split each source in Lemma~\ref{ana:positive-source} proportionally
+between the majorants $CH_y^4q_y^{(0)}$,
+$CH_y^4q_y^{(1)}$, and $e_y$.
+The normalized block $P_z^C/\chi$ at $u=z/\chi$ is then
+$\rho_{u,0}^C+\rho_{u,1}^C+\rho_{u,\rm err}^C$, and each part is
+dominated by $2\tau_z^C/\chi$. The row $\rho^C_{u,i}$, $i=0,1$, has the
+translation-invariant majorant
+$K_{u,i}=2\chi^{-1}\int_{z/2}^zCH_y^4q_y^{(i)}\,dy$. By
+\eqref{ana:scale-conversion}, which costs $u^{-2}$ in $L^3$ and $u^{-3/2}$ in
+$L^2$, and since $\chi^{-1}\int_{z/2}^zdy\le u$,
+\begin{equation}\label{ana:two-source-norms}
+ \|K_{u,0}\|_{(3)}
+ \le CH^4\lambda^{-\varsigma/8}u^{-1},\qquad
+ \|K_{u,1}\|_{(2)}
+ \le CH^4\lambda^{7/100}u^{-1/2}.
+\end{equation}
+Their masses are at most $CH^4u$.
+Define
+\[
+ R_u^{(i)}(g)=\xi^6\chi^{-2}
+       \sum_{a,x}J_C(a)\rho_{u,i}^C(a,x)g(x-w).
+\]
+With $a_0=1$, $a_1=1/2$, $h_0=1$, $h_1=\lambda^{7/100}$,
+the two estimates are, for $i=0,1$ and any fixed $\varepsilon>0$,
+\begin{align}
+ \|R_u^{(i)}(g)\|_m
+ &\le C\lambda^{-\varepsilon}
+         V^{1-q_0/(2r)}\|K_{u,i}*g\|_{(r)},
+          &&r\ge q_0/2,\label{ana:spatial-rate}\\
+ \|R_u^{(i)}(g)\|_m
+ &\le C\lambda^{-\varepsilon}Gu\|g\|_{(q_0/2)},&&u\le1/2.
+          \label{ana:earlier-rate}
+\end{align}
+The first follows from
+$R_u^{(i)}(g)\le\xi^6\chi^{-2}H_{J*K_{u,i}*g}$,
+\eqref{ana:tree-interpolated} and \eqref{ana:late-fourier}. The second follows from
+$R_u^{(i)}(g)\le2R_z(g)$ and Lemma~\ref{ana:exploration}.
+For tests whose Fourier transform is supported in the ball of scaled radius
+$R$, \eqref{ana:earlier-rate} has the additional
+factor $(VR^2)^{1/2}$, under the hypotheses of that lemma. The number
+$q_0>3$ is fixed close to three. We choose it, and $\varsigma$, after the
+finitely many losses $\varepsilon$ which can be afforded.
+
+
+\subsubsection*{The common boundary}
+
+Define $\kappa(A)\ge0$ by requiring, for bounded shape functions $g$,
+\[
+ \widehat{\mathbb E}[\kappa g]
+ =\mathcal M[g(A)(1-e^{-\beta W(C,A\cap A')})].
+\]
+Its mean is the total common-boundary mass $\epsilon$. By symmetry in
+$A,A'$, \eqref{ana:boundary-form} and H\"older's inequality, for $f$
+of the type on which $T_k$ acts,
+\begin{equation}\label{ana:kappa-form}
+ (f,(T_k^2-\mathcal B_k)f)
+ \le\widehat{\mathbb E}[\kappa|f|^2]
+ \le\|\kappa\|_m\|f\|_\infty^{2/m}\|f\|_2^{2-2/m}.
+\end{equation}
+Lemma~\ref{ana:common-mass} bounds only the mean of $\kappa$. The next
+proposition bounds a high moment, so that the right side of
+\eqref{ana:kappa-form} is nearly proportional to $\|f\|_2^2$.
+
+\begin{proposition}[A moment of the common boundary]\label{ana:kappa}
+We have $\|\kappa\|_{L^{100}(\widehat{\mathbb P})}\le C\lambda^{1/20}$.
+\end{proposition}
+\begin{proof}
+\emph{Step 1: reduction to a return rate.} Use $1-e^{-u}\le u$, and expand the contact sum as
+\[
+ W(C,A\cap A')=\sum_{x\in A}J_C(x)\mathbf1_{\{x\in A'\}} .
+\]
+Given $C$, the sum over $A'$ is
+\[
+ \mathbb E^C\sum_{A'\ni x}|A'|W(C,A')
+ =\sum_vJ_C(v)\mathbb E^C[|K_x|\mathbf1_{\{v\in K_x\}}]
+  \le\sum_vJ_C(v)h(v-x),
+\]
+with $h=m_2q$ as in Section~\ref{ana:section}. Now exchange the order of exposure of the disjoint clusters $A$ and $C$, so
+that $C$ is a cluster of percolation off $A$. In the definition of
+$\mathcal M$ there is a factor $|A|$, and
+$\langle|A|\sum_{x\in A}(\cdot)\rangle
+=\chi\widetilde{\mathbb E}(\cdot)$. Hence
+$\kappa(A)\le\widetilde{\mathbb E}[\widetilde\kappa(A,x)\mid A]$, where
+\[
+ \widetilde\kappa(A,x)=\frac\beta{G^2\chi^2}
+ \sum_{i,l,v,v'}J_A(i)J(l-x)J(v'-v)h(v-x)\,
+ \mathbb P^A(i,l,v'\text{ connected}).
+\]
+By \eqref{eq:tree-graph} the last probability is at most
+$\sum_z\tau^A(i,z)\tau(z,l)\tau(z,v')$: we keep the exterior connection from
+$i$ to the branch point and restore the other two. Thus
+\[
+ \widetilde\kappa(A,x)\le\frac C{G^2\chi^2}
+   \Upsilon_\chi\bigl(A,x;(J*\tau)(J*\tau*h)\bigr).
+\]
+Put $\Phi=\xi^6(J*\mu)\,(J*\mu*q)$. Since $h=m_2q$, the test here is
+$\chi^2m_2\xi^{-6}\Phi$. Finally use
+$\chi^3/\xi^6=\lambda/(C_4V^2)$ and $m_2=V\chi^3$, and conditional Jensen, to
+obtain
+\begin{equation}\label{ana:kappa-return}
+ \|\kappa\|_{100}
+ \le\frac{C\lambda^2}{G^2V^3}\|R_\chi(\Phi)\|_{100}.
+\end{equation}
+The right side contains three connections: an exterior one, in
+$R_\chi$; a direct one, the factor $J*\mu$ of $\Phi$; and a distal one, the
+factor $\mu$ in $J*\mu*q$. Decompose the exterior connection by
+\eqref{ana:variation-constants} and the other two by
+\eqref{ana:incoming-mixture}, with $K=48$, and split the factor $q$ in the
+distal connection by \eqref{ana:q-split}. We first treat the main terms, in
+which all three connections are represented by source kernels.
+
+\emph{Step 2: norms of the main terms.} Let $\mu_{\rm bulk}$ be the integral
+in \eqref{ana:incoming-mixture}. By interpolation between mass and energy and
+\eqref{ana:scale-conversion},
+$\|vq_{v\chi}\|_{(p)}\le Cv^{3/p-2}$ for $1\le p\le2$, so that
+\[
+ \|\mu_{\rm bulk}\|_{(3/2)}\le CH^5,\qquad
+ \|\mu_{\rm bulk}\|_{(p)}\le CH^5\lambda^{-K|2-3/p|}
+ \quad\text{for $p$ near $3/2$}.
+\]
+No such bound is claimed for $\mu$ itself, whose atom is not bounded in
+$L^{3/2}$. Put $\mathsf d_j=J*\mu_{\rm bulk}*q^{(j)}$. By Young's inequality and
+\eqref{ana:q-split},
+\[
+ \|\mathsf d_j\|_{(3/(1-a_j))}\le
+ C\lambda^{-\varepsilon}h_j,\qquad
+ a_0=1,\quad a_1=\tfrac12,\quad
+ h_0=1,\quad h_1=\lambda^{7/100},
+\]
+where the exponent for $j=0$ is $\infty$ and for $j=1$ is $6$. Let
+$p_v=vJ*q_{v\chi}$ be one scale of the direct connection. By H\"older,
+$\Phi_{v,j}=\xi^6p_v\mathsf d_j$ satisfies
+\[
+ \|\Phi_{v,j}\|_{(3/2)}
+ \le C\lambda^{-\varepsilon}h_jv^{a_j-1},
+ \qquad
+ \|\Phi_{v,j}\|_1
+ \le C\lambda^{-\varepsilon}h_jv^{a_j}.
+\]
+The first bound also holds in $L^{q_0/2}$, with an arbitrarily small additional
+power, if $q_0$ is close to $3$. For $j=0$ change the exponent of $p_v$
+slightly. For $j=1$ keep $p_v$ in $L^2$, and use the bound for
+$\mu_{\rm bulk}$ in $L^{q_0/2}$. The distal factor is then in $L^r$ with
+$1/r=2/q_0-1/2$, slightly above $r=6$.
+
+\emph{Step 3: interpolation over scales.} Fix the type $i$ of an exterior
+block of scale $u$, write $a=a_i$ and $a'=a_j$, and omit the common factor
+$C\lambda^{-\varepsilon}h_j$.
+By \eqref{ana:spatial-rate}, applied with the two norms of $\Phi_{v,j}$, and
+\eqref{ana:earlier-rate}, the quantity $\|R_u^{(i)}(\Phi_{v,j})\|_{100}$ is
+at most each of
+\[
+ h_iV^{(1+a)/2}u^{-a}v^{a'-1},\qquad
+ h_iV^{a/2}u^{-a}v^{a'},\qquad
+ Guv^{a'-1}\quad(u\le1/2).
+\]
+We take a geometric mean of these which depends neither on $u$ nor on $v$.
+Interpolating the first two with weights $a'$, $1-a'$ gives
+$h_iV^{(a+a')/2}u^{-a}$.
+Interpolating the third and second with the same weights gives
+$h_i^{1-a'}G^{a'}V^{a(1-a')/2}u^{a'(1+a)-a}$.
+Take the geometric mean of these two results, with weight
+$a/(a'(1+a))\le1$ on the latter. The power of $u$ cancels, and we are left with
+\[
+ h_i^{1/(1+a_i)}G^{a_i/(1+a_i)}V^{a_j/2}.
+\]
+For $u>1/2$, use $h_iV^{(a_i+a_j)/2}u^{-a_i}$. There are $O(H)$ blocks, and
+$\varpi$ has mass $O(H^5)$. Including the terms bounded in Step 4,
+\begin{equation}\label{ana:kappa-sum}
+ \|R_\chi(\Phi)\|_{100}
+ \le C\lambda^{-\varepsilon}
+ \sum_{i,j=0}^1h_j
+ \left[h_i^{1/(1+a_i)}
+       G^{a_i/(1+a_i)}V^{a_j/2}
+       +h_iV^{(a_i+a_j)/2}\right]+C\lambda^3.
+\end{equation}
+
+\emph{Step 4: entry and exceptional terms.} It remains to consider the terms
+in which at least one connection is replaced by its entry piece or by its
+exceptional part. A normalized entry piece is
+$e_0=2\lambda^K\mu_{\lambda^K\chi}$. By Lemma~\ref{ana:crude-norms} and
+\eqref{ana:scale-conversion},
+\begin{equation}\label{ana:entry-arm}
+ \|e_0\|_{(6/5)}\le CH^C\lambda^{K/2},\qquad
+ \|e_0\|_{(3/2)}\le C\lambda^{-1}.
+\end{equation}
+By restoration and \eqref{ana:tree-basic}, a return whose exterior connection has a
+translation-invariant majorant $k$, whose direct connection is $f$ and whose
+distal factor is $\mathsf d$ is at most
+$CH^C\|k*(\xi^6f\mathsf d)\|_{(q_0/2)}$. We first allocate exponents as if
+$q_0/2=3/2$. Choose one connection in which the entry piece occurs, and give it
+the exponent $6/5$, so that it gains $\lambda^{K/2}$. The other two
+receive the exponents in the following table. In the column of the distal
+connection the exponent after convolution with $q^{(j)}$ is also given.
+\begin{center}
+\begin{tabular}{llccc}
+entry piece in&type $j$&exterior&direct&distal\\
+\hline\rule{0pt}{2.6ex}%
+exterior&$0$&$6/5$&$6/5$&$3/2\to\infty$\\
+exterior&$1$&$6/5$&$3/2$&$3/2\to6$\\
+direct&$0$&$6/5$&$6/5$&$3/2\to\infty$\\
+direct&$1$&$3/2$&$6/5$&$3/2\to6$\\
+distal&$0$&$3/2$&$6/5$&$6/5\to6$\\
+distal&$1$&$3/2$&$3/2$&$6/5\to3$
+\end{tabular}
+\end{center}
+In each row H\"older's inequality for the product of direct and distal
+factors, followed by Young's inequality with the exterior kernel, gives the
+exponent $3/2$. Whatever they are, the two other connections are bounded by $CH^C$ in
+$L^{6/5}$ and by $C\lambda^{-1}$ in $L^{3/2}$, by Step 2 and
+\eqref{ana:entry-arm}. The total is therefore at most
+$C\lambda^{K/2-2-\varepsilon}$. To pass from $3/2$ to the exponent $q_0/2$ we
+change only the exponent of the connection which carries the gain. By
+\eqref{ana:scale-conversion} this costs $\lambda^{-O(K(q_0-3))}$, which
+is absorbed in $\lambda^{-\varepsilon}$. Since $K=48$, these terms are
+$O(\lambda^3)$.
+
+The exceptional parts of the direct and distal connections are treated in the
+same way. By \eqref{ana:incoming-mixture} and interpolation between $L^1$ and
+$L^2$, they are smaller in $L^{6/5}$ than $\lambda^{K/2}$ if the error
+power $P$ is large.
+
+The exceptional exterior row $\rho_{\rm err}^C$ has no translation-invariant
+majorant which is small, so we argue differently. Its row masses are at
+most $C\lambda^{P}$. H\"older's inequality with exponents $6$ and $6/5$
+for the measure $J_C(a)\rho_{\rm err}^C(a,x)$ gives, with
+$\Psi=\xi^{-6}(\xi^6\Phi)^{6/5}$,
+\[
+ \xi^6\chi^{-2}\sum_{a,x}J_C(a)\rho_{\rm err}^C(a,x)\Phi(x-w)
+ \le(C\lambda^PVZ)^{1/6}
+ \left(\xi^6\chi^{-2}\sum_{a,x}J_C(a)\rho_{\rm err}^C(a,x)
+         \Psi(x-w)\right)^{5/6}.
+\]
+By \eqref{ana:exceptional-row}, $\rho_{\rm err}^C(a,x)\le k^*(x-a)$ with
+$k^*=2\chi^{-1}\int_{x_0}^\chi G_y^{-1}J*\mu_y*\mu_y\,dy$. The norm of $k^*$ in
+$L^{q_0/2}$ is at most a fixed power of $\lambda^{-1}$: by Young's inequality it is
+bounded in terms of norms of $\mu_y$ with exponent close to $6/5$. Moreover
+$\|\Psi\|_1=\|\Phi\|_{(6/5)}^{6/5}$, and the first two rows of the table bound
+$\|\Phi\|_{(6/5)}$ by a fixed power of $\lambda^{-1}$. By
+\eqref{ana:tree-basic} the second bracket has all moments bounded by a fixed
+power of $\lambda^{-1}$, which does not depend on $P$. Taking $P$ large makes
+this contribution at most $C\lambda^3$.
+
+\emph{Step 5: powers.} Put $\gamma=7/100$, $\gamma_0=0$ and
+$\gamma_1=\gamma$.
+Insert \eqref{ana:kappa-sum} in \eqref{ana:kappa-return} and use
+$V\ge G^2/4$ and $G\ge c\lambda^\theta$. The exponents of $\lambda$ are
+\[
+ 2+\gamma_j+\frac{\gamma_i}{1+a_i}
+   -\theta\left(8-a_j-\frac{a_i}{1+a_i}\right),
+ \qquad
+ 2+\gamma_j+\gamma_i-\theta(8-a_i-a_j).
+\]
+At $\theta=2/7$ the smallest occurs in the first family, for $i=j=1$, and is
+$\frac53\gamma-\frac1{21}=\frac{29}{420}>\frac1{20}$. The remainder
+$C\lambda^3$ contributes $\lambda^{5-8\theta}$.
+Choose all fixed analytic tolerances so that their total loss is less
+than $10^{-3}$, and then absorb logarithms by increasing $L$.
+\end{proof}
+
+\begin{corollary}[Final envelopes]\label{ana:final-envelope}
+The bounds \eqref{ana:q-envelope}--\eqref{ana:phi-envelope} hold
+with $\alpha=2$. In particular, on every fixed enlargement of
+$|k|\xi\le\lambda^{-9/40}$,
+\[
+ \varphi(k)\le C_\varsigma(1+|k|\xi)^{-2+\varsigma},\qquad
+ \widehat q(k)\le C_\varsigma(1+|k|\xi)^{-4+2\varsigma}.
+\]
+For every $k$,
+\begin{equation}\label{ana:thresholds}
+ \varphi_k\ge\lambda^2\ \Longrightarrow\ |r_k|\le1+\delta,
+ \qquad
+ \varphi_k<\lambda^2\ \Longrightarrow\ A_k\le C\lambda^2.
+\end{equation}
+For $N\perp X_k$, $\|N\|_\infty\le C/G$,
+and $\|N\|_2^2=A\le\lambda$,
+\begin{equation}\label{ana:centered-contraction}
+ \|T_kN\|_2^2\le\tau A+C_\tau\lambda^{1+1/40}
+\end{equation}
+for any fixed $\tau>0$, after enlarging $L$.
+\end{corollary}
+\begin{proof}
+Use \eqref{ana:kappa-form} with $m=100$ and $f=X_k$:
+\[
+ \|T_kX_k\|_2^2\le(X_k,\mathcal B_kX_k)
+                 +C\lambda^{1/20}\varphi_k^{99/100}.
+\]
+If $\varphi_k\ge\lambda^2$, the last term is at most
+$C\lambda^{1/20-1/50}\varphi_k=C\lambda^{3/100}\varphi_k$. If
+$\varphi_k<\lambda^2$, it is at most $C\lambda^{2.03}$. By
+Proposition~\ref{base:operator} the operator $\mathcal B_k$ is bounded above
+by $1+o(1)$ for every $k$, and by any fixed small constant outside a large
+fixed scaled ball. Since
+$r_k^2\varphi_k\le\|T_kX_k\|_2^2$ and $A_k\le\|T_kX_k\|_2^2$, this proves
+\eqref{ana:thresholds}. It also gives the hypothesis of
+Lemma~\ref{ana:envelope} with $\alpha=2$; on the part of a logarithmic history
+below $s_0$ we use (H2) and the common-boundary estimate in (H3). For
+$|k|\xi\le C\lambda^{-9/40}$ the polynomial terms in the envelopes are at
+least $c\lambda^{0.9}$ and $c\lambda^{0.45}$, which are larger than the floors
+$\lambda^{1-\varsigma}$ and $\lambda^2$.
+
+For a vector $N$ orthogonal to $X_k$ the rank-one part of the operator bound
+vanishes, and
+\[
+ \|T_kN\|_2^2\le\tau A+
+C\lambda^{1/20}G^{-1/50}A^{99/100}
+\le\tau A+C\lambda^{1+1/40},
+\]
+since $\frac1{20}-\frac1{100}-\frac\theta{50}>\frac1{40}$.
+\end{proof}
+
+A further application of \eqref{ana:high-frequency-energy} concerns a single
+pair of clusters. It shows that contact sums much larger than
+$\sqrt G\,G\chi$ carry little of the volume-biased transition kernel. It is
+not used in the proof of the concentration theorem, but it is needed in
+later sections.
+
+\begin{proposition}[Independent large contacts]\label{ana:large-contact-hs}
+For shapes $A,A'$, let
+\[
+ H_\ell(A,A')=\frac1{G|A||A'|}
+ \sum_xW(A,A'+x)\mathbf1_{\{W(A,A'+x)>\ell G\chi\}},
+ \qquad \ell=\sqrt G\,\lambda^{1/40}.
+\]
+Then $\|H_\ell\|_{\rm HS}^2\le C\lambda^{1/10}$ on the
+volume-biased shape space.
+\end{proposition}
+\begin{proof}
+Since $\sum_xW(A,A'+x)=|A||A'|$, we have $H_\ell\le1/G$.
+Write $W=W_0+W_1$, where $W_0$, as a function of $x$, is the restriction of
+$W$ in Fourier space to $|k|\xi\le R=\lambda^{-1/12}$.
+On $|A|,|A'|\le\zeta\lambda^{-1/100}$, using
+$\zeta^2/\xi^6=\lambda\chi/C_4$,
+\[
+ |W_0(x)|\le C|A||A'|R^6\xi^{-6}
+ \le C\chi\lambda^{1/2-1/50}<\tfrac12\ell G\chi .
+\]
+The last inequality holds because $\frac12-\frac1{50}>\frac32\theta+\frac1{40}$.
+Thus $|W_1|>\frac12W$ wherever $W>\ell G\chi$, and there
+$W\le4|W_1|^2/(\ell G\chi)$. Bound one factor of $H_\ell^2$ by $1/G$ and use
+Parseval, independence of $A$ and $A'$, and
+$\widehat{\mathbb E}[|e_k(A)|^2/|A|]=\zeta\widehat q(k)$. This gives
+\[
+ \|H_\ell\|_{\rm HS}^2
+ \le C_N\lambda^{N/100}G^{-2}
+   +\frac{C\lambda}{\ell G^3}
+                  \int_{|k|\xi>R}\widehat q^{\,2}\,d\nu .
+\]
+The first term accounts for the volume tail. The preliminary envelope between
+$R$ and $\lambda^{-1/8}$, and \eqref{ana:high-frequency-energy} beyond, bound
+the integral by $C\lambda^{0.14}$.
+The resulting exponent is
+$1+0.14-\frac1{40}-\frac72\theta>\frac1{10}$.
+Choose $N$ large and then $L$ large.
+\end{proof}
+
+
+\subsubsection*{Repeated visits to a cluster}
+
+We turn to the change of an attachment when a cluster is deleted. Recall from
+Section~\ref{sec:foundations} that for a seed $A$, a disjoint cluster $C$ and
+$m\in\{1,2\}$,
+\[
+ \ell_{m,A}(C)=\sum_vJ_A(v)
+       [\mathbb E^A|K_v|^m-\mathbb E^{A\cup C}|K_v|^m],
+ \qquad
+ L_m(A,C)=\frac{\ell_{m,A}(C)}{Gm_m|A|}
+          =\frac{\ell_{m,A}(C)}{G\chi\zeta^{m-1}|A|},
+\]
+since $m_1=\chi$ and $m_2=\chi\zeta$. Only these two values of $m$ occur in
+this section. By \eqref{eq:loss-monotone},
+$0\le L_m(A,C)\le D_m(A)\le1/G$.
+For a nonnegative function $f$ of a joining pair, define its conditional
+attachment row by
+\begin{equation}\label{ana:row-operator}
+ R_Af=\frac1{G\chi|A|}\mathbb E^A
+       \sum_C|C|W(A,C)f(A,C).
+\end{equation}
+Then $R_A[Z_C^{m-1}]=D_m(A)$, $R_A1=D_1(A)$ and
+$\widehat{\mathbb E}R_Af=\mathbb E_{\rm pair}f$. In particular
+$\mathbb E_{\rm pair}g(A)=\widehat{\mathbb E}[D_1g]$, and conditional
+Cauchy--Schwarz gives $(R_Af)^2\le D_1(A)R_A(f^2)$.
+
+The second loss reduces to the first. For $h\ge1$ put
+\[
+ T_h(A)=R_A[Z_C\mathbf1_{\{Z_C>h\}}].
+\]
+Couple $K_v^{A\cup C}\subset K_v^A$. If $a\ge b\ge0$ are the two volumes, then
+$a^2-b^2\le2h\zeta(a-b)+a^2\mathbf1_{\{a>h\zeta\}}$. Hence
+\begin{equation}\label{ana:second-loss}
+ L_2(A,C)\le2hL_1(A,C)+T_h(A),\qquad
+ T_h\le\frac1G,\qquad
+ \widehat{\mathbb E}T_h^2\le C_jG^{-1}h^{-j}
+\end{equation}
+for every fixed $j$. The last bound follows from
+$T_h^2\le D_1R_A[Z_C^2;Z_C>h]\le G^{-1}R_A[Z_C^2;Z_C>h]$ and the volume moments
+of the pair law.
+
+\begin{lemma}[Last visit]\label{ana:last-visit}
+For $w\in C$, put
+\[
+ e_C(w)=\chi^{-1}\left[
+ 1+\sum_{x\notin C}(1-e^{-\beta J(x-w)})\mathbb E^C|K_x|\right].
+\]
+Then $e_C(w)\le\chi^{-1}+\beta$, and
+\[
+ |C|^{-1}\sum_{w\in C}e_C(w)\le\chi^{-1}+\beta GD_1(C).
+\]
+For any shape function $f\ge0$,
+\begin{equation}\label{ana:last-visit-bound}
+ G^2\chi\,\mathbb E_{\rm pair}[f(C)L_1(A,C)]
+ \le\widetilde{\mathbb E}
+       [f(C)e_C(w)\Upsilon_\chi(C,w;J*\tau)].
+\end{equation}
+If $f\le C/G$, $\widehat{\mathbb E}f^2\le\lambda$, $0<\nu<1$,
+$f^+=f\mathbf1_{\{f>\lambda^\nu\}}$, and $m>1$, then
+\begin{equation}\label{ana:rare-part}
+ \mathbb E_{\rm pair}[(f-f^+)(C)L_1(A,C)]\le3\lambda^{1+\nu},
+ \qquad
+ \|f^+e_C\|_{m/(m-1)}
+ \le CG\lambda^{1-\nu-3/m}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The first two bounds use $1-e^{-\beta J}\le\beta J$ and
+$\sum_{w\in C}\sum_xJ(x-w)\mathbb E^C|K_x|=S_1(C)=G\chi|C|D_1(C)$.
+
+\emph{The last visit.} Suppose that $u\leftrightarrow v$ off $A$, but not off
+$A\cup C$. An open self-avoiding path from $u$ to $v$ off $A$ has a last
+vertex $w$ in $C$. Its initial piece from $u$ to $w$, its next bond if $v\ne w$,
+and the remaining piece, which avoids $C$, have disjoint witnesses. BK gives
+\[
+ \mathbb E^A|K_u|-\mathbb E^{A\cup C}|K_u|
+ \le\chi\sum_{w\in C}\tau^A(u,w)e_C(w).
+\]
+Multiply by $J_A(u)$, replace $\tau^A$ by $\tau$, and sum over $u$. In terms of
+unnormalized sums,
+\[
+ \mathbb E_{\rm pair}[f(C)L_1(A,C)]
+ =\frac1{G^2\chi^3}\Bigl\langle\sum_{A\ne C}
+     |C|f(C)W(A,C)\ell_{1,A}(C)\Bigr\rangle .
+\]
+Root this sum at $C$ and at the vertex $w$, which produces the factor
+$\chi\widetilde{\mathbb E}$. The remaining sum over $A$ off $C$ is
+\[
+ \mathbb E^C\sum_A\sum_{i\in A}J_C(i)\sum_{v\in A}(J*\tau)(v-w)
+ =\Upsilon_\chi(C,w;J*\tau),
+\]
+and this proves \eqref{ana:last-visit-bound}.
+
+\emph{The mean of $L_1$.} For $f=1$ the same formula and
+$\ell_{1,A}(C)=\sum_vJ_A(v)(\mathbb E^A|K_v|-\mathbb E^{A\cup C}|K_v|)$ give,
+after conditioning on the exterior cluster $C=K_x$ of a boundary endpoint $x$,
+\begin{equation}\label{ana:loss-mean}
+ \mathbb E_{\rm pair}L_1
+ =\frac1{G^2\chi^3}\Bigl\langle\sum_{x,v}J_A(x)J_A(v)\,
+   \mathbb E^A\bigl[|K_x|\bigl(\mathbb E^A|K_v|
+        -\mathbb E^{A\cup K_x}|K_v|\bigr)\bigr]\Bigr\rangle
+ =\frac{Q}{G^2\chi^3}\le3\lambda .
+\end{equation}
+The second equality is the definition of $Q=\langle q_{11}\rangle$, in which
+$q_{11}^U(x,v)$ is the difference between the product of the means of
+$|K_x|,|K_v|$ off $U$ and the part of their joint expectation on distinct
+clusters; the last inequality is in Lemma~\ref{base:window}. This proves the
+first part of \eqref{ana:rare-part}.
+
+\emph{The part where $f$ is large.} We have
+$\widehat{\mathbb E}f^+\le\lambda^{-\nu}\widehat{\mathbb E}f^2
+\le\lambda^{1-\nu}$, and
+$\widehat{\mathbb E}[f^+|D_1-1|]\le\sqrt{\lambda\eta_1}\le\lambda$.
+By the bound for the mean of $e_C$,
+$\widetilde{\mathbb E}[f^+e_C]\le CG\lambda^{1-\nu}$,
+while $f^+e_C\le C/G$. Interpolation gives
+\[
+ \|f^+e_C\|_{m/(m-1)}
+ \le CG\lambda^{1-\nu}(G^2\lambda^{1-\nu})^{-1/m},
+\]
+which is at most the stated bound because $1+2\theta<3$.
+\end{proof}
+
+\begin{proposition}[Mixed returns]\label{ana:mixed-return}
+If $0\le f\le C_0/G$ and
+$\widehat{\mathbb E}f^2\le\lambda$, then, for $m=1,2$
+and fixed nonnegative integers with $i+j\le4$,
+\begin{equation}\label{ana:mixed-return-eq}
+ \mathbb E_{\rm pair}[Z_A^iZ_C^jf(C)L_m(A,C)]
+ \le C\lambda^{1+1/200}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+\emph{Plan.} By Lemma~\ref{ana:last-visit} we must bound a return
+rate with the test $J*\mu$. The interpolation used for
+Proposition~\ref{ana:kappa} gives almost exactly the exponent $1$ at
+$\theta=\frac27$, and it falls short by $1/1050$ for one of the two source
+types. Extra powers come from restricting to large values of $f$ (Step 1) and, when
+$G$ is small, from splitting the test into scales and frequencies (Steps
+3 and 4). We first take $m=1$ and $i=j=0$.
+
+\emph{Step 1: reduction.} Let $\nu=1/155$ and $m_1=10^5$. Hölder's inequality
+in \eqref{ana:last-visit-bound}, \eqref{ana:rare-part}, and
+$\chi^3/\xi^6=\lambda/(C_4V^2)$ give
+\[
+ \mathbb E_{\rm pair}[f^+(C)L_1(A,C)]
+ \le C\frac{\lambda^{2-\nu-3/m_1}}{GV^2}
+                   \|R_\chi(J*\mu)\|_{m_1}.
+\]
+Decompose the incoming connection $\mu$ by \eqref{ana:incoming-mixture} and
+the exterior connection into its two source types, with $K=48$.
+Suppose that one of these two connections is an entry piece or an exceptional
+part. If the exterior connection is not exceptional, give both connections
+the exponent $6/5$. Young's inequality leads to the exponent $3/2$, one of them
+gains $\lambda^{K/2-\varepsilon}$ by \eqref{ana:entry-arm}, and the other is
+bounded by $CH^C$. An exceptional exterior row is treated by H\"older's
+inequality with exponents $6$ and $6/5$ as in Step 4 of the proof of
+Proposition~\ref{ana:kappa}, using $\|J*\mu\|_{(6/5)}\le CH^C$. These
+contributions to $\|R_\chi(J*\mu)\|_{m_1}$ are $O(\lambda^3)$, and are
+negligible.
+
+\emph{Step 2: the baseline.} The remaining terms are $R_u^{(j)}(p_v)$ with
+$p_v=vJ*q_{v\chi}$. Since $\|p_v\|_{(3/2)}\le C$ and $\|p_v\|_1=v$, the
+bounds \eqref{ana:spatial-rate}, used with each of these norms, and
+\eqref{ana:earlier-rate} bound it by each of
+\begin{equation}\label{ana:mixed-three}
+ h_jV^{(1+a_j)/2}u^{-a_j},\qquad
+ h_jV^{a_j/2}u^{-a_j}v,\qquad Gu\quad(u\le1/2),
+\end{equation}
+up to an arbitrarily small fixed loss. Interpolate the first and the third
+with weights $1/(1+a_j)$ and $a_j/(1+a_j)$. The power of $u$ cancels, and the
+result is
+\[
+ {\rm base}_j=h_j^{1/(1+a_j)}
+                 G^{a_j/(1+a_j)}V^{1/2}.
+\]
+After multiplication by $\lambda^2/(GV^2)$ and with $V\ge G^2/4$, this is at
+most $C\lambda^2G^{-7/2}$ for $j=0$ and
+$C\lambda^{2+7/150}G^{-11/3}$ for $j=1$. For $u>1/2$ the first bound in
+\eqref{ana:mixed-three} suffices by itself: it gives the exponents
+$2-3\theta$ and $2+\frac7{100}-\frac72\theta$, which are greater than $1.06$.
+If $G\ge\lambda^{11/40}$, both baselines have exponent greater than $1.03$,
+which is more than is needed.
+Suppose from now on that $G<\lambda^{11/40}$, so that
+$V=B^2G^2\le M^2\lambda^{11/20}$.
+
+\emph{Step 3: small $v$.}
+For $v<\lambda^{8/25}$, use the second bound in \eqref{ana:mixed-three} instead
+of the first. This gains the factor
+$(v/\sqrt V)^{1/(1+a_j)}$. Since
+$v/\sqrt V\le2v/G\le C\lambda^{8/25-\theta}$,
+the gains in the exponent are close to $3/175$ for $j=0$ and $4/175$ for
+$j=1$.
+
+\emph{Step 4: large $v$.}
+For $v\ge\lambda^{8/25}$, put $R_2=\lambda^{-9/40}$. Let
+$\varrho\ge0$ be a probability kernel whose Fourier
+transform is supported in $|k|\xi\le R_2$ and satisfies
+$|1-\widehat\varrho(k)|\le C\min(1,(|k|\xi/R_2)^2)$. Such a kernel is
+obtained by normalizing the square of the inverse transform of an even smooth
+bump supported in the ball of half the radius: its transform is the
+normalized autocorrelation of the bump, and the second moment of the kernel
+gives the last property. The support lies in one period of the torus, since
+$R_2/\xi$ is small. Set $p_v^0=\varrho*p_v$ and $p_v^1=(p_v-p_v^0)_+$, so
+that $p_v\le p_v^0+p_v^1$. We show that both parts improve the third bound
+in \eqref{ana:mixed-three} to $Gu\lambda^{1/24}$.
+
+The low-frequency part $p_v^0$ is a nonnegative test with Fourier support in
+the ball of scaled radius $R_2$. The hypotheses of the second part of
+Lemma~\ref{ana:exploration} hold by Corollary~\ref{ana:final-envelope}
+at all times of the history, or by (H3) below $s_0$, and
+$VR_2^2\le M^2\lambda^{1/10}\le1$. The lemma gives
+$C\lambda^{-\varepsilon}Gu\lambda^{1/20}$.
+
+For the high-frequency part, $\|p_v^1\|_1\le v$, while Parseval and
+\eqref{ana:scale-conversion} give
+\[
+ \|p_v^1\|_{(2)}^2
+ \le Cv^{-1}\int
+ \min\{1,(|k|\xi_{v\chi}/T_v)^4\}\widehat q_{v\chi}^{\,2}
+                 \,d\nu_{v\chi},\qquad
+ T_v=R_2\xi_{v\chi}/\xi\ge c\lambda^{-13/200}.
+\]
+Use the preliminary envelope up to scaled radius $\lambda^{-1/8}$ and
+\eqref{ana:high-frequency-energy} beyond it, both at $v\chi$. The
+polynomial part of the envelope contributes $O(T_v^{-2+O(\varsigma)})$, and the
+integral is at most $C\lambda^{13/100-\varepsilon}$.
+Interpolation to $L^{3/2}$, with weight $1/3$ on the mass and $2/3$ on the
+$L^2$ norm, cancels the factors of $v$ and gives
+$\|p_v^1\|_{(3/2)}\le C\lambda^{13/300-\varepsilon}$. The
+$L^{q_0/2}$ norm costs an arbitrarily small extra power, and
+\eqref{ana:earlier-rate} gives the claim since $\frac{13}{300}>\frac1{24}$.
+
+In the interpolation of Step 2 the third bound has weight $a_j/(1+a_j)$.
+The gains are therefore $\frac1{48}$ for $j=0$ and $\frac1{72}$ for $j=1$.
+
+\emph{Step 5: powers.} At $\theta=\frac27$ the baseline exponents
+after the prefactor are $1$ and
+$2+\frac23\cdot\frac7{100}-\frac{11}3\cdot\frac27=1-\frac1{1050}$.
+The smallest gain over $\lambda$, before volume marks and analytic losses, occurs for
+$j=1$ and $v\ge\lambda^{8/25}$, and is
+\[
+ \frac1{72}-\frac1{155}-\frac1{1050}
+                      -\frac3{10^5}>0.0064.
+\]
+A compatible choice of the auxiliary parameters is $q_0=3+10^{-6}$,
+$\varsigma\le10^{-8}$, and exploration loss $10^{-6}$, for which
+$q_0(2-\varsigma)>6$.
+The costs of the exponents near $3/2$ on the history, the two source weights,
+and the finite products of logarithms are together at most
+$\lambda^{-3\cdot10^{-4}}$, after fixing the moment list and
+enlarging $L$. This leaves a gain greater than $\frac1{200}+10^{-3}$. By
+\eqref{ana:rare-part} the discarded part $f-f^+$ has gain $\frac1{155}$, also
+greater than $\frac1{200}+10^{-3}$.
+
+\emph{Step 6: marks and $m=2$.} Let $h=\lambda^{-10^{-4}}$ and restrict to
+$Z_A,Z_C\le h$, which costs at most $h^4=\lambda^{-4\cdot10^{-4}}$. On the
+complement use $fL_m\le C/G^2$, Cauchy--Schwarz, and sufficiently high volume
+moments; this contribution is smaller than any prescribed power. For
+$m=2$ use \eqref{ana:second-loss}. The first term costs another factor
+$2h$. The second contributes at most
+$CG^{-1}\,\mathbb E_{\rm pair}[Z_A^iZ_C^jT_h(A)]$, which is smaller
+than any prescribed power by the last bound in \eqref{ana:second-loss} and
+Cauchy--Schwarz. The total extra cost is at most
+$\lambda^{-6\cdot10^{-4}}$, and \eqref{ana:mixed-return-eq} follows.
+\end{proof}
+
+
+\subsubsection*{A third contact}
+
+Under the pair law two clusters have one distinguished contact, and
+$\mathbb E_{\rm pair}Y\le6\lambda$ measures a second contact. The next
+proposition says that a third contact costs an additional power of
+$\lambda$. Moment bounds alone do not show this:
+\eqref{ana:pair-interpolation} gives only
+$\mathbb E_{\rm pair}Y^2\le C\lambda^{1-\varepsilon}$.
+
+\begin{proposition}[Third contacts]\label{ana:triple-contact}
+There is an absolute $\sigma_3=1/250$ such that
+\[
+ p_3=\mathbb E_{\rm pair}Y^2\le C\lambda^{1+\sigma_3}.
+\]
+For each fixed integer $j\ge2$, with a sufficiently high fixed
+volume-moment order,
+$\mathbb E_{\rm pair}Y^j\le C_j\lambda^{1+\sigma_3/2}$.
+\end{proposition}
+\begin{proof}
+\emph{Plan.} Fix a terminal susceptibility $x$, put $\lambda=\lambda_x$, and
+let $y$ be a slightly smaller one. Two $x$-clusters with three contacts either
+have two of the contacts in one $y$-cluster on one side, or have three
+contacts whose endpoints lie in distinct $y$-clusters on each side. The first
+case is rare because a $y$-cluster rarely keeps many closed contacts with
+another cluster until $x$. In the second case the contacts are created
+between $y$ and $x$ by mergers. We differentiate the corresponding sum in
+the intensity. A merger which creates a new separated triple joins a cluster
+carrying two of the contacts to a cluster carrying the third. If the merging bond
+is close to the third contact, in pivotal distance, we use switching. Otherwise
+there is a long chain of pivotal bonds between them. Long stretches of such a
+chain rarely have small volume, and when the volumes are large the Fourier energy
+provides a factor $\lambda$.
+
+\emph{Parameters.} Let
+\[
+ \kappa_{\rm w}=\frac{11}{5000},\quad
+ \kappa_S=\frac{23}{1000},\quad
+ \iota_0=10^{-5},\quad
+ \iota_1=\frac1{500},\quad
+ \iota_2=\frac3{2000},\quad
+ \kappa_M=4\kappa_{\rm w}+3\iota_0.
+\]
+Here $\kappa_{\rm w}$ fixes the window, $\kappa_S$ the length of the pivotal chains,
+and $\kappa_M$ the volume cap; $\iota_0,\iota_1,\iota_2$ are small losses.
+Let $y=x\lambda^{2\kappa_{\rm w}}$ and $M_0=\zeta_x\lambda^{\kappa_M}$,
+and give each vertex independent Poisson marks of mean $1/M_0$.
+The expected capped volume of a cluster of size $a$ is
+\[
+ b(a)=M_0\,\mathbb P(\text{it is marked})=M_0(1-e^{-a/M_0})\le\min(a,M_0).
+\]
+Couple all intensities increasingly. For distinct $z$-clusters
+$A,A'$, $z\in[y,x]$, let $T_y(A,A')$ be the weighted number of ordered
+triples of contact bonds, each bond with weight $D_L^{-1}$, whose three endpoints on
+each side lie in three distinct $y$-clusters. Define
+\[
+ h(z)=\frac{\left\langle\sum_{A'\ne A}
+       M_0^2\mathbf1_{\{A,A'\ {\rm marked}\}}T_y(A,A')
+                    \right\rangle_z}{G_z^3z^4},
+\]
+\[
+ p_{\rm ns}(z)=p_3(z)-
+ \frac{\left\langle\sum_{A'\ne A}|A||A'|T_y(A,A')
+                    \right\rangle_z}{G_z^3z^4}.
+\]
+Since $p_3(z)$ has the second form with $W(A,A')^3$ in place of $T_y$,
+$p_{\rm ns}\ge0$. Moreover $h(y)=0$. Throughout, $\lambda_z\le2\lambda$ and
+$V$ is nonincreasing on $[\log y,\log x]$: after $s_0$ by
+Lemma~\ref{base:window}, and before by the slope condition for $v$ in
+item (H4) of Definition~\ref{base:entry-history}. In particular
+\begin{equation}\label{ana:zeta-window}
+ \zeta_z/\zeta_x\ge(z/x)^2\ge\lambda^{4\kappa_{\rm w}} .
+\end{equation}
+
+\paragraph{The non-separated part.}
+Let $\Pi_z$ be the pair law at $z$ with its distinguished contact
+$\{u,u'\}$, $u\in A$, $u'\in A'$, retained. Let $C\subset A$ be the
+$y$-cluster of $u$, and put
+$Y_C=W(C,A')/(G_zz)\le Y$. If two of the three endpoints in $A$ lie in one
+$y$-cluster, let the distinguished contact be one of these two. Summing over the
+second and over the third contact gives $Y_CY$.
+There are three choices of the pair of contacts and two of the side, so
+\[
+ p_{\rm ns}(z)\le6\mathbb E_{\Pi_z}[Y Y_C].
+\]
+For $0<a\le1$,
+\[
+ \mathbb E_{\Pi_z}[Y Y_C]
+ \le a p_2(z)+(\mathbb E_{\rm pair}Y^4)^{1/2}
+                         \Pi_z(Y_C>a)^{1/2}.
+\]
+To estimate the probability, expose $C$ at $y$, and then the
+$z$-cluster $A''$ of $u'$ off $C$.
+The bonds from $C$ are closed at $y$, and the probability that those to
+$A''$ are still closed at $z$ is $e^{-\Delta_zW(C,A'')}$, where
+$\Delta_z=\beta_z-\beta_y$.
+In that case $A'=A''$. Every other $z$-cluster $D$ off $C\cup A''$
+is attached to $C$ with probability at most $\Delta_z W(C,D)$, so the
+conditional mean of $|A|$ is at most $|C|(1+\Delta_z z)$.
+Root the pair at $u$, sum $J(u'-u)$ over $u'$, and use
+$\mathbb E|A''|\le z$. For $r>0$ this gives
+\[
+ \Pi_z(W(C,A')>r)
+ \le\frac{1+\Delta_z z}{G_zz^2}e^{-\Delta_z r}\,z\,
+                     \mathbb E_y|C|
+ =\frac{(1+\Delta_zz)y}{G_zz}e^{-\Delta_zr}.
+\]
+By \eqref{ana:beta-window} at $z$,
+$\frac{z-y}{2G_zyz}\le\Delta_z\le\frac1{G_zy}$. Taking $r=aG_zz$,
+\[
+ \Pi_z(Y_C>a)\le2G_z^{-2}
+                 \exp\{-\tfrac a2(z/y-1)\}.
+\]
+Take $a=\min(1,4\lambda^{-\iota_0}y/(z-y))$. Here and in
+\eqref{ana:nonseparated} the minimum is one at $z=y$.
+If $a<1$, the exponential is $\exp(-2\lambda^{-\iota_0})$, smaller than every
+fixed power, and $p_2(z)\le6\lambda_z$.
+If $a=1$, use instead $p_{\rm ns}(z)\le p_3(z)\le C\lambda^{1-\iota_1}$, from
+\eqref{ana:pair-interpolation}. We obtain
+\begin{equation}\label{ana:nonseparated}
+ p_{\rm ns}(z)\le C\lambda^{1-\iota_1}
+          \min\{1,\lambda^{-\iota_0}y/(z-y)\},
+ \qquad
+ p_{\rm ns}(x)\le C\lambda^{1+2\kappa_{\rm w}-\iota_0}.
+\end{equation}
+At $z=x$ we have $a<1$, and the bound $p_2(x)\le6\lambda$ gives the second
+estimate without the loss $\iota_1$.
+
+\paragraph{Transport of separated triples.}
+For $z\in[y,x]$ put
+\[
+ m_V=\lceil n_z/100\rceil,\quad
+ m_S=\lceil n_z\lambda^{\kappa_S}\rceil,\quad
+ R_V=\zeta_z\lambda^{2\iota_0},\quad
+ R_S=\zeta_z\lambda^{2\kappa_S+2\iota_0}.
+\]
+These are lengths of pivotal chains and volumes. A chain of $m_V$ pivotal bonds
+typically has volume of order $\zeta_z$, much larger than $R_V$, and
+similarly for $m_S$ and $R_S$. We prove
+\begin{equation}\label{ana:triple-transport}
+ h(x)\le\int_{\log y}^{\log x}
+ e^{-3(\log x-s)}
+ \left[6\frac{m_S}{n_z}p_{\rm ns}(z)
+                  +U(z)+\mathsf E(z)\right]ds,\qquad z=e^s,
+\end{equation}
+where
+\begin{equation}\label{ana:triple-source}
+ U(z)=\frac{24n_zM_0}{C_4m_S\zeta_z}
+       \left(\frac{\zeta_z}{R_S}\right)^2
+       \frac{\lambda_z\mathbb E_{{\rm pair},z}[YZ_{A'}]I_J(z)}
+                          {G_z^3},
+ \quad
+ I_J=\int|\widehat J|^2\widehat q^{\,2}\,d\nu\le I,
+\end{equation}
+and $\mathsf E(z)\le\lambda^2$.
+
+Let $\mathcal H(z)=G_z^3z^4h(z)$, and differentiate it in $\beta_z$. When two
+clusters $A_1,A_2$ merge, the triples between $A_1\cup A_2$ and a third cluster
+$A'$ are of two kinds. The triples already present between $A_1$ and $A'$, or
+between $A_2$ and $A'$, gain only capped volume. The triples with endpoints in both $A_1$ and
+$A_2$ are new. The loss of the triples joining $A_1$ to $A_2$ is nonnegative and
+may be dropped. By symmetry between $A$ and $A'$,
+\[
+ \partial_{\beta_z}\mathcal H\le2\,{\rm Vol}+{\rm Src}.
+\]
+Here Vol and Src are the per-site sums over merging pairs, in which the merging
+bond is still closed. On $\mathbb Z^6$ this inequality is understood in
+integrated form, and is justified at the end of the argument.
+
+\emph{Switching.} In both terms we open the merging bond. It then becomes a bridge of
+the merged cluster. This may be done in the coupled system: condition on the
+history of every bond except the merging one. That bond is closed at $z$ with
+probability $1-p_z$ and open with probability $p_z$, where
+$p_z=1-e^{-\beta_z/D_L}$. If the separation tests used in the term do not
+depend on the earlier state of this bond, then the
+exchange costs $D_L^{-1}(1-p_z)=a_{\beta_z}p_z$, as in Lemma~\ref{base:switching}.
+
+\emph{The volume term.} The bridge has all three contact endpoints
+on its unmarked side, and at least one mark on the other. The separation tests do not
+depend on the earlier state of the bridge, because a path between two points on
+the same side cannot use it. Two bridges of this kind are nested, since the
+contact side of each contains the three endpoints and the other side
+contains all the marks. Order them from the contact endpoints towards the marks. If $w$ is a
+marked vertex and $u_1$ is one of the contact endpoints, all these bridges lie
+on the pivotal path from $u_1$ to $w$. They are consecutive there, since any
+pivotal bond between two of them also separates the endpoints from the marks.
+
+The first $m_V$ of these bridges contribute at most
+$a_{\beta_z}m_V\mathcal H$. Consider a later bridge and a vertex $w$ on its
+marked side. Either its unmarked side has volume above $R_V$, and the
+probability that it carries no mark is at most $e^{-R_V/M_0}$; or the
+$m_V$ preceding pivotal bonds on the path from $u_1$ to $w$ span a volume at
+most $R_V$. Average over the marks, using that the expected number of marks at
+$w$ is $1/M_0$ and that $\mathbb E[M_0\mathbf1_{\{A'\ {\rm marked}\}}]\le|A'|$.
+With the measure $\nu_2$ and the event $E_{m,R}$ of
+Lemmas~\ref{ana:contact-moments} and~\ref{base:pivotal-tail},
+\[
+ {\rm Vol}\le a_{\beta_z}m_V\mathcal H+
+ a_{\beta_z}G_z^3z^4
+ \int N(u_1,w)
+       [\mathbf1_{E_{m_V,R_V}(u_1,w)}+e^{-R_V/M_0}]\,d\nu_2 .
+\]
+
+\emph{The source term: a merger near the single contact.} In a new
+triple one of the two merging clusters, $A$, carries two contacts with
+$A'$, and the other, $C$, carries the third. There are
+six choices of the side of the merger and of the position of the single contact.
+Let $s\in C$ be the endpoint of the merging bond, and $u_3$
+the contact endpoint in $C$.
+
+Suppose first that $N_C(u_3,s)<m_S$. Drop the separation test
+between $u_3$ and the other two endpoints before switching. The remaining
+tests, for two endpoints in $A$ and for the endpoints in $A'$, do not depend on the
+earlier state of the merging bond.
+After it is opened, the merging bond is among the first $m_S$ bridges on the path
+from $u_3$ which separate $u_3$ from the other two endpoints. The resulting
+triples need not be separated, but those which are not are counted by
+$p_{\rm ns}$, since $b(a)\le a$. This part is therefore at most
+$6a_{\beta_z}m_S[\mathcal H+G_z^3z^4p_{\rm ns}(z)]$.
+
+\emph{The source term: short chains.} Suppose now that
+$N_C(u_3,s)\ge m_S$. Consider the pivotal bonds on the path from $u_3$ to $s$ whose ranks lie
+between $\lceil m_S/3\rceil$ and $\lfloor2m_S/3\rfloor$. As $m_S$ is large, there are at least
+$m_S/4$ of them. If the removal of one of them leaves a component
+of volume at most $R_S$, then that component contains a stretch of at least
+$\lceil m_S/3\rceil-2$ consecutive pivotal bonds with intervening volume at most
+$R_S$. After the merging bond is opened these remain consecutive on the pivotal path from
+$u_3$ to an endpoint $u_1\in A$. As explained after
+\eqref{ana:marked-interval}, at least
+$m''=\lceil m_S/8\rceil$ consecutive bonds of the stretch lie on the path from
+$u_1$ or $u_3$ to the volume vertex $w$. The number of possible positions
+of the merging bond is at most $N(u_1,u_3)\le N(u_1,w)+N(u_3,w)$. This case
+therefore contributes at most
+\[
+ 6a_{\beta_z}G_z^3z^4
+ \sum_{u_i,u_j\in\{u_1,u_3\}}
+ \int N(u_i,w)\mathbf1_{E_{m'',R_S}(u_j,w)}\,d\nu_2.
+\]
+
+\emph{The source term: large pieces.} In the remaining case both sides of every
+middle cut have volume above $R_S$. If $C_s^g$ and $C_{u_3}^g$ are the two
+sides after removing $g$, then
+\[
+ 1\le\frac4{m_S}
+ \sum_{g\in{\rm Piv}_C(s,u_3)}
+                \frac{|C_s^g||C_{u_3}^g|}{R_S^2}.
+\]
+Close $g$ and expose the two distinct clusters which result. By BK
+and restoration, the connection kernel between a vertex of $A$ and a vertex
+of $A'$, through the merging bond, the cluster $C$ and the third contact, is at most
+\[
+ \frac{4m_2(z)^2}{a_{\beta_z}m_SR_S^2}\,J*q_z*J*q_z*J .
+\]
+By
+Fourier inversion and $|\widehat J|\le1$ its supremum is at most
+$4m_2(z)^2I_J(z)/(a_{\beta_z}m_SR_S^2\xi_z^6)$. This is where the energy enters.
+Sum the endpoints over $A$ and $A'$, producing $|A||A'|$.
+The expected capped mark factor is at most $M_0b(|A'|)\le M_0|A'|$, and
+the other two contact bonds contribute $W(A,A')^2$.
+The large-piece source is therefore at most
+\begin{multline*}
+ \frac{24M_0m_2(z)^2I_J(z)}
+           {a_{\beta_z}m_SR_S^2\xi_z^6}
+ \left\langle\sum_{A'\ne A}|A||A'|^2W(A,A')^2\right\rangle\\
+ =
+ \frac{24M_0m_2(z)^2I_J(z)}
+           {a_{\beta_z}m_SR_S^2\xi_z^6}
+ G_z^2z^3\zeta_z\mathbb E_{{\rm pair},z}[YZ_{A'}].
+\end{multline*}
+
+\emph{Collecting the terms.}
+Since $\partial_{\log z}=(G_zz)^{-1}\partial_{\beta_z}$, divide by
+$G_z^4z^5$. By $m_2(z)=z\zeta_z$, $n_z=G_zz/a_{\beta_z}$ and
+$\zeta_z^2/(z\xi_z^6)=\lambda_z/C_4$, the large-piece term becomes exactly
+\eqref{ana:triple-source}.
+The normalization of $\mathcal H$ supplies the damping $4+3\gamma_G$, and
+the near-bridge parts of the two terms subtract
+$(2m_V+6m_S)/n_z$. The remainder is at least $3$ for
+large $L$. This proves \eqref{ana:triple-transport}, except for the bound on
+the errors and the passage to infinite volume.
+
+\paragraph{The error terms.}
+Apply \eqref{ana:marked-pivotal} and
+\eqref{ana:marked-interval} with $j=2$, and
+Cauchy--Schwarz for different contact endpoints. Each short-stretch
+term is at most a fixed power of $\lambda^{-1}$ times one of
+\[
+ \exp[-c\beta_za_{\beta_z}m_V/\sqrt{R_V}],
+ \qquad
+ \exp[-c\beta_za_{\beta_z}m_S/\sqrt{R_S}].
+\]
+Since $\sqrt{\zeta_z}/(G_zz)=B_z\le M$, both exponents are at least
+$c_M\lambda^{-\iota_0}$ in absolute value. By \eqref{ana:zeta-window},
+\[
+ R_V/M_0\ge
+ \lambda^{4\kappa_{\rm w}+2\iota_0-\kappa_M}
+ =\lambda^{-\iota_0}.
+\]
+Hence all the errors, after division by $n_z$, are at most $\lambda^2$.
+The ceiling corrections are negligible because
+$n_z^{-1}\le\lambda^{20}$ by Lemma~\ref{base:window} or (H3).
+
+\paragraph{Infinite volume.}
+The inequality $\partial_{\beta_z}\mathcal H\le2\,{\rm Vol}+{\rm Src}$ was
+obtained from the generator, which acts on finite systems. Recall that Vol and Src
+are the sums over merging pairs, before the merging bond is opened. Let
+$\Lambda$ be a box with free boundary, and let
+$\mathcal H_\Lambda,{\rm Vol}_\Lambda,{\rm Src}_\Lambda$ be the same per-site
+sums for percolation on $\Lambda$, coupled at all intensities by the bond clocks
+and with the same marks. These are finite sums, and for
+$\beta_y\le\beta_1\le\beta_2\le\beta_x$
+\begin{equation}\label{ana:box-transport}
+ \mathcal H_\Lambda(\beta_2)-\mathcal H_\Lambda(\beta_1)
+ \le\int_{\beta_1}^{\beta_2}(2\,{\rm Vol}_\Lambda+{\rm Src}_\Lambda)\,d\beta .
+\end{equation}
+
+Since $T_y\le W(A,A')^3$ and $W(A,C)\le\min(|A|,|C|)$, the summand of
+$\mathcal H_\Lambda$ is at most $M_0^2W(A,A')|A'|^2$, and those of
+${\rm Vol}_\Lambda$ and ${\rm Src}_\Lambda$ are at most a constant times
+\[
+ M_0^2\,W(A_1,A_2)W(A_1,A_3)|A_2||A_3|^2,
+\]
+where $A_1,A_2,A_3$ are distinct and $A_1$ touches the other two. Expose the
+clusters one after another. Since deleting vertices decreases clusters, the
+per-site sums are at most $M_0^2\,\mathbb E|K_0|^2$ and
+$M_0^2(\mathbb E|K_0|)^2\,\mathbb E|K_0|^2$, with the expectations on
+$\mathbb Z^6$ at $\beta_x$. The part in which some cluster has
+diameter at least $r$ is bounded in the same way, with one of the factors
+$\mathbb E|K_0|^i$, $i\ge0$, replaced by
+$\mathbb E[|K_0|^i;\operatorname{diam}K_0\ge r]$. It tends to zero as
+$r\to\infty$, uniformly in $\Lambda$ and in $\beta\in[\beta_y,\beta_x]$.
+The remaining part is a sum of terms attached to a root, each of which depends
+only on the clocks and marks within distance $C(r+L)$ of the root. It is the same in
+$\Lambda$ and in $\mathbb Z^6$ if the root is further than this from the
+boundary, and the proportion of the other roots tends to zero. Let
+$\Lambda\uparrow\mathbb Z^6$ and then $r\to\infty$. This gives
+\eqref{ana:box-transport} on $\mathbb Z^6$.
+
+The switching and all the estimates above are carried out on $\mathbb Z^6$. Every
+sum there is nonnegative. For each single bond the exchange is an
+identity conditionally on the clocks of all the other bonds, and the sum over bonds
+is taken by Tonelli's theorem. The result is an inequality
+\[
+ \mathcal H(\beta_2)-\mathcal H(\beta_1)
+ \le\int_{\beta_1}^{\beta_2}(\mathsf c\,\mathcal H+\mathsf r)\,d\beta,
+ \qquad \mathsf c=a_\beta(2m_V+6m_S),
+\]
+with $\mathsf c,\mathsf r\ge0$ bounded and measurable. Thus
+$\mathcal H-\int(\mathsf c\,\mathcal H+\mathsf r)\,d\beta$ is nonincreasing.
+Multiply by the absolutely continuous factor $\exp(-\int\mathsf c\,d\beta)$ and
+integrate. Since $\mathcal H(\beta_y)=0$,
+\[
+ \mathcal H(\beta_x)\le\int_{\beta_y}^{\beta_x}\mathsf r(\beta_z)
+   \exp\Bigl(\int_{\beta_z}^{\beta_x}\mathsf c\,d\beta\Bigr)\,d\beta_z .
+\]
+Divide by $G_x^3x^4$ and put $s=\log z$, so that $d\beta_z=ds/(G_zz)$. The factor
+$G_z^3z^4/(G_x^3x^4)$ is the exponential of $-\int(4+3\gamma_G)$ over
+$[s,\log x]$, and the exponential of $\int\mathsf c\,d\beta$ is that of
+$\int(2m_V+6m_S)/n$ over the same interval. Their product is at most
+$e^{-3(\log x-s)}$, and \eqref{ana:triple-transport} follows.
+
+\paragraph{Removing the cap and collecting powers.}
+The inequality $b(a)\ge a/(1+a/M_0)$ gives, on
+$Z_A,Z_{A'}\le\lambda^{-\iota_2}$,
+\[
+ |A||A'|\le4\lambda^{-2\iota_2-2\kappa_M}b(|A|)b(|A'|).
+\]
+The complement contributes less than any fixed power by
+\eqref{ana:pair-interpolation}. Thus
+\[
+ p_3(x)\le p_{\rm ns}(x)+
+      4\lambda^{-2\iota_2-2\kappa_M}h(x)+C\lambda^{1.005}.
+\]
+For the non-separated term in \eqref{ana:triple-transport}, insert
+\eqref{ana:nonseparated}, set $r=\log(x/z)$, and split
+the integral at $e^r=\lambda^{-2\kappa_{\rm w}}/2$, that is at $z=2y$. For $z\ge2y$ we have
+$y/(z-y)\le2\lambda^{2\kappa_{\rm w}}e^r$, and $e^{-3r}e^r$ is integrable. For $z<2y$
+the weight is at most $C\lambda^{6\kappa_{\rm w}}$. The term is therefore at most
+$C\lambda^{1+\kappa_S+2\kappa_{\rm w}-\iota_0-\iota_1}$.
+
+For the main source use $I_J\le K_I$,
+$\mathbb E_{\rm pair}[YZ_{A'}]\le
+C\lambda^{1-\iota_1}$, and
+\[
+ M_0/\zeta_z\le\lambda^{\kappa_M-4\kappa_{\rm w}},\quad
+ (\zeta_z/R_S)^2=\lambda^{-4\kappa_S-4\iota_0},\quad
+ n_z/m_S\le \lambda^{-\kappa_S}.
+\]
+It is at most
+$C\lambda^{2-\iota_1-3\theta+\kappa_M-4\kappa_{\rm w}
+-5\kappa_S-4\iota_0}$.
+After removing the cap the gains over $\lambda$ from $p_{\rm ns}(x)$, from the
+non-separated source and from the main source are respectively
+\[
+ \begin{split}
+ E_1&=2\kappa_{\rm w}-\iota_0=0.00439,\\
+ E_2&=\kappa_S-6\kappa_{\rm w}-7\iota_0-\iota_1-2\iota_2
+       =0.00473,\\
+ E_3&=1-3\theta-8\kappa_{\rm w}-5\kappa_S
+                    -7\iota_0-\iota_1-2\iota_2>0.0051 .
+ \end{split}
+\]
+They exceed $1/250$. This proves the first assertion.
+For $j>2$, interpolate between $p_3$ and a sufficiently high
+moment bounded by \eqref{ana:contact-global}, so that
+the resulting exponent is at least $1+\sigma_3/2$.
+\end{proof}
+
+
+\subsection{From contacts to concentration}
+\label{sec:contacts}
+
+We now convert Propositions~\ref{ana:mixed-return} and~\ref{ana:triple-contact}
+into bounds for the positive terms in the variance equations
+\eqref{eq:A-evolution} and \eqref{eq:eta-evolution}. These terms contain $Y$ or
+a loss $L_m$ multiplied by the centred rate of one of the clusters, or
+two losses. First we show that the attachment rates $D_m$ themselves may
+be treated as bounded in products with $Y$
+(Lemma~\ref{cyc:shell-attachment} and
+Proposition~\ref{cyc:weighted-contact}). Then an exact identity converts squares of
+losses into contact terms (Lemma~\ref{ana:deletion-identities}), and all the
+required estimates follow (Proposition~\ref{ana:pair-forcing}).
+Theorem~\ref{ana:concentration} is then a matter of integrating two damped
+linear inequalities.
+
+Put $\mathcal D=1+D_1+D_2$. We use the attachment row $R_A$ of
+\eqref{ana:row-operator}, the identity
+$\widehat{\mathbb E}R_Af=\mathbb E_{\mathrm p}f$, and the bounds
+$D_m\le G^{-1}$ and $0\le L_m\le D_m(A)$ for $m=1,2$, from
+\eqref{eq:domain-monotone} and \eqref{eq:loss-monotone}.
+
+\begin{lemma}[Pair-law tails]\label{cyc:pair-tails}
+For every fixed $q>0$,
+\[
+ \mathbb E_{\mathrm p}(Z_A^q+Z_C^q)\le C_q,
+ \qquad \mathbb E_{\mathrm p}Y^q\le C_q,
+ \qquad
+ \mathbb E_{\mathrm p}\left(\frac{N_C(x,v)}{n_\chi}\right)^q
+ \le C_qG^{-1},
+\]
+where $x$ is the endpoint in $C$ of the selecting contact and $v$ is a uniform volume label in $C$. Consequently, if $N_*$ is the sum of any fixed number of such pivotal distances and
+$\Xi=1+Z_A+Z_C+Y+N_*/n_\chi$, then, for fixed $q,P,\nu>0$,
+\begin{equation}\label{cyc:all-power-tail}
+ \mathbb E_{\mathrm p}[\Xi^q;\Xi>\lambda^{-\nu}]
+ \le C_{q,P,\nu}\lambda^P.
+\end{equation}
+The same assertion holds after inserting a fixed nonnegative power of $Y$ or $G^{-1}$.
+\end{lemma}
+\begin{proof}
+It suffices to consider positive integers $q$. The first assertion follows from
+$\mathbb E_{\mathrm p}Z_A^q=\widehat{\mathbb E}[D_1Z^q]
+\le(1+\eta_1)^{1/2}(\widehat{\mathbb E}Z^{2q})^{1/2}$ and the symmetry of the
+pair law. The second is \eqref{ana:contact-global}, with $B\le M$. For the
+third, expose $A$ first, resolve the selecting contact
+into a vertex of $A$ and $x\in C$, and resolve the volume of $C=K_x$ into
+$v\in K_x$. By \eqref{ana:pivotal-moments} and
+$\sqrt\zeta=BG\chi=Ba_\beta n_\chi$,
+\[
+ \mathbb E^A\sum_{v\in K_x}N(x,v)^q
+ \le C_q\chi(Bn_\chi)^q .
+\]
+The sum over $x$ with weight $J_A(x)$ is at most $|A|$, and
+$\langle|A|^2\rangle=\chi$. The pair law has the normalization $G\chi^2$, so
+division by $G\chi^2n_\chi^q$ proves the assertion.
+
+For any integer $j\ge1$, the left side of \eqref{cyc:all-power-tail} is at most
+$\lambda^{j\nu}\mathbb E_{\mathrm p}\Xi^{q+j}\le C_{q+j}\lambda^{j\nu}G^{-1}$.
+Use $G^{-1}\le C\lambda^{-0.287}$ and choose $j$ after $P,q,\nu$. Extra fixed powers are absorbed by increasing $j$ and the available moment order.
+\end{proof}
+
+The variance of $D_m$ under the volume-biased law gives little information about
+clusters much smaller than $\zeta$. On a cluster of volume $z\zeta$ the
+next lemma shows that $D_m$ is essentially at most of order $z^{-1/2}$. If it
+were larger, then a short increment of intensity, over which the law of such
+clusters hardly changes, would join too much volume to the cluster.
+
+\begin{lemma}[Attachment on a volume shell]\label{cyc:shell-attachment}
+For fixed $\varepsilon\in(0,1/10]$, $P>0$, $m\in\{1,2\}$ and
+$z\in[\lambda^2,\lambda^{-1}]$,
+\begin{equation}\label{cyc:shell-attachment-eq}
+ \widehat{\mathbb P}
+ \{z<Z\le2z,\ D_m>1+\lambda^{-2\varepsilon}z^{-1/2}\}
+ \le C\lambda^P.
+\end{equation}
+Also, for every fixed $\gamma,P>0$,
+\begin{equation}\label{cyc:rate-row-tail}
+ \mathbb P_{\mathrm p}\{Y\mathcal D(A)>\lambda^{-\gamma}\}
+ \le C\lambda^P.
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{Step 1: truncating the contacts.}
+Put $Y_*=\lambda^{-\varepsilon/2}\sqrt z$ and split
+$D_m=R_A[Z_C^{m-1}]=\mathsf R+\mathsf R^c$ according as
+$Y\le Y_*$ or $Y>Y_*$. If $2z\zeta<1$ the event in
+\eqref{cyc:shell-attachment-eq} is empty. Otherwise \eqref{ana:contact-small}
+with $R=2z\zeta$, and $\sqrt\zeta\le MG\chi$, give
+\[
+ \mathbb P_{\mathrm p}\{Y>Y_*,Z_A\le2z\}
+ \le C_j(M\lambda^{\varepsilon/2})^j.
+\]
+Cauchy--Schwarz and the volume moments give
+$\widehat{\mathbb E}[\mathsf R^c;Z_A\le2z]\le C\lambda^{P+1}$, after choosing $j$. Hence the event $\{\mathsf R^c>1,\,Z_A\le2z\}$ has the required bound.
+
+\emph{Step 2: an increment of intensity.}
+Put $h=\lambda^\varepsilon/\sqrt z$, $y=\chi/(1+h)$ and
+$\Delta\beta=\beta_\chi-\beta_y$. We have
+$\Delta\beta=\int e^{-s}G(s)^{-1}\,ds$ over $[\log y,\log\chi]$, an interval of
+length at most $\log(2/\lambda)$ on which $G(t)\le G(s)\le2G(t)$, as in the proof
+of \eqref{ana:beta-window}. Since $\int e^{-s}\,ds=h/\chi$,
+\[
+ \frac h{2G\chi}\le\Delta\beta\le\frac h{G\chi},\qquad
+ \Delta\beta\,G\chi Y_*\le\lambda^{\varepsilon/2}\le1 .
+\]
+Condition on $A_y=A$, where $A_y$ is a cluster at susceptibility $y$, and let
+$A_\chi\supset A$ be the cluster at $\chi$. A cluster $C$ of percolation at
+$\chi$ off $A$ is joined to $A$ with probability
+$1-e^{-\Delta\beta W(A,C)}$, which is at least
+$\Delta\beta W(A,C)/2$ on $Y\le Y_*$. Since
+$|A_\chi|^m\ge\sum|C|^m$ over the clusters which are joined,
+\[
+ F(A):=\mathbb E[(|A_\chi|/\zeta)^m\mid A_y=A]
+ \ge\frac{\Delta\beta}2\,G\chi Z_A\mathsf R(A)\ge\frac h4 Z_A \mathsf R(A).
+\]
+If $Z_A>z$ and $\mathsf R(A)>\lambda^{-2\varepsilon}z^{-1/2}$, the right side exceeds $\lambda^{-\varepsilon}/4$. Conditional Jensen and $A_y\subset A_\chi$ imply
+\[
+ \widehat{\mathbb E}_y F^j
+ \le\frac{\mathbb E[|A_y||A_\chi|^{mj}]}{y\zeta^{mj}}
+ \le\frac\chi y\,\widehat{\mathbb E}_\chi Z^{mj}
+ \le C_j(1+h).
+\]
+As $h\le\lambda^{\varepsilon-1}$, the
+$\widehat{\mathbb P}_y$ probability of this event is therefore at most
+$C_j\lambda^{j\varepsilon-1}$.
+
+\emph{Step 3: transfer to the final law.} We have
+$\Delta\beta\sqrt{2z\zeta}\le\sqrt2 M\lambda^\varepsilon$.
+Lemma~\ref{base:small-seed}, with exponent two, transfers the bound of Step 2 to
+$\widehat{\mathbb P}_\chi$ on $Z_A\le2z$; here $\mathsf R$ is regarded as a
+fixed function of the shape. Increasing $j$ proves
+\eqref{cyc:shell-attachment-eq}.
+
+\emph{Step 4: the product.} For \eqref{cyc:rate-row-tail} we may assume that
+$\gamma\le1/2$. Take $\varepsilon=\gamma/5$. Lemma~\ref{cyc:pair-tails} allows
+us to assume that $Z_A\le\lambda^{-1}$ and $Y\le\lambda^{-\varepsilon/2}$. On
+$Z_A\le\lambda^2$, \eqref{ana:contact-small} gives $Y\le\lambda^{1/2}$ except on
+an event of arbitrarily small power probability, and then
+$Y\mathcal D\le3\lambda^{1/2}/G\le C$. Consider one of the
+$O(\log(1/\lambda))$ dyadic shells $z<Z_A\le2z$ between $\lambda^2$ and
+$\lambda^{-1}$. By Step 1 and \eqref{cyc:shell-attachment-eq} for $m=1,2$ we
+may assume that
+\[
+ Y\le\lambda^{-\varepsilon/2}\min(1,\sqrt z),
+ \qquad \mathcal D\le3+2\lambda^{-2\varepsilon}z^{-1/2}.
+\]
+For the second inequality we use that
+$\mathbb P_{\mathrm p}(\mathcal A)=\widehat{\mathbb E}[D_1;\mathcal A]
+\le G^{-1}\widehat{\mathbb P}(\mathcal A)$ for an event $\mathcal A$ depending
+on $A$ only; the factor $G^{-1}$ is absorbed by the prescribed power. The
+product of the two bounds is at most
+$5\lambda^{-5\varepsilon/2}<\lambda^{-\gamma}$ for small $\lambda$.
+\end{proof}
+
+\begin{proposition}[Weighted contacts]\label{cyc:weighted-contact}
+Let $\sigma=\sigma_3>0$ be the exponent in Proposition~\ref{ana:triple-contact} and put $\kappa_0=\sigma/8$. Then
+\begin{align}
+ \mathbb E_{\mathrm p}[Y^2\mathcal D(A)^2]
+ +\mathbb E_{\mathrm p}[Y^2\mathcal D(A)\mathcal D(C)]
+ &\le C\lambda^{1+\kappa_0},\label{cyc:weighted-contact-eq}\\
+ \widehat{\mathbb E}(R_AY)^2&\le C\lambda^{1+\kappa_0},\label{cyc:row-contact-eq}\\
+ \mathbb E_{\mathrm p}Y\{|D_1(A)-1|+L_1(A,C)\}
+ &\le C\lambda^{1+\kappa_0/2},\label{cyc:first-contact-error}\\
+ \mathbb E_{\mathrm p}Y\{|D_2(A)-1-\gamma_V/3|+L_2(A,C)\}
+ &\le C\lambda^{1+3\kappa_0/8}.\label{cyc:second-contact-error}
+\end{align}
+\end{proposition}
+\begin{proof}
+\emph{The first two bounds.}
+Put $s=\sigma/4$ and $\mathcal F=\{\mathcal D(A)>\lambda^{-s}\}$. On the complement of $\mathcal F$, Proposition~\ref{ana:triple-contact} gives $C\lambda^{1+\sigma-2s}$. Since
+$\widehat{\mathbb E}\mathcal D\le4$ and
+$\operatorname{Var}_{\widehat{\mathbb P}}\mathcal D\le2(\eta_1+\eta_2)\le2\lambda$,
+Chebyshev's inequality gives
+\[
+ \widehat{\mathbb P}(\mathcal F)\le C\lambda^{1+2s},\qquad
+ \mathbb P_{\mathrm p}(\mathcal F)=\widehat{\mathbb E}[D_1;\mathcal F]
+ \le\widehat{\mathbb P}(\mathcal F)
+       +\sqrt{\eta_1\widehat{\mathbb P}(\mathcal F)}
+ \le C\lambda^{1+s}.
+\]
+Outside an event of arbitrarily small power probability,
+$Y\mathcal D\le\lambda^{-s/4}$ by \eqref{cyc:rate-row-tail}. The remaining part on $\mathcal F$ is at most
+$\lambda^{-s/2}\mathbb P_{\mathrm p}(\mathcal F)+C\lambda^2
+\le C\lambda^{1+s/2}$; the exceptional contribution is controlled by
+$Y^2\mathcal D^2\le9Y^2/G^2$ and Lemma~\ref{cyc:pair-tails}. Since
+$s/2=\kappa_0$, this proves the bound for the first term of
+\eqref{cyc:weighted-contact-eq}; the symmetry of the pair law and
+Cauchy--Schwarz give the second.
+As $(R_AY)^2\le D_1(A)R_A(Y^2)$, \eqref{cyc:row-contact-eq} follows.
+
+\emph{The first loss.} Put $\overline Y(A)=R_AY$. The centred term of
+\eqref{cyc:first-contact-error} equals
+$\widehat{\mathbb E}[\,\overline Y|D_1-1|\,]$ and is at most
+$(\widehat{\mathbb E}\overline Y^{\,2}\,\eta_1)^{1/2}$. By
+\eqref{ana:loss-mean} and \eqref{eq:g-forcing},
+\[
+ \mathbb E_{\mathrm p}L_1=\frac Q{G^2\chi^3}
+ =\eta_1-\frac12\left(\gamma_G+\frac{P}{G^2\chi^3}\right)
+ \le3\lambda.
+\]
+Since $L_1\le D_1(A)$,
+\begin{equation}\label{cyc:contact-loss}
+ \mathbb E_{\mathrm p}YL_1
+ \le\{\mathbb E_{\mathrm p}(D_1(A)Y^2)\}^{1/2}
+      \{\mathbb E_{\mathrm p}(L_1^2/D_1(A))\}^{1/2}
+ \le C\lambda^{1+\kappa_0/2}.
+\end{equation}
+
+\emph{The second loss.} The centred term with $D_2$ uses $\eta_2\le\lambda$
+and has the same bound. For $L_2$ use \eqref{ana:second-loss} with
+$h=\lambda^{-\kappa_0/8}$. The first term contributes
+$C\lambda^{1+\kappa_0/2-\kappa_0/8}$. For the second,
+$\mathbb E_{\mathrm p}[YT_h(A)]=\widehat{\mathbb E}[\,\overline YT_h]
+\le C\lambda^2$ by \eqref{ana:second-loss} if $j$ is large.
+\end{proof}
+
+The proof of \eqref{cyc:weighted-contact-eq} uses the provisional bounds for the
+variances, and the bounded energy of Proposition~\ref{ana:energy} only through
+Proposition~\ref{ana:triple-contact}. The estimate is therefore available before
+the concentration theorem below.
+
+\begin{lemma}[Deletion identities]\label{ana:deletion-identities}
+Let $A$ be a fixed finite set, $j_u=J_A(u)$, and let $f\ge0$ be a function of
+finite sets with $f(C)\le C_f(1+|C|)^q$ for some constants $C_f,q$. Then
+\begin{equation}\label{ana:loss-covariance}
+ \mathbb E^A\sum_C W(A,C)f(C)\ell_{m,A}(C)
+ =\mathbb E^A\sum_C W(A,C)^2f(C)|C|^m
+       -\sum_{u,v}j_uj_v\operatorname{Cov}^A
+                       (f(K_u),|K_v|^m).
+\end{equation}
+For increasing $f$ the last sum is nonnegative.
+For the two-root deficits defined in Section~\ref{sec:foundations}, put
+$B_{s,p}(A,C)=\sum_{u,v}j_uj_v
+[q_{sp}^A(u,v)-q_{sp}^{A\cup C}(u,v)]$. Then
+\begin{align}
+ \mathbb E^A\sum_CW(A,C)B_{s,p}(A,C)
+ &=\mathbb E^A\sum_CW(A,C)^2
+       [|C|^s\ell_{p,A}(C)+|C|^p\ell_{s,A}(C)]\notag\\
+ &\quad-\mathbb E^A\sum_CW(A,C)
+                    \ell_{s,A}(C)\ell_{p,A}(C).
+       \label{ana:deficit-deletion}
+\end{align}
+\end{lemma}
+\begin{proof}
+All the sums below converge absolutely: $\sum_uj_u\le|A|$, $f$ grows
+polynomially, and $|K_u|$ has all moments under $\mathbb P^A$.
+
+\emph{The first identity.}
+Condition on $K_u=C$ in percolation off $A$.
+The conditional mean of $|K_v|^m$ is $|C|^m$ for $v\in C$,
+and $\mathbb E^{A\cup C}|K_v|^m$ otherwise. The latter is zero for $v\in C$, by
+the convention for deleted roots. Hence, writing
+$m_m^U(v)=\mathbb E^U|K_v|^m$,
+\[
+ \mathbb E^A[
+ f(K_u)(m_m^A(v)-m_m^{A\cup K_u}(v))]
+ =\mathbb E^A[f(K_u)|K_u|^m\mathbf1_{\{v\in K_u\}}]
+       -\operatorname{Cov}^A(f(K_u),|K_v|^m).
+\]
+Sum against $j_uj_v$. If $f$ is increasing, both $f(K_u)$ and $|K_v|^m$ are
+increasing functions of the configuration, and Harris's inequality supplies the
+sign.
+
+\emph{The second identity.} Fix a third root $w$ with weight $j_w$,
+let $C=K_w$, and put
+$\Lambda_m(u)=m_m^A(u)-m_m^{A\cup C}(u)$.
+The deficit $q_{sp}$ is a product of means minus a term on distinct clusters.
+The expected change of the product of means is
+\[
+ m_p^A(v)\mathbb E\Lambda_s(u)
+ +m_s^A(u)\mathbb E\Lambda_p(v)
+       -\mathbb E[\Lambda_s(u)\Lambda_p(v)].
+\]
+For the term on distinct clusters, given $C$ the configuration off $A\cup C$
+keeps its law. On the event that neither $u$ nor $v$ is in $C$, deleting $C$
+therefore does not change the conditional expectation. The expected change
+is the restriction of the term to the
+disjoint events $u\in C$ and $v\in C$, that is
+\[
+ \mathbb E[|C|^s\mathbf1_{\{u\in C\}}m_p^{A\cup C}(v)]
+ +\mathbb E[|C|^p\mathbf1_{\{v\in C\}}m_s^{A\cup C}(u)].
+\]
+The displayed identity in the first part, with $f=1$ and $K_w$ in place of
+$K_u$, gives
+$\mathbb E\Lambda_s(u)=\mathbb E[|C|^s\mathbf1_{\{u\in C\}}]$. The
+terms with $m_p^A(v)$ and $m_s^A(u)$ thus combine with the last display, and
+the difference is
+\[
+ \mathbb E[|C|^s\mathbf1_{\{u\in C\}}\Lambda_p(v)]
+ +\mathbb E[|C|^p\mathbf1_{\{v\in C\}}\Lambda_s(u)]
+ -\mathbb E[\Lambda_s(u)\Lambda_p(v)].
+\]
+Sum against $j_wj_uj_v$ to obtain \eqref{ana:deficit-deletion}.
+\end{proof}
+
+\begin{proposition}[Positive pair estimates]\label{ana:pair-forcing}
+Put $c_{\mathrm a}=\kappa_0/4$. Let $f$ be any nonnegative shape
+function with $f\le C/G$ and $\widehat{\mathbb E}f^2\le\lambda$.
+For $m,m'\in\{1,2\}$ and nonnegative integers with $i+j\le2$,
+\begin{align}
+ \mathbb E_{\rm pair}[Z_A^iZ_C^jY(f(A)+L_m(A,C))]
+     &\le C\lambda^{1+c_{\mathrm a}},\label{ana:pair-same}\\
+ \mathbb E_{\rm pair}[Z_A^iZ_C^jf(C)L_m(A,C)]
+     &\le C\lambda^{1+1/200},\label{ana:pair-mixed}\\
+ \mathbb E_{\rm pair}\left[
+  Z_A^iZ_C^j\frac{|A|}{|C|}L_m(A,C)^2\right]
+     &\le C\lambda^{1+c_{\mathrm a}},\label{ana:pair-square}\\
+ \mathbb E_{\rm pair}[Z_A^iZ_C^jL_m(C,A)L_{m'}(A,C)]
+     &\le C\lambda^{1+c_{\mathrm a}},\label{ana:pair-cross}\\
+ \mathbb E_{\rm pair}\left[
+ Z_A^iZ_C^j\frac{|A|}{|C|}L_m(A,C)L_{m'}(A,C)\right]
+     &\le C\lambda^{1+c_{\mathrm a}}.\label{ana:pair-square-mixed}
+\end{align}
+All these bounds except \eqref{ana:pair-mixed} hold for any fixed finite list of
+exponents $i,j$, in particular
+for the marks appearing in \eqref{ana:deficit-deletion}, by increasing the fixed
+moment order. The bound \eqref{ana:pair-mixed} holds for $i+j\le4$.
+\end{proposition}
+\begin{proof}
+\emph{Step 1: marks.} Fix a small $\rho>0$ and restrict volume marks to
+$Z_A,Z_C\le\lambda^{-\rho}$. This costs a fixed multiple of $\rho$ in the
+exponent. On the complement use $L_m,f\le C/G$, Cauchy--Schwarz, and
+sufficiently high moments of the volumes and of $Y$; the contribution is smaller than any
+prescribed power. We choose $\rho$ so that all the finitely many costs are below
+$\kappa_0/8$, and then the moment order.
+
+\emph{Step 2: a loss with a contact.} We prove the part of
+\eqref{ana:pair-same} which contains $L_m$, for every fixed $i,j$. For $m=1$ and
+no marks it is \eqref{cyc:contact-loss}, with exponent $1+\kappa_0/2$. For $m=2$
+use \eqref{ana:second-loss} with $h=\lambda^{-\rho}$. The
+term $2hL_1$ costs another $\rho$. By Cauchy--Schwarz, the pair tails and the last bound in
+\eqref{ana:second-loss}, the term with $T_h$ is
+smaller than any prescribed power. With marks inserted the exponent remains at
+least $1+\kappa_0/4$.
+
+\emph{Step 3: squares of losses.} The function
+$f(C)=|C|^j\ell_{m,A}(C)$ is increasing in $C$, because
+$\mathbb E^{A\cup C}|K_v|^m$ decreases as $C$ grows, and it grows at most
+polynomially. Apply \eqref{ana:loss-covariance} to it and drop the covariance.
+Multiply by the required power of $|A|$ and normalize, to get
+\begin{equation}\label{ana:square-to-contact}
+ \mathbb E_{\rm pair}\left[
+ Z_A^iZ_C^j\frac{|A|}{|C|}L_m^2\right]
+ \le\mathbb E_{\rm pair}[Z_A^iZ_C^{j+m-1}Y L_m].
+\end{equation}
+Indeed, up to a common normalization, the left and right sides are
+$\langle|A|^i\sum_CW\,|C|^j\ell_{m,A}(C)^2\rangle$ and
+$\langle|A|^i\sum_CW^2\,|C|^{j+m}\ell_{m,A}(C)\rangle$.
+Step 2 proves \eqref{ana:pair-square}. The mixed square
+\eqref{ana:pair-square-mixed} follows from it by Cauchy--Schwarz, with the
+same nonnegative volume weight. For \eqref{ana:pair-cross}, write
+\[
+ L_m(C,A)L_{m'}(A,C)
+ =\Bigl[\Bigl(\frac{|C|}{|A|}\Bigr)^{1/2}L_m(C,A)\Bigr]
+  \Bigl[\Bigl(\frac{|A|}{|C|}\Bigr)^{1/2}L_{m'}(A,C)\Bigr]
+\]
+and use
+Cauchy--Schwarz, the symmetry of the pair law, and
+\eqref{ana:pair-square}.
+
+\emph{Step 4: the terms with $f$.} Put
+$\overline Y(A)=R_AY$, as in the proof of Proposition~\ref{cyc:weighted-contact}.
+By \eqref{cyc:row-contact-eq},
+\[
+ \mathbb E_{\rm pair}[f(A)Y]=\widehat{\mathbb E}[f\,\overline Y]
+ \le(\widehat{\mathbb E}f^2)^{1/2}
+    (\widehat{\mathbb E}\overline Y^{\,2})^{1/2}
+ \le C\lambda^{1+\kappa_0/2}.
+\]
+Marks are removed as in Step 1, which completes \eqref{ana:pair-same}. The bound
+\eqref{ana:pair-mixed} is Proposition~\ref{ana:mixed-return}.
+
+\emph{Step 5: deficits.} Finally, dropping the negative term in
+\eqref{ana:deficit-deletion} leaves two terms. For $s,p\in\{1,2\}$, with a
+weight $Z_A^i$ and after normalization, they are
+$\mathbb E_{\rm pair}[Z_A^iZ_C^{s-1}YL_p(A,C)]$ and
+$\mathbb E_{\rm pair}[Z_A^iZ_C^{p-1}YL_s(A,C)]$, bounded in Step 2.
+\end{proof}
+
+
+We can now prove the main result of this section.
+
+\begin{theorem}[Concentration of attachment rates]\label{ana:concentration}
+There is an absolute $c>0$, for example
+$c=\kappa_0/32$, such that, at every $t\in[s_0,T]$,
+\begin{equation}\label{ana:concentration-main}
+ \eta_1+\eta_2+\sup_kA_k\le C_M\lambda^{1+c}.
+\end{equation}
+Also
+\begin{equation}\label{ana:volume-concentration}
+  \operatorname{Var}_{[2]}(D_1)
+       +|\widehat{\operatorname{Cov}}(D_1,D_2)|
+ \le C_M\lambda^{1+c},
+\end{equation}
+where $\operatorname{Var}_{[2]}$ is the variance under the law
+$\widehat{\mathbb E}^{[2]}f=\widehat{\mathbb E}[Zf]$.
+All constants and the threshold for the range are independent of the
+stopped endpoint.
+\end{theorem}
+\begin{proof}
+Let $n_1=D_1-1$ and $n_2=D_2-\widehat{\mathbb E}D_2$.
+Let $\mathcal R_k,\mathcal R_2$ denote the nonnegative pair expectations on the right sides
+of \eqref{eq:A-evolution} and
+\eqref{eq:eta-evolution}. Then
+\begin{align}
+ \dot A_k+(3+2\gamma_G-2r_k)A_k
+ &\le3\operatorname{Re}(N_k,T_kN_k)+\mathcal R_k,
+       \label{ana:Ak-inequality}\\
+ \dot\eta_2+(3+2\gamma_G+2\gamma_V)\eta_2
+ &\le2(1+\gamma_V/3)\widehat{\mathbb E}[n_2n_1]
+       +3(n_2,T_0n_2)\notag\\
+ &\quad+4(T_0n_2,Zn_1)+\mathcal R_2.
+       \label{ana:eta2-inequality}
+\end{align}
+The first inequality is closed, and we integrate it first. At zero frequency
+$X_0=1$, $T_0X_0=D_1$ and $r_0=1$, so that $\eta_1=A_0$; hence it also bounds
+$\eta_1$, which is then used in the second.
+
+\emph{Step 1: active frequencies.} Call $(k,t)$ active if
+$\varphi_k(t)\ge\lambda(t)^2$. There $|r_k|\le1+\delta$ by
+\eqref{ana:thresholds}, and the damping in
+\eqref{ana:Ak-inequality} is at least $9/10$. Moreover
+$|N_k|\le D_1+|r_k|\le C/G$ and
+$\widehat{\mathbb E}|N_k|^2=A_k\le\lambda$. Therefore $f=|N_k|$ is admissible in
+Proposition~\ref{ana:pair-forcing}, which gives
+$\mathcal R_k\le C\lambda^{1+c_{\mathrm a}}$.
+These bounds use only the provisional bounds for the variances. By
+\eqref{ana:centered-contraction} with a small fixed $\tau$, Cauchy--Schwarz and
+Young's inequality, $3|(N_k,T_kN_k)|\le A_k/8+C\lambda^{1+1/40}$. As
+$c_{\mathrm a}=\kappa_0/4<1/200$,
+\begin{equation}\label{ana:active-damping}
+ \dot A_k+\tfrac12 A_k\le C\lambda^{1+c_{\mathrm a}}
+                      \qquad(\varphi_k\ge\lambda^2).
+\end{equation}
+
+\emph{Step 2: integration at a fixed frequency.}
+Choose $K_0$ strictly larger than the constant in the inactive
+bound $A_k\le C\lambda^2$ of \eqref{ana:thresholds}, and put
+\[
+ \mathsf a_k(t)=(A_k(t)-K_0\lambda(t)^2)_+,\qquad
+ \mathsf a(t)=\sup_k\mathsf a_k(t).
+\]
+Fix $k$. The function $A_k$ is continuously differentiable by
+Lemma~\ref{base:variance-evolution}. Where $\mathsf a_k>0$ the pair $(k,t)$ is active.
+Since $|(\lambda^2)'|\le C\lambda^3$, \eqref{ana:active-damping} shows that,
+with $d_1=\frac12$ and $C$ independent of $k$,
+\begin{equation}\label{ana:Dini-a}
+ \dot{\mathsf a}_k+d_1\mathsf a_k\le C\lambda^{1+c_{\mathrm a}}
+ \qquad\text{on }\{t:\mathsf a_k(t)>0\}.
+\end{equation}
+Let $t>s_0$ with $\mathsf a_k(t)>0$, and let $(s_1,t]$ be the largest interval in
+$[s_0,t]$ ending at $t$ on which $\mathsf a_k>0$. Then $\mathsf a_k(s_1)=0$ or
+$s_1=s_0$. Integrate \eqref{ana:Dini-a} over this interval, and then take the
+supremum over $k$. Since the constants do not depend on $k$,
+\begin{equation}\label{ana:Duhamel-a}
+ \mathsf a(t)\le e^{-d_1(t-s_0)}\mathsf a(s_0)
+   +C\int_{s_0}^te^{-d_1(t-s)}\lambda(s)^{1+c_{\mathrm a}}\,ds .
+\end{equation}
+By (H4), $\mathsf a(s_0)\le C\lambda_*^2\log^2(1/\lambda_*)
+\le C\lambda_*^{1+c_{\mathrm a}}$. Since
+$|(\log\lambda)'|\le C\lambda\le C\lambda_*$, we have
+$\lambda(s)\le\lambda(t)e^{C\lambda_*(t-s)}$ for $s_0\le s\le t$.
+For large $L$ we have $C(1+c_{\mathrm a})\lambda_*<d_1/2$, and
+\eqref{ana:Duhamel-a} yields
+\begin{equation}\label{ana:Dini-energy}
+ \mathsf a(t)\le C\lambda(t)^{1+c_{\mathrm a}},\qquad
+ \eta_1+\sup_kA_k\le C\lambda^{1+c_{\mathrm a}}.
+\end{equation}
+The threshold term $K_0\lambda^2$ is smaller than this bound.
+
+\emph{Step 3: a weighted moment of $n_1$.}
+Choose one fixed integer $p$ with
+\[
+ p\ge\frac{2(1+c_{\mathrm a}+2\theta)}{c_{\mathrm a}}.
+\]
+H\"older's inequality with exponents $p$ and $p/(p-1)$, the moment $z_{2p+1}$, and
+$|n_1|\le C/G$ give
+\begin{equation}\label{ana:weighted-n1}
+ \widehat{\mathbb E}[Z^2n_1^2]
+ \le C G^{-2/p}\eta_1^{1-1/p}
+ \le C\lambda^{1+c_{\mathrm a}-(1+c_{\mathrm a}+2\theta)/p}
+ \le C\lambda^{1+c_{\mathrm a}/2}.
+\end{equation}
+
+\emph{Step 4: the marked variance.} We have $n_2\perp1=X_0$,
+$|n_2|\le C/G$ and, by the provisional bounds, $\eta_2\le\lambda$. Hence
+\eqref{ana:centered-contraction} applies to $n_2$ with $k=0$, and
+$f=|n_2|$ is admissible in Proposition~\ref{ana:pair-forcing}. The latter gives
+$\mathcal R_2\le C\lambda^{1+c_{\mathrm a}}$. The three scalar products in
+\eqref{ana:eta2-inequality} are absorbed by Cauchy--Schwarz and
+Young's inequality. For example,
+\[
+ |(T_0n_2,Zn_1)|
+ \le(\tau \eta_2+C\lambda^{1+1/40})^{1/2}
+       (\widehat{\mathbb E}Z^2n_1^2)^{1/2}
+ \le\varepsilon\eta_2+C_\varepsilon\lambda^{1+c_{\mathrm a}/2}.
+\]
+Also $|\widehat{\mathbb E}n_2n_1|\le
+\varepsilon\eta_2+C_\varepsilon\eta_1$, and the quadratic form
+$(n_2,T_0n_2)$ is treated as in Step 1. Taking $\tau$ and
+$\varepsilon$ small leaves an absolute $d_2>0$ such that
+\begin{equation}\label{ana:Dini-b}
+ \dot\eta_2+d_2\eta_2\le C\lambda^{1+c_{\mathrm a}/2}.
+\end{equation}
+The entry value is $O(\lambda_*^2\log^2(1/\lambda_*))$ by (H4).
+Integrating as in Step 2 we get
+$\eta_2\le C\lambda^{1+c_{\mathrm a}/2}$, uniformly in the stopped endpoint.
+Together with \eqref{ana:Dini-energy}, this proves
+\eqref{ana:concentration-main}, since $c=\kappa_0/32<c_{\mathrm a}/2$.
+
+\emph{Step 5: the marked law.} The variance
+of $D_1$ under $\widehat{\mathbb E}^{[2]}$ is at most
+\[
+ \widehat{\mathbb E}[Zn_1^2]
+ \le(\widehat{\mathbb E}[Z^2n_1^2]\,\eta_1)^{1/2}
+ \le C\lambda^{1+c_{\mathrm a}/2}.
+\]
+The covariance is at most $\sqrt{\eta_1\eta_2}$. This proves
+\eqref{ana:volume-concentration}.
+\end{proof}
+
+The bound on $\sup_kA_k$ is uniform in the frequency. Combined with the
+smoothness of $k\mapsto\varphi_kA_k$, it bounds a second derivative at $k=0$, and
+this controls an error in the evolution of the correlation length.
+
+\begin{corollary}[Spatial forcing]\label{ana:curvature}
+With the finite spatial moment of Proposition~\ref{base:spatial-moments}, at every
+$t\in[s_0,T]$,
+\[
+ \left|
+ \frac{\langle(S_1-G\chi|A|)(T_A-G\chi I_A)-|\mathbf p_A|^2\rangle}
+               {G^2\chi^3\xi^2}\right|
+ \le C_M\lambda^{1+c}.
+\]
+\end{corollary}
+\begin{proof}
+Let $F(w)=\varphi_kA_k$ with $k=we_1/\xi$. By Lemma~\ref{base:curvature},
+\[
+ -6F''(0)=\eta_1+
+ \frac{2\langle(S_1-G\chi|A|)(T_A-G\chi I_A)-|\mathbf p_A|^2\rangle}
+               {G^2\chi^3\xi^2}.
+\]
+By \eqref{ana:Dini-energy},
+$\|F\|_\infty\le C\lambda^{1+c_{\mathrm a}}$, and for one
+fixed even $j$, $\|F^{(j)}\|_\infty\le C_jG^{-1}$.
+Lemma~\ref{base:interpolation}, with $m=j/2$, gives
+\[
+ |F''(0)|\le C_j
+ \|F\|_\infty^{1-2/j}G^{-2/j}+C_j\|F\|_\infty .
+\]
+Choose $j>4(1+c_{\mathrm a}+\theta)/c_{\mathrm a}$.
+The resulting exponent is at least $1+c_{\mathrm a}/2>1+c$. The identity and
+the bound on $\eta_1$ finish the proof.
+\end{proof}
+

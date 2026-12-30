@@ -1,0 +1,1332 @@
+\section{Spatial moments and pivotal bounds}
+\label{sec:geometry}
+
+This section collects the estimates which need nothing beyond the
+provisional bounds: no information about the attachment operator enters.
+There are three of them.
+
+Section~\ref{sec:spatial} bounds every fixed moment of the displacement
+within a cluster by the corresponding power of $\xi$. These bounds allow us
+to differentiate Fourier transforms at the spatial scale $\xi$, and they
+are what turns a small error in a transform into a small error in a second
+moment. The method is to compare two times separated by a logarithmic
+window. At the later time a joining pair consists of two clusters grown
+from an earlier joining pair, and the earlier clusters are much smaller
+than $\xi$.
+
+Section~\ref{ana:section} controls the number $N$ of pivotal bonds between
+two points of a cluster. The bounds hold for every deleted set, and their
+input is the variance of the likelihood score of an exploration. They also
+bound small clusters at one intensity by clusters at a lower intensity, and
+the moments of the contact rate $W(A,C)$ of a joining pair.
+
+Section~\ref{ana:common-section} bounds the mass $\epsilon$ of the event
+that two independent attachments to the same cluster interfere. This is the
+error in replacing $T_k^2$ by the alternating operator $\mathcal B_k$.
+This bound and the exact identity \eqref{ana:boundary-form} are the only
+inputs which Section~\ref{sec:operator-profiles} takes from the last two
+subsections.
+
+Throughout the section the provisional bounds $\mathrm{PB}_M(\delta)$ hold
+on $[s_0,T]$, together with the entry history of
+Definition~\ref{base:entry-history}, and $L$ is sufficiently large in terms
+of $M$, $\delta$ and the finitely many orders and tolerances in use. Times
+$t$ belong to $[s_0,T]$ unless another range is given.
+
+\subsection{Spatial moments}
+\label{sec:spatial}
+
+The displacement of the two marked vertices in a joining pair has law
+\[
+ \sigma(z)=\frac{\partial_\beta\tau(z)}{G\chi^2}
+           =\partial_\chi\tau(z).
+\]
+It is a probability measure. Write
+\[
+ M_p=\sum_z|z|^p\mu(z),\qquad M_p^\sigma=\sum_z|z|^p\sigma(z).
+\]
+Since $\mu=\tau/\chi$ and $t=\log\chi$, one has the exact relation
+$\partial_t\mu=\sigma-\mu$. As $M_2=\xi^2=S\chi$, it follows that
+\begin{equation}\label{eq:spatial-moment-flow}
+ M_p'+M_p=M_p^\sigma,
+ \qquad M_2=\xi^2,\quad (\xi^2)'=(1+u)\xi^2,\quad M_2^\sigma=(2+u)\xi^2.
+\end{equation}
+The unnormalized second moment from Section~\ref{sec:foundations}
+is $\mathfrak s_2=\chi M_2$. Dividing the bound of
+Lemma~\ref{base:pivotal-formula} by $G\chi^2$ gives the pivotal inequality
+\begin{equation}\label{eq:sigma-pivotal}
+ \sigma\le G^{-1}J*\mu*\mu .
+\end{equation}
+
+\subsubsection*{Growth from an earlier time}
+
+For $s<t$ in the available history let $p_A(v)$ be the chance that $v$ belongs to the later cluster
+of the earlier seed $A$, as in Lemma~\ref{base:future-volume}. Put $a=|A|$
+and
+\[
+ L_p(A)=\frac1{a^2}\sum_{u,u'\in A}|u-u'|^p,\qquad
+ H_p(A)=\frac{e^s}{e^t a^2}\sum_{u\in A,v}|v-u|^p p_A(v).
+\]
+Then $H_0=D_{s,t}$, and rerooting gives
+\begin{equation}\label{eq:spatial-reroot}
+ \widehat{\mathbb E}_s L_p=M_p(s),\qquad
+ \widehat{\mathbb E}_s H_p=M_p(t).
+\end{equation}
+We also need a pointwise bound. The sprinkling bound in the proof of
+Lemma~\ref{base:future-volume} is
+\[
+ p_A(v)\le\mathbf1_A(v)+(\beta(t)-\beta(s))
+       \sum_{a'\in A,w}J(w-a')\tau_t(v-w),\qquad
+ e^s(\beta(t)-\beta(s))\le\frac C{G(s)}.
+\]
+Write $v-u=(v-w)+(w-a')+(a'-u)$ in the second term and use
+$|x+y+z|^p\le3^{p-1}(|x|^p+|y|^p+|z|^p)$. For $p\ge2$ this gives
+\begin{equation}\label{eq:spatial-seed}
+ H_p(A)\le\frac{C_p}{G(s)}[M_p(t)+L_p(A)].
+\end{equation}
+The displacement $w-a'$ along the sprinkled bond has been absorbed in
+$M_p(t)$. This uses $M_p(t)\ge\xi(t)^p$, which is Jensen's inequality, and
+\begin{equation}\label{eq:range-below-xi}
+ \max_{J(z)>0}|z|\le\xi(s)\le\xi(t).
+\end{equation}
+The first inequality in \eqref{eq:range-below-xi} is item (H1) of the
+entry history for $s\le s_0$. It persists because
+$(\log\xi^2)'=1+u>0$. Constants in this section may depend on the
+finite list of moment orders under consideration.
+
+The next lemma compares the displacement of a joining pair at time $t$
+with quantities at an earlier time. We use it twice, with windows of
+different lengths, and therefore state it for a general one.
+
+\begin{lemma}[Two-time comparison]\label{base:spatial-two-time}
+Fix $\varkappa\ge1$. Let $d=\lambda(t)$, $h=\varkappa\log(1/d)$, $s=t-h$ and
+$G=G(s)$. For all $i,j\ge2$ and $p\ge2$,
+\begin{align}
+ |\mathbb E_{\mathrm p,s}H_p-M_p(t)|
+ &\le C_p[G^{-1}\sqrt d\,M_p(t)+G^{-2}M_p(s)],\label{eq:spatial-one-end}\\
+ |\mathbb E_{\mathrm p,s}H_p(A)H_0(B)-M_p(t)|
+ &\le C_p[(1+h)\sqrt{d/G^3}\,M_p(t)+G^{-3}M_p(s)],\label{eq:spatial-pure}\\
+ \label{eq:spatial-mixed}
+ \mathbb E_{\mathrm p,s}H_i(A)H_j(B)
+ &\le C_{i,j}\biggl[\frac{1+\sqrt d/G}{G}M_i(t)M_j(t)\\[-4pt]
+ &\qquad+\frac{M_i(s)M_j(t)+M_i(t)M_j(s)+M_{i+j}(s)}{G^3}\biggr].\notag
+\end{align}
+For every integer $n\ge2$ and $0<\alpha\le1$,
+\begin{align}\label{eq:spatial-three-term}
+ M_{2n}^\sigma(t)\le\frac{G(s)}{G(t)}\Bigl\{
+ &(1+\alpha)\,\mathbb E_{\mathrm p,s}
+      [H_{2n}(A)H_0(B)+H_0(A)H_{2n}(B)]\\
+ &+C_{n,\alpha}\sum_{j=1}^{n-1}
+      \mathbb E_{\mathrm p,s}H_{2j}(A)H_{2n-2j}(B)
+      +C_{n,\alpha}G^{-3}M_{2n}(s)\Bigr\}.\notag
+\end{align}
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{base:window} all times in $[s,t]$ belong to the available
+history, $\lambda\le2d$ there, $G(s)/G(t)=1+O(d\log(1/d))$, and
+$\xi(s)^2/\xi(t)^2\le2d^\varkappa$. Set $e=D_1(s)-1$ and $X=H_0-1$. Each
+marginal of the pair law is $(1+e)\,d\widehat{\mathbb P}_s$, with
+$\|e\|_2\le\sqrt{2d}$ and $0\le1+e\le G^{-1}$ by
+\eqref{eq:domain-monotone}. Lemma~\ref{base:future-volume} gives
+\[
+ \|X\|_2\le Ch\sqrt{d/G},\qquad \|X\|_\infty\le C/G.
+\]
+
+\emph{One end.} By \eqref{eq:spatial-reroot} the left side of
+\eqref{eq:spatial-one-end} is $|\widehat{\mathbb E}_s\,eH_p|$. Insert
+\eqref{eq:spatial-seed}. On its deterministic term use
+$\widehat{\mathbb E}_s|e|\le\sqrt{2d}$, and on its $L_p$ term use
+$|e|\le C/G$.
+
+\emph{A pure product.} Replacing $H_0(B)$ by one in
+$\mathbb E_{\mathrm p,s}H_p(A)H_0(B)$ costs at
+most the mean $\mathbb E_{\mathrm p,s}H_p(A)|X(B)|$. Insert \eqref{eq:spatial-seed}
+again. For the deterministic term,
+\[
+ \mathbb E_{\mathrm p,s}|X|=\widehat{\mathbb E}_s D_1|X|
+ \le(1+\eta_1)^{1/2}\|X\|_2\le Ch\sqrt{d/G}.
+\]
+For the other term use $|X|\le C/G$ and
+$\mathbb E_{\mathrm p,s}L_p\le G^{-1}M_p(s)$.
+
+\emph{A mixed product.} Apply \eqref{eq:spatial-seed} to $H_i(A)$. The
+deterministic term leaves $\mathbb E_{\mathrm p,s}H_j(B)$, which
+\eqref{eq:spatial-one-end} bounds. In the remaining term apply
+\eqref{eq:spatial-seed} to $H_j(B)$ as well. H\"older's inequality in the
+pair law and Jensen's inequality for the uniform averages in $L_i,L_j$ give
+\[
+ \mathbb E_{\mathrm p,s}L_i(A)L_j(B)
+ \le\mathbb E_{\mathrm p,s}L_{i+j}\le M_{i+j}(s)/G .
+\]
+This proves \eqref{eq:spatial-mixed}.
+
+\emph{The pair at time $t$.} Every contact between two distinct clusters at
+time $t$ is a contact between two distinct clusters at time $s$.
+Lemma~\ref{base:two-seeds} therefore bounds the joining-pair law at time
+$t$, with one uniform vertex marked in each cluster, by $G(s)/G(t)$ times
+the following measure. Sample an earlier joining pair $A,B$, and
+independently mark terminal vertices $v,w$ with weights
+$e^sp_A(v)/(e^t|A|)$ and $e^sp_B(w)/(e^t|B|)$. Choose in addition
+independent uniform vertices $U_A\in A$, $U_B\in B$ and write
+\[
+ v-w=(v-U_A)+(U_B-w)+(U_A-U_B).
+\]
+We combine this with the elementary inequality
+\begin{equation}\label{eq:even-power}
+ |x+y+z|^{2n}\le(1+\alpha)(|x|^{2n}+|y|^{2n})
+  +C_{n,\alpha}\left[|z|^{2n}+
+              \sum_{j=1}^{n-1}|x|^{2j}|y|^{2n-2j}\right].
+\end{equation}
+To see it, first separate $z$ by Young's inequality, expand
+$(|x|+|y|)^{2n}$, and bound each odd mixed power by its two adjacent
+even powers, with a small coefficient on either pure end term.
+The averages of $|v-U_A|^{2j}$ and $|U_B-w|^{2j}$ are $H_{2j}(A)$ and
+$H_{2j}(B)$, so the first two terms of \eqref{eq:spatial-three-term} appear.
+In the last one the two future masses cost $H_0(A)H_0(B)\le C/G^2$, and the
+earlier displacement $U_A-U_B$ has law $\sigma_s$. By
+\eqref{eq:sigma-pivotal} and \eqref{eq:range-below-xi} its moment satisfies
+$M_{2n}^\sigma(s)\le C_nM_{2n}(s)/G$.
+\end{proof}
+
+\begin{lemma}[A preliminary moment bound]\label{base:crude-spatial}
+Under the provisional bounds, for every fixed $n\ge1$,
+\[
+ M_{2n}+M_{2n}^\sigma\le C_n\xi^{2n}G^{1-n}.
+\]
+\end{lemma}
+\begin{proof}
+We induct on $n$; the case $n=1$ is \eqref{eq:spatial-moment-flow}. Let
+$n\ge2$ and apply Lemma~\ref{base:spatial-two-time} with $\varkappa=1$ and
+$\alpha=1/32$, so that $s=t-\log(1/d)$. We may exchange $G(s)$ and $G(t)$ at
+the cost of a constant. Since $G\ge cd^{0.287}$,
+\[
+ (1+h)\sqrt{d/G^3}=o(1),\qquad d/G^2=o(1).
+\]
+The pure terms in \eqref{eq:spatial-three-term} are therefore at most
+$2(1+\alpha)(1+o(1))M_{2n}(t)+C_nG^{-3}M_{2n}(s)$.
+For the mixed terms use \eqref{eq:spatial-mixed} and the induction
+hypothesis. The product of two terminal moments contributes
+$C_n\xi(t)^{2n}G^{1-n}$. Terms with one earlier factor carry in addition
+$G^{-2}(\xi(s)/\xi(t))^{2j}\le CG^{-2}d^j=o(1)$. Hence
+\[
+ M_{2n}^\sigma(t)\le\frac94M_{2n}(t)
+       +C_n\xi(t)^{2n}G(t)^{1-n}+C_nG^{-3}M_{2n}(s).
+\]
+Put $Y_n=G^{n-1}M_{2n}/\xi^{2n}$. By \eqref{eq:spatial-moment-flow},
+\[
+ Y_n'+\bigl[n(1+u)+1-(n-1)g-\tfrac94\bigr]Y_n
+ \le C_n+\frac{C_nd^n}{G^3}Y_n(s).
+\]
+The bracket is at least $3/4-o(1)\ge1/2$, and the delayed coefficient is
+$o(1)$ because $n\ge2$ and $G\ge cd^{0.287}$.
+On a finite interval $[s_0,t_1]$ the function $Y_n$ is bounded. Variation of
+constants bounds its supremum there, including the delayed times below
+$s_0$, by a bound for $Y_n$ on $[s_0/2,s_0]$, plus $2C_n$, plus half
+the same supremum. The entry bound is item (H1). This bounds $Y_n$
+uniformly in $t_1$, and substitution bounds $M_{2n}^\sigma$ as well.
+\end{proof}
+
+The powers of $G^{-1}$ must still be removed. They enter through the mixed
+terms, when one seed is atypical, and the next two lemmas show that this is
+rare: conditionally on the earlier cluster, the second moment of the later
+displacement is nearly deterministic. The information available is $L^2$
+control of a Fourier transform, which must be differentiated twice. 
+
+\begin{lemma}[Differentiation of a small transform]\label{base:interpolation}
+Let $E$ be a Banach space, $m\ge2$, and $f\in C^{2m}([-1,1];E)$.
+If $\sup\|f\|\le\varepsilon$ and $\sup\|f^{(2m)}\|\le K$, then
+\[
+ \|f''(0)\|\le C_m\bigl[\varepsilon+
+                    \varepsilon^{1-1/m}K^{1/m}\bigr].
+\]
+\end{lemma}
+\begin{proof}
+A symmetric finite difference with nodes $0,\pm h,\ldots,\pm(m-1)h$
+can be chosen to agree with the second derivative at $0$ on every
+polynomial of degree at most $2m-1$: by symmetry only the $m$ even degrees
+impose a condition, and these form an invertible Vandermonde system for the
+$m$ free coefficients. Taylor's formula then gives
+\[
+ \|f''(0)\|\le C_m(\varepsilon h^{-2}+Kh^{2m-2})
+       \qquad(0<h\le1/(m-1)).
+\]
+Take $h$ to be the smaller of $1/(m-1)$ and
+$(\varepsilon/K)^{1/(2m)}$, with the zero cases obtained by a limit.
+\end{proof}
+
+Let $\sigma_A$ be the positive measure which puts mass
+$e^sp_A(v)/(e^ta^2)$ at $(v-u)/\xi(t)$ for each $u\in A,v\in\mathbb Z^6$.
+Its mass is $D_{s,t}(A)$, and its $p$th radial moment is
+$h_p(A)=H_p(A)/\xi(t)^p$.
+
+\begin{lemma}\label{base:conditional-second}
+Assume the provisional bounds, and let $s=t-2\log(1/\lambda(t))$. If
+$M_{24}(t)\le H\xi(t)^{24}$ and $H\ge1$, then
+\[
+ \|h_2-1\|_{L^2(\widehat{\mathbb P}_s)}\le CH\lambda(t)^{3/10},
+ \qquad
+ \mathbb P_{\mathrm p,s}(h_2(A)>2)\le C_H\lambda(t)^{3/5}.
+\]
+\end{lemma}
+\begin{proof}
+Put $d=\lambda(t)$, $G=G(s)$ and $h=t-s$, so that
+$\xi(s)^2/\xi(t)^2\le2d^2$.
+
+\emph{The transform.} Let $|k|\xi(t)\le1$. By \eqref{eq:small-frequency},
+$\varphi_l(k)\ge11/12$ throughout the window. Equation
+\eqref{eq:plane-wave-transport}, the bound
+$\|\mathcal P_{s,l}\|_{2\to2}\le CG^{-1/2}$ and $A_k\le\lambda\le2d$ give
+\[
+ \left\|\mathcal P_{s,t}X_k-
+          \frac{\varphi_t(k)}{\varphi_s(k)}X_k\right\|_2
+       \le Ch\sqrt{d/G}.
+\]
+Write $k=w/\xi(t)$ with $|w|\le1$. Then
+$\widehat\sigma_A(w)=(\mathcal P_{s,t}X_k)(A)\,\overline{X_k(A)}$, and
+rerooting gives $\widehat{\mathbb E}_s\widehat\sigma_A(w)=\varphi_t(k)$.
+Consequently
+\[
+ \|\widehat\sigma_A(w)-\varphi_t(k)\|_2
+ \le Ch\sqrt{d/G}
+   +\frac{\varphi_t(k)}{\varphi_s(k)}\bigl\||X_k|^2-\varphi_s(k)\bigr\|_2 .
+\]
+Since $\varphi_s(k)=\widehat{\mathbb E}_s|X_k|^2$, the last norm is at most
+$2\|1-|X_k|^2\|_2$. Moreover $1-|X_k|^2\le|k|^2L_2/2$, and
+$\|L_2\|_2^2\le M_4(s)\le C\xi(s)^4/G$ by Lemma~\ref{base:crude-spatial}.
+We obtain
+\[
+ \sup_{|w|\le1}\|
+   \widehat\sigma_A(w)-\varphi_t(w/\xi(t))\|_2
+       \le Ch\sqrt{d/G}+Cd^2G^{-1/2}=:\varepsilon.
+\]
+
+\emph{A high derivative.} Fix a coordinate vector $e$ and apply
+Lemma~\ref{base:interpolation} in $L^2(\widehat{\mathbb P}_s)$ to
+\[
+ f(w)=\widehat\sigma_A(we)-\varphi_t(we/\xi(t)),\qquad -1\le w\le1.
+\]
+Its twenty-fourth derivative is bounded by
+\[
+ \left\|\int|z|^{24}\,d\sigma_A(z)\right\|_2
+            +\frac{M_{24}(t)}{\xi(t)^{24}}
+ \le\frac C{G\xi(t)^{24}}
+       [M_{24}(t)+M_{48}(s)^{1/2}]\le CH/G.
+\]
+The first inequality is the seed estimate \eqref{eq:spatial-seed}. For the
+last, Lemma~\ref{base:crude-spatial} gives
+$M_{48}(s)^{1/2}\le C\xi(s)^{24}G^{-23/2}$, and the factor
+$(\xi(s)/\xi(t))^{24}\le C d^{24}$ absorbs this power of $G^{-1}$.
+Thus only the terminal moment of order $24$ is assumed; the earlier
+moment of order $48$ comes from the preliminary bound.
+
+\emph{Conclusion.} With $m=12$ and $G\ge c d^{0.287}$, interpolation yields
+\[
+ \|f''(0)\|_2
+ \le CH(1+h)^{11/12}d^{11/24}G^{-13/24}+C\varepsilon
+ \le CHd^{3/10},
+\]
+because $(11-13\cdot0.287)/24=0.302875>3/10$. The choice of a derivative as
+high as $24$ is what makes this exponent exceed $3/10$.
+Now $-f''(0)=\int(z\cdot e)^2\,d\sigma_A(z)-\frac16$, and the integral has mean
+$1/6$ by rerooting and lattice symmetry. Summing over the
+six coordinate directions gives $h_2-1$, which proves the first assertion. By Chebyshev's
+inequality the event $\{h_2>2\}$ has probability at most $C_Hd^{3/5}$ under
+$\widehat{\mathbb P}_s$. Under the pair marginal,
+\[
+ \mathbb P_{\mathrm p,s}(h_2>2)
+ \le\widehat{\mathbb P}_s(h_2>2)+
+       \sqrt{2d\,\widehat{\mathbb P}_s(h_2>2)}\le C_Hd^{3/5}.
+ \qedhere
+\]
+\end{proof}
+
+\begin{proposition}[Uniform spatial moments]\label{base:spatial-moments}
+For every fixed integer $n\ge1$, the provisional bounds imply
+\[
+ M_{2n}+M_{2n}^\sigma\le C_n\xi^{2n}.
+\]
+In particular, for
+\[
+ \mathcal L(A)=\frac1{a^2\xi^2}\sum_{u,v\in A}|u-v|^2,
+ \qquad F(w)=\varphi_k A_k,\quad k=we_1/\xi,
+\]
+one has $\widehat{\mathbb E}\mathcal L^n\le C_n$ and
+$\sup_w|F^{(j)}(w)|\le C_n/G$ for $j\le2n$.
+\end{proposition}
+\begin{proof}
+Take $N=\max(n,12)$. We run a stopping argument for
+$Y=M_{2N}/\xi^{2N}$, using the two-time comparison on a window of length
+$2\log(1/d)$ and splitting according to whether both seeds satisfy
+$h_2\le2$. Let $H\ge1$ be larger than twice a bound for $Y$ on
+$[s_0/2,s_0]$, given by item (H1), and stop at the first time $Y$ reaches $H$.
+Before this stop, log-convexity of $p\mapsto M_p$ between $M_2=\xi^2$
+and $M_{2N}$ gives $M_{2j}\le H\xi^{2j}$ for $1\le j\le N$. In particular
+Lemma~\ref{base:conditional-second} applies.
+
+\emph{Pure and delayed terms.} Let $d=\lambda(t)$ and apply
+Lemma~\ref{base:spatial-two-time} with $\varkappa=2$, $n=N$ and
+$\alpha=1/32$, so that $s=t-2\log(1/d)$. The two pure terms in
+\eqref{eq:spatial-three-term} contribute at most
+\[
+ 2(1+\alpha)(1+o(1))M_{2N}(t)+C_NG^{-3}M_{2N}(s).
+\]
+Every occurrence of $G^{-3}M_{2N}(s)$, here and in the earlier-displacement
+term, is bounded by Lemma~\ref{base:crude-spatial}:
+\[
+ G^{-3}M_{2N}(s)\le C_NG^{-N-2}d^{2N}\xi(t)^{2N}\le C_Nd^N\xi(t)^{2N}.
+\]
+
+\emph{Mixed terms, typical seeds.} On the event $h_2(A),h_2(B)\le2$,
+log-convexity for the positive
+measures $\sigma_A,\sigma_B$ gives, for $1\le j<N$ and $\epsilon>0$,
+\begin{align*}
+ h_{2j}(A)h_{2N-2j}(B)
+ &\le4 h_{2N}(A)^{(j-1)/(N-1)}
+        h_{2N}(B)^{(N-j-1)/(N-1)}\\
+ &\le\epsilon[h_{2N}(A)+h_{2N}(B)]+C_{N,\epsilon}.
+\end{align*}
+The last step is Young's inequality: the two exponents add to
+$(N-2)/(N-1)<1$. The pair mean of $H_{2N}$
+is bounded by \eqref{eq:spatial-one-end}, with the same window.
+
+\emph{Mixed terms, atypical seeds.} The complementary event has pair
+probability at most $C_Hd^{3/5}$ by Lemma~\ref{base:conditional-second}.
+Apply \eqref{eq:spatial-seed} to both factors.
+The product of the two terminal deterministic moments costs at most
+\[
+ C_Hd^{3/5}G^{-2}\xi(t)^{2N}=o(\xi(t)^{2N}).
+\]
+For every term with an earlier moment, discard the indicator,
+use $\mathbb E_{\mathrm p,s}L_i\le M_i(s)/G$ and
+$\mathbb E_{\mathrm p,s}L_iL_j\le M_{i+j}(s)/G$, and then the preliminary
+moment bound. Each earlier moment $M_{2j}(s)$ carries a factor
+$d^{2j}G^{1-j}\le Cd^2$, so the sum of these terms is at most
+$C_Hd^2G^{-3}\xi(t)^{2N}\le C_Hd\,\xi(t)^{2N}$.
+
+\emph{Closing the stop.} First choose $\epsilon$ small in terms of $N$,
+then $H$ large, and finally $L$ large, so that $d\le\lambda(s_0)$ is small in
+terms of $N,\epsilon,H$. Since $2(1+\alpha)=33/16<19/8$, these bounds yield
+\[
+ M_{2N}^\sigma\le\frac{19}{8}M_{2N}+C_N\xi^{2N},
+\]
+where $C_N$ is independent of $H$. By \eqref{eq:spatial-moment-flow},
+\[
+ Y'+[N(1+u)+1-\tfrac{19}8]Y\le C_N.
+\]
+The coefficient is at least $N-3/2\ge1/2$. If $H>4C_N$, then $Y'<0$
+whenever $Y=H$, and $Y$ cannot reach $H$. This
+proves the uniform bound for $M_{2N}$, and the preceding display proves the
+bound for $M_{2N}^\sigma$. Jensen's inequality supplies all lower orders.
+
+\emph{The geometric moment and the derivatives.} Jensen's inequality and
+rerooting give $\widehat{\mathbb E}\mathcal L^n\le M_{2n}/\xi^{2n}$. For the
+derivative assertion put $\omega_k=\widehat\sigma(k)$. By
+\eqref{eq:omega-identity}, $\omega_k=r_k\varphi_k$. Since
+$\|T_kX_k\|_2^2=r_k^2\varphi_k+A_k$,
+\begin{equation}\label{eq:F-identity}
+ F=\varphi_k\|T_kX_k\|_2^2-\omega_k^2.
+\end{equation}
+The definition of $T_k$ and of the exterior attachment measure $s_A$ gives
+\[
+ (T_kX_k)(A)=\frac1{G\chi a}\sum_zs_A(z)e^{ik\cdot z},\qquad
+ \|T_kX_k\|_2^2=\widehat{\mathbb E}\frac1{(G\chi a)^2}
+     \sum_{z,z'}s_A(z)s_A(z')e^{ik\cdot(z-z')} .
+\]
+Differentiate the second formula $j$ times, use
+$|z-z'|^j\le2^{j-1}(|z-u|^j+|z'-u|^j)$ and average over $u\in A$. As
+$\sum_zs_A(z)=G\chi aD_1(A)$ and $D_1\le G^{-1}$,
+\[
+ |\partial_w^j\|T_kX_k\|_2^2|
+ \le\frac{2^j}{\xi^j}\widehat{\mathbb E}
+ \left[D_1(A)\frac1{G\chi a^2}\sum_{u\in A,z}s_A(z)|z-u|^j\right]
+ \le\frac{2^j M_j^\sigma}{G\xi^j}.
+\]
+Also $|\partial_w^j\varphi_k|\le M_j/\xi^j$,
+$|\partial_w^j\omega_k|\le M_j^\sigma/\xi^j$, and
+$\|T_kX_k\|_2^2\le\widehat{\mathbb E}D_1^2\le G^{-1}$.
+Leibniz's rule proves the assertion, with odd orders bounded by adjacent
+even moments.
+\end{proof}
+
+By the next lemma, the attachment part of the
+spatial forcing \eqref{eq:spatial-forcing} is $-12F''(0)-2\eta_1$. Since
+$\eta_1=A_0$, bounds for the variances $A_k$
+near $k=0$ control this part, through
+Lemma~\ref{base:interpolation} and the derivative bounds just proved.
+
+\begin{lemma}[Curvature identity]\label{base:curvature}
+Let
+\[
+ \Gamma_S=4\langle(S_1-G\chi a)(T_A-G\chi I_A)-|\mathbf p_A|^2\rangle.
+\]
+Then
+\[
+ -6F''(0)=\eta_1+\frac{\Gamma_S}{2G^2\chi^3\xi^2}.
+\]
+\end{lemma}
+\begin{proof}
+Set $K(k)=\|T_kX_k\|_2^2$. Its value at zero is $1+\eta_1$. Symmetry makes
+the first derivatives of $K,\varphi,\omega$ in $w$ vanish at zero. Since
+$\varphi''(0)=-1/6$ and $\omega''(0)=-(2+u)/6$, differentiating
+\eqref{eq:F-identity} gives
+\[
+ -6F''(0)=1+\eta_1-6K''(0)-2(2+u).
+\]
+To compute $K''(0)$, differentiate the double sum for $\|T_kX_k\|_2^2$
+twice, average over the six coordinate directions, and expand $|z-z'|^2$
+about $c_A$. This gives
+\[
+ -6K''(0)=\frac1{G^2\chi^3\xi^2}
+   \Bigl\langle\sum_{z,z'}s_A(z)s_A(z')|z-z'|^2\Bigr\rangle
+ =\frac{2\langle S_1T_A-|\mathbf p_A|^2\rangle}{G^2\chi^3\xi^2}.
+\]
+Finally expand $\Gamma_S$. The proof of Proposition~\ref{base:forcings}
+and \eqref{eq:spatial-moment-flow} give
+\[
+ \langle I_AS_1+aT_A\rangle=\partial_\beta\mathfrak s_2
+    =(2+u)G\chi^2\xi^2,\qquad 2\langle aI_A\rangle=\chi\xi^2 .
+\]
+Hence
+\[
+ \frac{\Gamma_S}{2G^2\chi^3\xi^2}
+ =\frac{2\langle S_1T_A-|\mathbf p_A|^2\rangle}{G^2\chi^3\xi^2}-2(2+u)+1,
+\]
+and substitution proves the identity.
+\end{proof}
+
+\subsection{Pivotal control}
+\label{ana:section}
+
+Constants may now also depend on $M$ and on a
+fixed finite list of moment orders and tolerances, but not on $L$ or the
+stopped endpoint. By Lemma~\ref{base:window},
+\begin{equation}\label{ana:G-lower}
+ G\ge c\lambda^\theta,\qquad \theta=\frac27+8\delta<0.287.
+\end{equation}
+We use $\gamma_G=g$, $\gamma_V=v$, $\gamma_S=u$, and
+$\mathbb E_{\rm pair}=\mathbb E_{\mathrm p}$.
+For a deterministic deleted set $U$, write
+$\sigma^U=\partial_\chi\tau^U$, and put
+$h(x)=\mathbb E[|K_0|\mathbf1_{\{x\in K_0\}}]=\chi\zeta q(x)$.
+A superscript $y$ on a scaled norm means that the spatial scale $\xi_y$
+is used. Young's and Hausdorff--Young inequalities \cite{Grafakos2014} retain their usual
+form in these norms.
+
+The rooted law $\widetilde{\mathbb P}$ samples a shape under
+$\widehat{\mathbb P}$ and then a uniform vertex $w$ of that shape.
+For a translation-invariant function,
+\[
+ \widetilde{\mathbb E}F(C,w)=
+       \chi^{-1}\mathbb E[|K_0|F(K_0,0)].
+\]
+
+\subsubsection*{Pivotal paths}
+
+Put $p_\beta=1-e^{-\beta/D_L}$, and recall that
+$a_\beta=D_L^{-1}/(e^{\beta/D_L}-1)$ and $n_\chi=G\chi/a_\beta$.
+If $u\leftrightarrow v$, then $N(u,v)$ is the number of open bonds
+whose removal disconnects $u$ from $v$. These bonds are linearly
+ordered: after contracting each two-edge-connected component, they
+are the edges of the unique path between the two contracted vertices.
+We also count chains of distinct clusters. Set $P^{[0],U}=\tau^U$. For integers $m\ge1$ let
+\begin{equation}\label{ana:chain-definition}
+\begin{split}
+ P^{[m],U}(u,v)=\sum_{x_1,y_1,\ldots,x_m,y_m}\prod_{i=1}^mJ(y_i-x_i)\;
+ \mathbb P^U\bigl(&u\leftrightarrow x_1,\
+   y_i\leftrightarrow x_{i+1}\ (1\le i<m),\ y_m\leftrightarrow v;\\
+ &\text{the $m+1$ clusters are pairwise distinct}\bigr).
+\end{split}
+\end{equation}
+Then $P^{[1],U}=\partial_\beta\tau^U$ by
+\eqref{eq:pivotal-formula}. The switching identity of
+Lemma~\ref{base:switching} implies
+\begin{equation}\label{ana:path-switch}
+ P^{[m],U}(u,v)
+ =a_\beta^m\,\mathbb E^U\!
+       \left[\mathbf1_{\{u\leftrightarrow v\}}\binom{N(u,v)}m\right].
+\end{equation}
+Indeed, the $m$ contact bonds of such a chain are closed, because they join
+distinct clusters. Opening them connects $u$ to $v$, and they become $m$ of
+the ordered pivotal bonds. Conversely, closing $m$ selected pivotal bonds
+leaves exactly a chain of $m+1$ distinct clusters. The two operations are
+inverse to each other, and each bond contributes the factor
+$D_L^{-1}(1-p_\beta)/p_\beta=a_\beta$. In particular,
+\[
+ \sum_v\mathbb E[\mathbf1_{\{0\leftrightarrow v\}}N(0,v)]
+ =\chi n_\chi .
+\]
+This is the relation of Coniglio \cite{Coniglio1982} between the derivative of
+the pair connectedness and the mean number of cutting bonds. 
+
+The next lemma is the source of all the bounds on $N$. The score of an
+exploration is a martingale whose increments at open bonds are at most
+$\beta^{-1}$. It is therefore of the order of the square root of the number
+of vertices found.
+
+\begin{lemma}[Exploration scores]\label{ana:scores}
+Let $R\ge1$, $\beta>0$ and $u\notin U$. Explore $K_u^U$ as in
+Lemma~\ref{base:score}, until it is exhausted or
+$\lfloor R\rfloor+1$ vertices have been found. If $S_R$ is the likelihood
+score of the transcript, then, for every integer $j\ge1$,
+\[
+ \mathbb E^U|S_R|^{2j}
+ \le C_j(1+\beta^{-2})^j
+      \mathbb E^U\min(|K_u^U|,R+1)^j .
+\]
+For the shape score
+$s_U(A)=\partial_\beta\log\mathbb P_\beta^U(K_u^U=A)$, defined for those finite
+$A$ for which the probability is positive,
+\begin{align}
+ \mathbb E^U[|s_U(K)|^{2j}\mathbf1_{\{|K|\le R\}}]
+   &\le C_j(1+\beta^{-2})^j R^{j-1}\mathbb E^U|K|,
+       \label{ana:score-truncated}\\
+ \mathbb E^U[|K||s_U(K)|^j\mathbf1_{\{|K|\le R\}}]
+   &\le C_j(1+\beta^{-2})^{j/2}R^{j/2}\mathbb E^U|K|.
+       \label{ana:score-weighted}
+\end{align}
+For $\beta<\beta_c$ the untruncated bound is
+$\mathbb E^U|s_U(K)|^{2j}
+\le C_j(1+\beta^{-2})^j\mathbb E^U|K|^j$.
+\end{lemma}
+\begin{proof}
+Conditional on any auxiliary marks, the exploration makes at most $D_L(R+1)$ queries and has only finitely many possible bond transcripts, even on $\mathbb Z^6$. We work conditionally and then average over the marks.
+An open answer changes the score by $a_\beta\le\beta^{-1}$;
+a closed answer changes it by $-D_L^{-1}$.
+There are at most $\min(|K|,R+1)-1$ open answers and at most
+$D_L\min(|K|,R+1)$ queries. By Lemma~\ref{base:score} the score is a
+martingale, and the sum of the squares of its increments is at most
+$(\beta^{-2}+D_L^{-1})\min(|K|,R+1)$.
+The Burkholder--Davis--Gundy inequality
+\cite{BurkholderDavisGundy1972,Burkholder1973} gives the first
+assertion.
+
+On $|K|\le R$ the exploration finds the whole cluster, so the
+shape is determined by the transcript,
+and its score is the conditional mean of the transcript score.
+Conditional Jensen proves \eqref{ana:score-truncated}. The Cauchy--Schwarz
+inequality, together with
+$\mathbb E[|K|^2\mathbf1_{\{|K|\le R\}}]\le R\,\mathbb E|K|$,
+gives \eqref{ana:score-weighted}. Letting $R$ increase to infinity in
+$\mathbb E^U[|s_U(K)|^{2j}\mathbf1_{\{|K|\le R\}}]
+\le\mathbb E^U|S_R|^{2j}$ proves the
+last assertion by monotone convergence.
+\end{proof}
+
+\begin{lemma}[Uniform pivotal tails]\label{base:pivotal-tail}
+For every deleted set $U$, every $\beta>0$, and every $R\ge2$,
+\begin{equation}\label{ana:pivotal-exp}
+ \mathbb E^U\!\left[
+ \mathbf1_{\{|K_u|\le R\}}\sum_{v\in K_u}
+ \exp\!\left\{\frac{\beta a_\beta N(u,v)}{4\sqrt R}\right\}
+ \right]\le2e\,\mathbb E^U|K_u|.
+\end{equation}
+For $0<\beta<\beta_c$ and an integer $j\ge1$,
+\begin{equation}\label{ana:pivotal-moments}
+ \mathbb E^U\sum_{v\in K_u}(\beta a_\beta N(u,v))^j
+ \le C_j\chi\zeta^{j/2}(1+z_{j+2})^{1/2},
+ \qquad z_{j+1}=\widehat{\mathbb E}Z^j .
+\end{equation}
+Let $E_{m,R}(u,v)$ be the event that the ordered pivotal path from
+$u$ to $v$ contains a consecutive stretch of at least $m$
+pivotal bonds with intervening volume at most $R$. Here the intervening volume
+is that of the component between the first and the last bond of the stretch when
+these two bonds are closed; it includes all side branches.
+For $0<\beta<\beta_c$, an integer $m\ge8$ and $R\ge2$,
+\begin{equation}\label{ana:short-interval}
+ \chi^{-1}\mathbb E^U\sum_{v\in K_u}\mathbf1_{E_{m,R}(u,v)}
+ \le128e\left(\frac{\chi}{a_\beta m}\right)^2
+       \exp\!\left\{-\frac{\beta a_\beta m}{8\sqrt R}\right\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The idea is to mark vertices at random. Such marks play the part of the ghost
+vertex which Aizenman and Barsky
+\cite{AizenmanBarsky1987} used for percolation; explorations towards them are used
+in \cite{Hutchcroft2020}. A single exploration estimate then
+bounds the intensity derivative of the probability of finding a mark, and
+iteration along the pivotal path bounds all factorial moments of $N$.
+
+\emph{Step 1: ghost marks in a finite box.} Work first in a finite box, at
+any $\beta>0$, with an arbitrary deleted set $U$. If $u\in U$ then $K_u^U$ is
+empty and there is nothing to prove, so let $u\notin U$.
+Independently mark each vertex with probability $h\in(0,1/2]$. Let
+$m(u,U)$ be the probability that $K_u^U$ contains a mark, and
+on this event let $N_g$ count the open bonds separating $u$ from all its marks. These
+bonds are linearly ordered from $u$. For $j\ge0$ write
+\[
+ m_j(u,U)=a_\beta^j\,\mathbb E^U\left[\mathbf1_{\{K_u\ {\rm marked}\}}
+ \binom{N_g}j\right],\qquad m_0=m.
+\]
+For $j\ge1$, close the first of $j$ selected separating bonds. The cluster of $u$ then
+carries no mark, while the cluster at the other end of the bond is marked
+and retains the other $j-1$ separating bonds. By switching,
+\[
+ m_j(u,U)=\mathbb E^U\left[
+ (1-h)^{|K_u|}\sum_{v\notin U\cup K_u}
+ J_{K_u}(v)m_{j-1}(v,U\cup K_u)\right].
+\]
+For $j=1$ the right side is $\partial_\beta m$, by the pivotal formula of
+Lemma~\ref{base:pivotal-formula}. Hence $m_1=\partial_\beta m$.
+
+Now explore $K_u^U$, inspecting the mark of each vertex when it is found,
+until the first marked vertex or exhaustion. The marks do not depend on
+$\beta$, and Lemma~\ref{base:score} applies. If $X$ is the
+number of discovered vertices, then the expected number of marks found is
+$h\,\mathbb EX$. It is also $m$, so $\mathbb EX=m/h$. The score $\mathcal S$
+of this exploration has variance at most $\beta^{-2}(\mathbb EX-1)$.
+Consequently
+\[
+ m_1=\partial_\beta m
+ \le(\mathbb E\mathcal S^2)^{1/2}[m(1-m)]^{1/2}
+ \le\frac m{\beta\sqrt h}.
+\]
+This bound holds for every deleted set, so the recursion gives
+$m_j\le(\beta\sqrt h)^{-(j-1)}m_1$ by induction for $j\ge1$. Using the bound on $m_1$ and the identity $m_0=m$ gives
+\begin{equation}\label{ana:ghost-moments}
+ m_j\le m(\beta\sqrt h)^{-j},\qquad j\ge0 .
+\end{equation}
+Since $m\ge h>0$, integrating the bound for $\partial_\beta\log m$ also gives,
+at any intensities $0<\beta_1<\beta_2$,
+\begin{equation}\label{ana:ghost-intensity}
+ m(\beta_2)\le m(\beta_1)
+   \exp\!\left\{\frac{\beta_2-\beta_1}{\beta_1\sqrt h}\right\}.
+\end{equation}
+
+\emph{Step 2: infinite volume.} As the box increases to $\mathbb Z^6$, the
+free-box clusters of $u$ increase to $K_u^U$. Hence
+$m=1-\mathbb E(1-h)^{|K_u|}$ converges to its value on $\mathbb Z^6$, with
+$(1-h)^\infty=0$, at every $\beta>0$. Thus \eqref{ana:ghost-intensity} holds
+on $\mathbb Z^6$ at all intensities, including $\beta_2\ge\beta_c$, where
+its differential form has not been justified. Similarly it suffices to
+prove \eqref{ana:pivotal-exp} in a box. The event $|K_u|\le R$ and the
+counts $N(u,v)$ on it depend only on bonds within a fixed distance of $u$,
+so the left side is eventually independent of the box, while
+$\mathbb E^U|K_u|$ in the box is at most its value on $\mathbb Z^6$.
+
+\emph{Step 3: the exponential moment.} Take $h=1/R$. Conditional on the
+bonds, the event that $v\in K_u$ is
+the only mark in $K_u$ has probability $h(1-h)^{|K_u|-1}$, and on that event
+$N_g=N(u,v)$. Since $m\le h\,\mathbb E|K_u|$, \eqref{ana:ghost-moments} gives
+\[
+ \mathbb E^U\sum_{v\in K_u}(1-h)^{|K_u|-1}
+             a_\beta^j\binom{N(u,v)}j
+ \le(\beta\sqrt h)^{-j}\mathbb E^U|K_u|.
+\]
+Multiply by $(\beta\sqrt h/2)^j$ and sum over $j\ge0$; the right side
+becomes $2\,\mathbb E^U|K_u|$.
+The binomial sum on the left is
+$(1+\beta a_\beta/(2\sqrt R))^{N}$. As $\beta a_\beta\le1$ and
+$1+x\ge e^{x/2}$ for $0\le x\le1$, it is at least
+$\exp(\beta a_\beta N/(4\sqrt R))$.
+On $|K_u|\le R$ we have $(1-1/R)^{|K_u|-1}\ge e^{-1}$.
+This proves \eqref{ana:pivotal-exp}.
+
+\emph{Step 4: polynomial moments.} Let $\beta<\beta_c$. The part
+$|K_u|\le2\zeta$ of \eqref{ana:pivotal-moments}
+follows from \eqref{ana:pivotal-exp} with $R=2\zeta\ge2$ and
+$x^j\le j!e^x$. On a shell $r<|K_u|\le2r$ with $r=2^i\zeta$, $i\ge1$, apply
+Cauchy--Schwarz to the measure $\mathbb E^U\sum_{v\in K_u}$.
+Its mass on the shell is at most
+\[
+ r^{-j-1}\mathbb E|K|^{j+2}=r^{-j-1}\chi\zeta^{j+1}z_{j+2},
+\]
+whereas its $2j$th moment
+of $\beta a_\beta N$ is at most $C_jr^j\chi$, by \eqref{ana:pivotal-exp}
+with $R=2r$. The shell therefore contributes at most
+$C_j\chi\zeta^{(j+1)/2}z_{j+2}^{1/2}r^{-1/2}$.
+Summing over $i$ proves the claim.
+
+\emph{Step 5: short intervals.} Let $q_0=\lfloor m/4\rfloor\ge m/8$.
+In a witnessing stretch of exactly $m$ bonds, choose one of the first $q_0$
+and one of the last $q_0$ pivotal bonds. There are at least $m^2/64$
+choices. Closing the two chosen bonds leaves
+three clusters; the middle one is contained in the component between the end
+bonds of the stretch, so it has at most $R$ vertices, and it contains
+at least $m/2$ pivotal bonds between the chosen endpoints. Switch these two
+bonds closed, which costs $a_\beta^{-2}$, and
+expose the first cluster, then the middle one, then the last.
+The two outer sums are bounded by $\chi$ each. The middle sum is
+at most $2e\chi\exp(-\beta a_\beta m/(8\sqrt R))$, by
+\eqref{ana:pivotal-exp} in the complement of the first cluster.
+Multiplication by $64m^{-2}a_\beta^{-2}$, followed by division by $\chi$,
+proves \eqref{ana:short-interval}.
+\end{proof}
+
+\begin{lemma}[Small clusters at two intensities]\label{base:small-seed}
+Suppose $R\ge1$, $1/2\le\beta_y<\beta_x\le2$ and
+$(\beta_x-\beta_y)\sqrt R\le C_0$.
+For $0\le f\le1$, a function of the cluster shape, and $q_0>1$,
+\begin{equation}\label{ana:small-seed}
+ \widehat{\mathbb E}_x[\mathbf1_{\{|K|\le R\}}f(K)]
+ \le C_{q_0,C_0}\frac yx
+           \bigl(\widehat{\mathbb E}_y f(K)\bigr)^{1-1/q_0}.
+\end{equation}
+The underlying likelihood estimate is domain-uniform: if $\mathcal L$
+is the likelihood ratio of the exploration stopped at $\lfloor R\rfloor+1$
+vertices, then for every $r\ge1$,
+\[
+ \mathbb E_{\beta_y}^U[
+ |K|\mathcal L^r\mathbf1_{\{|K|\le R\}}]
+ \le C_{r,C_0}\mathbb E_{\beta_y}^U|K|.
+\]
+\end{lemma}
+\begin{proof}
+We may assume $R\ge2$, since increasing $R\in[1,2)$ to $2$ only changes
+$C_0$. Let $\mathsf p=p_{\beta_y}$ and $\mathsf p'=p_{\beta_x}$ be the two
+bond probabilities, and put
+\[
+ \ell_{\rm o}=\frac{\mathsf p'}{\mathsf p},\qquad
+ \ell_{\rm c}=\frac{1-\mathsf p'}{1-\mathsf p},\qquad
+ \varkappa_r=\mathsf p\,\ell_{\rm o}^r+(1-\mathsf p)\ell_{\rm c}^r.
+\]
+Raising the likelihood ratio to the $r$th power changes each query
+to a Bernoulli variable with parameter
+$\widetilde{\mathsf p}=\mathsf p\,\ell_{\rm o}^r/\varkappa_r$, and
+contributes a factor $\varkappa_r$ per query.
+Here $\ell_{\rm o}\le\beta_x/\beta_y\le4$. Since
+$\mathsf p\,\ell_{\rm o}+(1-\mathsf p)\ell_{\rm c}=1$, Taylor's formula on
+a fixed bounded interval gives
+\[
+ \varkappa_r-1\le C_r
+ \frac{(\mathsf p'-\mathsf p)^2}{\mathsf p(1-\mathsf p)}
+ \le C_rD_L^{-1}(\beta_x-\beta_y)^2 .
+\]
+There are at most $D_L(R+1)$ queries, so the product of these factors is
+bounded by $C_{r,C_0}$. Define $\widetilde\beta$ by
+$p_{\widetilde\beta}=\widetilde{\mathsf p}$. The log-odds identity
+\[
+ \log(e^{\widetilde\beta/D_L}-1)
+ -\log(e^{\beta_y/D_L}-1)
+ =r\bigl[\log(e^{\beta_x/D_L}-1)
+          -\log(e^{\beta_y/D_L}-1)\bigr]
+\]
+implies $\widetilde\beta-\beta_y\le
+C_{r,C_0}(\beta_x-\beta_y)$: the derivative of
+$\beta\mapsto\log(e^{\beta/D_L}-1)$ lies between $\beta^{-1}$ and
+$\beta^{-1}+1$.
+
+Now use ghost marks of density $1/R$. On $|K|\le R$, their conditional
+hitting probability is at least $(1-e^{-1})|K|/R$.
+Equation \eqref{ana:ghost-intensity}, which holds on $\mathbb Z^6$ even if
+$\widetilde\beta\ge\beta_c$, therefore yields
+\[
+ \mathbb E_{\widetilde\beta}^U[
+ |K|\mathbf1_{\{|K|\le R\}}]
+ \le C R\,m(\widetilde\beta)
+ \le C_{r,C_0}R\,m(\beta_y)
+ \le C_{r,C_0}\mathbb E_{\beta_y}^U|K|.
+\]
+This proves the likelihood estimate. For \eqref{ana:small-seed}, apply
+H\"older's inequality to
+$\mathbb E_y[|K|\mathcal L f\mathbf1_{\{|K|\le R\}}]$,
+with exponents $q_0$ and $q_0/(q_0-1)$. Since $f\le1$, the second factor is
+at most $(y\,\widehat{\mathbb E}_yf)^{1-1/q_0}$. Divide by $x$.
+\end{proof}
+
+\subsubsection*{Contact rates}
+
+The contact rate of a pair is a difference of two shape scores, and so the
+moments of the scores control it.
+
+\begin{lemma}[Contact moments and contact-end tests]\label{ana:contact-moments}
+Let $Y=W(A,C)/(G\chi)$ under the pair law. For every integer $j\ge1$ and real $R\ge1$,
+\begin{align}
+ \mathbb E_{\rm pair}[W(A,C)^j
+           \mathbf1_{\{\min(|A|,|C|)\le R\}}]
+ &\le C_j(1+\eta_1)^{1/2}R^{j/2},\label{ana:contact-small}\\
+ \mathbb E_{\rm pair}Y^j
+ &\le C_j(1+\eta_1)^{1/2}(1+z_{2j+1})^{1/2}B^j.
+       \label{ana:contact-global}
+\end{align}
+Let $\nu_j$ be the per-site sum over ordered pairs of distinct clusters, over
+$j+1$ ordered contact bonds between them, repetitions allowed and weighted by the
+product of their rates, and over one volume vertex in each cluster, divided by
+$G^{j+1}\chi^{j+2}$. Its mass is
+$\mathbb E_{\rm pair}Y^j$. Let $u$ be the endpoint in $A$ of one of the contact
+bonds, whose index is fixed, and let $w$ be the volume vertex of $A$. If
+$F(A;u,w)\ge0$, where $F$ may also depend on the open bonds inside $A$, and
+$\Phi_2=\sup_{U,u}\chi^{-1}\mathbb E^U\sum_{w\in K_u}F(K_u;u,w)^2$,
+then, for every integer $j\ge1$,
+\begin{equation}\label{ana:contact-test}
+ \int F(A;u,w)\,d\nu_j
+ \le G^{-1/2}(\mathbb E_{\rm pair}Y^{2j})^{1/2}\Phi_2^{1/2}.
+\end{equation}
+\end{lemma}
+The last bound has no constant, and in particular is uniform in $j$. The
+constants $C_j$ use $\beta\in[1/2,2]$.
+\begin{proof}
+\emph{Small clusters.} For a finite set $A$ let $\rho^U(A)$ be the
+probability that $A$ is a cluster of the configuration with $U$
+deleted. Let $A$ and $C$ be disjoint finite sets with $\rho^\varnothing(A)>0$, and
+compute the score at a root in $A$. The bonds between $A$ and $C$ must be closed only if $C$ is
+present, so $\rho^\varnothing(A)=e^{-\beta W(A,C)}\rho^C(A)$. Taking
+logarithmic derivatives,
+\[
+ W(A,C)=s_C(A)-s_\varnothing(A),\qquad
+ W(A,C)^j\le2^{j-1}(|s_C(A)|^j+|s_\varnothing(A)|^j).
+\]
+By symmetry of the pair law we may restrict to $|A|\le R$. The second score
+is a function of $A$ alone, and $A$ has law $D_1\,d\widehat{\mathbb P}$. By
+Cauchy--Schwarz and \eqref{ana:score-weighted} with $2j$ in place of $j$,
+\[
+ \mathbb E_{\rm pair}|s_\varnothing(A)|^j\mathbf1_{\{|A|\le R\}}
+ \le(1+\eta_1)^{1/2}\bigl(\widehat{\mathbb E}
+   |s_\varnothing|^{2j}\mathbf1_{\{|K|\le R\}}\bigr)^{1/2}
+ \le C_j(1+\eta_1)^{1/2}R^{j/2}.
+\]
+For the first score expose $C$ and root the exterior cluster $A$ at
+the contact endpoint. Equation \eqref{ana:score-weighted} gives
+\[
+ \left\langle |C|\sum_{u\notin C}J_C(u)
+    \mathbb E^C[|K_u||s_C(K_u)|^j\mathbf1_{\{|K_u|\le R\}}]
+ \right\rangle
+ \le C_jR^{j/2}G\chi^2.
+\]
+Divide by $G\chi^2$. This proves \eqref{ana:contact-small}.
+
+\emph{Global moments.} Use the same decomposition of $W(A,C)$, now without
+a restriction on the volumes. For the score of $A$ alone, Cauchy--Schwarz and
+the last bound of Lemma~\ref{ana:scores} give
+\[
+ \widehat{\mathbb E}|s_\varnothing|^{2j}
+ \le\chi^{-1}\bigl(\mathbb E|K|^2\bigr)^{1/2}
+       \bigl(\mathbb E|s_\varnothing(K)|^{4j}\bigr)^{1/2}
+ \le C_j\zeta^jz_{2j}^{1/2}.
+\]
+Since $z_{2j}\le1+z_{2j+1}$, a second use of Cauchy--Schwarz, under the law
+$D_1\,d\widehat{\mathbb P}$ of $A$, yields
+\[
+ \mathbb E_{\rm pair}|s_\varnothing(A)|^j
+ \le C_j(1+\eta_1)^{1/2}(1+z_{2j+1})^{1/2}\zeta^{j/2}.
+\]
+For the score of $A$ in the exterior of $C$, put $Z_A=|A|/\zeta$ and
+$\varrho=\max(1,Z_A)$. For $a\ge0$ one has $a\le \varrho^j+a^4\varrho^{-3j}$, because the
+second term is at least $a$ when $a\ge \varrho^j$. With
+$a=\zeta^{-j/2}|s_C(A)|^j$ this reads
+\[
+ \zeta^{-j/2}|s_C(A)|^j\le \varrho^j+\zeta^{-2j}|s_C(A)|^{4j}\varrho^{-3j}.
+\]
+The first term contributes at most
+\[
+ \mathbb E_{\rm pair}\varrho^j\le1+\widehat{\mathbb E}D_1Z^j
+ \le1+(1+\eta_1)^{1/2}z_{2j+1}^{1/2}.
+\]
+For the second, expose $C$ and root $A$ at the contact endpoint $u$. Apply
+\eqref{ana:score-weighted}, with $4j$ in place of $j$, on $|K_u|\le\zeta$ and
+on the shells $2^i\zeta<|K_u|\le2^{i+1}\zeta$, $i\ge0$. This gives
+\[
+ \zeta^{-2j}\,\mathbb E^C\bigl[|K_u||s_C(K_u)|^{4j}\varrho^{-3j}\bigr]
+ \le C_j\Bigl(1+\sum_{i\ge0}2^{2j(i+1)-3ij}\Bigr)\mathbb E^C|K_u|
+ \le C_j\,\mathbb E^C|K_u| ,
+\]
+uniformly in $C$. Multiply by $|C|J_C(u)$ and sum over $u$ and $C$. As
+$\langle|C|\sum_{u\notin C}J_C(u)\mathbb E^C|K_u|\rangle=G\chi^2$ is the
+normalization of the pair law, the second term contributes at most $C_j$.
+Adding the three contributions,
+\[
+ \mathbb E_{\rm pair}W^j
+ \le C_j(1+\eta_1)^{1/2}(1+z_{2j+1})^{1/2}\zeta^{j/2}.
+\]
+Dividing by $(G\chi)^j$ and using
+$\sqrt\zeta/(G\chi)=B$ proves \eqref{ana:contact-global}.
+
+\emph{Tests at a contact end.}
+Expose the cluster $C$ on the other side of the distinguished
+contact. Before normalization the integral of $F$ is
+\[
+ \left\langle |C|\sum_{u\notin C}J_C(u)
+    \mathbb E^C\!\left[
+      W(K_u,C)^j\sum_{w\in K_u}F(K_u;u,w)\right]\right\rangle .
+\]
+Apply Cauchy--Schwarz first in the exterior cluster and its volume vertex,
+and then in the outer sum. This bounds it by the product of
+\[
+ \Bigl\langle|C|\sum_{u\notin C}J_C(u)
+   \mathbb E^C|K_u|W(K_u,C)^{2j}\Bigr\rangle^{1/2}
+ =(G^{2j+1}\chi^{2j+2}\,\mathbb E_{\rm pair}Y^{2j})^{1/2}
+\]
+and $(\langle|C|^2\rangle\chi\Phi_2)^{1/2}=(\chi^2\Phi_2)^{1/2}$.
+Dividing by $G^{j+1}\chi^{j+2}$ gives \eqref{ana:contact-test}.
+\end{proof}
+
+We record consequences used below. Under $B\le M$, the finite
+moments in Proposition~\ref{base:moments} and
+$\mathbb E_{\rm pair}Y\le6\lambda$ imply, for any fixed
+$\varepsilon,a>0$ and fixed positive integers $j,r,N$,
+\begin{equation}\label{ana:pair-interpolation}
+\begin{gathered}
+ \mathbb E_{\rm pair}Y^j\le C_{j,\varepsilon}\lambda^{1-\varepsilon},
+ \qquad
+ \mathbb E_{\rm pair}[YZ_A^r]\le C_{r,\varepsilon}\lambda^{1-\varepsilon},\\
+ \mathbb E_{\rm pair}[Y^j\mathbf1_{\{\max(Z_A,Z_C)>\lambda^{-a}\}}]
+ \le C_{j,N}\lambda^{aN}.
+\end{gathered}
+\end{equation}
+For the first two inequalities, interpolate the first moment of
+$Y$ with a sufficiently high fixed moment and then use H\"older for
+the volume mark; for the last use Cauchy--Schwarz,
+\eqref{ana:contact-global}, and the pair moment of $Z_A$ of order $2N$.
+The pair volume moments here are bounded, since
+$\mathbb E_{\rm pair}Z_A^r=
+\widehat{\mathbb E}[D_1Z^r]\le
+(1+\eta_1)^{1/2}z_{2r+1}^{1/2}$.
+
+Applying \eqref{ana:contact-test} and Lemma~\ref{base:pivotal-tail}
+also bounds all fixed moments of $N/n_\chi$ under $\nu_j$, where $N$ is
+the pivotal count between a contact endpoint and the volume vertex $w$ of
+the same cluster. Explicitly, for integers $r\ge1$ and $m\ge8$ and real $R\ge2$,
+\begin{align}
+ \int (N/n_\chi)^r\,d\nu_j
+ &\le C_rG^{-1/2}(\mathbb E_{\rm pair}Y^{2j})^{1/2}
+         B^r(1+z_{2r+2})^{1/4},\label{ana:marked-pivotal}\\
+ \int(1+N/n_\chi)^r\mathbf1_{E_{m,R}}\,d\nu_j
+ &\le C_rG^{-1}(\mathbb E_{\rm pair}Y^{2j})^{1/2}
+ (1+B)^r(1+z_{4r+2})^{1/8}\notag\\
+ &\hspace{8mm}\cdot
+ (n_\chi/m)^{1/2}e^{-\beta a_\beta m/(32\sqrt R)}.
+ \label{ana:marked-interval}
+\end{align}
+For \eqref{ana:marked-pivotal}, take $F=(N/n_\chi)^r$. Since
+$n_\chi=G\chi/a_\beta$, \eqref{ana:pivotal-moments} of order $2r$ gives
+\[
+ \Phi_2\le C_r\frac{\zeta^r}{(G\chi)^{2r}}(1+z_{2r+2})^{1/2}
+      =C_rB^{2r}(1+z_{2r+2})^{1/2}.
+\]
+For \eqref{ana:marked-interval}, separate the indicator from the count by
+Cauchy--Schwarz inside $\Phi_2$ and use \eqref{ana:short-interval}, whose
+prefactor is $C(n_\chi/(Gm))^2$; its fourth root supplies the other
+$G^{-1/2}$.
+
+Both bounds extend to the pivotal count between two contact endpoints
+$u_1,u_2$ in the same cluster. First,
+$N(u_1,u_2)\le N(u_1,w)+N(u_2,w)$. Second, the path from $w$ joins the
+pivotal path from $u_1$ to $u_2$ at one of its components, so a stretch of
+$m$ bonds on
+the path from $u_1$ to $u_2$ has at least
+$\lceil m/2\rceil-1$ consecutive bonds on one of the paths from
+$u_i$ to $w$, with no larger intervening volume. The first fact gives
+\eqref{ana:marked-pivotal} for two contact endpoints, with another constant
+$C_r$. For \eqref{ana:marked-interval} put $m'=\lceil m/2\rceil-1$, suppose that
+$m'\ge8$, and write $X_i=1+N(u_i,w)/n_\chi$. The stretch may lie on the path
+from one endpoint while the count is taken from the other, so we use, for
+$i,l\in\{1,2\}$,
+\[
+ \int X_i^r\mathbf1_{E_{m',R}(u_l,w)}\,d\nu_j
+ \le\left(\int X_i^{2r}\,d\nu_j\right)^{1/2}
+    \nu_j\bigl(E_{m',R}(u_l,w)\bigr)^{1/2}.
+\]
+The first integral is bounded by \eqref{ana:marked-pivotal} of order $2r$ and by
+the mass $\mathbb E_{\rm pair}Y^j\le(\mathbb E_{\rm pair}Y^{2j})^{1/2}$ of
+$\nu_j$, and the last factor by \eqref{ana:contact-test}, with $F$ the
+indicator, and \eqref{ana:short-interval}. The product is the right side of
+\eqref{ana:marked-interval} with $m'$ in place of $m$ and another constant
+$C_r$.
+
+The losses $P$ and $Q$ are the masses of two positive measures which also
+carry a pivotal count $N$. The next corollary shows that the moments of
+$N/n_\chi$ under these measures are almost as small as the masses.
+
+\begin{corollary}[Pivotal moments in removal measures]\label{ana:removal-moments}
+Let the positive rank-one deficit measure be defined by
+\[
+ \int f(N)\,d\mu_H
+ =\mathbb E\sum_{c\in K_0}\sum_{x,y\notin K_0}
+ J(x)J(y-c)\,q_{11}^{K_0}(x,y)f(N(0,c)),
+\]
+where $q_{11}^U$ is the two-root exterior deficit of
+Section~\ref{sec:foundations}. Then $\mu_H(1)=Q$. Let $\mu_C$ be the
+double-contact measure with its two volume vertices, retaining the pivotal
+count between the two contact endpoints on one side; thus
+$\mu_C=G^2\chi^3\nu_1$ with that count and
+$\mu_C(1)=P$.
+For every fixed $0\le q<\infty$ and $\nu>0$, with a sufficiently
+high fixed volume-moment order and with $0^0=1$,
+\[
+ \frac1{G^2\chi^3}\int(N/n_\chi)^q\,d\mu'
+ \le C_{q,\nu}\lambda^{1-\nu},
+ \qquad \mu'\in\{\mu_H,\mu_C,2\mu_H+\mu_C\}.
+\]
+\end{corollary}
+\begin{proof}
+Expanding $J_A(x)J_A(y)$ in the definition of $q_{11}(A)$ gives a sum over
+two vertices of $A$. Rerooting at the first of them,
+\[
+ Q=\langle q_{11}\rangle
+ =\mathbb E\sum_{c\in K_0}\sum_{x,y\notin K_0}
+      J(x)J(y-c)\,q_{11}^{K_0}(x,y)=\mu_H(1).
+\]
+Moreover
+$0\le q_{11}^U(x,y)\le m_1^U(x)m_1^U(y)\le\chi^2$, and each sum of $J$ is at
+most one. Thus \eqref{ana:pivotal-moments} gives, for an integer $p>q$,
+\[
+ \frac1{G^2\chi^3}\int(N/n_\chi)^p\,d\mu_H
+ \le\frac1{G^2\chi}\,\mathbb E\sum_{c\in K_0}(N(0,c)/n_\chi)^p
+ \le C_pG^{-2}B^p.
+\]
+For $\mu_C$, inequality \eqref{ana:marked-pivotal} with $j=1$ and the
+triangle inequality through its volume vertex give the bound
+$C_pG^{-1/2}B^{p+1}$.
+The normalized masses are at most $3\lambda$ and $6\lambda$ by
+Lemma~\ref{base:window}.
+H\"older's inequality and $B\le M$ therefore bound either normalized
+$q$th moment by
+$C_{p,M}\lambda^{1-q/p}G^{-2q/p}$.
+Choose $p\ge(1+2\theta)q/\nu$ and use $G\ge c\lambda^\theta$.
+\end{proof}
+
+
+\subsection{The common boundary}
+\label{ana:common-section}
+
+The square $T_k^2$ describes two steps of attachment. Exposing the middle
+cluster gives two independent exterior clusters, whereas the operator
+$\mathcal B_k$ of \eqref{eq:alternating-kernel} takes the two ends to be
+independent and exposes the middle cluster between them. We compute the
+difference exactly and then bound it.
+
+Let $\mathcal M$ be the measure obtained by choosing a middle cluster
+$C$ per site and growing $A,A'$ in two independent configurations
+off $C$, with weight
+\[
+ \frac{|A|W(C,A)\,|A'|W(C,A')}{G^2\chi^3}.
+\]
+For bounded functions $f,g$ of the type on which $T_k$ acts,
+\begin{equation}\label{ana:boundary-form}
+ (f,(T_k^2-\mathcal B_k)g)
+ =\mathcal M\!\left[
+       \overline{f(A)}g(A')
+       (1-e^{-\beta W(C,A\cap A')})\right].
+\end{equation}
+The operator $\mathcal B_k$ is not to be confused with
+the scalar $B$. The total boundary mass is
+\[
+ \epsilon=\mathcal M[1-e^{-\beta W(C,A\cap A')}].
+\]
+
+\begin{proof}[Proof of \eqref{ana:boundary-form}]
+Recall that
+\[
+ (T_kf)(C)=\frac1{G\chi|C|}\,\mathbb E^C\sum_A|A|W(C,A)f(A) .
+\]
+Since $T_k$ is self-adjoint,
+\[
+ (f,T_k^2g)=\frac1\chi\bigl\langle|C|^2\,
+    \overline{(T_kf)(C)}(T_kg)(C)\bigr\rangle
+ =\mathcal M[\overline{f(A)}g(A')].
+\]
+Next we write $\mathcal B_k$ in the same variables. As in the proof of
+Lemma~\ref{ana:contact-moments}, let
+$\rho^U(A)$ be the probability that $A$ is a cluster of the configuration
+with $U$ deleted, and put $\rho=\rho^\varnothing$. An anchored shape has probability
+$|A|^2\rho(A)/\chi$ under $\widehat\pi$. Summing over the middle cluster in
+the definition of $\mathcal K$,
+\[
+ \mathcal K(A,A')=\sum_{C\cap(A\cup A')=\varnothing}
+       \rho^{A\cup A'}(C)\,W(C,A)W(C,A').
+\]
+Hence, summing over translation classes of $(A,C,A')$ and using
+$g(A'+z)=e^{ik\cdot z}g(A')$,
+\[
+ (f,\mathcal B_kg)=\frac1{G^2\chi^3}\sum
+    |A|\,|A'|\,W(C,A)W(C,A')\,\overline{f(A)}g(A')\;
+    \rho(A)\rho(A')\rho^{A\cup A'}(C),
+\]
+where $A$ and $A'$ need not be disjoint. The corresponding expression for
+$\mathcal M[\overline f g]$ has $\rho(C)\rho^C(A)\rho^C(A')$ in place of the
+last three factors. In both products the bonds inside each cluster
+contribute the same factor. The probabilities that the boundary bonds are
+closed differ only at bonds between $C$ and the other two clusters:
+\begin{gather*}
+ \rho^C(A)=e^{\beta W(C,A)}\rho(A),\qquad
+ \rho^C(A')=e^{\beta W(C,A')}\rho(A'),\\
+ \rho^{A\cup A'}(C)=e^{\beta W(C,A\cup A')}\rho(C).
+\end{gather*}
+The ratio of the two weights is therefore
+\[
+ \frac{\rho(A)\rho(A')\rho^{A\cup A'}(C)}{\rho(C)\rho^C(A)\rho^C(A')}
+ =e^{\beta[W(C,A\cup A')-W(C,A)-W(C,A')]}
+ =e^{-\beta W(C,A\cap A')} .
+\]
+All sums converge absolutely, because $\mathcal M$ has mass
+$\widehat{\mathbb E}D_1^2<\infty$. This proves
+\eqref{ana:boundary-form}.
+\end{proof}
+
+We shall compare intensities at two susceptibilities. Fix $K\ge1$. For
+$x=e^t$ and $\lambda(t)^K\le r<1$, uniformly in $r$ and for all large $L$,
+\begin{equation}\label{ana:beta-window}
+ \frac{1-r}{2Grx}\le\beta_x-\beta_{rx}\le\frac1{Grx},\qquad G=G(t).
+\end{equation}
+Indeed $d\beta/dl=1/(G(l)e^l)$, so
+$\beta_x-\beta_{rx}=\int_{\log(rx)}^{t}e^{-l}G(l)^{-1}\,dl$. By
+Lemma~\ref{base:window} the interval of integration lies in the available
+history and $G\le2G(t)$ on it. Moreover $G$ is nonincreasing there, because
+$g<0$ by the provisional bounds and, below $s_0$, by item (H4) of the entry
+history. Thus $G(t)\le G(l)\le2G(t)$. Since
+$\int e^{-l}\,dl=(1-r)/(rx)$, both inequalities follow. The same proof
+applies to any two susceptibilities $y<z$ in $[rx,x]$, also when $\log z<s_0$,
+with $z$, $y/z$ and $G(\log z)$ in place of $x$, $r$ and $G(t)$.
+
+\begin{lemma}\label{ana:common-mass}
+Under the provisional bounds, $\epsilon\le C\lambda^{3/5}$.
+\end{lemma}
+\begin{proof}
+The trivial bound $\epsilon\le\widehat{\mathbb E}D_1^2$ is of order one.
+To improve it we split according to the volume of the middle cluster $C$.
+If $C$ is large, an attachment $A$ which overlaps $A'$ costs a second
+contact, and this is rare because $p_2\le6\lambda$. Very small $C$ have
+small probability, by comparison with a lower intensity. For intermediate
+$C$ this comparison gains only a factor $r$. We combine it with the fact that
+the future volumes of $C$ from two earlier times, which are both close to
+their mean, would differ if $C$ had many strong contacts.
+
+\emph{Step 1: notation and three direct bounds.}
+Write $x=\chi$, $D=D_1(C)$, $c=|C|$, $Y_A=W(C,A)/(Gx)$, and
+\[
+ H_I(C)=\frac1{Gxc}\mathbb E^C
+  \sum_A |A|W(C,A)
+       \mathbf1_{\{Y_A\in I\}} ,
+\]
+so that $H_{[0,\infty)}=D$. The marginal of $C$ under $\mathcal M$ is
+$D^2d\widehat{\mathbb P}$. As $D\le2(D-1)$ when $D\ge2$,
+\begin{equation}\label{ana:middle-marginal}
+ \mathcal M[D>2]\le4\eta_1,\qquad
+ \mathcal M[C\in E,D\le2]\le4\widehat{\mathbb P}(E).
+\end{equation}
+Conditional independence of $A$ and $A'$ gives
+\begin{equation}\label{ana:two-large-rates}
+ \mathcal M[C\in E,D\le2,Y_A>\ell,Y_{A'}>\ell]
+ =\widehat{\mathbb E}[\mathbf1_E\mathbf1_{\{D\le2\}}
+                         H_{(\ell,\infty)}^2].
+\end{equation}
+Finally, if $E\subset\{c>R\}$, the contribution to the boundary mass with
+$Y_A\le\ell$ is at most
+\begin{equation}\label{ana:small-rate}
+ \beta\,\frac{\ell Gx^2p_2}{R},\qquad p_2=\frac P{G^2\chi^3}.
+\end{equation}
+To check this, use $1-e^{-w}\le w$ and write
+$W(C,A\cap A')=\sum_{v\in A\cap A'}J_C(v)$. Given $C$ the two
+configurations are independent. With
+$g_C(v)=\mathbb E^C[|K_v|W(C,K_v)]$, and $g_C^{\le\ell}$ its restriction to
+$W(C,K_v)\le\ell Gx$, the contribution is at most
+\[
+ \frac\beta{G^2x^3}
+ \Bigl\langle\mathbf1_{\{c>R\}}\sum_vJ_C(v)g_C^{\le\ell}(v)g_C(v)
+ \Bigr\rangle .
+\]
+The restricted factor is at most $\ell Gx\cdot x=\ell Gx^2$, while
+\[
+ \left\langle\mathbf1_{\{c>R\}}\sum_vJ_C(v)g_C(v)\right\rangle
+ =\left\langle\mathbf1_{\{c>R\}}\sum_A |A|W(C,A)^2\right\rangle
+ \le R^{-1}P=R^{-1}G^2x^3p_2.
+\]
+The same bound holds with $A,A'$ exchanged. In each case below, the boundary
+mass is at most the mass on which both rates exceed $\ell$ plus these two
+contributions.
+
+\emph{Step 2: small and large middle clusters.}
+Put $R_r=(Gxr)^2$ and $r_*=\lambda^{3/5}$. By \eqref{ana:beta-window},
+$(\beta_x-\beta_{rx})\sqrt{R_r}\le1$ for $r_*\le r<1$, so
+Lemma~\ref{base:small-seed} applies with the lower susceptibility $rx$ and
+$R=R_r$. With $r=r_*$ and $f=1$ it shows that the clusters $c\le R_{r_*}$
+have $\widehat{\mathbb P}$-mass at most $Cr_*$, and by
+\eqref{ana:middle-marginal} they contribute $O(r_*+\eta_1)$.
+
+For $c>R_{1/8}$ take $\ell=1$. By \eqref{ana:two-large-rates}, the part of
+$\{D\le2\}$ in which both rates exceed one is at most
+$2\widehat{\mathbb E}H_{(1,\infty)}
+=2\mathbb P_{\rm pair}(Y>1)\le2p_2$. By \eqref{ana:small-rate} with
+$R=(Gx/8)^2$, the part in which one rate is at most one is $O(p_2/G)$.
+
+\emph{Step 3: a shell of middle clusters.}
+It remains to consider shells $R_r/4<c\le R_r$, with
+$r=2^{-n}/8\ge r_*$ and $n\ge0$ an integer; these cover
+$R_{r_*}<c\le R_{1/8}$. Set $r_1=r$, $r_2=2r$,
+\[
+ \varsigma_i=\beta_x-\beta_{r_ix},\qquad k_i=\varsigma_iGr_ix,\qquad
+ c_0(w)=\int_0^1e^{-qw}\,dq\quad(w\ge0),
+\]
+so that $wc_0(w)=1-e^{-w}$, and
+\[
+ \mathsf S_i(C)=\frac1{Gxc}\mathbb E^C\sum_A
+ |A|W(C,A)c_0(\varsigma_iW(C,A)).
+\]
+The function $\mathsf S_i$ is a known transform of the future volume of $C$:
+\eqref{eq:future-exterior} reads
+\begin{equation}\label{ana:future-rate-transform}
+ D_{\log(r_ix),t}(C)=r_i+k_i\mathsf S_i(C).
+\end{equation}
+Since $c_0$ is decreasing with $c_0\le1$, and $\varsigma_1>\varsigma_2$, we
+have $0\le \mathsf S_1\le \mathsf S_2\le D$. The comparison of $G$ on the window gives
+$|1-r_i-k_i|\le C\lambda\log(1/r)$. As $r_i\le1/4$, this implies
+$1/2\le k_i\le1$ and $k_1-k_2/2\ge1/4$.
+
+We claim that $\mathsf S_2-\mathsf S_1$ and $D-\mathsf S_1$ detect large rates. The argument of
+$c_0$ in $\mathsf S_i$ is $\varsigma_iGxY_A=k_iY_A/r_i$. If $\ell<Y_A\le r$, the two
+arguments differ by $(Y_A/r)(k_1-k_2/2)\ge\ell/(4r)$ and are at most one.
+Since $-c_0'(w)=\int_0^1qe^{-qw}\,dq\ge e^{-w}/2$,
+the two values differ by at least $\ell/(8er)$.
+If $Y_A>r$, the first argument is at least $1/2$ and
+$1-c_0(1/2)\ge1/5$.
+Consequently, for $0<\ell\le r$,
+\[
+ H_{(\ell,\infty)}
+ \le8e(r/\ell)(\mathsf S_2-\mathsf S_1)+5(D-\mathsf S_1),
+\]
+and its square is at most
+\begin{equation}\label{ana:shell-square}
+ C(r/\ell)^2[(\mathsf S_1-1)^2+(\mathsf S_2-1)^2]+C(D-1)^2.
+\end{equation}
+
+\emph{Step 4: the transform is close to one.}
+The future-volume transport gives
+\begin{equation}\label{ana:future-root}
+ \|\sqrt{D_{s,t}}-1\|_{L^2(\widehat{\mathbb P}_s)}
+ \le\frac12\int_s^t\sqrt{\eta_1(v)}\,dv.
+\end{equation}
+In fact $\partial_tD_{s,t}=\mathcal P_{s,t}(D_1(t)-1)$, and positivity with
+Cauchy--Schwarz yields
+$|\partial_tD_{s,t}|^2\le D_{s,t}\,\mathcal P_{s,t}(D_1(t)-1)^2$. Hence
+$|\partial_t\sqrt{D_{s,t}}|^2\le\frac14\mathcal P_{s,t}(D_1(t)-1)^2$;
+integrate after taking the $L^2$ norm and use preservation of
+the biased mean. The square root is used because $\|D_{s,t}-1\|_2$
+itself would lose a factor $G^{-1/2}$.
+
+On $D\le2$, \eqref{ana:future-rate-transform} gives
+$D_{\log(r_ix),t}\le3$, hence
+\[
+ |\mathsf S_i-1|\le C\bigl(|\sqrt{D_{\log(r_ix),t}}-1|+\lambda\log(1/r)\bigr).
+\]
+Apply Lemma~\ref{base:small-seed} with lower susceptibility $r_ix$,
+$R=R_r$, exponent $q_0=400$ and
+$f=\min(1,(\sqrt{D_{\log(r_ix),t}}-1)^2)$, which is a function of the shape
+of $C$. By \eqref{ana:future-root} its earlier mean is at most
+$C\lambda\log^2(2/r)$. Therefore
+\[
+ \widehat{\mathbb E}[
+ \mathbf1_{\{c\le R_r,D\le2\}}(\mathsf S_i-1)^2]
+ \le Cr\{\lambda\log^2(2/r)\}^{399/400}.
+\]
+
+\emph{Step 5: summation.}
+By \eqref{ana:two-large-rates}, \eqref{ana:shell-square} and
+\eqref{ana:small-rate} with $R=R_r/4$, the part of the shell with $D\le2$
+contributes at most
+\[
+ C(r/\ell)^2r\{\lambda\log^2(2/r)\}^{399/400}
+       +C\eta_1+C\frac{\ell p_2}{Gr^2}.
+\]
+The choice $\ell=G^{1/3}r^{5/3}\le r$ balances the first and last terms.
+Sum over the $O(\log(1/\lambda))$ geometric shells, and add $4\eta_1$ for
+$D>2$. The result is
+\[
+ \epsilon\le C\left[
+ r_*+\eta_1\log(1/\lambda)+\frac{\lambda}{G}
+ +G^{-2/3}r_*^{-1/3}
+       \{\lambda\log^2(1/\lambda)\}^{399/400}\right].
+\]
+Up to logarithms the last term is $\lambda$ to the power
+$399/400-1/5-(2/3)\theta>0.606>3/5$.
+The other terms also have exponent at least $3/5$, proving the
+lemma.
+\end{proof}

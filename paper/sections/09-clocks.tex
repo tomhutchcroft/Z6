@@ -1,0 +1,2360 @@
+\section{Positive pivotal clocks}
+\label{clk:section}
+
+The loss estimates of Section~\ref{loss:section} give the one-loop forcings
+up to an arbitrarily small but fixed relative error. This is not enough to
+produce limiting amplitudes. For instance
+\[
+ \partial_t\log G=-3\lambda-2\lambda h+O(\lambda^{1+c}),\qquad
+ h=\frac{Q}{U_2}-1 ,\qquad U_2=G^2\chi^3\lambda,
+\]
+and since $\lambda(t)$ is comparable to $1/t$ for large $t$, a bound $|h|\le\varepsilon$
+leaves an error of order $\varepsilon\log t$ in $\log G$. What is required
+is control of $\int\lambda h\,dt$, and of the corresponding integral for the
+volume losses. This section supplies it. The two main results used in
+Section~\ref{sec:continuation-amplitudes} are
+Proposition~\ref{clk:coupled}, which bounds the second integral by a
+small multiple of the first plus a small error, and
+Proposition~\ref{clk:bridge}, which bounds
+the negative part of $h$ by a power of $\lambda$. Together with a corrected
+form of $2\log B$ whose derivative has a favourable sign, they first keep
+$B$ bounded and then make the scalar integrals converge.
+
+\smallskip
+\noindent\emph{Clocks.}
+The deficit $Q$ is a sum over a cluster $F$, called the \emph{seed}, and two
+contacts leaving $F$ at vertices $b$ and $c$. Between $b$ and $c$ there is a
+second measure of the size of $F$ besides its volume, namely the number
+$N_F(b,c)$ of open bonds of $F$ whose removal separates $b$ from $c$. We
+call it the \emph{clock} of the seed, and use the normalizations
+$Z_F=|F|/\zeta$ and $\varsigma=N_F(b,c)/n_\chi$. Testing the loss $Q$ by
+functions of the clock turns the single number $h$ into a function of an
+additional variable $z$, dual to $\varsigma$. The merger process acts on the
+clock in a simple way: a bond which joins two clusters containing $b$ and $c$
+is itself separating, and an exterior cluster appended at one end lengthens
+the chain. As a result the tested losses satisfy a closed linear transport
+equation in $(t,z)$, up to errors which are powers of $\lambda$, and with
+sources that are finite cycles.
+
+\smallskip
+\noindent\emph{Volume against pivotal distance.}
+Integrated against $\lambda\,dt$, the transport equations determine the
+tested losses in terms of their unknown values at $z=0$, that is, in terms
+of the two numbers $\int\lambda h$ and $\int\lambda d$, where $d$ is the
+discrepancy of the volume loss defined below. A relation between the two
+numbers comes from geometry. A seed with a very long clock is a long chain of
+pieces, and one expects a law of large numbers along the chain: when its volume
+$Z_F$ and its clock $\varsigma$ are of order $m$, they should typically differ
+only by $O(\sqrt m)$. (In high dimensions a law of large numbers for sums of
+local functions along the backbone of a long connection is proved in
+\cite{ChatterjeeEtAl2025b}.) We prove a bound of this kind for a filtered second moment
+of $Z_F-\varsigma$. On the other hand, testing with $Z_F-\varsigma$ gives
+the volume loss combined with the $z$-derivative of the scalar loss, up to an
+exterior volume term which is small for long clocks. To
+select long clocks we
+apply an operator $\mathcal D_m$ in the variable $z$, which weights a seed
+by the probability that a binomial variable with $N_F(b,c)$ trials and
+success probability $1/(4n_\chi)$ equals $m$. This weight is nonnegative, so
+Cauchy--Schwarz is available. The operator is also a multiple of an $m$th
+derivative in $z$, so it annihilates polynomials of degree less than $m$, and
+with them, for $m$ large enough, all the cycles of low rank in which no test
+survives. Finally, its effect on the two
+explicit transport kernels is that $\int\lambda h$ enters with a coefficient
+smaller by a factor of order $1/m$ than that of $\int\lambda d$. The outcome
+is \eqref{clk:coupled-bound}.
+
+\smallskip
+The section is organized accordingly. We define the clock measures and
+derive their evolution, evaluate clock tests on finite cycles, solve the
+integrated transport equation, introduce the filter, and finally compare
+volume and clock. The last proposition does not use the filter. It rests
+instead on the bridges of an exterior cluster.
+
+\subsection*{Hypotheses and notation}
+
+We retain the notation
+\[
+ n=n_\chi=G\chi/a_\beta,\qquad U_r=\chi(G\chi)^r\lambda,
+\]
+so $U_2=G^2\chi^3\lambda$ and $U_{r+1}=G\chi U_r$.
+We work on a stopped interval $[s_0,T]$: the provisional bounds of
+Definition~\ref{boot:provisional} hold there, they are preceded by the entry
+history of Definition~\ref{base:entry-history}, and
+\begin{equation}
+ B(t)\le M_B\quad(s_0\le t\le T),
+ \label{boot:bounded-B-hypothesis}
+\end{equation}
+where $M_B$ is fixed. The following consequences are used throughout:
+\begin{equation}
+ |g|+|v|+|u|\le C\lambda,\quad
+ 10\lambda^2\le-\dot\lambda\le C\lambda^2,\quad
+ G\ge c_{\mathrm{ent}}\lambda^{2/7+\delta/8},\quad
+ n^{-1}+(D_LG\chi)^{-1}\le C_{\mathrm{ent},A}\lambda^A
+ \label{clk:stopped-consequences}
+\end{equation}
+for every fixed $A$, after increasing $L$. Here
+$g=(\log G)'$, $v=(\log V)'$, and $u=(\log S)'$. The second bound is part of
+the provisional hypotheses, since $\frac{21}2-\delta\ge10$. The first and
+the last are in Lemma~\ref{base:window}. For the third, that lemma gives
+$G(t)\ge G(s_0)(\lambda(t)/\lambda(s_0))^{\theta_0}$ with
+\[
+ \theta_0=\frac{3+\delta}{21/2-\delta}
+ =\frac27+\frac{9\delta}{73.5-7\delta}\le\frac27+\frac\delta8 .
+\]
+Since $\lambda(s_0)\le1$, one may take $c_{\rm ent}$ to be a lower bound
+for $G(s_0)$, which is $1+o(1)$ by the entry history.
+
+We list the estimates from the earlier sections that will be used, and the
+times at which they hold.
+\begin{enumerate}
+\item On $[s_0/2,T]$: the scale comparisons and the loss bound
+$P\le6\lambda G^2\chi^3$ of Lemma~\ref{base:window}, and the two-point and
+operator profiles of Proposition~\ref{base:profiles}. On $[s_0/2,s_0]$ these
+are part of the entry history.
+\item On $[s_0,T]$: the volume and spatial moments of
+Propositions~\ref{base:moments} and \ref{base:spatial-moments}; the
+concentration bounds of Theorem~\ref{ana:concentration} and the pair bounds
+of Proposition~\ref{ana:pair-forcing}; the cycle results of
+Theorems~\ref{cyc:marked-trace}, \ref{cyc:decorated} and
+\ref{cyc:fixed-rank}, with the comparison of
+Proposition~\ref{cyc:comparison} and the tested block of
+Lemma~\ref{cyc:tested-block}; and the error bounds of
+Propositions~\ref{loss:two-end-deficit} and \ref{loss:path-errors}.
+\end{enumerate}
+We also use the domain comparisons of Lemmas~\ref{loss:deficit-order} and
+\ref{loss:domain-identity}, which hold at every subcritical intensity.
+Times below $s_0$ occur only in the proof of Lemma~\ref{clk:thinning}, which
+looks back over a window of length $O(\log(1/\lambda(t)))$.
+Constants may depend on the entry constants, $M_B$ and a specified finite
+catalogue of ranks and moment orders, but never on $L,T$ or the filter
+order introduced below. We also use
+\begin{equation}
+ \int_s^t\lambda^{1+\varepsilon}\,dl
+ \le\frac{\lambda(s)^\varepsilon}{10\varepsilon}
+ \qquad(\varepsilon>0),
+ \label{clk:power-integral}
+\end{equation}
+which holds because $\lambda^{1+\varepsilon}\le-\lambda^{\varepsilon-1}\dot\lambda/10$.
+Thus an error which is smaller than $\lambda$ by a fixed power is
+integrable, uniformly in the length of the interval.
+
+
+\subsection{Tested merger evolution}
+
+
+If $b,c$ belong to a cluster $F$, let $N_F(b,c)$ be the number of open
+bonds whose deletion separates $b$ from $c$. These bonds have a unique
+order from $b$ to $c$. For $0\le z\le n$ put
+\[
+ e_z(N)=(1-z/n)^N,\qquad \varsigma=N/n,\qquad Z_F=|F|/\zeta.
+\]
+When $z/n$ is small the test $e_z(N)$ is close to $e^{-z\varsigma}$, uniformly
+in $N$. The geometric
+form is used because it interacts exactly with the switching of bonds.
+Use the exterior deficits $q_{k\ell}^U$ and $D^U$ defined in
+Section~\ref{sec:foundations}. They are nonnegative and satisfy
+\begin{equation}
+ q_{11}^U(x,y)=\sum_{x',y'}D^U(x,x';y,y').
+ \label{clk:deficits}
+\end{equation}
+Write
+\[
+ g_{k\ell}^U(b,c)=\sum_{x,y\notin U}J(x,b)J(y,c)q_{k\ell}^U(x,y)
+\]
+for the deficit seen from two contact ends $b,c\in U$; it depends on $U$ only
+as a set of vertices.
+The three positive clock measures are
+\begin{align}
+ \mu_H(\phi)&=\left\langle\sum_{b,c\in F}
+               g_{11}^F(b,c)\phi(N_F(b,c))\right\rangle,\\
+ \mu_{ZH}(\phi)&=\left\langle |F|\sum_{b,c\in F}
+               g_{11}^F(b,c)\phi(N_F(b,c))\right\rangle,\\
+ \mu_K(\phi)&=\left\langle\sum_{b,c\in F}
+               g_{12}^F(b,c)\phi(N_F(b,c))\right\rangle.
+ \label{clk:clock-measures}
+\end{align}
+The second exterior root, next to $c$, is the squared root in $q_{12}$.
+We normalize by
+\begin{equation}
+ H(\phi)=\mu_H(\phi)/U_2,\qquad
+ K(\phi)=\mu_K(\phi)/(U_2\zeta),\qquad
+ M(\phi)=H(Z_F\phi)+K(\phi).
+ \label{clk:normalized-measures}
+\end{equation}
+As in the last formula, $H$ is also applied to functions of the seed, its
+contact ends and its clock.
+Thus $H(1)=Q/U_2$ and
+$M(1)=\langle |F|q_{11}(F)+q_{12}(F)\rangle/(U_2\zeta)$, the two losses which
+appear in \eqref{eq:g-forcing} and \eqref{eq:volume-forcing}.
+We set
+\[
+ H(t,z)=H(e_z),\quad M(t,z)=M(e_z),\quad
+ M^\circ(t,z)=M(t,z)-H(t,z).
+\]
+
+The scalar discrepancies are
+\[
+ h(t)=H(t,0)-1,\qquad
+ d(t)=M^\circ(t,0)-\tfrac34-h(t).
+\]
+The constants $1$ and $3/4$ are the values at $z=0$ of the stationary profiles
+\eqref{clk:stationary-profiles} found below.
+Propositions~\ref{clk:coupled} and \ref{clk:bridge}
+compare the integrals of $h$ and $d$ and bound the negative part of $h$.
+Their role is to control the amplitude ratio through the corrected
+coordinate $2\log B+v$ in Section~\ref{boot:section}.
+
+There is a useful refinement of $H$ which retains the exterior marked
+vertices. For a function $f$ of a displacement define
+\begin{align}
+ g^U[f](b,c)&=\sum_{x,y\notin U}J(x,b)J(y,c)
+              \sum_{x',y'}f(y'-x')D^U(x,x';y,y'),\\
+ \mu_H[f;\phi]&=\left\langle\sum_{b,c\in F}
+                    g^F[f](b,c)\phi(N_F(b,c))\right\rangle.
+ \label{clk:labelled-measure}
+\end{align}
+It is a positive measure jointly in the seed, its clock, and the two
+exterior labels. With $Y=(y'-x')/\xi$ we may therefore write
+\begin{equation}
+ \Sigma(t,z)=H(|Y|^2e_z)
+   =\frac{\mu_H[|\cdot|^2;e_z]}{U_2\xi^2},\qquad
+ X(t,z)=\Sigma(t,z)-2H(t,z).
+ \label{clk:spatial-observable}
+\end{equation}
+
+The sources are cycles of three clusters. In the following sums $A,A'$
+are distinct clusters of percolation off $F$; their internal
+configurations are included in the expectation. Put
+\begin{align}
+ \mathcal C(\phi)
+ &=\frac1{U_3}\left\langle\sum_{b,c\in F}\mathbb E^F
+       \sum_{A\ne A'}J_A(b)J_{A'}(c)W(A,A')|A||A'|
+                \phi(N_F(b,c))\right\rangle,\\
+ \mathcal V(\phi)
+ &=\frac1{U_3\zeta}\left\langle\sum_{b,c\in F}\mathbb E^F
+       \sum_{A\ne A'}J_A(b)J_{A'}(c)W(A,A')|A||A'|
+       (|F|+|A'|)\phi(N_F(b,c))\right\rangle.
+ \label{clk:sources}
+\end{align}
+Inserting the phase $e^{ik\cdot(y'-x')}$ in the two exterior volume
+marks defines $\mathcal C^{(k)}(\phi)$, and
+$\mathcal C^\xi(\phi)=-\Delta_k\mathcal C^{(k)}(\phi)|_{k=0}/\xi^2$.
+
+The next lemma is the basic tool of the section. Its first part converts a
+chain of clusters into one cluster with marked separating bonds, and back.
+Its second part expands a clock test into untested terms, which become cycles
+of higher rank, and a remainder in which the test survives on one piece of the
+seed.
+
+\begin{lemma}[Switching and a finite cut identity]\label{clk:cut}
+Consider chains of distinct clusters with $j$ specified distinct closed
+contact bonds. The probability of a chain, weighted by the rate $D_L^{-1}$ of
+each specified contact, is $a_\beta^j$ times the probability of the
+configuration in which these bonds are opened. In the latter the chain is
+one cluster with $j$ specified separating bonds. If those bonds are
+removed again, the components and their order are recovered uniquely.
+
+For every integer $q\ge1$, every $0\le h\le q$, and every $N\ge0$,
+\begin{equation}
+ e_z(N)=\sum_{i=0}^{q-1}(-z)^in^{-i}\binom Ni
+              +(-z)^qR_{q,h}(z;N),\qquad
+ R_{q,h}(z;N)=n^{-q}\sum_{|E|=q} e_z(N_h(E)),
+ \label{clk:finite-cut}
+\end{equation}
+where $N_h(E)$ is the number of unchosen separating bonds in the
+$h$th gap of the ordered $q$-set $E$. In particular $R_{q,h}$ does
+not depend on $h$ as a function of $(z,N)$, and
+\begin{equation}
+ R_{q,h}(z;N)=n^{-q}\binom Nq-zR_{q+1,h'}(z;N)
+ \label{clk:parity-cut}
+\end{equation}
+for every allowable $h'$.
+\end{lemma}
+
+\begin{proof}
+Condition on all bonds other than the specified ones. The ratio of
+closed to open probabilities for each bond is $(1-p)/p$, and its
+contact rate is $D_L^{-1}$; their product is $a_\beta$. If each of the
+chosen bonds separates the endpoints, then every simple open path between
+the endpoints uses all of them, in the same order. Conversely, opening
+the contacts of a chain of distinct clusters makes every contact
+a bridge between its endpoints. This proves the bijection and the
+probability identity.
+
+For the second assertion, number the gaps of $E$ from $0$ to $q$. A
+$q$-subset $E$ together with a $j$-subset
+of its $h$th gap is in bijection with a $(q+j)$-subset: remove the
+elements of ranks $h+1,\ldots,h+j$ to recover $E$. Consequently
+$\sum_{|E|=q}\binom{N_h(E)}j=\binom N{q+j}$. Since
+$e_z(N)=\sum_j(-z)^jn^{-j}\binom Nj$, it follows that
+\[
+ (-z)^qR_{q,h}(z;N)=\sum_{j\ge0}(-z)^{q+j}n^{-q-j}\binom N{q+j},
+\]
+which is \eqref{clk:finite-cut}. Subtracting the formulas with orders $q$ and
+$q+1$ gives \eqref{clk:parity-cut}. These are identities between functions
+of $N$. The switching identity conditions on all but finitely many bonds, so
+for fixed contact bonds it holds on the lattice as well as on finite graphs.
+At a subcritical intensity one then sums over the contact bonds, by
+Tonelli's theorem for nonnegative terms and by the finite cluster moments
+for the finite signed combinations used here.
+\end{proof}
+
+Normalizations always match under this operation: since $na_\beta=G\chi$, the
+factors $n^{-i}$ and $a_\beta^{-i}$ belonging to $i$ cuts turn division by
+$U_r$ into division by $U_{r+i}$. The identity \eqref{clk:parity-cut} will be used to change the
+rank of a cycle by one, because the alternating trace evaluates only cycles
+of even rank.
+
+\medskip
+\noindent\emph{The error terms.}
+For a finite deleted set $U$ and a cluster $A$ disjoint from it, write
+\[
+ S_j^U(A)=\sum_{x\notin U\cup A}J_A(x)m_j^{U\cup A}(x),\qquad
+ \Lambda_A^{U,j}(y)=m_j^U(y)-m_j^{U\cup A}(y),
+\]
+where a moment is set to zero if its root has been deleted. The first is an
+attachment rate in a deleted domain, and the second is the loss in a rooted
+moment caused by deleting $A$. Put
+$S_j=S_j^\varnothing$, $\Lambda_A^U=\Lambda_A^{U,1}$ and
+\begin{align*}
+ \sigma_1^U(A)&=\bigl|S_1(A)-G\chi|A|\bigr|+S_1(A)-S_1^U(A),\\
+ \sigma_2^U(A)&=\bigl|S_2(A)-Gm_2(1+v/3)|A|\bigr|+S_2(A)-S_2^U(A).
+\end{align*}
+Both are nonnegative; they bound the deviation of the attachment rate
+$S_j^U(A)$ from its mean value. In the expressions below $K_x,K_y,C$ are
+clusters off $F$, and $q^{F\cup C}$ is extended by zero at deleted
+roots. Define the following positive error sums:
+\begin{align}
+ \rho_H={}&\left\langle\sum_{b,c\in F}\sum_{x,y\notin F}
+ J(x,b)J(y,c)\mathbb E^F\big[
+ \sigma_1^F(K_x)\Lambda_{K_x}^F(y)
+ +\sigma_1^F(K_y)\Lambda_{K_y}^F(x)\big]\right\rangle\nonumber\\
+ &+\left\langle\sum_{b,c\in F}\mathbb E^F\sum_C
+ W(F,C)|g_{11}^F(b,c)-g_{11}^{F\cup C}(b,c)|\right\rangle,
+ \label{clk:rhoH}\\
+ \rho_M={}&\rho_H[|F|]
+ +\left\langle\sum_{b,c\in F}|S_1(F)-G\chi|F||g_{11}^F(b,c)\right\rangle\nonumber\\
+ &+\left\langle\sum_{b,c\in F}\mathbb E^F\sum_CW(F,C)
+ \bigl\{|C|\,|g_{11}^F-g_{11}^{F\cup C}|(b,c)
+                 +|g_{12}^F-g_{12}^{F\cup C}|(b,c)\bigr\}\right\rangle\nonumber\\
+ &+\left\langle\sum_{b,c\in F}\sum_{x,y\notin F}J(x,b)J(y,c)
+ \mathbb E^F\big[
+ \sigma_1^F(K_x)\Lambda_{K_x}^{F,2}(y)
+ +(2|K_y|\sigma_1^F(K_y)+\sigma_2^F(K_y))\Lambda_{K_y}^F(x)
+ \big]\right\rangle.
+ \label{clk:rhoM}
+\end{align}
+Here $\rho_H[|F|]$ means that the integrands of both terms in
+\eqref{clk:rhoH} are multiplied by $|F|$ before averaging.
+For distinct clusters $A,A'$ define
+\[
+ M_j(A,A')=\frac{\sum_{x,y}J_A(x)J_{A'}(y)q_{1j}^{A\cup A'}(x,y)}
+ {(G\chi)^2|A||A'|\zeta^{j-1}},\qquad
+ Y_{AA'}=W(A,A')/(G\chi),
+\]
+and write $\mathbb E^{\rm pair}$ for the pair law of
+Lemma~\ref{base:moment-generator}, so that
+\begin{equation}
+ \left\langle\sum_{A'\ne A}|A||A'|W(A,A')\Phi(A,A')\right\rangle
+ =G\chi^2\,\mathbb E^{\rm pair}\Phi(A,A').
+ \label{clk:pair-law}
+\end{equation}
+
+\begin{lemma}[Rank-one errors]\label{clk:error-identification}
+For some $c>0$, on the stopped interval,
+\begin{equation}
+ \frac{\rho_H}{G\chi U_2}+\frac{\rho_M}{G\chi U_2\zeta}
+ \le C\lambda^c,\qquad
+ \mathbb E^{\rm pair}\!\left[Y_{AA'}
+       \{M_1+M_2+(Z_A+Z_{A'})M_1\}\right]\le C\lambda^{1+c}.
+ \label{clk:rank-one-errors}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The second bound is Proposition~\ref{loss:two-end-deficit}. For the first we
+express the terms of $\rho_H$ and $\rho_M$ in the pair law, with the seed
+$F$ as the first cluster $A$ and the exterior cluster as the second cluster
+$C$, and with the normalized losses $L_m$ of Section~\ref{sec:foundations}.
+Since $G\chi U_2=\lambda G^3\chi^4$, we must bound $\rho_H$ by
+$C\lambda^{1+c}G^3\chi^4$ and $\rho_M$ by $C\lambda^{1+c}G^3\chi^4\zeta$.
+
+Directly from the definitions, for $j=1,2$,
+\[
+ \sum_{y\notin F}J_F(y)\Lambda_C^{F,j}(y)=Gm_j|F|L_j(F,C),\qquad
+ S_j(C)-S_j^F(C)=Gm_j|C|L_j(C,F),
+\]
+while $S_j(C)=Gm_j|C|D_j(C)$, $\widehat{\mathbb E}D_1=1$ and
+$\widehat{\mathbb E}D_2=1+v/3$. Hence
+\[
+ \sigma_j^F(C)=Gm_j|C|\,\delta_j(F,C),\qquad
+ \delta_j(A,C)=|D_j(C)-\widehat{\mathbb E}D_j|+L_j(C,A).
+\]
+In the first line of \eqref{clk:rhoH}, sum over the seed ends, over the root
+opposite to the distinguished cluster $C$, and over the vertices of $C$. By
+\eqref{clk:pair-law} the result is exactly
+\[
+ 2G^3\chi^4\,\mathbb E^{\rm pair}[\delta_1(A,C)L_1(A,C)] .
+\]
+In the second line the difference $g_{11}^F-g_{11}^{F\cup C}$ is
+nonnegative by Lemma~\ref{loss:deficit-order}. For fixed $b,c$ apply
+Lemma~\ref{loss:domain-identity} with the finitely supported weights
+$J(b,\cdot),J(c,\cdot)$ and
+$J_F$, drop the product of the two losses, and then sum over $b,c\in F$. This bounds the
+second line by
+$2G^3\chi^4\,\mathbb E^{\rm pair}[YL_1(A,C)]$. Proposition~\ref{ana:pair-forcing},
+used with $f=|D_1-1|$, bounds both expectations by $C\lambda^{1+c}$.
+
+For $\rho_M$, in units $G^3\chi^4\zeta$, the same computation gives the
+following majorants, in which $L_1,L_2,\delta_1,\delta_2$ are evaluated at
+$(A,C)$.
+\begin{itemize}
+\item The term $\rho_H[|F|]$ inserts the factor $Z_A$ in the two expectations
+above.
+\item In the second term of \eqref{clk:rhoM} use
+$q_{11}(F)\le\mathbb E^F\sum_CW(F,C)^2|C|^2$, which is the common-cluster
+bound of Lemma~\ref{loss:deficit-order}. The result is
+$\mathbb E^{\rm pair}[YZ_C|D_1(A)-1|]$.
+\item The change of $g_{12}$ gives, by the same domain identity,
+$\mathbb E^{\rm pair}[Y(L_2+Z_CL_1)]$.
+\item The last line of \eqref{clk:rhoM} equals
+$\mathbb E^{\rm pair}[\delta_1L_2+2Z_C\delta_1L_1+\delta_2L_1]$.
+\end{itemize}
+All of these are covered by Proposition~\ref{ana:pair-forcing}, with
+$f=|D_1-1|$ or $f=|D_2-\widehat{\mathbb E}D_2|$.
+There remains the change of $g_{11}$ with the additional mark $|C|$. This is
+the marked domain change in Proposition~\ref{loss:path-errors} at rank one,
+which bounds the sum of the absolute values of the contributions. In its
+proof one caps $|C|$ at $\lambda^{-\gamma}\zeta$, for a small $\gamma>0$,
+which costs a factor
+$\lambda^{-\gamma}$ in the unmarked domain change, and controls the
+complement by a high volume moment. This proves the first bound. None of the
+inputs uses a result of this section.
+\end{proof}
+
+For a function on the nonnegative integers define
+\[
+ (\mathcal S\phi)(N)=N\phi(N)+2\sum_{j=0}^{N-1}\phi(j),\qquad
+ \operatorname{Lip}_d(\phi)=\sup_N|\phi(N+1)-\phi(N)|.
+\]
+The operator $\mathcal S$ will describe the lengthening of clocks by mergers.
+Clocks are shortened only by bonds that open inside the seed. Their effect is
+an error term, which the following lemma bounds. We state it with an
+arbitrary weight, since in Section~\ref{sec:continuation-amplitudes} it is
+applied with the exterior displacement retained.
+
+\begin{lemma}[Bonds opening inside a seed]\label{clk:internal-switching}
+Let $\Psi(F;b,c)\ge0$ depend on the cluster $F$ only through its set of
+vertices, and let $\phi$ have $\operatorname{Lip}_d(\phi)<\infty$. For a
+closed bond $e$ with both ends in $F$, let $F^e$ be the cluster $F$ with $e$
+opened. Then
+\begin{align}
+ &\left\langle\sum_{b,c\in F}\Psi(F;b,c)
+ \sum_{\substack{e\ {\rm closed}\\e\subset F}}J_e
+       \bigl|\phi(N_{F^e}(b,c))-\phi(N_F(b,c))\bigr|\right\rangle\nonumber\\
+ &\hspace{25mm}\le\frac{\operatorname{Lip}_d(\phi)}{a_\beta}
+ \left\langle\sum_{A\ne A'}W(A,A')^2
+       \sum_{b\in A,\,c\in A'}\Psi(A\cup A';b,c)\right\rangle,
+ \label{clk:internal-bound}
+\end{align}
+where the sum is over ordered pairs. In particular, for a function $f\ge0$ of
+a displacement and $\Psi(F;b,c)=g^F[f](b,c)$, the right side is
+\begin{equation}
+ \frac{n\operatorname{Lip}_d(\phi)}{G\chi}
+ \left\langle\sum_{A\ne A'}W(A,A')^2\sum_{x,y}J_A(x)J_{A'}(y)
+       \sum_{x',y'}f(y'-x')D^{A\cup A'}(x,x';y,y')\right\rangle,
+ \label{clk:internal-displacement}
+\end{equation}
+and for $f=1$ it equals
+$n\operatorname{Lip}_d(\phi)G^3\chi^4\,\mathbb E^{\rm pair}[Y_{AA'}M_1]$.
+\end{lemma}
+
+\begin{proof}
+Opening $e$ leaves the vertex set of $F$ unchanged. A separating bond $e'$ of
+$F$ for $b,c$ ceases to be separating exactly when $e$ joins the two
+components left by the removal of $e'$, and no new separating bond is
+created. Hence
+$|\phi(N_{F^e})-\phi(N_F)|$ is at most $\operatorname{Lip}_d(\phi)$ times
+the number of such bonds $e'$. Now fix a pair $(e,e')$ of this kind and close
+$e'$. The resulting configuration has two distinct clusters $A\ni b$ and
+$A'\ni c$ with $A\cup A'=F$, and $e,e'$ are distinct closed bonds joining
+them; conversely, such a configuration determines the original one. By
+Lemma~\ref{clk:cut}, the sum over open bonds $e'$ is $a_\beta^{-1}$ times the
+sum over closed bonds $e'$ with weight $J_{e'}$. For given $A,A'$ the sum of
+$J_eJ_{e'}$ is at most
+$W(A,A')^2$, since dropping the requirement $e\ne e'$ only adds nonnegative
+terms. This proves
+\eqref{clk:internal-bound}. The displayed special case follows from the
+definition of $g^U[f]$ and $a_\beta^{-1}=n/(G\chi)$. For $f=1$ insert the
+definition of $M_1$ and use \eqref{clk:pair-law}:
+\[
+ \frac n{G\chi}\left\langle\sum_{A\ne A'}
+ W(A,A')^2(G\chi)^2|A||A'|M_1(A,A')\right\rangle
+ =nG^3\chi^4\,\mathbb E^{\rm pair}[Y_{AA'}M_1].\qedhere
+\]
+\end{proof}
+
+\begin{proposition}[Scalar and volume generator]\label{clk:generator}
+For a bounded intensity-independent test $\phi$,
+\begin{align}
+ \partial_\beta\mu_H(\phi)
+ &=2G\chi\mu_H(\phi)+a_\beta\mu_H(\mathcal S\phi)
+                         +U_3\mathcal C(\phi)+R_H(\phi),\\
+ \partial_\beta(\mu_{ZH}+\mu_K)(\phi)
+ &=3G\chi(\mu_{ZH}+\mu_K)(\phi)
+       +a_\beta(\mu_{ZH}+\mu_K)(\mathcal S\phi)\nonumber\\
+ &\quad+Gm_2(1+v/3)\mu_H(\phi)
+                         +U_3\zeta\mathcal V(\phi)+R_M(\phi).
+ \label{clk:exact-generator}
+\end{align}
+The remainders satisfy
+\begin{align}
+ |R_H(\phi)|&\le\|\phi\|_\infty\rho_H
+ +n\operatorname{Lip}_d(\phi)G^3\chi^4
+                      \mathbb E^{\rm pair}[Y_{AA'}M_1],\\
+ |R_M(\phi)|&\le\|\phi\|_\infty\rho_M
+ +n\operatorname{Lip}_d(\phi)G^3\chi^4\zeta
+       \mathbb E^{\rm pair}[Y_{AA'}\{(Z_A+Z_{A'})M_1+M_2\}].
+ \label{clk:generator-error}
+\end{align}
+Consequently their normalized sum is at most
+$C\lambda^c(\|\phi\|_\infty+n\operatorname{Lip}_d(\phi))$.
+\end{proposition}
+
+\begin{proof}
+We give the calculation in a finite free box, with averages per vertex as in
+Section~\ref{sec:foundations}. The numbers $G,\chi,m_2,\zeta,v$ and $\lambda$
+keep their lattice values. This is permitted because below they are only
+normalizing constants, or constants which are added and subtracted, the
+differences being the errors in \eqref{clk:rhoH}--\eqref{clk:rhoM}. A closed bond opens at rate $J_e$. It
+joins the seed to an exterior cluster, or joins two exterior clusters, or lies
+inside the seed; a bond inside an exterior cluster changes nothing. We treat
+these cases in turn for $\mu_H$, and then indicate
+the changes for the volume equation.
+
+\emph{Step 1: mergers of the seed.}
+Suppose a bond joins distinct clusters $A,A'$, which form the new seed. If
+the two seed contacts are on opposite sides of the new bond, that bond
+is separating. Read this event backwards: every one of the $N$
+separating bonds of the new seed yields one predecessor. Switching
+therefore gives $a_\beta\mu_H(N\phi)$ exactly. If the two contacts
+lie on the same side, their clock is unchanged; the contribution
+is
+\[
+ -\left\langle\sum_{b,c\in F}\phi(N_F(b,c))\mathbb E^F\sum_C
+ W(F,C)(g_{11}^F-g_{11}^{F\cup C})(b,c)\right\rangle,
+\]
+whose absolute value is at most $\|\phi\|_\infty$ times the second term of
+$\rho_H$.
+
+\emph{Step 2: mergers of exterior clusters.}
+Hold the seed fixed and differentiate its exterior deficit
+\[
+ q_{11}^F(x,y)=m_1^F(x)m_1^F(y)-\mathbb E^F[|K_x||K_y|;K_x\ne K_y].
+\]
+Write $A=K_x^F$, $A'=K_y^F$. The merger of these two root clusters
+contributes
+\[
+ \mathbb E^F[\mathbf1_{\{A\ne A'\}}W(A,A')|A||A'|];
+\]
+after summing the contact ends this is $U_3\mathcal C(\phi)$.
+If the cluster of $x$ grows by a cluster $C$, its contribution is
+\[
+ \mathbb E^F\sum_{C\ne A}W(A,C)|C|
+       \{m_1^F(y)-|A'|\mathbf1_{\{A'\ne A,C\}}\}.
+\]
+Conditionally on $A,C$, the expectation of the braces equals
+\[
+ \Lambda_{A\cup C}^F(y)
+=\Lambda_A^F(y)+\Lambda_C^{F\cup A}(y).
+\]
+
+For the first summand, condition on $A$. The sum over $C$ is then
+\[
+ S_1^F(A)=G\chi|A|+(S_1(A)-G\chi|A|)-(S_1(A)-S_1^F(A)).
+\]
+Its leading term contributes $G\chi q_{11}^F(x,y)$, because
+$\mathbb E^F[|K_x|\Lambda_{K_x}^F(y)]=q_{11}^F(x,y)$.
+The absolute error is bounded by the first term of $\rho_H$.
+The other root supplies the second copy of $G\chi\mu_H$.
+
+For the second summand, sum over $C$ first. Since $C$ runs over the clusters
+off $F\cup A$,
+\[
+ \mathbb E^{F\cup A}\sum_CW(A,C)|C|\Lambda_C^{F\cup A}(y)
+ =\sum_uJ_A(u)\,q_{11}^{F\cup A}(u,y),
+\]
+the deficit off $F\cup A$. The cluster $A$ is appended to the seed by the
+contact joining it to $b\in F$. Switch that contact open. The new seed is
+$F\cup A$, with one contact end in $A$ and the other, $c$, in $F$. If the
+switched bond is the $j$th separating bond counted from $c$, the old clock
+$N_F(b,c)$ was $j-1$; as the bond varies, the old clock takes each of the
+values $0,\ldots,N-1$ once. Summing over the separating bond gives
+$a_\beta\mu_H(\sum_{j<N}\phi(j))$. The symmetric root gives
+another copy. Together with the term $a_\beta\mu_H(N\phi)$ of Step 1 these are
+$a_\beta\mu_H(\mathcal S\phi)$.
+
+\emph{Step 3: internal bonds.}
+If an internal closed bond of $F$ opens, the set $F$ and
+the exterior deficit do not change, while the clock may decrease. The
+contribution is bounded by Lemma~\ref{clk:internal-switching} with
+$\Psi=g_{11}^F$. This proves the first equation and its error bound.
+
+\emph{Step 4: the volume equation, terms at the original seed.}
+Repeat the calculation with $|F|g_{11}$
+and $g_{12}$. Mergers of the seed with the contacts on opposite sides give
+$a_\beta(\mu_{ZH}+\mu_K)(N\phi)$. In a seed merger with both contacts on the
+same side, use the exact identity
+\[
+ |A\cup C|g_{11}^{A\cup C}-|A|g_{11}^A
+ =|C|g_{11}^A-|C|(g_{11}^A-g_{11}^{A\cup C})
+                 -|A|(g_{11}^A-g_{11}^{A\cup C}).
+\]
+The conditional mean of the first term, summed over $C$ with weight $W(A,C)$,
+is $S_1(A)g_{11}^A$;
+its leading part adds a third $G\chi\mu_{ZH}$ to the two given by Step 2. The
+other terms, with the corresponding change of $g_{12}$, are bounded by the
+first three groups in \eqref{clk:rhoM}.
+At the squared exterior root the volume increment on adding $C$ is
+$2|A'||C|+|C|^2$. Its first part gives
+$2G\chi\mu_K$, which with the growth at $x$ makes three copies of
+$G\chi\mu_K$, and the second gives
+$Gm_2(1+v/3)\mu_H$. Centering these attachment rates leaves
+the final group in \eqref{clk:rhoM}.
+
+\emph{Step 5: the volume equation, appended pieces.}
+Here the volume mark can lie on either side of the new separating
+bond. After switching, write $F_b,F_c$ for the sides containing $b$ and
+$c$, and
+$j_b,j_c$ for their clocks. One side is the old seed, whose clock is the
+argument of $\phi$, and the other is the appended cluster. The mark $|F|$ lies
+on the old seed; it gives the first two of the following weights, according to
+the side on which the new cluster is appended. The mark $2|A'|$ lies on a
+cluster appended at the squared root, next to $c$, and gives the third.
+Altogether the contributions with deficit $q_{11}$ have weight
+\[
+ |F_c|\phi(j_c)+|F_b|\phi(j_b)+2|F_c|\phi(j_b).
+\]
+The measure is invariant under exchanging $b,c$. Therefore
+half of the last term can be replaced in the sum by
+$|F_b|\phi(j_c)$, and the total is
+\[
+ (|F_b|+|F_c|)(\phi(j_b)+\phi(j_c))=|F|(\phi(j_b)+\phi(j_c)).
+\]
+With the factor $a_\beta$ from switching, as in Step~2, summing over the
+separating bond gives
+$2a_\beta\mu_{ZH}(\sum_{j<N}\phi(j))$. The appended terms with
+deficit $q_{12}$, one from each root, give
+$2a_\beta\mu_K(\sum_{j<N}\phi(j))$.
+
+\emph{Step 6: conclusion.}
+The two root-cluster merger terms are exactly
+$U_3\zeta\mathcal V(\phi)$ by \eqref{clk:sources}.
+For the internal bonds use Lemma~\ref{clk:internal-switching} with
+$\Psi=|F|g_{11}^F+g_{12}^F$, whose value on $A\cup A'$ is
+$(|A|+|A'|)g_{11}^{A\cup A'}+g_{12}^{A\cup A'}$;
+this gives the second bound in \eqref{clk:generator-error}.
+Every discarded centred or deleted-domain term has been
+included in \eqref{clk:rhoH}--\eqref{clk:rhoM}.
+All sums, including
+their intensity integrals over compact subcritical intervals,
+are dominated by finitely many cluster moments, which justifies
+the lattice limit and differentiation as in Section~\ref{sec:foundations}.
+On the lattice apply \eqref{clk:rank-one-errors} and
+$G^3\chi^4\lambda=G\chi U_2$ to finish.
+\end{proof}
+
+\begin{corollary}[Scalar clock transport]\label{clk:transport}
+Uniformly for $0<z\le1/2$ on a stopped interval,
+\begin{align}
+ [\partial_t+(1+z)\partial_z]H+H
+   &=\frac{2[H(t,0)-H]}z+\mathcal C(e_z)+\rho_1,\\
+ [\partial_t+(1+z)\partial_z]M+2M
+   &=\frac{2[M(t,0)-M]}z+H+\mathcal V(e_z)+\rho_2,
+ \label{clk:transport-equations}
+\end{align}
+where
+$|\rho_1|\le C(\lambda^c+\lambda H(1))$ and
+$|\rho_2|\le C(\lambda^c+\lambda[H(1)+M(1)])$.
+\end{corollary}
+
+\begin{proof}
+The exact geometric identities are
+\[
+ n^{-1}Ne_z=-(1-z/n)\partial_ze_z,\qquad
+ n^{-1}\sum_{j<N}e_z(j)=\frac{1-e_z(N)}z,
+\]
+so that
+\[
+ n^{-1}\mathcal Se_z=-(1-z/n)\partial_ze_z+\frac{2(1-e_z)}z ,
+\]
+and the time dependence of the test is
+$\partial_te_z=-z(\partial_t\log n)\partial_ze_z$.
+Furthermore, since $\partial_\beta\log a_\beta=-(a_\beta+D_L^{-1})$ and
+$\zeta=\chi^2V$,
+\begin{gather*}
+ \partial_t\log U_2=3+2g+\dot\lambda/\lambda,\qquad
+ \partial_t\log(U_2\zeta)=5+2g+\dot\lambda/\lambda+v,\\
+ \partial_t\log n=1+g+(a_\beta+D_L^{-1})/(G\chi).
+\end{gather*}
+Insert these formulas in Proposition~\ref{clk:generator}, divide
+by $G\chi U_2$ or $G\chi U_2\zeta$, and use
+$m_2=\chi\zeta$ and $a_\beta/(G\chi)=n^{-1}$. The dampings are $3-2=1$ and
+$5-3=2$. The coefficient of $\partial_z$ is, to leading order, $1$ from
+$\mathcal Se_z$ plus
+$z$ from the time dependence of the test. Terms with
+$g,v,\dot\lambda/\lambda$,
+$n^{-1}$ or $(D_LG\chi)^{-1}$ are bounded as asserted:
+$|z\partial_zH|\le H(1)$ and
+$|z\partial_zM|\le M(1)$, since
+$(zN/n)(1-z/n)^{N-1}\le1$, this being the probability of exactly one success
+in $N$ trials.
+Also $\|e_z\|_\infty\le1$ and
+$n\operatorname{Lip}_d(e_z)\le z$.
+\end{proof}
+
+\begin{lemma}[Mass bounds on stopped intervals]\label{clk:masses}
+The bounds
+$H(t,0)\le3$ and $M(t,0)\le C$ hold respectively on
+$[s_0,T]$ and $[s_0,T-1]$. In particular the errors in
+\eqref{clk:transport-equations} are $O(\lambda^c)$ on the
+second interval.
+\end{lemma}
+
+\begin{proof}
+The exact susceptibility forcing \eqref{eq:g-forcing} gives
+$2\lambda H(t,0)\le2\eta_1-g$, since $P\ge0$.
+By the provisional bounds the right side is at most
+$(5+\delta)\lambda\le6\lambda$.
+
+The volume forcing \eqref{eq:volume-forcing}, with $P_2\ge0$ and the
+concentration bound \eqref{ana:volume-concentration}, gives
+$6\lambda M(t,0)\le-F_V+C\lambda^{1+c}$.
+From $v'+(1+g+v/3)v=F_V-3g$ and
+\eqref{clk:stopped-consequences},
+$\int_l^{l+1}(-F_V)\le C\lambda(l)$ on every full unit
+interval inside the stop. Since $\lambda(l+1)\ge\lambda(l)/2$,
+the mean of $M(\cdot,0)$ on that interval is bounded.
+To pass from the mean to a pointwise bound, use
+the second equation of Proposition~\ref{clk:generator} with
+$\phi=1$. Its terms are nonnegative except for the remainder, and
+$\operatorname{Lip}_d(1)=0$;
+after normalization it yields $\partial_tM+3M\ge-C\lambda^c$ at $z=0$.
+Consequently $M(l,0)\le e^3(M(l',0)+C)$ for $l\le l'\le l+1$.
+Average over $l'$ to obtain the pointwise bound. It is because a full unit
+interval after $l$ is needed that the second bound is stated on $[s_0,T-1]$.
+Positivity of
+the measures bounds all transforms with $0\le e_z\le1$ by
+their masses.
+\end{proof}
+
+
+\subsection{Clock laws on cycles}
+
+The sources in \eqref{clk:transport-equations} are cycles with a clock test on
+one cluster. In a cycle of high even rank the alternating trace reduces the
+evaluation to a single frequency $w=k\xi$: every unmarked block contributes
+$\psi(w)^2$, and a block whose middle cluster carries the test $e_z$
+contributes the additional factor $(1+z\psi(w))^{-1}$, up to a power error.
+This factor is the Laplace transform of an exponential variable of mean
+$\psi(w)$, which is our model for the normalized clock at frequency $w$.
+The estimate is Lemma~\ref{clk:one-block}, which rests on the effect of thinning on the
+two-point function. The passage from alternating to genuine cycles is harder,
+because the comparison of Section~\ref{cyc:section} is one-sided in the
+presence of a test. A second-moment argument, Lemma~\ref{clk:monotone-transfer},
+makes it two-sided.
+
+Recall the displacement loss
+$\mathcal P(x)=\mathbb E[\mathbf1_{\{K_0\ne K_x\}}W(K_0,K_x)^2]$ of
+Section~\ref{sec:foundations}, which should not be confused with the
+transport operators $\mathcal P_{s,t}$ defined there.
+Then $\sum_x\mathcal P(x)=P$ and $P/(G^2\chi^3)\le C\lambda$ under the
+stopped hypotheses. A subscript indicates the intensity.
+
+\begin{lemma}[Thinning a connection]\label{clk:thinning}
+If $0<\gamma\le\beta<\beta_c$, then
+\begin{align}
+0&\le\mathbb E_\beta[\mathbf1_{\{0\leftrightarrow x\}}
+                    (p_\gamma/p_\beta)^{N(0,x)}]-\tau_\gamma(x)\nonumber\\
+ &\le\int_\gamma^\beta
+ D_L\big(e^{(r-\gamma)/D_L}-1\big)
+ \big(\mathcal P_r(x)-D_L^{-1}\partial_r\tau_r(x)\big)\,dr.
+ \label{clk:thinning-inequality}
+\end{align}
+Put $\varrho=\alpha_0=10^{-6}$ and $e_0=\kappa_*/2=10^{-5}$, with
+$\alpha_0,\kappa_*$ as in Proposition~\ref{base:profiles}, so that
+$e_0>4\varrho$. The
+normalized transform
+\[
+ f_k(z)=\chi^{-1}\sum_xe^{ik\cdot x}
+       \mathbb E[\mathbf1_{\{0\leftrightarrow x\}}e_z(N(0,x))]
+\]
+satisfies, uniformly on $[s_0,T]$,
+\begin{equation}
+ \left|f_k(z)-\frac1{1+z+|k\xi|^2/12}\right|
+ \le C_{\mathrm{ent},M_B}\lambda^{e_0}(1+z)^2
+ \label{clk:thinned-profile}
+\end{equation}
+for $0\le z\le\lambda^{-1/10}$ and $|k|\xi\le\lambda^{-\varrho}$.
+For $0\le z\le1$ the sharper scalar statements are
+\begin{equation}
+ f_0(z)=(1+z)^{-1}+O(\lambda),\qquad
+ \chi/\chi(\gamma)=1+z+O(\lambda),
+ \label{clk:scalar-thinning}
+\end{equation}
+where $p_\gamma=p_\beta(1-z/n)$. These scalar statements
+use no Fourier profile or genuine-cycle comparison.
+\end{lemma}
+
+The left side of \eqref{clk:thinning-inequality} has the following meaning.
+Pass from $\beta$ to $\gamma$ by keeping each open bond with probability
+$p_\gamma/p_\beta$. For the connection to survive, all its separating bonds
+must be kept, and this necessary condition is nearly sufficient. A clock test
+is thus a change of intensity.
+
+\begin{proof}
+\emph{Step 1: the inequality.}
+On a finite graph let $f$ be a function of the bond configuration $\omega$,
+and let $\omega^e,\omega_e$ be $\omega$ with $e$ opened or closed. Since
+$\partial_\beta p_e=J_e(1-p_e)=a_\beta p_e$, differentiation of the product
+law gives
+\begin{equation}
+ \partial_\beta\mathbb Ef
+ =\sum_eJ_e(1-p_e)\mathbb E[f(\omega^e)-f(\omega_e)]
+ =a_\beta\sum_e\mathbb E[\mathbf1_{\{e\ {\rm open}\}}
+                         (f(\omega)-f(\omega_e))].
+ \label{clk:open-bond-generator}
+\end{equation}
+For the indicator of a connection this is Lemma~\ref{base:pivotal-formula}
+after switching.
+Apply this to $\mathbf1_{\{0\leftrightarrow x\}}q^{N(0,x)}$ with
+$q=p_\gamma/p_\beta$, adding the derivative of $q$. Deleting a separating
+bond contributes $q^N$;
+the sum of these terms is $a_\beta Nq^N$, which is cancelled by
+$q'\partial_qq^N$, since
+$q'=-a_\beta q$. Deleting a nonseparating open bond $e$ preserves the
+connection and creates $K_e\ge0$ additional separating bonds. Its
+contribution is $q^N(1-q^{K_e})$, between zero and $(1-q)K_e$.
+The sum of the $K_e$ counts ordered pairs of distinct bonds whose
+joint removal separates $0$ from $x$, while neither bond alone
+does. After both bonds are closed, reopening either of them restores the
+connection, so each joins $K_0$ directly to $K_x$, and $K_0\ne K_x$.
+Conversely, opening two distinct closed bonds between $K_0\ne K_x$ gives
+such a pair. Apply Lemma~\ref{base:switching} to the two bonds. The expected count,
+multiplied by $a_\beta^2$, is the expectation of the sum of $J_eJ_{e'}$ over
+ordered pairs of distinct contacts between $K_0\ne K_x$. As $J_e=D_L^{-1}$ on
+every bond, this is
+$\mathcal P(x)-D_L^{-1}\partial_\beta\tau(x)$. Moreover
+$(1-q)/a_\beta=D_L(e^{(\beta-\gamma)/D_L}-1)$. At $\beta=\gamma$ the
+expectation is $\tau_\gamma(x)$, so integration proves
+\eqref{clk:thinning-inequality}. The finite-volume limit is justified
+by domination by fixed subcritical cluster moments.
+
+\emph{Step 2: the time window.}
+Fix $t\in[s_0,T]$ and define $\gamma$ by
+$p_\gamma=p_\beta(1-z/n)$. We must verify that $\gamma$ lies in the history
+that is available; no information
+after the time $t$ is needed. Let $y=\chi(\gamma)$ and
+$\vartheta_0=\log(\chi/y)$. Exactly,
+\begin{equation}
+ G\chi(\beta-\gamma)
+ =D_LG\chi\log\left(1+\frac z{D_LG\chi}\right)\le z.
+ \label{clk:intensity-shift}
+\end{equation}
+Take $\vartheta_*=\log(1+4z)$, which is at most $\log(1/\lambda(t))$ for large
+$L$. By Lemma~\ref{base:window}, for all
+$t\ge s_0$ and $0\le\vartheta\le\vartheta_*$,
+\[
+ t-\vartheta\ge s_0/2,\qquad \lambda(t-\vartheta)\le2\lambda(t),\qquad
+ G(t-\vartheta)\le2G(t).
+\]
+Since $d\beta=dt/(G\chi)$,
+\[
+ G(t)\chi(t)(\beta(t)-\beta(t-\vartheta_*))
+ =\int_0^{\vartheta_*}e^\vartheta\frac{G(t)}{G(t-\vartheta)}\,d\vartheta
+ \ge\tfrac12(e^{\vartheta_*}-1)=2z.
+\]
+Together with \eqref{clk:intensity-shift}, this places $\gamma$
+inside the known past window, and $\vartheta_0\le\vartheta_*$.
+
+\emph{Step 3: the change of scale.}
+Put $r=\chi/y=e^{\vartheta_0}$. Let $g_0,g_S$ be the suprema of $|g|,|u|$ on the
+window, so that $g_0+g_S\le C\lambda$. Then
+$g_0\vartheta_0,g_S\vartheta_0\le1/4$ for large $L$, and
+\[
+ G\chi(\beta-\gamma)=\int_0^{\vartheta_0}e^\vartheta\frac{G(t)}{G(t-\vartheta)}\,d\vartheta,
+ \qquad
+ \left|\frac{G(t)}{G(t-\vartheta)}-1\right|\le\tfrac65g_0\vartheta_0 .
+\]
+By \eqref{clk:intensity-shift} the left side lies between
+$z-z^2/(2D_LG\chi)$ and $z$. It follows that $r-1\le2z$, that is
+$\vartheta_0\le\log(1+2z)$, and
+\begin{equation}
+ |r-1-z|\le4g_0\vartheta_0z+z^2/(2D_LG\chi).
+ \label{clk:scale-ratio}
+\end{equation}
+The error in \eqref{clk:thinning-inequality} is a nonnegative
+kernel, so its Fourier transform has modulus at most its mass. Its factor
+$D_L(e^{(r'-\gamma)/D_L}-1)$ at an intensity $r'\in[\gamma,\beta]$ is at most
+$2(\beta-\gamma)\le2z/(G\chi)$, and
+$\sum_x\mathcal P_{r'}(x)\le C\lambda(G\chi_{r'})^2\chi_{r'}$, with $G$ and
+$\lambda$ comparable to their values at time $t$. Changing variables from
+intensity to time bounds the mass, after division by $\chi$, by
+\begin{equation}
+ C\frac z{G\chi^2}\int_0^{\vartheta_0}\lambda G\,\chi(t-\vartheta)^2\,d\vartheta
+ \le C\lambda z\min(1,4z).
+ \label{clk:thinning-mass}
+\end{equation}
+
+\emph{Step 4: the profile.}
+By the preceding step,
+$f_k(z)=r^{-1}\varphi_{t-\vartheta_0}(k)+O(\lambda z\min(1,4z))$.
+The two-point profile at time $t-\vartheta_0\ge s_0/2$ is available from
+Proposition~\ref{base:profiles} and, below $s_0$, from the entry history. It
+applies because $\xi_y\le\xi$ and the ball in
+that proposition has radius $2\Omega_0$, which leaves room for the change
+of $\lambda$ by a factor of at most two. Write $\xi_y,S_y$ for the
+values of $\xi,S$ at time $t-\vartheta_0$. Since $\xi^2=\chi S$,
+\[
+ r^{-1}\psi(k\xi_y)
+ =\frac1{r+(S_y/S)|k\xi|^2/12},\qquad
+ \psi(w)=(1+|w|^2/12)^{-1}.
+\]
+Replacing this denominator by $1+z+|k\xi|^2/12$ costs at most
+$4g_0\vartheta_0z+4g_S\vartheta_0+z^2/(2D_LG\chi)$.
+The remaining profile error is $C\lambda^{\kappa_*}$. With
+$g_0+g_S\le C\lambda$, $\vartheta_0\le C\log(1/\lambda)$ and
+$z\le\lambda^{-1/10}$, all errors are at most $C\lambda^{e_0}(1+z)^2$, which
+proves \eqref{clk:thinned-profile}.
+
+If $k=0$ and $z\le1$, the earlier normalized transform is
+exactly one and $\vartheta_0\le\log3$. The bounds \eqref{clk:scale-ratio} and
+\eqref{clk:thinning-mass} are then $O(\lambda)$, proving
+\eqref{clk:scalar-thinning} directly.
+\end{proof}
+
+\begin{lemma}[One tested two-contact block]\label{clk:one-block}
+Let $u_k=X_k/\sqrt{\varphi_k}$, as in Section~\ref{sec:foundations}, and let
+$B_{e_z}(k)=\mathcal B_{e_z}(k)$ be the two-contact operator of
+Lemma~\ref{cyc:tested-block} with the middle clock tested by $e_z$. For some
+$e>0$,
+\begin{equation}
+ \left|(u_k,B_{e_z}(k)u_k)
+        -\frac{\psi(k\xi)^2}{1+z\psi(k\xi)}\right|
+ \le C\lambda^e z^{-2}\quad(0<z\le1/2),
+ \label{clk:one-block-small}
+\end{equation}
+uniformly for $|k|\xi\le\lambda^{-\varrho}$. For
+$1\le z\le\lambda^{-1/10}$ the right side may be replaced by
+$C\lambda^e$.
+\end{lemma}
+
+\begin{proof}
+Let $P_{e_z}(k)$ be the genuine two-contact path, normalized by
+$G^2\chi^3$, with a clock test on its middle cluster and the phase
+$e^{ik\cdot x}$ between its two end labels. Open its
+two contacts. They become the $i$th and $j$th separating bonds
+of a connection, $i<j$, and the middle clock is $j-i-1$. Counting pairs by
+their distance gives
+\[
+ \sum_{1\le i<j\le N}(1-z/n)^{j-i-1}
+ =\frac{n^2}{z^2}\left\{\frac{zN}n-1+e_z(N)\right\}.
+\]
+One-contact switching, Lemma~\ref{base:switching}, also gives
+$a_\beta\mathbb E[\mathbf1_{\{0\leftrightarrow x\}}N(0,x)]
+=\partial_\beta\tau(x)$. Hence the exact identity is
+\begin{equation}
+ z^2P_{e_z}(k)
+ =z\frac{\partial_\beta\widehat\tau(k)}{G\chi^2}
+       -\frac{\widehat\tau(k)}\chi+f_k(z).
+ \label{clk:block-identity}
+\end{equation}
+
+We evaluate the three terms on the ball $|k|\xi\le\lambda^{-\varrho}$, with
+$\psi=\psi(k\xi)$. By \eqref{eq:omega-identity},
+\[
+ \frac{\partial_\beta\widehat\tau(k)}{G\chi^2}=r_k\varphi_k
+ =a_k\varphi_k^2,\qquad \frac{\widehat\tau(k)}\chi=\varphi_k ,
+\]
+where $a_k=r_k/\varphi_k$ is the ratio in \eqref{eq:reciprocal-flow}.
+Proposition~\ref{base:profiles} gives $a_k=1+O(\lambda^{\kappa_*})$ and
+$\varphi_k=\psi+O(\lambda^{\kappa_*}\psi)$ there. The first two terms of
+\eqref{clk:block-identity} are therefore
+$z\psi^2-\psi+O((1+z)\lambda^{\kappa_*})$, and the third is
+$(\psi^{-1}+z)^{-1}+O(\lambda^{e_0}(1+z)^2)$ by
+\eqref{clk:thinned-profile}. The main terms add up to
+\[
+ z\psi^2-\psi+\frac\psi{1+z\psi}=\frac{z^2\psi^3}{1+z\psi}.
+\]
+Since $X_k=\sqrt{\varphi_k}\,u_k$, Lemma~\ref{cyc:tested-block} compares the
+genuine path with $\varphi_k(u_k,B_{e_z}(k)u_k)$, with error $C\lambda^{3/5}$.
+On the ball, $\varphi_k\ge\psi/2\ge
+c\lambda^{2\varrho}$. Divide by $z^2\varphi_k$. For $z\le1/2$ the total error
+is at most $C\lambda^{e_0-2\varrho}z^{-2}$, which is
+\eqref{clk:one-block-small}. For $z\ge1$,
+the error $C\lambda^{e_0}(1+z)^2$ in
+Lemma~\ref{clk:thinning} is divided by $z^2$, and the
+derivative-profile error is divided by $z$. This proves the
+second assertion, with $e=e_0-2\varrho$.
+\end{proof}
+
+We now turn to the comparison of genuine and alternating cycles. For decreasing
+functions of the clocks, Theorem~\ref{cyc:decorated} bounds the genuine measure
+above by the alternating one, but it gives a matching lower bound only for the
+total masses. The following lemma supplies the missing bound from second
+moments. The idea is that domination in the stochastic order together with an
+inequality of second moments in the opposite direction forces near equality.
+
+\begin{lemma}[Monotone comparison and a moment bound]\label{clk:monotone-transfer}
+Let $\Omega$ be a measurable space, let $\mu,\nu$ be finite positive measures on
+$\Omega\times[0,\infty)^k$ and $\pi$ a positive measure on
+$[0,\infty)^k$. The weights $b$ on $\Omega$ and the tests $h$ on
+$[0,\infty)^k$ below are assumed measurable. Suppose, for $0<\varepsilon\le1$,
+\begin{enumerate}
+\item[(i)] $\pi(1+\sum_i s_i^3)\le C_0$ and
+      $|\mu(1)-\nu(1)|\le C_0\varepsilon$;
+\item[(ii)] $(\mu-\nu)(bh)\le C_0\varepsilon$ for every label
+      weight $0\le b\le1$ and every coordinatewise decreasing
+      $0\le h\le1$;
+\item[(iii)] $\mu(s_i^2)\le\pi(s_i^2)+C_0\varepsilon$ for every $i$;
+\item[(iv)] for $0<a'\le1/4$ and $a\in\{0,a',2a'\}$,
+      $|(\nu-\pi)(e^{-as_i})|\le C_0\varepsilon(a')^{-4}$.
+\end{enumerate}
+Then
+\[
+ |(\mu-\nu)(bh)|\le C\varepsilon^{1/16}
+\]
+whenever $0\le b\le1$, $|h|\le1$, and $h$ is Lipschitz
+with constant at most one for the $\ell^1$ distance. The constant
+depends only on $C_0,k$.
+\end{lemma}
+
+\begin{proof}
+\emph{Increasing functions.}
+Testing $h=1$ with $b$ and $1-b$ first gives
+$|(\mu-\nu)(b)|\le2C_0\varepsilon$. Consequently a bounded
+nonnegative increasing function $f$ satisfies
+\begin{equation}
+(\mu-\nu)(bf)\ge-3C_0\varepsilon\|f\|_\infty,
+\label{clk:increasing-lower}
+\end{equation}
+by (ii) for the decreasing function $1-f/\|f\|_\infty$.
+
+\emph{A bounded substitute for the square.}
+For $0<a\le1/4$ put
+$D_a(s)=(1-e^{-as})^2/a^2$. It is increasing, at most $a^{-2}$,
+and $s^2(1-as)\le D_a(s)\le s^2$. Expanding the square, (iv) and the third
+moment in (i) give
+\[
+ \nu(D_a(s_i))=\pi(s_i^2)+O(a+\varepsilon a^{-6}).
+\]
+By (iii), $\mu(D_a(s_i))\le\mu(s_i^2)\le\pi(s_i^2)+C_0\varepsilon$.
+Subtracting \eqref{clk:increasing-lower} for $f=D_a(s_i)$,
+with weight $1-b$, yields
+\[
+ (\mu-\nu)(bD_a(s_i))\le C(a+\varepsilon a^{-6}).
+\]
+
+\emph{Lipschitz functions.}
+If $k=0$, then $h$ is constant and the bound for $|(\mu-\nu)(b)|$ above proves the assertion. For $k\ge1$, (iv) with $a'=1/4$ and $a=0$, together with (i), bounds both masses in terms of $C_0$. Take $a=\varepsilon^{1/8}$ and $\sigma=\sqrt a$. If $a>1/4$, the mass bounds suffice since $\varepsilon^{1/16}>1/2$. Otherwise clip
+every argument of $h$ to
+$[\sigma,1/a]$ and denote the result by $h_0$. The resulting error
+under either measure is $O(\sigma+a^2)$: to bound the upper tail use the
+second moment
+for $\mu$, and $D_a(1/a)\asymp a^{-2}$ for $\nu$. On $[\sigma,1/a]$,
+$D_a'(s)=2a^{-1}(1-e^{-as})e^{-as}\ge\sigma/e$.
+Thus
+\[
+ 1+e\sigma^{-1}\sum_iD_a(s_i)\pm h_0
+\]
+are nonnegative increasing functions bounded by
+$C\sigma^{-1}a^{-2}$. Apply \eqref{clk:increasing-lower} to these
+two functions and use the upper bounds for $b$ and $bD_a$. Both
+signs give
+\[
+ |(\mu-\nu)(bh_0)|
+ \le C\{\varepsilon\sigma^{-1}a^{-2}+\varepsilon
+              +\sigma^{-1}(a+\varepsilon a^{-6})\}.
+\]
+Every term is $O(\varepsilon^{1/16})$, as is the clipping error.
+\end{proof}
+
+We shall also need cycles in which the volume mark of one even cluster is
+replaced by a smaller quantity, for instance a truncated volume. The
+comparison of Theorem~\ref{cyc:decorated} extends to them as follows.
+
+\begin{lemma}[Dominated marks at an even position]\label{clk:dominated-mark}
+Consider a cycle in the catalogue of Theorem~\ref{cyc:decorated}, and an even
+position $i_0$ carrying $a\in\{1,2\}$ volume marks. Let
+\begin{equation}
+ f(A)=\zeta^{-a}\sum_{v\in A^a}t(A;v),\qquad 0\le t\le1,
+ \label{clk:dominated-form}
+\end{equation}
+where $t$ is translation invariant and, for fixed labels $v$, the function
+$A\mapsto\mathbf1_{\{v\in A^a\}}t(A;v)$ of finite vertex sets is
+nondecreasing. Let $\mu^g_f$ and $\mu^a_f$ be the
+genuine and alternating measures, in cycle units, in which the mark
+$|A_{i_0}|^a$ is replaced by $\zeta^af(A_{i_0})$. Then
+\begin{align}
+ \mu^g_f(bh)&\le\mu^a_f(bh)+C\lambda^c,\label{clk:dominated-upper}\\
+ \mu^g_f(b)&\ge\mu^a_f(b)-C\lambda^c\label{clk:dominated-lower}
+\end{align}
+for every weight $0\le b\le1$ of the retained labels and every jointly
+nonincreasing function $0\le h\le1$ of the selected pivotal distances. The
+constants $C$ and $c>0$ are those of the catalogue; they do not depend on $t$.
+\end{lemma}
+
+\begin{proof}
+Resolve all contacts and marks into labels, as in
+Section~\ref{cyc:section}. At fixed labels, the mark at $i_0$ becomes the
+cluster test $\mathbf1_{\{v\in A^a\}}t(A;v)$, which is increasing with values
+in $[0,1]$, and
+the function $h$, extended by zero when its contact labels are disconnected,
+is a jointly increasing test of the odd clusters. We follow the
+comparison with the lower cutoff $Z\ge\lambda^\gamma$ at every position,
+indicated by a superscript $\gamma$, and with $G$, $I^{\rm e}$, $I^{\rm all}$
+and the error measures of Proposition~\ref{cyc:comparison}. Three
+observations are needed. Here an \emph{ordinary error} means the
+corresponding error for the cycle with the undiminished mark $|A_{i_0}|^a$,
+which is $O(\lambda^c)$ by Theorem~\ref{cyc:decorated}.
+
+First, the measures of tuples with some $Z_i<\lambda^\gamma$, the
+identification measure and the common-boundary measure are positive. Since
+$bt\le1$, inserting $bt$ makes them at most the ordinary errors.
+
+Second, the upper inequality of \eqref{cyc:positive-sandwich} holds for a
+jointly increasing test of the odd clusters and increasing tests of the even
+clusters, uniformly in the label weight. Our test is of this form. With
+the first observation this gives
+\[
+ \mu^g_f(bh)\le G^\gamma[bth]+C\lambda^c
+ \le I^{{\rm e},\gamma}[bth]+C\lambda^c\le\mu^a_f(bh)+C\lambda^c .
+\]
+
+Third, for the lower bound the deletion term in
+\eqref{cyc:positive-sandwich} retains the test $t$. Under $I^{{\rm e}}$ and
+$I^{\rm all}$ the even clusters have the same law. Conditionally on
+them, the difference of the two odd factors is nonnegative: it compares
+independent odd clusters in larger and smaller domains, and all their tests
+are increasing. As $t$ depends only on an even cluster, multiplication by
+$bt\le1$ before averaging over the even clusters gives
+\[
+ 0\le(I^{{\rm e},\gamma}-I^{{\rm all},\gamma})[bt]
+ \le (I^{{\rm e},\gamma}-I^{{\rm all},\gamma})[1],
+\]
+an ordinary error. The lower inequality in \eqref{cyc:positive-sandwich} and
+the first observation now give \eqref{clk:dominated-lower}.
+\end{proof}
+
+Two kinds of test $t$ will be used: a nondecreasing function of the volume
+with values in $[0,1]$, and a function of the labels $v$ alone.
+The alternating side is evaluated by
+Theorem~\ref{cyc:marked-trace}, where $f$ is a shape multiplier with
+$0\le f\le Z^a$ and contributes its diagonal profile
+$p_f(w)=(u_{w/\xi},fu_{w/\xi})$. In particular the estimate
+$0\le p_f\le2\widehat{\mathbb E}f/\psi$ of \eqref{cyc:dominated-profile}
+holds, because
+$|X_k|\le1$ and $\|X_k\|_2^2=\varphi_k\ge\psi(k\xi)/2$.
+
+\medskip
+Fix one even integer $q$ larger than the threshold $2700$ in
+Theorem~\ref{cyc:decorated}, and put $m_0=3q+10$. Only the finite
+catalogue of ranks at most $3q+8$ will be used. At a cycle position
+let $a_i\in\{0,1,2\}$ be the number of volume marks and put
+\[
+ w_0(r)=1,\quad w_1(r)=r,\quad w_2(r)=r+2r^2,
+ \qquad W_{\underline a}(r)=\prod_iw_{a_i}(r).
+\]
+To avoid a conflict with the time derivative $u=(\log S)'$, the
+integration variable in formulas below is denoted $r\in(0,1)$; it stands for
+$\psi(w)$.
+Write
+\[
+ d\omega(w)=\frac{dw}{(2\pi)^6C_4},\qquad
+ d\mathfrak m(r)=3(1-r)^2\,dr,\qquad g_z(r)=(1+zr)^{-1}.
+\]
+Radial integration in dimension six gives
+\begin{equation}
+ \int_{\mathbb R^6}\Phi(\psi(w))\psi(w)^4\,d\omega(w)
+       =\int_0^1\Phi(r)\,d\mathfrak m(r).
+ \label{clk:radial-law}
+\end{equation}
+Indeed, the unit sphere in $\mathbb R^6$ has area $\pi^3$, and
+$|w|^2=12(r^{-1}-1)$ gives
+$|w|^5d|w|=864\,(1-r)^2r^{-4}\,|dr|$. The constant is $3$ because
+$C_4=9/(2\pi^3)$.
+
+\begin{proposition}[Clock law in a decorated cycle]\label{clk:cycle-law}
+Consider a cycle of even rank at most $3q+6$ in the finite catalogue of
+Theorem~\ref{cyc:decorated}, with at most four volume marks,
+multiplicity at most two, and at most three tested positions.
+The tested positions are odd, unmarked, have unmarked neighbours,
+and no two are at cyclic distance two. Let $\mu^g_c,\mu^a_c$
+be its normalized genuine and alternating measures. Then, for
+$0\le z_i\le1/2$,
+\begin{align}
+ \left|\mu^g_c\left(b\prod_i e_{z_i}(N_i)\right)
+            -\mu^a_c\left(b\prod_i e_{z_i}(N_i)\right)\right|
+       &\le C\lambda^c,\\
+ \left|\mu^g_c\left(\prod_i e_{z_i}(N_i)\right)
+       -\int\psi^rW_{\underline a}(\psi)
+                        \prod_i g_{z_i}(\psi)\,d\omega\right|
+       &\le C\lambda^c.
+ \label{clk:cycle-transform}
+\end{align}
+Here $r$ is the cycle rank and $0\le b\le1$ is any retained-label
+weight. The same conclusion holds for a dominated
+mark $f$ at an even position whose fixed-label test is increasing, as in
+Lemma~\ref{clk:dominated-mark},
+with its diagonal profile $p_f$ in place of
+the corresponding $w_{a_i}$ and the model integral restricted to
+$|w|\le\lambda^{-\varrho}$, uniformly in the dominated mark.
+\end{proposition}
+
+\begin{proof}
+Push the genuine and alternating measures forward to the retained
+labels and $s_i=N_i/n$. Let $\pi$ be the measure in which $w$ has
+density $\psi^rW_{\underline a}(\psi)$ with respect to $\omega$ and,
+conditionally on $w$,
+the $s_i$ are independent exponentials of mean $\psi(w)$, so that
+$\pi(e^{-as_i})=\int\psi^rW_{\underline a}(\psi)g_a(\psi)\,d\omega$.
+We verify the four hypotheses of Lemma~\ref{clk:monotone-transfer} with
+$\mu=\mu^g_c$ and $\nu=\mu^a_c$.
+
+\emph{Hypotheses (i) and (ii).}
+The mass and third moments of $\pi$ are bounded, since the rank is
+above the trace threshold and $\psi\le1$.
+The mass comparison and the comparison for jointly decreasing
+tests are precisely Theorem~\ref{cyc:decorated}.
+
+\emph{Hypothesis (iii).}
+Use
+\[
+ s_i^2=2n^{-2}\binom{N_i}2+n^{-1}s_i
+\]
+and switch two separating
+bonds at the tested position. That position is replaced by three
+unmarked ones, while all marks and labels are unchanged and the parity of
+every other position is preserved. The
+normalizations agree because $U_{r+2}=(G\chi)^2U_r$ and
+$a_\beta^2n^2=(G\chi)^2$. The upper comparison and untested
+trace at the companion rank $r+2\le3q+8$, where all tests are dropped,
+therefore give
+\[
+ \mu^g_c(s_i^2)\le2\int\psi^{r+2}W_{\underline a}(\psi)d\omega
+                    +C\lambda^c+n^{-1}\mu^g_c(s_i).
+\]
+By Cauchy--Schwarz the last term first gives a bounded second
+moment and then is $O(n^{-1})$. The displayed integral, with its factor two, is
+$\pi(s_i^2)$.
+
+\emph{Hypothesis (iv).}
+For $a\in\{a',2a'\}$ write $e^{-aN/n}=e_z(N)$ with
+$z=n(1-e^{-a/n})\in[a/2,a]$ and $|z-a|\le a^2/n$.
+Lemma~\ref{clk:one-block} gives the hypothesis of
+Theorem~\ref{cyc:marked-trace} with $\varpi=g_z(\psi)$ on the ball
+$|k|\xi\le\Omega_0=\lambda^{-\varrho}$. That theorem gives a
+one-coordinate transform error at most
+$C\lambda^{c_0}(a')^{-2}+C/n$, uniformly for $0<a'\le1/4$;
+for $a=0$ use the untested trace. The hypotheses hold with
+$\varepsilon=\lambda^{c_1}$ for a fixed $c_1>0$.
+
+\emph{Conclusion.}
+The joint function $\prod_i e_{z_i}(N_i)$, as a function of
+$(s_i)$, has the form $\exp(-\sum_i a_is_i)$ with
+$a_i=-n\log(1-z_i/n)\le z_i/(1-z_i/n)\le1$.
+It is bounded by one and has $\ell^1$ Lipschitz constant at most
+one. The transfer lemma proves the first assertion.
+
+For the second, take $a_0=\lambda^{c_1/3}$. A coordinate with $z_i<a_0$
+can be replaced by zero at cost at most
+$a_0\mu^g_c(s_i)\le Ca_0$, since $1-e_z(N)\le zN/n$; the same estimate holds
+in the model. For the remaining coordinates, where
+$z_i\ge a_0$, pass to the alternating measure by the first assertion. The
+block estimate and alternating trace then have
+error $C\lambda^{c_1}a_0^{-2}$.
+This proves the result with a smaller positive exponent.
+
+\emph{Dominated marks.}
+Let $f$ replace the marks at an even position, and let $p_f$ replace
+$w_{a_i}(\psi)$ in $\pi$, restricted to $|w|\le\Omega_0$. As
+$\widehat{\mathbb E}f\le\widehat{\mathbb E}Z^{a_i}\le C$, the bound
+$p_f\le C/\psi$ controls the mass and third moments of $\pi$, uniformly in
+$f$. Lemma~\ref{clk:dominated-mark} replaces Theorem~\ref{cyc:decorated}: it
+gives (i) and (ii), and also the upper bound at the companion rank
+in (iii), because switching at a tested position changes neither the marked
+cluster nor its labels. The dominated case of
+Theorem~\ref{cyc:marked-trace} evaluates the alternating masses in (i) and
+(iii) and the transforms in (iv), uniformly in $f$. The conclusion of the
+argument is unchanged.
+\end{proof}
+
+
+\begin{proposition}[Evaluation of the two scalar sources]
+\label{clk:source-laws}
+Uniformly for $0\le z\le1/2$ on the stopped interval,
+\[
+ |\mathcal C(e_z)-C_*(z)|+|\mathcal V(e_z)-V_*(z)|
+ \le C\lambda^{c_s},
+\]
+where
+\begin{equation}
+ C_*(z)=\int_0^1r g_z(r)\,d\mathfrak m(r),\qquad
+ V_*(z)=\int_0^1\{r(1+2r)g_z(r)+r^2g_z(r)^2\}\,d\mathfrak m(r).
+ \label{clk:source-profiles}
+\end{equation}
+\end{proposition}
+
+The cycles in $\mathcal C$ and $\mathcal V$ have rank three, too low for the
+alternating trace. The untested cycles of every rank are known from
+Theorem~\ref{cyc:fixed-rank}. We therefore cut the seed $q$ times. This
+expresses the tested cycle through untested cycles of low rank and tested
+cycles of high even rank.
+
+\begin{proof}
+\emph{The source $\mathcal C$.}
+Apply \eqref{clk:finite-cut} to the seed clock of $\mathcal C$.
+Its $i$th polynomial term is an untested cycle of rank $3+i$
+with one volume mark on each of two distinct exterior clusters.
+Switching cancels the factors $n^{-i}$ against the added units
+$(G\chi)^i$. Its profile, by Theorem~\ref{cyc:fixed-rank}, is
+$\psi^{5+i}$. Take $q$ cuts. The remaining tested cycle has odd rank $q+3$, and
+we use \eqref{clk:parity-cut} once. The last remainder
+then has even rank $q+4$, and its test can be placed at an
+unmarked odd position at least three positions from either end
+of the seed segment. Its profile from
+Proposition~\ref{clk:cycle-law} is the same power of $\psi$
+multiplied by $g_z(\psi)$. The finite geometric identity
+\begin{equation}
+ \sum_{i<j}(-z\psi)^i+(-z\psi)^jg_z(\psi)=g_z(\psi)
+ \label{clk:finite-geometric}
+\end{equation}
+therefore gives $\int\psi^5g_z(\psi)\,d\omega=C_*(z)$. Every coefficient has
+modulus at most
+one for $z\in[0,1/2]$, and only a fixed finite number occurs.
+
+\emph{The part of $\mathcal V$ with weight $|A'|$.}
+The exterior marks are
+one single mark and one double mark. The same argument replaces
+$\psi^{5+i}$ by $\psi^{5+i}(1+2\psi)$ and gives the first term
+of $V_*$. It uses only the fixed-rank two- and three-mark laws
+at two distinct positions.
+
+\emph{The part of $\mathcal V$ with weight $|F|$.}
+Resolve the extra volume mark into a vertex
+$v\in F$. Delete all bonds separating the two contact ends.
+The vertex $v$ belongs to one component of the resulting ordered
+chain. If $N_-,N_+$ are the numbers of separating bonds before
+and after that component, then $N=N_-+N_+$ and
+$e_z(N)=e_z(N_-)e_z(N_+)$. Apply \eqref{clk:finite-cut} at
+the fixed order $q$ to both factors. Terms without a remainder
+are cycles with three singly marked clusters and have profile
+$\psi^{6+i+j}$, where $i,j$ are the numbers of cuts on the two sides. In a
+term with remainders, raise the cut order
+of one remainder by one whenever necessary to make the total
+rank even. If its polynomial branch is still odd and another
+remainder remains, perform the same operation on that remainder.
+At most two such operations are needed. Each surviving tested
+segment has at least $q$ cuts.
+
+Keep position zero even. The volume-marked positions may have
+either parity, as allowed by Theorem~\ref{cyc:decorated}.
+On each remainder segment choose an odd position at distance
+at least three from both endpoints. There is such a position
+because $q\ge16$. The adjacent positions are unmarked, and tests
+in different segments are at distance at least six. Thus all
+the resulting configurations belong to the declared catalogue.
+Their ranks are at most $2q+5$, and their second-moment
+companions are at most $2q+7$.
+Proposition~\ref{clk:cycle-law} supplies one factor $g_z$ for
+each remainder. Multiplying two copies of \eqref{clk:finite-geometric}
+gives $\psi^6g_z(\psi)^2$. Integrating and using
+\eqref{clk:radial-law} gives the second term of $V_*$.
+\end{proof}
+
+
+\subsection{Stationary profiles and integrated transport}
+
+If the errors in \eqref{clk:transport-equations} are dropped and the sources
+replaced by their limits, the resulting equations have explicit stationary
+solutions. We find these solutions, and then show that the time integral
+of the deviation from them is determined by its value at $z=0$.
+Define
+\begin{align}
+ H_*(z)&=\int_0^1g_z(r)\,d\mathfrak m(r),\\
+ M_*^\circ(z)&=\int_0^1r\{2g_z(r)+g_z(r)^2\}\,d\mathfrak m(r).
+ \label{clk:stationary-profiles}
+\end{align}
+Their values at zero are $H_*(0)=1$ and $M_*^\circ(0)=3/4$.
+
+\begin{lemma}[Stationary solutions and their boundary kernels]
+\label{clk:stationary}
+The profiles solve
+\begin{align*}
+ (1+z)H_*'+H_*&=2[H_*(0)-H_*]/z+C_*,\\
+ (1+z)(M_*^\circ)'+2M_*^\circ
+     &=2[M_*^\circ(0)-M_*^\circ]/z+V_*-C_*.
+\end{align*}
+The normalized homogeneous solutions with prescribed value at
+zero are
+\begin{equation}
+ K_1(z)=2\int_0^1(1-r)g_z(r)\,dr,\qquad
+ K_2(z)=2\int_0^1r g_z(r)\,dr.
+ \label{clk:boundary-kernels}
+\end{equation}
+That is, $(1+z)K_a'+aK_a=2[1-K_a]/z$ and $K_a(0)=1$ for $a=1,2$.
+\end{lemma}
+
+\begin{proof}
+Put $k_j=\int\psi^{j+2}d\omega=6/[(j-1)j(j+1)]$ for $j\ge2$, so that
+$\int_0^1r^j\,d\mathfrak m=k_{j+2}$.
+If $Z(z)=\sum_{j\ge0}z_j(-z)^j$ and the source has coefficients
+$s_j$, then
+$(1+z)Z'+aZ+2(Z-Z(0))/z=\sum s_j(-z)^j$ is equivalent to
+\[
+ (j+a)z_j=(j+3)z_{j+1}+s_j.
+\]
+For $H_*$ take $a=1$, $z_j=k_{j+2}$ and $s_j=k_{j+3}$.
+For $M_*^\circ$ take $a=2$, $z_j=(j+3)k_{j+3}$ and
+$s_j=(j+3)k_{j+4}$. Substitution of the rational
+formula for $k_j$ proves both identities coefficientwise on
+$|z|<1$. The value at zero follows by integrating $1$ and $3r$.
+For the homogeneous equation with $Z(0)=1$, integrating factors
+are $z^2/(1+z)$ when $a=1$ and $z^2$ when $a=2$. Their solutions
+are
+$2[(1+z)\log(1+z)-z]/z^2$ and
+$2[z-\log(1+z)]/z^2$, respectively. Direct integration gives
+\eqref{clk:boundary-kernels}.
+\end{proof}
+
+For $s_0\le s\le t\le T-1$ put
+\[
+ J_H(z)=\int_s^t\lambda(l)[H(l,z)-H_*(z)]\,dl,\qquad
+ J_{M^\circ}(z)=\int_s^t\lambda(l)[M^\circ(l,z)-M_*^\circ(z)]\,dl .
+\]
+For fixed $z>0$ the transport equation bounds $\partial_tH$ only by a constant,
+which is not enough, since $\int_s^t\lambda\,dl$ need not be small. After
+integration by parts against $\lambda$, however, the time derivative leaves only
+boundary terms and an integral of $\dot\lambda$. Their total size is
+$O(\lambda(s))$ whatever the length of the interval, and only an ordinary
+differential equation in $z$ is left.
+
+\begin{proposition}[Integrated scalar transport]\label{clk:integrated}
+For a fixed $c_t>0$, uniformly in $s,t,T$ and $0\le z\le1/2$,
+\begin{align}
+ J_H(z)&=K_1(z)J_H(0)+O(z\lambda(s)^{c_t}),\\
+ J_{M^\circ}(z)&=K_2(z)J_{M^\circ}(0)+O(z\lambda(s)^{c_t}),\\
+ J_H'(z)&=K_1'(z)J_H(0)+O(\lambda(s)^{c_t}).
+ \label{clk:integrated-transforms}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Subtract the first equation of \eqref{clk:transport-equations}
+from the second. As $2M-H=2M^\circ+H$, the extra $H$ on the right cancels the
+difference of the
+dampings, so $M^\circ$ has damping two and source
+$\mathcal V-\mathcal C$. Subtract the stationary equations and
+multiply by $\lambda(l)$. For $Z=H$ or $M^\circ$ the mass bounds and
+integration by
+parts give
+\[
+ \left|\int_s^t\lambda\,\partial_l(Z-Z_*)\,dl\right|
+ \le |[\lambda(Z-Z_*)]_s^t|
+        +\int_s^t|\dot\lambda|\,|Z-Z_*|\,dl
+ \le C\lambda(s).
+\]
+The source and generator errors have integral
+$O(\lambda(s)^{c_t})$ by Proposition~\ref{clk:source-laws},
+Lemma~\ref{clk:masses} and \eqref{clk:power-integral}. Thus $J=J_H$ or
+$J=J_{M^\circ}$,
+with damping $a=1$ or $2$ respectively, satisfies
+\[
+ (1+z)J'(z)+(a+2/z)J(z)=2J(0)/z+\rho(z),
+ \qquad|\rho(z)|\le C\lambda(s)^{c_t}.
+\]
+At each compact subcritical interval the transforms and their
+first derivatives are finite and continuous, so $J$ is $C^1$
+at zero. The difference $E=J-K_aJ(0)$ solves the same equation without the
+term $2J(0)/z$ and vanishes at zero. With the integrating factors of
+Lemma~\ref{clk:stationary},
+\[
+ z^2(1+z)^{a-2}E(z)=\int_0^zy^2(1+y)^{a-3}\rho(y)\,dy,
+\]
+whence $E(z)=O(z\lambda(s)^{c_t})$. Substitution back into the
+differential equation gives the derivative assertion for $H$.
+\end{proof}
+
+
+\subsection{A positive filter}
+
+Proposition~\ref{clk:integrated} leaves the two numbers $J_H(0)$ and
+$J_{M^\circ}(0)$ undetermined. To find a relation between them we look at
+seeds with long clocks. For an integer $m\ge1$ define the linear operator
+\[
+ \mathcal D_m f=\frac{(-1/4)^m}{m!}f^{(m)}(1/4).
+\]
+This is the $m$th term of the Taylor expansion of $f(0)$ about the point
+$1/4$. Applied to
+the discrete clock it gives exactly the nonnegative probability
+\begin{equation}
+ W_m(N)=\mathcal D_m e_\bullet(N)
+ =\binom Nm(4n)^{-m}(1-(4n)^{-1})^{N-m}
+ =\mathbb P(\operatorname{Bin}(N,(4n)^{-1})=m).
+ \label{clk:positive-filter}
+\end{equation}
+Its value is zero when $N<m$. Throughout the interval $n\ge1$,
+so $0\le W_m\le1$. In words, mark each separating bond of the seed
+independently with
+probability $1/(4n)$, and require exactly $m$ marks. This selects long clocks.
+At the low frequencies which matter here the normalized clock is approximately
+exponential with mean close to one, and its density $e^{-\varsigma}$ is
+multiplied by a weight close to $(\varsigma/4)^me^{-\varsigma/4}/m!$. Up to a
+constant factor, this is the kernel in the Post--Widder inversion formula
+\cite{Widder1934} for the Laplace transform. In this
+approximation the selected clocks have a density proportional to
+$\varsigma^me^{-5\varsigma/4}$, and are typically close to $4m/5$.
+
+Three properties of $\mathcal D_m$ will be used.
+\begin{enumerate}
+\item \emph{Positivity.} If $\mu$ is a finite positive measure, then
+$\mathcal D_m\mu(e_\bullet)=\mu(W_m)\ge0$. Hence inequalities between measures,
+and Cauchy--Schwarz, survive the filter, although it is a derivative of high
+order.
+\item \emph{Cancellation.} It annihilates polynomials of degree less than $m$.
+When a tested cycle is expanded by \eqref{clk:finite-cut} and $m$ exceeds the
+degrees of the terms in which no test survives, all these terms disappear. This
+is essential for the closure
+\eqref{clk:closure} below, whose unfiltered continuum limit is infinite.
+\item \emph{Localization.} On the model transform $g_z(r)=(1+zr)^{-1}$ it
+gives a multiple of $(r/(4+r))^m$ up to a bounded factor, which concentrates
+at distance of order $1/m$ from $r=1$. Since $r=\psi(w)$, long clocks see only
+frequencies $w$ close to zero. A factor $1-r$ gains a power of $1/m$, and the
+measure $\mathfrak m$ has density $3(1-r)^2$.
+\end{enumerate}
+
+\begin{lemma}[Filtered kernels and localization]\label{clk:filter}
+Put
+\[
+ F_m(r)=\mathcal D_m g_\bullet(r)
+       =\frac{(r/4)^m}{(1+r/4)^{m+1}},\qquad F_m(1)=\frac45\,5^{-m}.
+\]
+For $0\le j\le m$ and integer $k\ge1$,
+\begin{equation}
+ \mathcal D_m[(-z)^jg_z(r)]=r^{-j}F_m(r),\qquad
+ \mathcal D_m[g_z(r)^k]
+   =\binom{m+k-1}{k-1}F_m(r)(1+r/4)^{1-k}.
+ \label{clk:filter-identities}
+\end{equation}
+Let
+$\alpha_m=\mathcal D_mK_1=2\int(1-r)F_m(r)\,dr$ and
+$\kappa_m=\mathcal D_mK_2=2\int rF_m(r)\,dr$. Then
+\begin{align}
+ \frac{2F_m(1)}{(m+1)(m+2)}
+ &\le\alpha_m\le\frac{25F_m(1)}{8(m+1)(m+2)},\\
+ \frac{8F_m(1)}{5(m+2)}
+ &\le\kappa_m\le\frac{5F_m(1)}{2(m+2)},\qquad
+ \frac{\alpha_m}{\kappa_m}\le\frac2{m+1}.
+ \label{clk:filter-coefficients}
+\end{align}
+For every fixed $j\ge0$ and $m\ge2j+2$,
+\begin{equation}
+ \int_0^1r^{-j}F_m(r)\,d\mathfrak m(r)\le C_jF_m(1)m^{-3}.
+ \label{clk:filter-localization}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The derivative of $(1-z/n)^N$ proves
+\eqref{clk:positive-filter}; the derivatives of $(1+zr)^{-k}$ give
+the second identity in \eqref{clk:filter-identities}. For the
+first, $(-zr)^jg_z-g_z$ is a polynomial in $z$ of degree at most $j-1$, by
+the finite geometric sum.
+To evaluate the integrals use
+\[
+ y=\frac{5r}{4+r},\quad r=\frac{4y}{5-y},\quad
+ 1-r=\frac{5(1-y)}{5-y},\quad
+ dr=\frac{20\,dy}{(5-y)^2},\quad
+ F_m(r)=5^{-m-1}(5-y)y^m.
+\]
+It follows that
+\[
+ \frac{\alpha_m}{F_m(1)}
+  =50\int_0^1\frac{y^m(1-y)}{(5-y)^2}\,dy,\qquad
+ \frac{\kappa_m}{F_m(1)}
+  =40\int_0^1\frac{y^{m+1}}{(5-y)^2}\,dy.
+\]
+Bound $5-y$ between four and five and integrate the monomials
+to obtain \eqref{clk:filter-coefficients}. The same substitution
+gives
+\[
+ \frac{\int r^{-j}F_m(r)\,d\mathfrak m(r)}{F_m(1)}
+ =\frac{375}{4^j}\int_0^1
+ y^{m-j}(1-y)^2(5-y)^{j-3}\,dy .
+\]
+Its last factor is bounded for fixed $j$, while the beta integral
+is $2/[(m-j+1)(m-j+2)(m-j+3)]$.
+\end{proof}
+
+We next justify applying this derivative filter to small errors.
+This step is needed because a real uniform error estimate alone
+does not control its derivatives. All our errors are, however, restrictions
+of bounded holomorphic functions, and for these a small bound on a real
+interval propagates into the complex plane by comparison of harmonic measures
+\cite{Ransford1995}.
+
+\begin{lemma}[Transfer of a filtered error]\label{clk:analytic-transfer}
+Let $E$ be holomorphic on a neighbourhood of
+\[
+ \mathcal D=\{|z-1/4|\le1/8\},\qquad I=[1/8,3/8].
+\]
+If $\sup_{\mathcal D}|E|\le M$ and $\sup_I|E|\le\varepsilon$,
+then
+\begin{equation}
+ |\mathcal D_mE|\le8^m\sqrt{M\varepsilon},\qquad
+ |\mathcal D_mE'|\le32(m+1)8^m\sqrt{M\varepsilon}.
+ \label{clk:analytic-filter-bound}
+\end{equation}
+Every fixed-rank error in Proposition~\ref{clk:cycle-law},
+including the dominated-mark versions, has a uniform bound
+$M=C$ on this disk. The same is true of
+$J_H-K_1J_H(0)$ and $J_{M^\circ}-K_2J_{M^\circ}(0)$ on any
+interval satisfying $\int_s^t\lambda\le\ell_0$, for fixed $\ell_0$.
+All these errors are holomorphic on a neighbourhood of $\mathcal D$.
+\end{lemma}
+
+\begin{proof}
+\emph{The general bound.}
+Assume $\varepsilon\le M$, the other case following directly from
+the bound by $M$. In the upper half disk, the two-constants
+maximum principle bounds $\log|E|$ by the harmonic function with boundary
+values $\log\varepsilon$ on
+the diameter and $\log M$ on the semicircle. In the coordinate
+$\eta=8(z-1/4)$, the harmonic measure of the semicircle is
+\[
+ \varpi(\eta)=\frac2\pi\arg\frac{1+\eta}{1-\eta}.
+\]
+The image of $\{|\eta|\le1/4\}$ under $(1+\eta)/(1-\eta)$ is a disk centred on
+the real axis which is seen from the origin under the half-angle
+$2\arctan(1/4)$. So for $|\eta|\le1/4$ this harmonic measure is at most
+$(4/\pi)\arctan(1/4)<1/2$. The lower half disk gives the same
+bound. Therefore $|E|\le\sqrt{M\varepsilon}$ on
+$|z-1/4|\le1/32$. Applying Cauchy's formula for the derivatives
+of orders $m$ and $m+1$ proves
+\eqref{clk:analytic-filter-bound}. The zeros of $E$ cause no difficulty,
+because $\log|E|$ is subharmonic.
+
+\emph{Cycle errors.}
+For $z\in\mathcal D$ and $n\ge1$,
+$|1-z/n|\le1-1/(8n)<1$, and $|1-z/n|<1$ on the larger open disk
+$\mathcal D'=\{|z-1/4|<1/4\}$. A positive cycle transform is thus
+bounded in modulus by its untested mass on $\mathcal D'$, and being a
+bounded superposition of the polynomials $e_z(N)$ it is holomorphic there.
+Those masses are
+uniformly bounded by the untested upper comparison and trace,
+including the exceptional double mark and the four-mark
+configurations. A spectator weight bounded by one only reduces
+the mass. The model transforms are bounded and holomorphic as well, because
+$|g_z(r)|\le1$ when $\operatorname{Re}z\ge0$, and every high-rank profile is
+integrable.
+The fixed polynomial coefficients arising from
+Lemma~\ref{clk:cut} are bounded on this disk, so finite sums of
+remainder errors have the same properties.
+
+\emph{Integrated errors.}
+At each time $l\in[s_0,T-1]$ and each $z\in\mathcal D'$, positivity and
+Lemma~\ref{clk:masses} give $|H(l,z)|\le H(l,0)\le3$ and
+$|M(l,z)|\le M(l,0)\le C$. The functions $z\mapsto H(l,z),M(l,z)$ are
+holomorphic on $\mathcal D'$, as above, and they are continuous in $l$, because
+the clock measures depend continuously on the intensity. The profiles $H_*,M_*^\circ$ and the kernels
+$K_1,K_2$ are integrals of
+$g_z(r)$ and $g_z(r)^2$ against bounded densities, so they are holomorphic and
+bounded on $\mathcal D'$. By Fubini's theorem, the integral of $J_H$ around
+any closed triangle in $\mathcal D'$ is the $l$-integral of integrals which
+vanish. Morera's theorem therefore shows that $J_H$ is holomorphic, and the
+same applies to $J_{M^\circ}$. Moreover
+\[
+ \sup_{\mathcal D'}(|J_H|+|J_{M^\circ}|)\le C\ell_0,\qquad
+ |J_H(0)|+|J_{M^\circ}(0)|\le C\ell_0 ,
+\]
+which proves the assertion for the two integrated errors.
+\end{proof}
+
+\begin{remark}\label{clk:error-class}
+We will call an error of the form
+\[
+ \mathcal E_m(x)=\sum_{\nu=1}^N C_\nu m^{p_\nu}A_\nu^m x^{\eta_\nu},
+ \qquad C_\nu\ge0,\quad \eta_\nu>0,\quad A_\nu\ge1,\quad p_\nu\ge0,
+\]
+with $0<x\le1$, an admissible error. The list is finite and all its parameters
+are fixed before $L$ and independently of $m$. Sums, products
+with a fixed power of $m$ or a fixed exponential in $m$, and
+square roots of such errors are again bounded by an admissible
+error, after changing its fixed parameters; for square roots use
+$(\sum_\nu y_\nu)^{1/2}\le\sum_\nu y_\nu^{1/2}$. By
+\eqref{clk:power-integral}, the integral
+$\int_s^t\lambda\,\mathcal E_m(\lambda)\,dl$ is bounded by an admissible error
+at $x=\lambda(s)$. The symbol $\mathcal E_m$ may denote a different admissible
+error at each occurrence. In an equality, the term $+\mathcal E_m$ stands for a
+quantity whose modulus is at most an admissible error. This notation
+will be used only after giving the real and disk estimates
+that produce the error.
+
+A typical admissible error is $8^m\lambda^c$. The factor $8^m$ is the price of
+the $m$th derivative and exceeds the size $5^{-m}$ of the main terms by an
+exponential factor. This is harmless as long as $m$ is small compared with
+$\log(1/\lambda)$.
+\end{remark}
+
+\medskip
+\noindent\emph{The positive closure.}
+Filtered estimates for $H$ will be obtained from a larger quantity whose
+cycles can be evaluated. Define the positive closure functional
+\begin{equation}
+ \overline H(\phi)=\frac1{U_2}\left\langle\sum_{b,c\in F}
+ \sum_{x,y\notin F}J(x,b)J(y,c)
+ \mathbb E^F[|K_x^F|^2\mathbf1_{\{y\in K_x^F\}}]\,
+ \phi(N_F(b,c))\right\rangle.
+ \label{clk:closure}
+\end{equation}
+It is the cycle of rank two formed by the seed and one exterior cluster, the
+\emph{closing cluster}, which carries two volume marks. Like $H$, the
+functional $\overline H$ is also applied to functions involving the seed
+volume $Z_F$. Harris's
+inequality gives
+\begin{equation}
+ H(\phi)\le \overline H(\phi)\quad\hbox{for every nonnegative }\phi,
+ \label{clk:positive-closure}
+\end{equation}
+since
+\[
+ q_{11}^F(x,y)=\mathbb E^F[|K_x^F|^2\mathbf1_{\{y\in K_x^F\}}]
+ -\operatorname{Cov}^F(|K_x^F|,|K_y^F|).
+\]
+One cannot bound the unfiltered closure by its continuum
+profile: that profile is
+$\int r^{-1}(1+2r)g_z(r)\,d\mathfrak m(r)$, which diverges at $r=0$.
+All uses below first remove a fixed Taylor polynomial.
+
+The next lemma computes the filtered closure with up to two further factors
+$Z_F$ or $\varsigma$. It is used to find the second moment of $Z_F-\varsigma$.
+The formal variables $\theta$ and $\sigma$ generate powers of $Z_F$ and
+of $\varsigma$, respectively.
+
+\begin{lemma}[A finite coefficient calculation]\label{clk:finite-coefficients}
+Regard $\theta,\sigma$ as formal variables and discard terms
+of total degree greater than two. Set
+\begin{align}
+ A(\theta,r)&=1+\theta r+\tfrac12\theta^2(r+2r^2),\\
+ z_\sigma&=n[1-(1-z/n)e^{\sigma/n}]
+       =z-(1-z/n)\sigma-\frac{1-z/n}{2n}\sigma^2,\\
+ R_n(\theta,\sigma;z,r)&=[A(\theta,r)^{-1}+rz_\sigma]^{-1}.
+ \label{clk:finite-resolvent}
+\end{align}
+For $m\ge m_0=3q+10$ the coefficient norm of
+\[
+ \mathcal D_m \overline H\left(e_z
+       \sum_{i+j\le2}\frac{\theta^i\sigma^j}{i!j!}Z_F^i\varsigma^j\right)
+ -\int\psi^2w_2(\psi)\,
+             \mathcal D_mR_n(\theta,\sigma;\cdot,\psi)\,d\omega
+\]
+is at most $C8^m\lambda^{c_v}$, where $c_v>0$ and $C$ are
+independent of $m$. The coefficient norm means the sum of the
+absolute values of the six coefficients.
+The filter is inside the model integral in this statement.
+\end{lemma}
+
+\begin{proof}
+We give a finite construction for each of the six coefficients. Fix $i,j$ with
+$i+j\le2$.
+
+\emph{Step 1: ordered segments.}
+Use the factorial
+identity
+\[
+ N^j=\sum_{d=0}^j
+ \left\{\begin{matrix}j\\d\end{matrix}\right\}(N)_d,\qquad
+ (N)_d=d!\binom Nd,
+\]
+with Stirling numbers of the second kind.
+The $d$ factors are represented by $d$ definite separating
+cuts. Resolve the $i$ volume factors into labelled vertices.
+Sort the definite cuts and the components containing these
+vertices along the ordered pivotal chain. They divide it
+into $k=i+d+1\le3$ segments. If two labelled vertices lie in the same
+component, we keep the segment between them and give it clock zero. If the
+clocks of the segments are $N_1,\ldots,N_k$, then
+\[
+ N=d+\sum_{\ell=1}^kN_\ell,\qquad
+ e_z(N)=(1-z/n)^d\prod_{\ell=1}^ke_z(N_\ell).
+\]
+Of the factor $n^{-j}$ in $\varsigma^j$, the part $n^{-d}$ normalizes the
+definite cuts, and there remains
+$n^{d-j}$, which is at most one.
+
+\emph{Step 2: finite cuts and parity.}
+Expand every segment by \eqref{clk:finite-cut} at the fixed
+order $q$. If a term containing a remainder has odd cycle
+rank, apply \eqref{clk:parity-cut} to one of its remainders.
+The branch retaining that remainder now has even rank.
+The polynomial branch may still have odd rank; if it still
+has a remainder, perform the same operation on the next one.
+There are at most three remainders, so this process terminates.
+In a terminal term at most one retained remainder has $q+1$
+cuts; the others have $q$ cuts. Every tested rank is even,
+at least $q+2$, and at most $3q+6$; its companion rank is at
+most $3q+8$. Every term with no remainder is a polynomial in
+$z$ of degree at most $3q+5$, including the factor
+$(1-z/n)^d$, and is annihilated by the chosen filter order.
+
+\emph{Step 3: the cycle law.}
+Keep the closing cluster at the even position zero. It always
+carries its two original marks. The seed vertices create at
+most two further marks, each position with multiplicity at
+most two. Within a remainder segment select an odd tested
+piece at distance at least three from its endpoints; one
+of the fourth and fifth pieces from an endpoint has this
+parity, and $q\ge16$ leaves sufficient room at the other end.
+All tested pieces are unmarked with unmarked neighbours.
+Tests on different segments are at distance at least six.
+Thus Proposition~\ref{clk:cycle-law} applies to every terminal
+remainder. Adjacent volume-marked odd positions
+cause no exception: the decorated trace theorem permits them;
+only the tested blocks require isolation.
+
+Switching all definite and selected cuts identifies these
+terms exactly with the corresponding decorated cycles. One case needs
+attention, that of two labelled vertices ($i=2$, $d=0$). At clock zero all
+binomial coefficients $\binom{N_\ell}{i'}$ with $i'\ge1$, and all remainders of
+order at least one, vanish. Thus a term with a selected cut in the segment
+between the two vertices forces them into different pieces, in either order,
+and each of these pieces has a single mark. In the terms with no selected cut
+in that segment, sum over the relative position of the two vertices,
+including the case of a common component. Both vertices are then free in one
+uncut piece, which carries a double mark. Neither the event of a common
+component nor its complement has to be evaluated separately.
+
+There
+are only $C_q$ terms. Their coefficients are bounded on
+$\mathcal D$, uniformly in $n\ge1$. The cycle law gives a
+real error $C_q\lambda^{c_0}$ for each coefficient, while
+its high-rank untested mass gives a disk bound $C_q$.
+Lemma~\ref{clk:analytic-transfer} bounds the filtered sum
+by $C_q8^m\lambda^{c_0/2}$.
+
+\emph{Step 4: identification of the model.}
+It remains to sum the model values of the terminal terms at a fixed
+$r=\psi(w)\in(0,1]$. For $\ell$ cuts, a cycle has rank $\ell+2$, and
+the $\ell+1$ seed pieces carry the marking polynomial
+$A(\theta,r)^{\ell+1}$: its coefficient of $\theta^i$ is
+$\sum_{a_0+\cdots+a_\ell=i}\prod_jw_{a_j}(r)/a_j!$, which is the expansion
+of $Z_F^i/i!$ over the pieces. The model value of the seed with $\ell$ cuts is
+therefore $r^\ell A(\theta,r)^{\ell+1}$, and the closing cluster gives the
+remaining factor $r^2w_2(r)$. The cut expansion of
+$e_z(N)$ contains $\ell$ cuts with the coefficient $(-z)^\ell$, and
+\[
+ \sum_{\ell\ge0}(-zr)^\ell A(\theta,r)^{\ell+1}
+       =[A(\theta,r)^{-1}+zr]^{-1}.
+\]
+This calculates the model for $j=0$. The clock factors are included through
+the exact identity
+\[
+ e_z(N)e^{\sigma N/n}=e_{z_\sigma}(N),
+\]
+which replaces $z$ by $z_\sigma$ and gives $R_n$.
+
+These series are used as follows. Together with its
+polynomial terms, the finite construction of Steps 1 and 2 has as model value,
+at fixed $r$ and for each coefficient of $\theta^i\sigma^j$, a rational
+function of $z$ which is regular at zero, since each test contributes a factor
+$g_z(r)$. Its Taylor coefficients at $z=0$ are determined by finitely many
+cuts at a time. They agree with those of $R_n$, because both arise by applying
+the rule $\ell$ cuts $\mapsto r^\ell A^{\ell+1}$ to the same binomial
+identities of Lemma~\ref{clk:cut}. The two rational functions are therefore
+equal, and after filtering only the terms with remainders are left.
+Multiplication by the
+closing factor $\psi^2w_2(\psi)$ gives the claimed formula.
+
+Only integrable high-rank remainders were integrated before
+filtering. After filtering, \eqref{clk:filter-localization}
+ensures integrability of every recombined coefficient, so
+no operation involved the divergent unfiltered closure.
+\end{proof}
+
+\begin{proposition}[Filtered scalar mass and volume--clock variance]
+\label{clk:filtered-moments}
+For $m\ge m_0$ on the stopped interval,
+\begin{align}
+ H(W_m)&\le C F_m(1)m^{-3}+\mathcal E_m(\lambda),\\
+ \overline H((Z_F-\varsigma)^2W_m)&\le C F_m(1)m^{-2}+\mathcal E_m(\lambda).
+ \label{clk:filtered-moment-bounds}
+\end{align}
+Here and below an error is admissible in the sense of
+Remark~\ref{clk:error-class}.
+\end{proposition}
+
+These are upper bounds for two different functionals, so their quotient is not a
+conditional second moment. In the proof of Proposition~\ref{clk:coupled} they are
+combined by the Cauchy--Schwarz inequality. For the closure alone one has the
+following interpretation. The integral which evaluates
+$\overline H(W_m)$ in the proof below is at least $cF_m(1)m^{-3}$, because
+$F_m(r)\ge r^mF_m(1)$. Up to the errors, the mean of $(Z_F-\varsigma)^2$ under
+$\overline H$ weighted by $W_m$ is therefore $O(m)$, while the clocks selected by
+the filter are typically of order $m$. This is the law of large numbers mentioned
+at the start of the section.
+
+\begin{proof}
+For the first assertion, cut the seed in the closure $q$ times.
+Its polynomial part disappears, and the remaining cycle has
+rank $q+2$, two marks on the closing cluster at position zero,
+and one unmarked odd tested position in the seed segment.
+The cycle law, the analytic transfer, and
+\eqref{clk:filter-identities} give
+\[
+ \overline H(W_m)=\int_0^1r^{-1}(1+2r)F_m(r)\,d\mathfrak m(r)
+                     +O(8^m\lambda^c).
+\]
+Apply \eqref{clk:filter-localization} and
+\eqref{clk:positive-closure}.
+
+For the second assertion set $\sigma=-\theta$ in
+Lemma~\ref{clk:finite-coefficients}. The coefficient of $\theta^2$ in
+$e^{\theta Z_F-\theta\varsigma}$ is $\frac12(Z_F-\varsigma)^2$. Direct
+inversion gives
+\begin{align*}
+ A(\theta,r)^{-1}&=1-r\theta-\tfrac12r\theta^2,\\
+ A(\theta,r)^{-1}+rz_{-\theta}
+ &=1+rz-\frac{rz}{n}\theta
+       -\frac r2\left(1+\frac{1-z/n}{n}\right)\theta^2.
+\end{align*}
+The terms of first order cancel, apart from a multiple of $1/n$: in the
+continuum limit volume and clock have the same mean along the chain.
+Consequently
+\begin{equation}
+ 2[\theta^2]R_n(\theta,-\theta;z,r)
+ =r g_z(r)^2\left(1+\frac{1-z/n}{n}\right)
+                 +2r^2(z/n)^2g_z(r)^3.
+ \label{clk:variance-cancellation}
+\end{equation}
+The corresponding coefficient in Lemma~\ref{clk:finite-coefficients} is
+$\overline H((Z_F-\varsigma)^2W_m)$. On the right its principal term is
+\[
+ \int_0^1(1+2r)\mathcal D_m[g_z(r)^2]\,d\mathfrak m(r).
+\]
+By \eqref{clk:filter-identities},
+$0\le\mathcal D_mg_z^2\le(m+1)F_m$.
+This proves the stated $F_m(1)m^{-2}$ bound. The two
+finite-$n$ corrections in \eqref{clk:variance-cancellation},
+after multiplication by the closing factor, have integrable
+absolute value $O(n^{-1})$ uniformly on $\mathcal D$.
+Cauchy's estimate gives $O(8^m/n)$ after filtering.
+Equation \eqref{clk:stopped-consequences} absorbs this into
+an admissible error. Without the cancellation of the first-order terms there
+would be a term with
+$g_z^3$ and no factor $n^{-2}$. Its filter has a multiplier of order $m^2$, and
+the resulting bound $F_m(1)m^{-1}$ would not suffice for the summation over
+filter orders in Section~\ref{boot:section}.
+\end{proof}
+
+
+\subsection{Volume and pivotal distance}
+
+The filtered comparison of $Z_F$ with $\varsigma$ involves $M$ only through
+$H(Z_F\phi)=M(\phi)-K(\phi)$. We must therefore show that the exterior volume
+term $K$ is negligible after filtering, that is, of the same order $m^{-3}$ as
+$H(W_m)$. The analogous bound for the exterior displacement is needed for the
+spatial amplitude. A single estimate treats both. The difficulty is that
+the closure of $K$ has three volume marks on one cluster, which is outside the
+catalogue. We therefore cap the mark at a small negative power of $\lambda$,
+which leaves a dominated double mark.
+
+\begin{lemma}[A dominated spectator in a cut closure]\label{clk:spectator}
+Let $f_\Lambda$ be a mark on the closing cluster, with
+$0\le f_\Lambda\le Z^2$, whose fixed-label test is increasing: it is of the form
+\eqref{clk:dominated-form} with $a=2$ and satisfies the hypotheses of
+Lemma~\ref{clk:dominated-mark}.
+This includes both a nondecreasing cap on the cluster
+volume and a bounded weight depending only on retained labels.
+Suppose that for some function $\Phi$ of the closing cluster
+\[
+ \Lambda f_\Lambda\le \Phi,\qquad
+ \widehat{\mathbb E}\Phi\le C,\qquad \Lambda\ge1.
+\]
+Let $\overline H_\Lambda$ be the closure \eqref{clk:closure} with its
+closing factor $|K|^2$ replaced by $\zeta^2f_\Lambda(K)$.
+For $m\ge m_0$,
+\begin{equation}
+ \Lambda \overline H_\Lambda(W_m)
+ \le C F_m(1)m^{-3}+C\Lambda8^m\lambda^{c_e/2},
+ \label{clk:spectator-bound}
+\end{equation}
+where $c_e>0$ and the constants are uniform in $\Lambda$.
+\end{lemma}
+
+\begin{proof}
+Cut the seed $q$ times. The closing mark is unchanged by the
+switching, and the resulting cycle has rank $q+2$, the dominated mark at
+position zero, and one test at an odd isolated position. By
+Lemma~\ref{clk:dominated-mark}, the genuine and alternating measures with this
+mark can be compared with constants that do not depend on $f_\Lambda$, and
+Proposition~\ref{clk:cycle-law} applies with the
+diagonal profile $p_\Lambda(w)=(u_{w/\xi},f_\Lambda u_{w/\xi})$.
+The fixed-rank real error is $C\lambda^{c_e}$ and its disk
+bound is $C$, uniformly in the cap. The finite polynomial
+vanishes under $\mathcal D_m$, so Lemma~\ref{clk:analytic-transfer} and
+\eqref{clk:filter-identities} give
+\[
+ \overline H_\Lambda(W_m)
+ =\int_{|w|\le\lambda^{-\varrho}}
+       \psi(w)^2p_\Lambda(w)F_m(\psi(w))\,d\omega(w)
+       +O(8^m\lambda^{c_e/2}).
+\]
+The omitted frequencies are already included in the
+fixed-rank trace error. By \eqref{cyc:dominated-profile},
+$\Lambda p_\Lambda(w)\le2\widehat{\mathbb E}\Phi/\psi(w)$.
+After multiplication by $\Lambda$, the main integral is thus at most
+\[
+ C\int\psi(w)F_m(\psi(w))\,d\omega(w)
+ =C\int_0^1 r^{-3}F_m(r)\,d\mathfrak m(r).
+\]
+Apply \eqref{clk:filter-localization} with $j=3$.
+\end{proof}
+
+\begin{proposition}[Filtered exterior marks]\label{clk:exterior-cap}
+For $m\ge m_0$,
+\begin{equation}
+ K(W_m)+H(|Y|^2W_m)
+ \le C F_m(1)m^{-3}+\mathcal E_m(\lambda).
+ \label{clk:exterior-cap-bound}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+In both cases we split the exterior mark into a capped part, to which
+Lemma~\ref{clk:spectator} applies, and a tail controlled by a high moment. The
+cap $\Lambda$ is chosen at the end.
+
+\emph{Step 1: the exterior volume.}
+Split the squared exterior volume before making a
+closure. For integers $a\ge0$ put
+\[
+ h_\Lambda(a)=a\min(a,\Lambda\zeta),\qquad
+ h_>(a)=a(a-\Lambda\zeta)_+,\qquad a^2=h_\Lambda(a)+h_>(a).
+\]
+Both functions are increasing. Replace the squared volume
+in $q_{12}$ by either of them to obtain $q_{12,\Lambda}$ and
+$q_{12,>}$, and correspondingly $\mu_{K,\Lambda}$ and $\mu_{K,>}$. Both
+deficits are nonnegative: condition on
+the first root cluster and use domain monotonicity for the
+second, increasing, factor. Harris's inequality bounds the
+capped deficit by its same-cluster term, which has the closing factor
+$|K|h_\Lambda(|K|)=\zeta^3Z^2\min(Z,\Lambda)$. Thus for every nonnegative test $\phi$,
+\[
+ \frac{\mu_{K,\Lambda}(\phi)}{U_2\zeta}
+ \le \Lambda \overline H_\Lambda(\phi),\qquad
+ f_\Lambda=Z^2\min(Z,\Lambda)/\Lambda.
+\]
+The fixed-label test is $\min(Z,\Lambda)/\Lambda$, a nondecreasing function
+of the volume with values in $[0,1]$. Also $\Lambda f_\Lambda\le Z^3$, whose
+biased expectation is
+bounded by a fixed volume moment.
+
+For $0\le\phi\le1$, drop
+the subtracted term of the tail deficit. By domain monotonicity, for every
+fixed integer $p\ge0$,
+\[
+ q_{12,>}^F(x,y)\le\chi\,\mathbb E\,h_>(|K_0|)
+ \le\chi\frac{\mathbb E|K_0|^{p+2}}{(\Lambda\zeta)^p},\qquad
+ \mathbb E|K_0|^{p+2}=\chi\zeta^{p+1}\widehat{\mathbb E}Z^{p+1}.
+\]
+Since $\sum_xJ(x,b)\le1$, the sum over the contacts and the seed ends costs at
+most $\langle|F|^2\rangle=\chi$. Hence
+\[
+ \frac{\mu_{K,>}(\phi)}{U_2\zeta}
+ \le\frac{\widehat{\mathbb E}Z^{p+1}}{\Lambda^pG^2\lambda}.
+\]
+
+\emph{Step 2: the exterior displacement.}
+Put
+\[
+ b_\Lambda(v)=\min(|v|^2/\xi^2,\Lambda)/\Lambda,\qquad
+ f_\Lambda(A)=\zeta^{-2}\sum_{x',y'\in A}b_\Lambda(y'-x').
+\]
+At fixed labels $b_\Lambda$ is a constant in $[0,1]$, so
+\eqref{clk:dominated-form} holds with a test depending on the labels alone.
+It is a shape mark with $0\le f_\Lambda\le Z_A^2$ and
+$\Lambda f_\Lambda\le Z_A^2\mathcal L(A)$, where
+$\mathcal L(A)=|A|^{-2}\sum_{x',y'\in A}|y'-x'|^2/\xi^2$, as in
+Proposition~\ref{base:spatial-moments}. The
+vertex-resolved Harris inequality
+\[
+ D^F(x,x';y,y')
+ \le\mathbb P^F(x\leftrightarrow x',\,y\leftrightarrow y',
+                                      \,x\leftrightarrow y)
+\]
+gives the capped closure. Let $w_j(v)=(1+|v|/\xi)^{2j}$. As
+$|v|^2/\xi^2\le\Lambda b_\Lambda(v)+\Lambda^{-p}w_{p+1}(v)$, positivity of the
+deficit measure
+gives, for $0\le\phi\le1$,
+\[
+ H(|Y|^2\phi)\le\Lambda \overline H_\Lambda(\phi)
+        +\Lambda^{-p}\frac{\mu_H[w_{p+1};1]}{U_2}.
+\]
+
+\emph{Step 3: the moments used in Step 2.}
+Since
+$D^F(x,x';y,y')\le\tau^F(x,x')\tau^F(y,y')\le\tau(x'-x)\tau(y'-y)$, and since
+$w_j$ is
+submultiplicative under addition, summing the two exterior
+vertices and the two contacts gives
+\begin{equation}
+ \mu_H[w_j;1]\le C_j\chi^2
+       \left\langle\sum_{b,c\in F}w_j(c-b)\right\rangle
+       =C_j\chi^2\sum_xw_j(x)\tau(x)\le C_j\chi^3.
+ \label{clk:labelled-moment}
+\end{equation}
+The finite-range contact displacements cost only a constant,
+because they are at most $\xi$ on the present interval. The last inequality
+is Proposition~\ref{base:spatial-moments}. Also, Jensen's
+inequality at fixed cluster gives
+\[
+ \widehat{\mathbb E}\mathcal L^2
+ \le\chi^{-1}\left\langle\sum_{x',y'\in A}
+                       |y'-x'|^4/\xi^4\right\rangle
+ =\chi^{-1}\sum_x|x|^4\tau(x)/\xi^4\le C.
+\]
+Therefore
+$\widehat{\mathbb E}(Z^2\mathcal L)
+\le(\widehat{\mathbb E}Z^4\,\widehat{\mathbb E}\mathcal L^2)^{1/2}\le C$,
+as required in Lemma~\ref{clk:spectator}.
+
+\emph{Step 4: choice of the cap.}
+In both cases the tail is at most $C_p\Lambda^{-p}\lambda^{-2}$, since
+$U_2=G^2\chi^3\lambda$ and $G^2\ge c\lambda$
+by \eqref{clk:stopped-consequences}. Apply
+Lemma~\ref{clk:spectator} with
+$\Lambda=\lambda^{-a}$, $a=c_e/4$, and fix
+$p\ge3/a$. Its filtered error is
+$C8^m\lambda^{c_e/4}$ and the tail is $O(\lambda)$.
+The exponent $c_e$ depends only on the cycle catalogue, not on $p$. Thus $c_e$
+is fixed first and then the moment orders, all
+before $L$ and before the
+varying filter order. This proves
+\eqref{clk:exterior-cap-bound}.
+\end{proof}
+
+
+We can now carry out the comparison. For an interval $[s,t]$ let
+$J_h=\int_s^t\lambda h$ and $J_d=\int_s^t\lambda d$. By the values of the
+stationary profiles at zero,
+\begin{equation}
+ J_h=J_H(0),\qquad J_d=J_{M^\circ}(0)-J_h .
+ \label{clk:discrepancy-values}
+\end{equation}
+
+\begin{proposition}[Coupled integrated discrepancies]\label{clk:coupled}
+For every fixed $\ell_0$ there are $C,m_0$ and an admissible
+error such that, whenever
+$s_0\le s\le t\le T-1$ and
+$\ell=\int_s^t\lambda\le\ell_0$, one has, for every $m\ge m_0$,
+\begin{equation}
+ |J_d|\le\frac Cm|J_h|+C\ell m^{-3/2}
+                       +\mathcal E_m(\lambda(s)).
+ \label{clk:coupled-bound}
+\end{equation}
+The constants are independent of the length of the interval
+and of $m$.
+\end{proposition}
+
+The value $m_0=3q+10$ fixed above is suitable. The plan is as follows. The
+observable $H((Z_F-\varsigma)W_m)$ is small by Cauchy--Schwarz and the two
+filtered moments. On the other hand it is a filtered combination of $M$ and
+$\partial_zH$. Its time integral can therefore be computed from the
+transport equation in terms of $J_h$ and $J_d$, and in this combination the
+large coefficient $\kappa_m$ multiplies only $J_d$.
+
+\begin{proof}
+\emph{Step 1: the observable.}
+Differentiating the discrete test, $\varsigma e_z=-(1-z/n)\partial_ze_z$. This
+gives the exact identity
+\begin{equation}
+ H((Z_F-\varsigma)e_z)=M(e_z)-K(e_z)+(1-z/n)\partial_zH(t,z).
+ \label{clk:observable-identity}
+\end{equation}
+Apply
+$\mathcal D_m$, multiply by $\lambda$, and integrate.
+
+\emph{Step 2: the left side.}
+By Cauchy--Schwarz for the positive measure $H(\,\cdot\,W_m)$,
+Proposition~\ref{clk:filtered-moments}, and
+\eqref{clk:positive-closure},
+\[
+ |H((Z_F-\varsigma)W_m)|
+ \le[H(W_m)\,\overline H((Z_F-\varsigma)^2W_m)]^{1/2}
+ \le C F_m(1)m^{-5/2}+\mathcal E_m(\lambda).
+\]
+
+\emph{Step 3: two small terms on the right.}
+The exterior term $K(W_m)$ is bounded by
+Proposition~\ref{clk:exterior-cap}. On the disk $\mathcal D$, since
+$|1-z/n|\le1-1/(8n)$,
+\[
+ \sup_N(N/n)|1-z/n|^{N-1}\le C,\qquad
+ |z\partial_zH|\le CH(t,0).
+\]
+Thus the correction
+$(z/n)\partial_zH$, after filtering by Cauchy's estimate and integration on a
+bounded-coupling-time interval, costs at most
+$C8^m\sup_{[s,t]}n^{-1}$, an admissible error. The integrals of the errors
+$\lambda\mathcal E_m(\lambda)$ are admissible by
+Remark~\ref{clk:error-class}.
+We conclude that
+\begin{equation}
+ \left|\mathcal D_m\int_s^t\lambda(M+\partial_zH)\,dl\right|
+ \le C\ell F_m(1)m^{-5/2}+\mathcal E_m(\lambda(s)).
+ \label{clk:filtered-observable}
+\end{equation}
+
+\emph{Step 4: evaluation by transport.}
+Since $M=M^\circ+H$, the integral in \eqref{clk:filtered-observable} is
+\[
+ J_{M^\circ}+J_H+J_H'+\ell\,(H_*+M_*^\circ+H_*').
+\]
+By Proposition~\ref{clk:integrated} and
+Lemma~\ref{clk:analytic-transfer}, including its derivative
+assertion for $J_H'$, its filter equals
+\[
+ \mathcal D_m(K_1+K_1')J_h+\kappa_mJ_{M^\circ}(0)
+       +\ell\,\mathcal D_m(H_*+M_*^\circ+H_*')
+       +\mathcal E_m(\lambda(s)).
+\]
+As $\partial_zg_z=-rg_z^2$, the stationary profiles satisfy
+$H_*+M_*^\circ+H_*'=\int(1+2r)g_z(r)\,d\mathfrak m(r)$, so the third
+term has size
+$O(\ell F_m(1)m^{-3})$ by \eqref{clk:filter-localization}.
+
+For the kernels, an integration by parts in $r$ gives
+\[
+ K_1'(z)+K_1(z)+K_2(z)
+      =2\int_0^1(1-r)(1+2r)g_z(r)\,dr.
+\]
+Indeed $g_z^2=g_z+r\partial_rg_z$ and the boundary terms of
+$r^2(1-r)g_z$ vanish. Consequently
+\[
+ \mathcal D_m(K_1+K_1')=-\kappa_m+\beta_m,\qquad
+ 0\le\beta_m\le3\alpha_m .
+\]
+By \eqref{clk:discrepancy-values}, the terms with $\kappa_m$ combine to
+$\kappa_m(J_{M^\circ}(0)-J_h)=\kappa_mJ_d$.
+
+\emph{Step 5: conclusion.}
+The preceding bounds yield
+\[
+ \kappa_m|J_d|
+ \le3\alpha_m|J_h|+C\ell F_m(1)m^{-5/2}
+                         +\mathcal E_m(\lambda(s)).
+\]
+Divide by $\kappa_m\asymp F_m(1)/m$ and use
+$\alpha_m/\kappa_m\le2/(m+1)$.
+Multiplication of an admissible error by $m/F_m(1)$ only
+changes its fixed polynomial and exponential factors.
+\end{proof}
+
+
+The last result bounds $h$ from below. By the BK inequality and the finite cut
+identity with parameter $z$, the normalized loss $Q/U_2$ is at least the
+corresponding model value minus an error $C(1+z)^q\lambda^c$, for
+$1\le z\le\lambda^{-1/10}$. The model value tends to one as $z\to\infty$, and we
+take $z$ to be a small negative power of $\lambda$.
+The clock used here is not that of the seed. It counts the bridges of an
+exterior cluster.
+
+\begin{proposition}[Stopped bridge bound]\label{clk:bridge}
+There is a fixed $\kappa>0$ such that, uniformly on the whole
+stopped interval,
+\begin{equation}
+ h(t)\ge-C\lambda(t)^\kappa .
+ \label{clk:bridge-bound}
+\end{equation}
+In particular
+$\int_{s_0}^t\lambda h^-\le C\lambda(s_0)^\kappa/(10\kappa)$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: bridges in the deficit.}
+Fix a seed $F$, roots $x,y\notin F$, and volume labels
+$x',y'$. In the complement of $F$ let $N^{\rm br}$ count the
+open bonds which separate $\{x,x'\}$ from $\{y,y'\}$, when
+all four vertices lie in one cluster and each pair remains
+connected on its side; put $N^{\rm br}=0$ otherwise. The disjoint occurrence of
+$\{x\leftrightarrow x'\}$ and $\{y\leftrightarrow y'\}$
+contains two disjoint events: the connections are in
+different clusters, or $N^{\rm br}\ge1$. On the second event
+the two sides of any one bridge give disjoint witnesses.
+The BK inequality therefore gives
+\[
+ D^F(x,x';y,y')\ge\mathbb P^F(N^{\rm br}\ge1).
+\]
+After summing labels and contacts, and using
+$0\le1-e_z(N)\le\mathbf1_{\{N\ge1\}}$,
+\begin{equation}
+ H(t,0)\ge \overline H(1-e_z(N^{\rm br}))\qquad(0\le z\le n),
+ \label{clk:bridge-closure}
+\end{equation}
+where the closure now retains its four exterior vertices, and
+$|K_x^F|^2$ in \eqref{clk:closure} is resolved into the sum over $x',y'$.
+
+\emph{Step 2: cutting the bridges.}
+Cut the bridge clock at the fixed even order $q$. Since
+$1-e_z$ has zero constant term,
+\[
+ 1-e_z(N^{\rm br})
+ =-\sum_{i=1}^{q-1}(-z)^in^{-i}\binom{N^{\rm br}}i
+                      -z^qR_{q,3}(z;N^{\rm br}).
+\]
+Closing $i\ge1$ chosen bridges splits the closing cluster into
+$i+1$ components. The first contains $x,x'$ and the last
+contains $y,y'$. Together with the seed they form a cycle
+of rank $i+2$, with a single volume mark at each of two
+distinct positions. Its normalized profile is
+$k_{i+2}=\int r^i\,d\mathfrak m(r)$, with error $O(\lambda^c)$,
+by Theorem~\ref{cyc:fixed-rank}.
+
+\emph{Step 3: the remainder.}
+The remainder has rank $q+2$. Place the seed at position
+zero, the closing pieces at positions $1,\ldots,q+1$,
+and the test on the fourth closing piece, at position four.
+Colour position zero odd. The two volume marks at positions
+$1,q+1$ are then even; the test is odd and its neighbours
+are unmarked. Thus it is a supported decorated cycle.
+Only an upper bound is required for the remainder, since
+its coefficient $-z^q$ is negative. Its decreasing test is
+therefore covered directly by the genuine/alternating
+upper comparison of Theorem~\ref{cyc:decorated}, without a two-sided transfer
+at large
+$z$. Lemma~\ref{clk:one-block} and the alternating tested
+trace of Theorem~\ref{cyc:marked-trace} give, for
+$1\le z\le\lambda^{-1/10}$,
+\[
+ \overline H(R_{q,3}(z;N^{\rm br}))
+ \le\int_0^1r^qg_z(r)\,d\mathfrak m(r)+C\lambda^{c_{\rm br}}.
+\]
+
+\emph{Step 4: choice of $z$.}
+The finite geometric identity \eqref{clk:finite-geometric} now gives
+\[
+ H(t,0)\ge\int_0^1(1-g_z(r))\,d\mathfrak m(r)
+                     -C(1+z)^q\lambda^{c_{\rm br}}.
+\]
+Here $\mathfrak m$ has mass one and
+$\int g_z\,d\mathfrak m\le
+z^{-1/2}\int r^{-1/2}\,d\mathfrak m\le4z^{-1/2}$. Choose
+$z=\lambda^{-\varepsilon}$ with
+$\varepsilon=\min(1/10,c_{\rm br}/(2q))$. The two errors are then
+$O(\lambda^{\varepsilon/2})$ and $O(\lambda^{c_{\rm br}/2})$, and
+$z\le n$ holds for large $L$ by \eqref{clk:stopped-consequences}.
+This proves \eqref{clk:bridge-bound} with
+$\kappa=\min(\varepsilon/2,c_{\rm br}/2)>0$.
+All constants are independent of $T$. The integral assertion follows from
+\eqref{clk:power-integral}.
+\end{proof}

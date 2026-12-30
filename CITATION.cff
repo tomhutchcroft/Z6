@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this library, please cite it as below."
+type: software
+title: "Six-dimensional percolation in Lean"
+authors:
+  - family-names: Hutchcroft
+    given-names: Tom
+repository-code: "https://github.com/tomhutchcroft/Z6"
+license: Apache-2.0

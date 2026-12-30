@@ -1,0 +1,75 @@
+\documentclass[11pt]{article}
+\usepackage[T1,OT1]{fontenc}
+\usepackage{array,longtable}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand*{\l@subsection}{\@dottedtocline{2}{1.5em}{3.2em}}
+\makeatother
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1em}
+
+\hypersetup{pdftitle={Large percolation clusters in six dimensions},bookmarksdepth=2}
+
+\title{Large percolation clusters in six dimensions}
+\author{Written by AI assistants at the direction of T.~Hutchcroft; human version to follow}
+\date{}
+\begin{document}
+\begin{center}
+{\Large\bfseries Large percolation clusters in six dimensions}\\[1.2ex]
+Written by AI assistants at the direction of T.~Hutchcroft; human version to follow
+\end{center}
+\begin{abstract}
+We study finite-range Bernoulli bond percolation on $\mathbb Z^6$ with a
+uniform interaction over a sufficiently large box. At each fixed
+sufficiently large range, we determine the logarithmic corrections to the
+susceptibility, cluster-volume scale, and correlation length, and prove that
+the corresponding amplitudes exist, are positive, and satisfy a universal
+relation. We also identify the scaling limit of the occupation measure at
+criticality, and on the subcritical side of the critical window, as a mixture
+of integrated super-Brownian excursions, and obtain the critical cluster-volume tail.
+Finally, we prove pointwise asymptotics for the two-point function, uniformly up to
+and including criticality, where it is asymptotic to a multiple of
+$|x|^{-4}(\log|x|)^{1/21}$. The proof follows the merger
+evolution of finite clusters. Concentration of attachment and positive
+contact cycles determine the leading flow, while a comparison of volume
+and pivotal distance controls its integrated error.
+\end{abstract}
+\tableofcontents
+\clearpage
+\input{sections/01-introduction}
+\input{sections/02-foundations}
+\input{sections/03-geometry}
+\input{sections/04-operator}
+\input{sections/05-concentration}
+\input{sections/06-cycles}
+\input{sections/07-losses}
+\input{sections/08-entry}
+\input{sections/09-clocks}
+\input{sections/10-continuation}
+\input{sections/11-clusters}
+\input{sections/11b-two-point}
+\clearpage
+\appendix
+\begingroup
+\fontencoding{T1}\selectfont
+\input{sections/12-formalization}
+\endgroup
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\input{bibliography}
+
+\end{document}

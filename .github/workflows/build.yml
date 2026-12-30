@@ -1,0 +1,104 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Mathlib and this library together need about 30 GB.
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup \
+            /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/share/swift
+          sudo docker image prune --all --force > /dev/null || true
+          df -h .
+          nproc
+          free -h
+
+      - name: Install elan
+        env:
+          ELAN_VERSION: v4.5.0
+          ELAN_SHA256: 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4
+        run: |
+          curl -sSfL --retry 5 -o "$RUNNER_TEMP/elan.tar.gz" \
+            "https://github.com/leanprover/elan/releases/download/$ELAN_VERSION/elan-x86_64-unknown-linux-gnu.tar.gz"
+          echo "$ELAN_SHA256  $RUNNER_TEMP/elan.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/elan-init" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      # This clones the dependencies, so it has to come before restoring their build output.
+      - name: Get dependencies and the Mathlib cache
+        run: |
+          lake exe cache get
+          df -h .
+
+      - name: Restore earlier build output
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            .lake/build
+            .lake/packages/perclib/.lake/build
+            .lake/packages/TauCeti/.lake/build
+          key: z6-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            z6-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+
+      # Stops before the job limit, so that a rerun can continue from the saved output.
+      - name: Build
+        run: timeout --signal=INT --kill-after=2m 310m lake build Z6
+
+      - name: Check the axioms of the main theorems
+        run: |
+          cat > "$RUNNER_TEMP/Axioms.lean" <<'LEAN'
+          module
+          import Z6
+          #print axioms Z6.logarithmic_corrections
+          #print axioms Z6.critical_window
+          #print axioms Z6.ise_existsUnique
+          #print axioms Z6.two_point_function
+          #print axioms Z6.two_point_function_relative
+          LEAN
+          lake env lean "$RUNNER_TEMP/Axioms.lean" | tee "$RUNNER_TEMP/axioms.txt"
+          diff "$RUNNER_TEMP/axioms.txt" - <<'EXPECTED'
+          'Z6.logarithmic_corrections' depends on axioms: [propext, Classical.choice, Quot.sound]
+          'Z6.critical_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+          'Z6.ise_existsUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+          'Z6.two_point_function' depends on axioms: [propext, Classical.choice, Quot.sound]
+          'Z6.two_point_function_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+          EXPECTED
+
+      - name: Show disk use
+        if: always()
+        run: df -h . && du -sh .lake/build .lake/packages/*/.lake/build || true
+
+      - name: Save build output
+        if: always() && github.event_name != 'pull_request'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            .lake/build
+            .lake/packages/perclib/.lake/build
+            .lake/packages/TauCeti/.lake/build
+          key: z6-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.run_id }}-${{ github.run_attempt }}

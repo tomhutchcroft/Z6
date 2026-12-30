@@ -1,0 +1,377 @@
+\section{Introduction}
+
+Large critical percolation clusters in high dimensions have the spatial
+structure of critical branching trees. Distinct parts of a cluster rarely
+meet, the critical exponents take the values they have on a regular tree,
+and the continuum occupation measure is integrated super-Brownian
+excursion. Hara and Slade identified its
+two- and three-point functions for nearest-neighbour percolation in
+sufficiently high dimensions \cite{HaraSlade2000}; the full
+occupation-measure limit for high-dimensional percolation was proved
+independently by Blanc-Renaudie and Hutchcroft \cite{BlancRenaudieHutchcroft2026}
+and by Cabezas, Croydon, Fribergh and Kawamoto \cite{CabezasEtAl2026}, the latter
+using the asymptotics of the $k$-point functions of \cite{ChatterjeeEtAl2026}.
+
+Dimension six is the borderline case of this picture. Heuristically, distinct
+branches now have additional contacts at every scale, and the effect of those
+at a given scale decays only like the inverse of the logarithm of the scale.
+The occupation measure therefore still has a tree-like limit, but
+the accumulated effect of the contacts changes the relation between the
+volume of a cluster, the correlation length and the distance from criticality
+by powers of a logarithm. Such corrections were predicted by
+Essam, Gaunt and Guttmann \cite{EssamGauntGuttmann1978}, who used
+renormalization group methods to find them for the susceptibility, the
+correlation length and the behaviour at criticality; see also
+\cite{RuizLorenzo1998,StenullJanssen2003}. That critical percolation in six
+dimensions should still converge to super-Brownian motion, after logarithmic
+corrections, is predicted in \cite{Hutchcroft2026ICM} and
+\cite[Remark~1.7]{BlancRenaudieHutchcroft2026}.
+We determine these powers, prove that the corresponding amplitudes exist, are
+positive and satisfy a universal relation, identify the
+limiting occupation measure, and find the pointwise asymptotics of the two-point
+function, for finite-range percolation at fixed
+sufficiently large range.
+
+\subsection{Main results}
+
+We consider finite-range bond percolation on $\mathbb Z^6$. For an integer
+$L\ge1$, let
+\[
+ D_L=(2L+1)^6-1,\qquad
+ J(x)=D_L^{-1}\mathbf1_{\{0<\|x\|_\infty\le L\}}.
+\]
+At intensity $\beta\ge0$, the bonds are independent and $\{x,y\}$ is open
+with probability $1-e^{-\beta J(y-x)}$. Write $K$ for the cluster of the
+origin, and
+\[
+ \chi=\mathbb E_\beta|K|,\qquad
+ \zeta=\frac{\mathbb E_\beta|K|^2}{\chi},\qquad
+ \xi^2=\frac1\chi\mathbb E_\beta\sum_{x\in K}|x|^2
+\]
+for the susceptibility, the typical volume of a large cluster, and the
+square of the correlation length of order two. The last two are used only
+when $\chi<\infty$. The critical intensity is
+$\beta_c=\beta_c(L)=\sup\{\beta:\chi(\beta)<\infty\}$; it is finite and
+positive, and $\chi(\beta_c)=\infty$ (Lemma~\ref{base:divergence}; the
+positivity goes back to \cite{Hammersley1957}, and for finiteness see
+\cite{BroadbentHammersley1957,Hammersley1959}).
+All norms on $\mathbb R^6$ without a subscript are Euclidean. The range $L$
+will be fixed throughout the limit $\beta\uparrow\beta_c$.
+
+\begin{theorem}[Logarithmic corrections]\label{main:amplitudes}
+For all sufficiently large $L$, there are positive constants
+$c_G,c_V,c_S$ satisfying
+\[
+ C_4\frac{c_V^2}{c_S^3}=\frac2{21},\qquad C_4=\frac9{2\pi^3},
+\]
+such that, with $\varepsilon=\beta_c-\beta$,
+\begin{align*}
+ \chi&\sim\frac{|\log\varepsilon|^{2/7}}{c_G\varepsilon},&
+ \zeta&\sim\frac{c_V}{c_G^2\varepsilon^2},&
+ \xi&\sim\sqrt{\frac{c_S}{c_G}}\,
+        \varepsilon^{-1/2}|\log\varepsilon|^{5/42}.
+\end{align*}
+Moreover, with $t=\log\chi$,
+\[
+ G:=\frac{\partial_\beta\chi}{\chi^2}\sim c_Gt^{-2/7},\qquad
+ V:=\frac{\zeta}{\chi^2}\sim c_Vt^{-4/7},\qquad
+ S:=\frac{\xi^2}{\chi}\sim c_St^{-1/21}
+\]
+as $t\to\infty$, that is, as $\beta\uparrow\beta_c$.
+\end{theorem}
+
+The susceptibility is differentiable on $(0,\beta_c)$; see
+Lemma~\ref{base:moment-generator}. The asymptotics in $\varepsilon$ follow from those in $t$
+by integrating $\partial_\beta(\chi^{-1})=-G$ and using $\zeta=V\chi^2$ and
+$\xi^2=S\chi$. In the mean-field regime $G$, $V$ and $S$
+would converge to positive constants; the theorem says that in six
+dimensions they vanish as explicit powers of $\log\chi$. The relation
+between $c_V$ and $c_S$ is a consequence of the evolution of a single
+dimensionless coupling, introduced below, whose decay is universal. Exact relations
+between amplitudes at a marginal dimension go back to
+\cite{AharonyHalperin1975}; for percolation see \cite{Aharony1980}.
+The amplitudes themselves depend on $L$.
+
+A prime or a dot on a function of $t$ denotes differentiation in $t$; intensity
+derivatives are written $\partial_\beta$.
+
+Let $\mathcal I$ be unit-mass integrated super-Brownian excursion in
+$\mathbb R^6$ \cite{Aldous1993ISE,LeGall1999}. Our normalization is the continuum random tree coded by twice
+a standard Brownian excursion, embedded by Brownian motion with covariance
+$\frac16 I_6$ per unit tree length \cite{Aldous1993}. The law of
+$\mathcal I$ is determined by its moment measures, which have explicit
+tree formulas recalled in Section~\ref{sec:cluster-limits}; it is through
+these that we identify it. For a finite measure $\mu$, let $D_a\mu$
+be its image under $x\mapsto ax$.
+
+\begin{theorem}[Critical window]\label{main:ise}
+For $L$ as in Theorem~\ref{main:amplitudes} and integers $n\ge2$, put
+\[
+ r_n=\left(\frac{c_S}{\sqrt{c_V}}\right)^{1/2}
+       n^{1/4}\left(\tfrac12\log n\right)^{5/42},\qquad
+ \eta_n=\frac{(\tfrac12\log n)^{2/7}}{\sqrt{c_Vn}},\qquad
+ \mu_n=\frac1n\sum_{x\in K}\delta_{x/r_n}.
+\]
+Suppose $\beta_n\le\beta_c$ and
+\[
+ n(\beta_c-\beta_n)^2\frac{c_G^2}{c_V}\longrightarrow w\in[0,\infty).
+\]
+For every $s>0$, weakly as finite measures on the space of finite Borel
+measures on $\mathbb R^6$,
+\[
+ \eta_n^{-1}\mathbb P_{\beta_n}(|K|\ge sn,\ \mu_n\in\cdot)
+ \ \Longrightarrow\
+ \int_s^\infty\frac{e^{-wu/2}}{\sqrt{2\pi}\,u^{3/2}}
+       \operatorname{Law}(uD_{u^{1/4}}\mathcal I)\,du.
+\]
+In particular,
+\[
+ \mathbb P_{\beta_c}(|K|\ge n)
+ \sim\sqrt{\frac2{\pi c_V}}\,
+       \frac{(\tfrac12\log n)^{2/7}}{\sqrt n},
+\]
+and, conditionally on $|K|\ge n$ at criticality,
+\[
+ \frac1{|K|}\sum_{x\in K}\delta_{x/r_{|K|}}
+ \ \Longrightarrow\ \mathcal I.
+\]
+\end{theorem}
+
+Here $\mu_n$ is considered on finite clusters, and $\eta_n$ is unrelated to the
+variances $\eta_1,\eta_2$ of Section~\ref{sec:foundations}. The first statement and the tail
+asymptotic together contain the fact that there is no infinite
+cluster at $\beta_c$. This fact is also obtained, for every $L\ge1$, in recent
+unrefereed preprints \cite{OpenAI2026b,Pei2026}. For the nearest-neighbour model it was
+reduced to a correlation inequality by Kozma and Nitzan \cite{KozmaNitzan2024}
+and proved in Lean by Leder \cite{Leder2026}; see
+Section~\ref{sec:related-work}. The parameter $w\ge0$ measures the position on the
+subcritical side of the critical window: at $w=0$ the volume tail is that of the total progeny of a critical
+branching process \cite{Otter1949}, up to the
+logarithm, and for $w>0$ it is cut off
+exponentially at scale $n$.
+
+The third theorem concerns the two-point function
+$\tau_\beta(x)=\mathbb P_\beta(0\leftrightarrow x)$. For $z\ge0$ let
+\[
+ F(z)=\frac{27}{\pi^3}\int_0^\infty s^{-3}e^{-3/s-z^2s}\,ds,
+ \qquad F(0)=\frac3{\pi^3}.
+\]
+
+\begin{theorem}[The two-point function]\label{main:two-point}
+For all sufficiently large $L$, with $c_S$ as in Theorem~\ref{main:amplitudes},
+\[
+ \tau_{\beta_c}(x)\sim\frac{3\cdot2^{1/21}}{\pi^3c_S}\,
+ |x|^{-4}(\log|x|)^{1/21}
+ \qquad\text{as }|x|\to\infty.
+\]
+Below criticality,
+\[
+ c_S|x|^4(2\log|x|)^{-1/21}\,\tau_\beta(x)
+ =F\left(\frac{|x|}{\xi(\beta)}\right)+o(1)
+ \qquad\text{as }|x|\to\infty,
+\]
+uniformly over $0<\beta<\beta_c$. Moreover, there are constants $c,C>0$ depending
+only on $L$ such that, for all $|x|\ge2$ and $0<\beta<\beta_c$,
+\begin{gather*}
+ c|x|^{-4}(\log|x|)^{1/21}\le\tau_{\beta_c}(x)\le C|x|^{-4}(\log|x|)^{1/21},\\
+ \tau_\beta(x)\le C|x|^{-4}(\log|x|)^{1/21}
+ \left(1+\frac1{\xi(\beta)}\right)^{-c|x|}.
+\end{gather*}
+\end{theorem}
+
+The asymptotics hold at every site far from the origin, in every direction, and not only
+on average over a ball. The function $|x|^{-4}F(|x|/\xi)$ is the Green function of Brownian motion in
+$\mathbb R^6$ with covariance $\frac16I_6$ per unit time, killed at rate
+$\xi^{-2}$. Thus on the scale of the correlation length the two-point function has
+the massive Gaussian profile, and its amplitude grows as the power $\frac1{21}$ of the
+logarithm. For each fixed $M$ the approximation below criticality has a relative error which tends to zero as $|x|\to\infty$,
+uniformly over $0<\beta<\beta_c$ with $|x|\le M\xi(\beta)$, since $F$ is bounded below by $F(M)>0$
+there. When
+$|x|/\xi(\beta)\to\infty$ it says only that the left side tends to zero, and the last
+bound gives exponential decay: the final factor is at most $e^{-c|x|/(2\xi)}$ if
+$\xi\ge1$.
+
+\subsection{Strategy of the proof}
+
+The proof follows the clusters as the intensity increases. Evolution
+of cluster moments also underlies the renormalization method of
+\cite{Hutchcroft2025I,Hutchcroft2025III}; for the mean-field case see
+\cite{Aldous1997,Aldous1999}. Distinct clusters $A,B$
+merge at rate
+\[
+ W(A,B)=\sum_{a\in A,b\in B}J(b-a).
+\]
+The exact merger identities separate fluctuations of attachment from
+positive losses caused by additional contacts. Indeed
+$\partial_\beta\chi$ is the expected total rate at which the cluster of the
+origin gains vertices, weighted by their number. Differentiating once more,
+one finds a term which would be present for independent clusters, a term
+proportional to the variance of the rate of attachment, and two negative
+terms: one contains the square of the contact rate of a pair of clusters, and
+measures a second contact between them; the other is the amount by which the
+contribution of two distinct clusters attached to a common neighbour falls
+short of the product of their separate means. We control the
+fluctuations by concentration and evaluate the losses through finite
+cycles of contacts. The two-contact operator has one dominant direction;
+its Fourier profile determines the constants in these cycle calculations.
+
+The scalar flow is organized by
+\[
+ \lambda=C_4\frac{V^2}{S^3},\qquad
+ B=\frac{\sqrt V}{G},\qquad
+ g=(\log G)',\quad v=(\log V)',\quad u=(\log S)'.
+\]
+The coupling $\lambda$ measures the strength of
+additional contacts at the scale of a typical large cluster: it is the
+square diagram $\chi^{-1}V^2\tau^{*4}(0)$ computed with the limiting
+profile $\psi$ of the two-point function
+$\tau(x)=\mathbb P_\beta(0\leftrightarrow x)$, defined in
+Section~\ref{sec:foundations}. The normalization $C_4$ is chosen so that the normalized
+two-contact loss is asymptotic to $\lambda$ itself. The leading coefficients are
+\[
+ g\simeq-3\lambda,\qquad v\simeq-6\lambda,\qquad
+ u\simeq-\tfrac12\lambda.
+\]
+The first is the sum of one loss of the first kind and twice one of the
+second. For the others, the exact second-derivative identities read
+\[
+ v'+(1+g+v/3)v=F_V-3g,\qquad u'+(1+g+u)u=F_S-2g,
+\]
+where $F_V\simeq-15\lambda$ and $F_S\simeq-\frac{13}2\lambda$ are again
+combinations of contact losses, now weighted by volume and by squared
+displacement. Since $\lambda$ varies slowly, the damped equations give
+$v\simeq-15\lambda+9\lambda$ and $u\simeq-\frac{13}2\lambda+6\lambda$.
+Consequently
+\[
+ \lambda'=(2v-3u)\lambda\simeq-\tfrac{21}{2}\lambda^2,\qquad
+ \lambda\sim\frac2{21t},
+\]
+and integrating $g,v,u$ gives the following decay exponents for $G,V,S$:
+$3\cdot\frac2{21}=\frac27$, $6\cdot\frac2{21}=\frac47$ and
+$\frac12\cdot\frac2{21}=\frac1{21}$ in Theorem~\ref{main:amplitudes},
+together with the relation $C_4c_V^2/c_S^3=\frac2{21}$. Positive limiting amplitudes
+also require convergence of the accumulated errors: the coupling itself
+has a divergent time integral. An exploration inequality bounds $B$
+below. A positive comparison between cluster volume and pivotal distance
+controls the evolution of $2\log B+v$, bounds $B$ above, and supplies the
+integrated error estimates. The same comparison, with a spatial mark,
+gives the third amplitude.
+
+Three points in this scheme require most of the work. First, the variance of the normalized attachment rate $D_1(A)$ must be shown to be smaller than $\lambda$ by a power. This rate involves connection probabilities throughout the complement of $A$. The variance estimate uses the
+spatial profile of the two-point function, which is itself controlled by the
+same variance. Secondly, the losses are not given by a convergent
+expansion. A loss with $n$ contacts is related, by an exact differential
+equation, to losses with $n+1$ contacts, and we close this hierarchy at a
+large finite rank, where only a crude bound is needed because the
+propagation to low rank is strongly damped. Finally, the bounds hold up to
+errors which are not integrable in time when estimated one by one, and the
+amplitudes are obtained from a cancellation between the evolution of volume
+and that of pivotal distance.
+
+All estimates are proved simultaneously on an interval on which they are
+assumed in a weaker form, and the interval is then extended indefinitely.
+The range $L$ is taken large in order to start this argument: the
+coupling is of order $L^{-6}$ when the susceptibility leaves its initial
+regime.
+
+Theorem~\ref{main:two-point} is deduced from these estimates in
+Section~\ref{sec:two-point}. The spatial profile obtained along the way controls averages of $\tau_\beta$, but
+an average does not exclude exceptional sites. To reach a single site $x$ we estimate the derivative of $\tau_\beta(x)$ at that site
+and integrate it in time. The main contribution comes from the times at which $\xi$ is
+comparable to $|x|$. They lie in a window about the time $T$ when $\xi_T=|x|$, where
+$S_T\sim c_S(2\log|x|)^{-1/21}$, and integration over this window gives the function $F$.
+One shows that $\tau_\beta(x)$ is still negligible when $\xi$ is much smaller than $|x|$, and
+that it changes only by a negligible amount once $\xi$ is much larger than $|x|$.
+
+\input{sections/01b-literature}
+
+\subsection{Formal verification}
+
+Theorems~\ref{main:amplitudes}, \ref{main:ise} and~\ref{main:two-point} have been proved in the
+Lean~4 proof assistant \cite{Moura2021}, using its mathematical library Mathlib
+\cite{MathlibCommunity2020} and two further libraries: PercLib
+\cite{PercLib2026}, for the foundations of
+percolation, and Tau Ceti \cite{TauCeti2026},
+for results in analysis and measure theory.
+
+Earlier work on probability in Lean includes Doob's
+martingale convergence theorems \cite{YingDegenne2022}, Markov kernels
+\cite{Degenne2025}, the Ionescu-Tulcea
+theorem \cite{Marion2025} and a construction of Brownian motion
+\cite{DegenneEtAl2025}. In Isabelle the central limit theorem was proved in
+\cite{AvigadHolzlSerafin2017}. For
+percolation, the absence of an infinite cluster at criticality has been proved
+in Lean for bond percolation on $\mathbb Z^d$, $d\ge2$, \cite{Leder2026} and for site
+percolation, $d\ge3$, \cite{BouRabeeLeder2026}, and a formalization accompanies
+the results of \cite{GuHutchcroftLi2026} on slightly supercritical percolation. For
+the Ising model see \cite{IsingLean2026}.
+
+The formal proof follows the argument of this paper.
+What it verifies is the three theorems, not the text line by line:
+some intermediate statements have a different form in Lean, and there
+the law of $\mathcal I$ is defined by its moment measures.
+The library is available at \url{https://github.com/tomhutchcroft/Z6}.
+Appendix~\ref{sec:formalization} explains the formal statements and
+compares each theorem, proposition, lemma, corollary and definition of the
+paper with its counterpart in Lean.
+
+\subsection{Organization and conventions}
+
+Sections~\ref{sec:foundations}--\ref{sec:concentration} develop the
+identities, spatial profiles, and concentration estimates on a stopped
+interval. Sections~\ref{cyc:section}--\ref{sec:entry} evaluate the finite
+loss hierarchies and construct the initial regime. The positive clocks
+in Section~\ref{clk:section} close the continuation and amplitude
+argument of Section~\ref{sec:continuation-amplitudes}.
+Section~\ref{sec:cluster-limits} identifies the marked moment measures
+and removes their volume bias to obtain the critical-window law. Finally,
+Section~\ref{sec:two-point} proves the pointwise asymptotics of the two-point function.
+Appendix~\ref{sec:formalization} describes the formal proof.
+
+We use $C,c$ for positive constants
+which may change from line to line. Unless stated otherwise they do not
+depend on $L$, on the time, or on the end of the interval under
+consideration; the quantities on which they do depend are fixed before $L$.
+The notation $f\asymp g$ means $cg\le f\le Cg$. Convolution on $\mathbb Z^6$
+is denoted by $*$, and $f^{*n}$ is an $n$-fold convolution. The Fourier
+transform is $\widehat f(k)=\sum_xe^{ik\cdot x}f(x)$. For a deleted
+set $U$, superscripts such as $\mathbb P^U$, $\tau^U$, $K^U_x$
+refer to percolation on the complement of $U$. The main quantities are
+collected here, with the place where each is defined.
+\begin{center}
+\renewcommand{\arraystretch}{1.15}\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.44\textwidth}l@{}}
+$t=\log\chi$ & susceptibility time & Theorem~\ref{main:amplitudes}\\
+$G,V,S$; $g,v,u$ & normalized scales and their logarithmic derivatives
+  & this section\\
+$\lambda=C_4V^2/S^3$, $B=\sqrt V/G$ & coupling; normalized score ratio
+  & this section\\
+$\tau_\beta$, $F$ & two-point function; its limiting form
+  & this section\\
+$W(A,B)$, $Y(A,B)$ & merger rate, and its normalized version
+  & this section, Section~\ref{sec:foundations}\\
+$\widehat{\mathbb E}$, $\mathbb E_{\mathrm p}$, $Z$ & volume-biased law,
+  pair law, normalized volume & Section~\ref{sec:foundations}\\
+$D_1,D_2$; $\eta_1,\eta_2$; $A_k$ & attachment rates; their variances; squared
+  norm of the residual at frequency $k$
+  & Section~\ref{sec:foundations}\\
+$P,Q$ & second-contact loss and exterior deficit
+  & Section~\ref{sec:foundations}\\
+$T_k$, $\mathcal B_k$ & attachment operator, two-contact operator
+  & Section~\ref{sec:foundations}\\
+$\varphi_k$, $q$, $\psi$ & normalized two-point function, volume-marked
+  kernel, limiting profile & Section~\ref{sec:foundations}\\
+$N(x,y)$, $n_\chi$ & pivotal distance and its scale
+  & Section~\ref{sec:foundations}\\
+$\mathrm{PB}_M(\delta)$, $s_0$ & provisional bounds, entry time
+  & Definitions~\ref{boot:provisional}, \ref{base:entry-history}
+\end{tabular}
+\end{center}
+
+\subsection*{Background and acknowledgements}
+This paper is based in part on research notes by Tom Hutchcroft and Yujin
+H.~Kim. It builds on the methods of Hutchcroft's series on critical long-range
+percolation \cite{Hutchcroft2025I,Hutchcroft2025II,Hutchcroft2025III},
+including an unfinished paper of Hutchcroft and Lily Reeves. All of the text is
+AI-generated, and so is the Lean code, apart from adapted code which is listed
+in the file \texttt{NOTICE} of the repository. A human-written exposition will follow.

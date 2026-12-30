@@ -1,0 +1,1438 @@
+\section{Continuation and limiting amplitudes}
+\label{sec:continuation-amplitudes}
+
+Everything proved so far on the scalar flow holds on a stopped interval
+$[s_0,T]$ on which the provisional bounds are assumed. In this section we
+remove the stop and then integrate the flow to infinity.
+
+The section has two parts. Subsection~\ref{boot:section} shows that every
+provisional bound improves strictly on the stopped interval. The variance
+and one-loop estimates already improve all of them except the bound on
+$B=\sqrt V/G$, whose logarithmic derivative is only known to be
+$O(\lambda)$, and $\int\lambda\,dt$ diverges. The integrated clock estimates of Section~\ref{clk:section} let us make the increase of $2\log B+v$ from its entry value arbitrarily small, uniformly in $T$, by choosing the filter orders and then the range. This strictly improves the bound on $B$ and closes the continuation argument.
+Subsection~\ref{amp:spatial-section} repeats the clock argument with a
+spatial mark. Together with the scalar estimates it shows that the errors
+in the flow have convergent integrals, which gives the three positive
+amplitudes of Theorem~\ref{main:amplitudes}. Section~\ref{sec:cluster-limits}
+uses both the continuation theorem and these amplitudes.
+
+\subsection{Closing the flow}
+
+\label{boot:section}
+
+We use the notation of Section~\ref{clk:section}. In particular
+$U_2=G^2\chi^3\lambda$, the clock transforms are $H,K,M,M^\circ$, and
+\[
+ h(t)=H(t,0)-1,\qquad d(t)=M^\circ(t,0)-\tfrac34-h(t).
+\]
+Until Theorem~\ref{boot:continuation} has been proved, all statements
+concern a stopped interval $[s_0,T]$ on which the hypotheses of
+Section~\ref{clk:section} hold: the provisional bounds
+$\mathrm{PB}_{M_B}(\delta)$ of Definition~\ref{boot:provisional},
+including $B\le M_B$, and the entry history of
+Definition~\ref{base:entry-history}. No constant depends on $T$.
+
+The first lemma separates the terms linear in $h$ and $d$ from remainders of order $\lambda^{1+c}$. The pointwise estimates alone do not give the small upper bound on the integrated linear terms needed to improve the bound on $B$.
+
+\begin{lemma}[Scalar forcing in clock coordinates]\label{amp:scalar-forcing}
+Under the stopped hypotheses there are $c>0$ and remainders with
+$|r_g|+|r_v|\le C\lambda^{1+c}$ such that, on $[s_0,T]$,
+\begin{equation}
+ g+3\lambda=-2\lambda h+r_g,\qquad
+ F_V-5g=-2\lambda h-6\lambda d+r_v.
+ \label{amp:scalar-forcings}
+\end{equation}
+For
+\[
+ Q_B=2\log B+v
+\]
+one consequently has, for $s_0\le s\le t\le T$,
+\begin{equation}
+ Q_B'=-2\lambda h-6\lambda d+r_B,\qquad
+ \int_s^t|r_B|\,dl\le C\{\lambda(s)^c+\lambda(s)\}.
+ \label{amp:corrected-B}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $H(t,0)=Q/U_2$ and
+$M(t,0)=\langle |F|q_{11}(F)+q_{12}(F)\rangle/(U_2\zeta)$, the exact
+identities of Proposition~\ref{base:forcings} are
+\[
+ g=2\eta_1-\lambda\left(\frac P{U_2}+2H(t,0)\right),\qquad
+ F_V=\frac{\Gamma_V}{G^2\chi^3\zeta}
+               -3\lambda\frac{P_2}{U_2\zeta}-6\lambda M(t,0).
+\]
+Theorem~\ref{ana:concentration} gives
+\[
+ \eta_1+\frac{|\Gamma_V|}{G^2\chi^3\zeta}=O(\lambda^{1+c}).
+\]
+By \eqref{loss:rank-one-identities}, $P$ and $P_2$ are rank-two cycles with
+two distinct marks and with a double and a single mark. Theorem~\ref{cyc:fixed-rank}
+therefore gives
+\[
+ \frac P{U_2}=k_2+O(\lambda^c)=1+O(\lambda^c),\qquad
+ \frac{P_2}{U_2\zeta}=k_2+2k_3+O(\lambda^c)=\frac32+O(\lambda^c).
+\]
+Finally $H(t,0)=1+h$ and
+$M(t,0)=M^\circ(t,0)+H(t,0)=\tfrac74+2h+d$. Substitution gives
+\[
+ g=-3\lambda-2\lambda h+O(\lambda^{1+c}),\qquad
+ F_V=-15\lambda-12\lambda h-6\lambda d+O(\lambda^{1+c}),
+\]
+and \eqref{amp:scalar-forcings} follows.
+
+For the last assertion, $2\log B=\log V-2\log G$, so the exact volume
+equation \eqref{eq:v-flow} gives
+\[
+ Q_B'=v-2g+v'
+              =F_V-5g-gv-\tfrac13v^2.
+\]
+The quadratic terms have absolute integral at most
+$C\int_s^t\lambda^2\,dl\le C\lambda(s)$ by \eqref{clk:stopped-consequences},
+and $r_v$ is integrated by \eqref{clk:power-integral}.
+\end{proof}
+
+The integrals of $\lambda h$ and $\lambda d$ are compared on successive
+blocks along which $\lambda$ is halved. The clock comparison on the $j$th
+block uses a filter of order $m_j$. The order must grow, so that the errors
+$m_j^{-3/2}$ and $m_j^{-2}$ are summable. On the other hand the admissible
+errors contain factors $A^{m_j}$, which have to be absorbed by
+$\lambda^\eta\le2^{-j\eta}\lambda(s_0)^\eta$. This is possible for all fixed
+$A$ and $\eta$ if $m_j$ grows more slowly than $j$. A power $(j+1)^a$ with
+$2/3<a<1$ meets both requirements.
+
+\begin{lemma}[Summability with a sublinear filter order]\label{amp:sublinear}
+Fix $2/3<a<1$ and let
+$m_j=\lceil m_{\rm base}(j+1)^a\rceil$, $j\ge0$, where
+$m_{\rm base}\ge1$ is an integer. Then
+\[
+ \sup_jm_j^{-1}\le m_{\rm base}^{-1},\qquad
+ \sum_{j\ge0}m_j^{-3/2}\le C_a m_{\rm base}^{-3/2},\qquad
+ \sum_{j\ge0}m_j^{-2}\le C_a m_{\rm base}^{-2}.
+\]
+For every admissible error, in the sense of Remark~\ref{clk:error-class},
+\begin{equation}
+ \sum_{j\ge0}\mathcal E_{m_j}(2^{-j}\lambda_*)
+       \longrightarrow0\quad\hbox{as }\lambda_*\downarrow0
+ \label{amp:error-sum}
+\end{equation}
+with $m_{\rm base}$ fixed.
+\end{lemma}
+
+\begin{proof}
+Since $m_j\ge m_{\rm base}(j+1)^a$, the first three assertions are the
+convergence of $\sum_j(j+1)^{-b}$ for $b=3a/2>1$ and $b=2a>1$.
+For a single term $C m^pA^mx^\eta$ of the admissible error, factor out
+$\lambda_*^\eta$. The remaining summand is
+\[
+ C\exp\{p\log m_j+m_j\log A-j\eta\log2\}.
+\]
+Since $m_j=o(j)$, its exponent is at most
+$-\tfrac12j\eta\log2$ for all sufficiently large $j$.
+The finitely many earlier summands and the geometric tail
+give a finite constant independent of $\lambda_*$. Sum
+over the finite error list; the different terms may have different exponents
+$\eta$ and bases $A$.
+\end{proof}
+
+\begin{theorem}[Strict improvement of a constant bound on $B$]
+\label{boot:constant-B}
+Suppose the stopped hypotheses hold and the entry bound is
+$B(s_0)\le\overline B$, uniformly for all sufficiently large
+$L$. Set $M_B=4\overline B$ in
+\eqref{boot:bounded-B-hypothesis}. After fixing the finite
+rank and moment catalogue, choosing $m_{\rm base}$ large
+enough, and then choosing $L$ large enough, one has
+\begin{equation}
+ B(t)\le M_B/2\qquad(s_0\le t\le T).
+ \label{boot:constant-B-improvement}
+\end{equation}
+The threshold for $L$ is independent of $T$.
+\end{theorem}
+
+The proof integrates \eqref{amp:corrected-B}. The negative part of $h$ is
+bounded pointwise by the bridge estimate, the integral of $\lambda d$ is
+bounded by a small multiple of that of $\lambda|h|$, and the positive part of
+$h$ enters with a favourable sign, which absorbs that small multiple.
+
+\begin{proof}
+Write $\lambda_*=\lambda(s_0)$ and $\ell_0=(\log2)/10$.
+
+\emph{Step 1: blocks.} The coupling $\lambda$ is decreasing by
+\eqref{clk:stopped-consequences}. Let $s_j$ be the time at which
+$\lambda(s_j)=2^{-j}\lambda_*$, and partition $[s_0,T]$ by these times,
+retaining a final partial block if the stopped time occurs first. As
+$10\lambda^2\le-\lambda'$, every full or partial block has coupling length
+at most
+\[
+ \int\lambda\,dt\le\frac1{10}\int\frac{-\lambda'}{\lambda}\,dt
+       \le\frac{\log2}{10}=\ell_0 .
+\]
+For a terminal point $t\le T-1$ in the $j$th block let
+$J_{h,j}$ and $J_{d,j}$ be the integrals of $\lambda h$ and $\lambda d$ over
+the part of the block before $t$. Use the filter order $m_j$ of
+Lemma~\ref{amp:sublinear}, with $m_{\rm base}\ge m_0$.
+Proposition~\ref{clk:coupled} gives, uniformly in the terminal point,
+\begin{equation}
+ |J_{d,j}|\le\epsilon_j|J_{h,j}|+\delta_j,\qquad
+ \epsilon_j\le C/m_j,\quad
+ \delta_j=C\ell_0m_j^{-3/2}
+                    +\mathcal E_{m_j}(2^{-j}\lambda_*).
+ \label{boot:block-discrepancies}
+\end{equation}
+Choose $m_{\rm base}$ so large that
+$\epsilon_*:=\sup_j\epsilon_j\le1/6$.
+
+\emph{Step 2: absorption.} For a terminal time $t\le T-1$ put
+\[
+ A(t)=\int_{s_0}^t\lambda h^+\,dl,\qquad
+ N(t)=\int_{s_0}^t\lambda h^-\,dl .
+\]
+These integrals are finite, being over a compact subcritical interval.
+Sum \eqref{boot:block-discrepancies} over the finitely many blocks before
+$t$, and use
+$|J_{h,j}|\le\int_{\text{block }j}\lambda|h|$, to obtain
+\[
+ \sum_j|J_{d,j}|
+ \le\epsilon_*(A(t)+N(t))+\sum_j\delta_j.
+\]
+Integrate \eqref{amp:corrected-B}. Its negative $h^+$ term
+absorbs the part of the discrepancy estimate proportional
+to $A(t)$:
+\begin{align}
+ Q_B(t)-Q_B(s_0)
+ &\le-(2-6\epsilon_*)A(t)+(2+6\epsilon_*)N(t)
+           +6\sum_j\delta_j+\int_{s_0}^t|r_B|\,dl \nonumber\\
+ &\le C\lambda_*^\kappa
+        +6C\,C_a\ell_0m_{\rm base}^{-3/2}
+        +6\sum_{j\ge0}\mathcal E_{m_j}(2^{-j}\lambda_*)
+        +C(\lambda_*^c+\lambda_*).
+ \label{boot:absorbed-B}
+\end{align}
+Here Proposition~\ref{clk:bridge} bounds $N(t)$ by
+$C\lambda_*^\kappa$, and the nonpositive $A(t)$ term has been discarded.
+This is the only place where the signs of the corrected coordinate
+are needed.
+
+\emph{Step 3: choice of parameters.} The right side can be made arbitrarily
+small, uniformly in $t,T$: choose $m_{\rm base}$ first to make its second
+term small, and $L$ last to make the others small, using
+$\lambda_*\to0$ and Lemma~\ref{amp:sublinear}.
+Since $|v(t)|+|v(s_0)|\le C\lambda_*$,
+the identity $2\log B=Q_B-v$ then gives
+\[
+ B(t)\le\tfrac32\overline B\qquad(s_0\le t\le T-1).
+\]
+
+\emph{Step 4: the last unit of time.} Proposition~\ref{clk:coupled} was used
+only up to $T-1$. On the remaining unit interval
+$|(\log B)'|=|v/2-g|\le C\lambda_*$, so after increasing $L$ the additional
+factor is at most $4/3$, and
+$B\le2\overline B=M_B/2$. If $T\le s_0+1$, the same estimate started from
+$B(s_0)\le\overline B$ proves the conclusion directly.
+\end{proof}
+
+
+The following elementary stability observation records the
+deterministic part of scalar continuation: if the three forcing terms are
+close to their one-loop values, then $v$ and $u$ are attracted to
+$-6\lambda$ and $-\lambda/2$. It is applied with $C_1=11$.
+
+\begin{lemma}[Scalar slaving on a stopped interval]\label{boot:slaving}
+For every $C_1\ge1$ there are $\lambda_0>0$ and $C<\infty$, depending only on
+$C_1$, with the following property. Let $G,V,S,\lambda$ evolve on $[s_0,T]$
+by the exact equations of Corollary~\ref{base:exact-flow}, with
+$\lambda>0$, and put $\lambda_*=\lambda(s_0)$. Suppose that
+$\lambda_*\le\lambda_0$, and that throughout $[s_0,T]$
+\[
+ |g|+|v|+|u|\le C_1\lambda,\qquad
+ -C_1\lambda^2\le\lambda'\le0,
+\]
+and, for some $0<\varepsilon\le1$,
+\[
+ |g+3\lambda|\le\varepsilon\lambda,\quad
+ |F_V+15\lambda|\le\varepsilon\lambda,\quad
+ |F_S+\tfrac{13}2\lambda|\le\varepsilon\lambda.
+\]
+If $|v(s_0)+6\lambda_*|+|u(s_0)+\lambda_*/2|
+\le\varepsilon_0\lambda_*$, then, for $s_0\le t\le T$,
+\[
+ |v(t)+6\lambda(t)|+|u(t)+\lambda(t)/2|
+ \le C(\varepsilon+\lambda_*)\lambda(t)
+                    +2\varepsilon_0e^{-(t-s_0)/2}\lambda(t).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $E_v=v+6\lambda$ and $A_v=1+g+v/3$. The exact
+volume equation \eqref{eq:v-flow} gives
+\begin{align*}
+ E_v'+A_vE_v
+ &=F_V-3g+6A_v\lambda+6\lambda'\\
+ &=(F_V+15\lambda)-3(g+3\lambda)+6(A_v-1)\lambda+6\lambda'
+ =O(\varepsilon\lambda+\lambda^2).
+\end{align*}
+Similarly put $E_u=u+\lambda/2$ and $A_u=1+g+u$. The spatial equation
+\eqref{eq:u-flow} gives
+\begin{align*}
+ E_u'+A_uE_u
+ &=F_S-2g+\tfrac12A_u\lambda+\tfrac12\lambda'\\
+ &=(F_S+\tfrac{13}2\lambda)-2(g+3\lambda)
+       +\tfrac12(A_u-1)\lambda+\tfrac12\lambda'
+ =O(\varepsilon\lambda+\lambda^2).
+\end{align*}
+Let $y$ be either $E_v/\lambda$ or $E_u/\lambda$, with $A$ the corresponding
+coefficient. Dividing by $\lambda$, and using $\lambda\le\lambda_*$,
+\[
+ y'+\left(A+\frac{\lambda'}\lambda\right)y=O(\varepsilon+\lambda_*).
+\]
+If $\lambda_0$ is small, then $A\ge3/4$ and
+$|\lambda'|/\lambda\le C_1\lambda_*\le1/4$, so the coefficient of $y$ is at
+least $1/2$. Therefore
+\[
+ |y(t)|\le e^{-(t-s_0)/2}|y(s_0)|
+   +C(\varepsilon+\lambda_*)\int_{s_0}^te^{-(t-l)/2}\,dl ,
+\]
+and the last integral is at most two. Add the two estimates.
+\end{proof}
+
+\begin{theorem}[Augmented continuation]\label{boot:continuation}
+Fix a sufficiently small absolute tolerance $\delta$ in the
+provisional bounds of Definition~\ref{boot:provisional}.
+Fix the entry data, all finite accuracy, rank and moment
+demands in the concentration and loss estimates, and
+then choose $L$ sufficiently large. The provisional
+bounds, augmented by $B\le M_B=4\overline B$, hold for
+every $t\ge s_0$. Moreover $B\le M_B/2$ throughout.
+\end{theorem}
+
+\begin{proof}
+We first list the choices of constants, in an order in which each depends
+only on earlier ones. We then verify that the bounds hold strictly at $s_0$,
+that on a stopped interval they improve strictly, and that a first exit is
+therefore impossible.
+
+\emph{Step 1: the order of choices.}
+Constants are chosen as follows.
+\begin{enumerate}
+\item The tolerance $\delta$, and the numerical exponents of the earlier
+ sections, which are absolute; the filter exponent $a\in(2/3,1)$ and
+ $\ell_0=(\log 2)/10$.
+\item A number $\overline B>1$, for instance $\overline B=2$, and
+ $M_B=4\overline B$. Proposition~\ref{base:entry} gives $B(s_0)=1+o(1)$ as
+ $L\to\infty$, so $B(s_0)\le\overline B$ for all large $L$.
+\item The forcing tolerance $\varepsilon$ and the entry tolerance
+ $\delta_{\rm e}$. Let $C$ be the constant of Lemma~\ref{boot:slaving} for
+ $C_1=11$. Take
+ \[
+  \varepsilon\le\min\left(\frac\delta2,\frac\delta{80C}\right),\qquad
+  \delta_{\rm e}\le\frac\delta{20}.
+ \]
+\item The constant $C_M$ of the fixed low-order volume and spatial moments
+ entering Proposition~\ref{loss:closure} and Corollary~\ref{loss:boundary},
+ proved under $B\le M_B$, and then the odd boundary rank
+ $N\ge\max(2701,24C_M/\varepsilon)$ given by Theorem~\ref{loss:descent} for
+ target rank one and tolerance $\varepsilon/24$. The factor $24$ allows for
+ the coefficients, at most $6$, with which the losses enter the forcings. The
+ constant $C_M$ depends only on $M_B$ and on moments of a fixed low order,
+ and not on $N$, because the leading constants in
+ Proposition~\ref{loss:closure} are bounded independently of the rank. Also
+ fixed here is the
+ boundary rank used for the calibration of the entry history, which depends
+ on $\delta_{\rm e}$.
+\item The even clock cut order $q>2700$ of Section~\ref{clk:section}, and
+ $m_0=3q+10$. The lower bound on $q$ places every tested cycle left by the
+ cuts in the rank range of Theorem~\ref{cyc:decorated}.
+\item The finite catalogue of cycle and path ranks, marks and tests. The
+ clock ranks end at $3q+8$; the loss ranks are determined by $N$; the ranks
+ of Subsection~\ref{amp:spatial-section} are included. With the catalogue we
+ fix the operator tolerance required by the concentration estimates, which
+ may depend on $M_B$, and the small-cluster exponent of
+ Theorem~\ref{cyc:decorated}.
+\item All final error exponents: those of the cycle, path and concentration
+ estimates for this catalogue, the exponent $c_e$ of
+ Lemma~\ref{clk:spectator}, the bridge exponent $\kappa$, and the
+ exponents, bases and powers in every admissible error. They depend on the
+ choices already made, and in particular may depend on $M_B$. They do not
+ depend on any moment order in the next item.
+\item The truncation exponents and the moment, spatial and interpolation
+ orders. In Proposition~\ref{clk:exterior-cap}, for example, one takes
+ $\Lambda=\lambda^{-c_e/4}$ and a moment order $p\ge12/c_e$, so $c_e$ has to be
+ known first. In the same way the interpolation orders in
+ Lemma~\ref{clk:remainder-curvature} and Proposition~\ref{clk:spatial-source}
+ are chosen after the exponents there.
+\item The constants in the finitely many moment, pivotal-tail and entry
+ bounds of these orders, proved under $B\le M_B$. Let
+ \[
+ M_{\rm cyc}=\max\{M_B,2,\text{constants of these finite
+                    moment and entry bounds}\}.
+ \]
+ This single number bounds $B$ and all the moments and entry quantities in the
+ finite list. The multiplicative constants of
+ Sections~\ref{cyc:section}--\ref{clk:section} may depend on it, with
+ the exception of $C_M$, which was fixed in item (4) before the present list
+  of orders.
+\item All remaining multiplicative constants, in the cycle, loss and clock
+ estimates.
+\item The integer $m_{\rm base}\ge m_0$ of Theorem~\ref{boot:constant-B}.
+\item The range $L$, above the maximum of the finitely many thresholds
+ required by items (1)--(11). This determines
+ $s_0$ and $\lambda_*=\lambda(s_0)$, and $\lambda_*\to0$ as $L\to\infty$.
+\end{enumerate}
+Within the proofs of the estimates in item (7), an intermediate exponent
+sometimes depends on an auxiliary moment order. That order is chosen from an
+earlier exponent, and the final exponent does not depend on the orders in
+item (8). The constants in item (9) are those obtained under $B\le M_B$.
+Finally, the increasing filter orders $m_j$ are determined by
+$m_{\rm base}$. They increase neither a cycle rank nor a moment order,
+since the filtered estimates hold for every $m\ge m_0$ at fixed ranks and
+orders. Nothing is chosen after $T$, and every estimate is uniform in $T$.
+
+\emph{Step 2: the start.}
+Proposition~\ref{base:entry} holds for every fixed tolerance. Apply it with
+the tolerance $\delta_{\rm e}$, which is smaller than $\delta$, and with the
+finite lists of ranks and orders in items (6) and (8). It gives the provisional inequalities at
+$s_0$ strictly, $B(s_0)\le\overline B$, and
+\begin{equation}
+ |v(s_0)+6\lambda_*|+|u(s_0)+\lambda_*/2|
+       \le\tfrac14\delta_{\rm e}\lambda_* .
+ \label{boot:entry-margin}
+\end{equation}
+The stopped estimates look back below $s_0$, so the entry history of
+Definition~\ref{base:entry-history} is needed as well. It is supplied by
+Corollary~\ref{entry:history}, applied with the finite lists in items (6) and
+(8). The threshold for $L$ depends only on $\delta$ and on these lists, and no
+item of the entry history refers to a time after $s_0$.
+
+\emph{Step 3: strict improvement.}
+Suppose that the augmented provisional bounds hold on $[s_0,T]$, where
+$s_0\le T<\infty$. Every hypothesis of the
+preceding estimates is then valid on $[s_0,T]$, with $M=M_B$. We show that
+each bound holds there with a strict margin.
+\begin{itemize}
+\item \emph{Variances.} Theorem~\ref{ana:concentration} gives
+ \[
+  \eta_1+\eta_2+\sup_kA_k\le C\lambda^{1+c}\le\tfrac12\lambda,
+ \]
+ because $\lambda\le\lambda_*$ and $\lambda_*$ is small.
+\item \emph{Drift of $G$.} By the choice of $N$ in item (4), the rank-one
+ deficit terms are within $\varepsilon/24$ of their limits in the normalized
+ units of Theorem~\ref{loss:descent}. As in Corollary~\ref{loss:one-loop},
+ insert them in the exact forcing identities. They enter with coefficient $2$
+ in $g$ and $F_S$ and with coefficient $6$ in $F_V$, so their contribution to
+ the error is at most $\frac\varepsilon4\lambda$. The cycle, variance and
+ centred terms contribute $O(\lambda^{1+c})$. For large $L$ this gives the
+ three pointwise one-loop forcings with tolerance $\varepsilon$,
+ \[
+  |g+3\lambda|\le\varepsilon\lambda,\qquad
+  |F_V+15\lambda|\le\varepsilon\lambda,\qquad
+  |F_S+\tfrac{13}2\lambda|\le\varepsilon\lambda .
+ \]
+ The first is the required strict improvement, since $\varepsilon\le\delta/2$.
+\item \emph{Drifts of $V$ and $S$.} The remaining hypotheses of
+ Lemma~\ref{boot:slaving} hold with $C_1=11$. Indeed
+ Lemma~\ref{base:window} gives $|g|+|v|+|u|\le10\lambda$. The provisional
+ bound $|\lambda'/\lambda^2+\frac{21}2|\le\delta\le\frac12$ of
+ Definition~\ref{boot:provisional} gives $-11\lambda^2\le\lambda'\le0$. By
+ \eqref{boot:entry-margin} the lemma applies
+ with $\varepsilon_0=\delta_{\rm e}/4$. Take $L$ so large that $\lambda_*$ is
+ below the threshold $\lambda_0$ of the lemma and $\lambda_*\le\delta/(80C)$.
+ The conclusion is
+ \[
+  |v+6\lambda|+|u+\tfrac12\lambda|
+  \le\left(\frac\delta{80}+\frac\delta{80}+\frac\delta{40}\right)\lambda
+  =\frac\delta{20}\lambda .
+ \]
+\item \emph{Drift of $\lambda$.} The identity
+ $\lambda'/\lambda=2v-3u$ gives
+ \[
+  \left|\frac{\lambda'}{\lambda^2}+\frac{21}2\right|
+  \le2\left|\frac v\lambda+6\right|+3\left|\frac u\lambda+\frac12\right|
+  \le\frac\delta{10}+\frac{3\delta}{20}=\frac\delta4 .
+ \]
+\item \emph{The ratio $B$.} Theorem~\ref{boot:constant-B} gives
+ $B\le M_B/2$.
+\end{itemize}
+
+\emph{Step 4: no first exit.}
+Let $T_*$ be the supremum of the times $T\ge s_0$ such that the augmented
+bounds hold on $[s_0,T]$, and suppose that $T_*<\infty$.
+By Lemma~\ref{base:continuity} the functions $G,V,S,B,g,v,u,\lambda,\lambda'$, and also
+$\eta_1,\eta_2$ and $\sup_kA_k$, are continuous on $[s_0,\infty)$. Each
+augmented bound is a weak inequality between continuous functions. This
+includes the variance bound
+\[
+ \lambda(t)-\eta_1(t)-\eta_2(t)-\sup_kA_k(t)\ge0,
+\]
+where the comparison is with the moving value $\lambda(t)$ and not with a
+constant, so that the continuity of $\lambda$ is used as well as that of the
+variances. The bounds consequently hold at $T_*$, and hence on the closed
+interval $[s_0,T_*]$. By Step 3 all of them are strict at $T_*$. By
+continuity they persist on $[s_0,T_*+\epsilon]$ for some $\epsilon>0$,
+contradicting the definition of $T_*$.
+Thus $T_*=\infty$, and Step 3 applied on every $[s_0,T]$ gives
+$B\le M_B/2$ throughout.
+
+By Lemma~\ref{base:divergence}, $\chi$ is a strictly increasing continuous
+bijection from $[0,\beta_c)$ onto $[1,\infty)$. The assertion for all finite
+$t\ge s_0$ is therefore the assertion for every intensity in
+$[\beta(s_0),\beta_c)$, and $t\to\infty$ is the same as
+$\beta\uparrow\beta_c$.
+\end{proof}
+
+\begin{definition}\label{boot:admissible}
+A range $L$ is \emph{admissible} if it is at least the threshold obtained in
+item (12) of the preceding proof, after all the choices in items (1)--(11)
+have been fixed.
+\end{definition}
+
+At an admissible $L$ the stopped estimates of
+Sections~\ref{sec:foundations}--\ref{clk:section}, and the estimates above,
+hold on $[s_0,T]$ for every $T<\infty$ with constants independent of $T$.
+They therefore hold for all $t\ge s_0$, with the same filter orders $m_j$.
+Moreover $\lambda(t)\to0$ as $t\to\infty$, by Lemma~\ref{base:window}, and
+the sequence of blocks in Theorem~\ref{boot:constant-B} is infinite, with
+every block full.
+
+\begin{theorem}[Convergence of the two scalar clock integrals]
+\label{amp:scalar-integrals}
+At each fixed admissible $L$,
+\[
+ \int_{s_0}^\infty\lambda(t)|h(t)|\,dt<\infty,\qquad
+ \lim_{t\to\infty}\int_{s_0}^t\lambda(l)d(l)\,dl
+ \quad\hbox{exists and is finite}.
+\]
+\end{theorem}
+
+\begin{proof}
+Use the same coupling-halving blocks and filter orders as
+in Theorem~\ref{boot:constant-B}. The score inequality
+of Lemma~\ref{base:score} gives $B\ge\beta\ge1/2$ for $t\ge s_0$, and $v$ is
+bounded, so $Q_B$ is bounded below. Retain the negative term in
+\eqref{boot:absorbed-B}, rather than discarding it:
+\[
+ (2-6\epsilon_*)A(t)
+ \le Q_B(s_0)-\inf_{l\ge s_0} Q_B(l)
+       +(2+6\epsilon_*)N(t)+6\sum_j\delta_j+\int_{s_0}^\infty|r_B|\,dl.
+\]
+Every term on the right is bounded uniformly in $t$, and
+$2-6\epsilon_*\ge1$. Thus
+$A(\infty)<\infty$, while Proposition~\ref{clk:bridge} gives
+$N(\infty)<\infty$. This proves absolute integrability
+of $\lambda h$.
+
+Equation \eqref{boot:block-discrepancies} now gives
+$\sum_j|\int_{s_j}^{s_{j+1}}\lambda d|<\infty$.
+This proves convergence along block endpoints. To get
+the actual improper integral, use the estimate on every
+partial block:
+\[
+ \sup_{t\in[s_j,s_{j+1}]}
+ \left|\int_{s_j}^t\lambda d\right|
+ \le\epsilon_j\int_{s_j}^{s_{j+1}}\lambda|h|+\delta_j
+ \longrightarrow0 ,
+\]
+since both the integrals and the $\delta_j$ are summable.
+Combining these two statements gives the Cauchy criterion
+at arbitrary terminal times.
+\end{proof}
+
+
+\subsection{Spatial transport and the amplitudes}
+
+\label{amp:spatial-section}
+
+The continuation theorem is now available, and $L$ is admissible.
+All spatial moment orders
+and decorated ranks used in this subsection are fixed before the range; they
+belong to the finite lists in Step 1 of the proof of
+Theorem~\ref{boot:continuation}.
+Their stopped estimates therefore hold for every $t\ge s_0$.
+The arguments are still written on finite stopped intervals when that
+clarifies a differentiation or an endpoint.
+
+The scalar integrals control $G$ and $V$. For $S$ we need the corresponding
+statement for the spatial loss
+$\Sigma(t,0)=\mu_H[|\cdot|^2;1]/(U_2\xi^2)$. The plan is the same as in
+Section~\ref{clk:section}. We insert a phase between the two exterior volume
+vertices in the clock measure $\mu_H$ and derive an exact evolution equation
+for the result (Proposition~\ref{clk:labelled-generator}). We bound its
+remainder and the curvature of that remainder at zero frequency
+(Lemma~\ref{clk:remainder-curvature}). Two frequency derivatives give a
+transport equation for $\Sigma$
+(Proposition~\ref{clk:spatial-transport}), whose source is evaluated on
+cycles (Proposition~\ref{clk:spatial-source}). The filter then
+bounds the integrated discrepancy (Proposition~\ref{amp:spatial-integral}).
+
+\paragraph{Labelled functionals.}
+For $e_k(x)=e^{ik\cdot x}$ write
+$\mu_H^{(k)}(\phi)=\mu_H[e_k;\phi]$. We have $\widehat\tau(k)=\chi\varphi_k>0$, and put
+\[
+ \Lambda_k=\partial_\beta\log\widehat\tau(k)=G\chi r_k,
+\]
+where the second equality is \eqref{eq:omega-identity}. In particular
+$\Lambda_0=G\chi$.
+We specify the raw labelled terms of the generator. For a deleted set $F$,
+a root $x\notin F$ with cluster $K_x=K_x^F$, and a second root $y\notin F$, set
+\[
+ \mathcal J_x^F(f;y)=
+ \sum_{C\ne K_x}W(K_x,C)\sum_{\substack{w\in C\\y'}}
+ f(y'-w)[\tau^F(y,y')-\tau^{F\cup K_x}(y,y')],
+\]
+where $C$ runs over the clusters off $F$, and
+\[
+ \mathcal A_x[f;\phi]
+ =\left\langle\sum_{b,c\in F}\sum_{x,y\notin F}
+ J(x,b)J(y,c)\phi(N_F(b,c))\,
+                    \mathbb E^F\mathcal J_x^F(f;y)\right\rangle .
+\]
+Thus $\mathcal J_x^F$ describes the growth of the cluster of $x$ by a cluster $C$
+which carries the new volume vertex $w$, measured against the part of the
+deficit caused by $K_x$ alone.
+The term $\mathcal A_y$ is obtained by exchanging the roots
+and replacing $f(x)$ by $f(-x)$. Define also
+\begin{align*}
+ \mathcal D_+[f;\phi]
+ &=\left\langle\sum_{b,c\in F}\phi(N_F(b,c))
+      \mathbb E^F\sum_CW(F,C)
+            [g^F[f]-g^{F\cup C}[f]](b,c)\right\rangle,\\
+ \mathcal I[f;\phi]
+ &=\left\langle\sum_{b,c\in F}\sum_{\substack{e\ {\rm closed}\\e\subset F}}
+       J_e[\phi(N_{F^e}(b,c))-\phi(N_F(b,c))]
+                                      g^F[f](b,c)\right\rangle.
+\end{align*}
+Here $F^e$ is the cluster $F$ with the additional internal bond $e$ opened,
+and the deleted-domain deficit is extended by zero on deleted
+labels.
+
+Let $f\ge0$ and $\phi\ge0$. Then $\mathcal A_x$ and $\mathcal A_y$ are
+nonnegative because $\tau^{F\cup K_x}\le\tau^F$, and $\mathcal D_+$ is
+nonnegative by the vertex-resolved domain comparison in
+Lemma~\ref{loss:deficit-order}. If $\phi$ is also
+nonincreasing, then $\mathcal I$ is nonnegative: opening an internal bond
+cannot create a separating bond, so $N_{F^e}(b,c)\le N_F(b,c)$.
+
+\begin{proposition}[Labelled tested generator]\label{clk:labelled-generator}
+For a bounded intensity-independent test $\phi$ and
+$|k|\xi\le1$,
+\begin{equation}
+ \partial_\beta\mu_H^{(k)}(\phi)
+ =2\Lambda_k\mu_H^{(k)}(\phi)
+       +a_\beta\mu_H^{(k)}(\mathcal S\phi)
+       +U_3\mathcal C^{(k)}(\phi)+R^{(k)}(\phi),
+ \label{clk:labelled-evolution}
+\end{equation}
+where, exactly,
+\begin{equation}
+ R^{(k)}(\phi)=\mathcal A_x[e_k;\phi]+\mathcal A_y[e_k;\phi]
+       -2\Lambda_k\mu_H[e_k;\phi]
+       -\mathcal D_+[e_k;\phi]+\mathcal I[e_k;\phi].
+ \label{clk:labelled-remainder}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We follow the proof of
+Proposition~\ref{clk:generator}, retaining the two exterior volume vertices
+$x',y'$. The point to check is that the phase $e^{ik\cdot(y'-x')}$ is
+unaffected by every rearrangement made there.
+
+\emph{Merger of the seed.} If the two contact ends lie on opposite sides of
+the joining bond, that bond is separating in the new seed. Switching it
+moves neither exterior vertex, so this case contributes
+$a_\beta\mu_H^{(k)}(N\phi)$. If both contact ends lie on the same side, only
+the deleted domain changes, and the contribution is $-\mathcal D_+[e_k;\phi]$.
+
+\emph{Merger in the exterior.} Hold the seed $F$ fixed and differentiate the
+vertex-resolved deficit $D^F(x,x';y,y')$, summed against the phase.
+When its two root clusters merge, they are lost from the distinct-cluster
+probability. This gives $U_3\mathcal C^{(k)}(\phi)$, since their volume labels
+are exactly the two vertices of the phase. The other terms come from the growth
+of a root cluster. Let $A=K_x^F$ grow by any other cluster $C$ off $F$, and let
+$w\in C$ be the new position of $x'$. In the product of the two connection
+probabilities the second factor is unaffected, and $y$ may lie in $A$ or $C$.
+In the distinct-cluster probability the growth counts only if
+$y\notin A\cup C$, which is expressed by the convention that
+$\tau^{F\cup A\cup C}(y,\cdot)=0$ otherwise. The contribution of this
+growth to the derivative of the deficit is therefore, conditionally on $A$ and $C$,
+\[
+ W(A,C)\sum_{w\in C}\sum_{y'}e^{ik\cdot(y'-w)}
+ \bigl[\tau^F(y,y')-\tau^{F\cup A\cup C}(y,y')\bigr].
+\]
+Split the bracket as
+\[
+ [\tau^F-\tau^{F\cup A}](y,y')
+ +[\tau^{F\cup A}-\tau^{F\cup A\cup C}](y,y').
+\]
+The first part is precisely $\mathcal A_x[e_k;\phi]$. In the second part sum
+over $C$ in the complement of $F\cup A$, resolving $W(A,C)$ into the contact
+of $A$ with a vertex $\bar x\in C$. Conditioning on the cluster of $\bar x$
+gives
+\[
+ \sum_{\bar x\notin F\cup A}J_A(\bar x)\sum_{w,y'}e^{ik\cdot(y'-w)}
+       D^{F\cup A}(\bar x,w;y,y').
+\]
+This is the phased deficit off the enlarged seed $F\cup A$. Open the contact
+which joins $A$ to $F$. If it becomes the $j$th separating bond of the new
+seed, counted from the end of $A$, the test is evaluated at the length of the
+gap beyond it. Summing over the separating bond gives
+$a_\beta\mu_H^{(k)}(\sum_{j<N}\phi(j))$, and the exterior labels
+$w,y'$ have not moved.
+The second root gives the symmetric expressions. Together
+with the term $a_\beta\mu_H^{(k)}(N\phi)$, the two appended terms supply the
+operator $\mathcal S$, as in the scalar identity.
+
+\emph{Internal bonds.} An internal bond changes only the clock, giving
+$\mathcal I[e_k;\phi]$ exactly.
+
+Add and subtract $2\Lambda_k\mu_H^{(k)}(\phi)$ to obtain
+\eqref{clk:labelled-evolution}--\eqref{clk:labelled-remainder}.
+On a finite graph every step is an identity between expectations; the
+switchings compare the probabilities of two different configurations and are
+not pointwise identities. The infinite-volume limit is
+taken as in Section~\ref{sec:foundations}: the sums are dominated by fixed
+spatial and volume moments, uniformly on compact subcritical intervals.
+\end{proof}
+
+The internal term is the only one that has not yet been bounded with a
+spatial weight. We use Lemma~\ref{clk:internal-switching}, which retains the
+exterior displacement.
+
+\begin{lemma}[Internal bonds with a spatial weight]\label{amp:internal-moment}
+Let $w_j(v)=(1+|v|/\xi)^{2j}$. For every fixed $j\ge0$, uniformly for
+$0\le z\le1/2$ and $t\ge s_0$,
+\[
+ \mathcal I[w_j;e_z]\le C_jz\,\chi^4G^{1/2}.
+\]
+\end{lemma}
+
+\begin{proof}
+By \eqref{clk:internal-displacement} with $f=w_j$, and since
+$n\operatorname{Lip}_d(e_z)\le z$,
+\begin{equation}
+ \mathcal I[w_j;e_z]\le\frac z{G\chi}
+ \left\langle\sum_{A\ne A'}W(A,A')^2
+ \sum_{x,y}J_A(x)J_{A'}(y)
+       \sum_{x',y'}w_j(y'-x')
+          D^{A\cup A'}(x,x';y,y')\right\rangle.
+ \label{amp:internal-switching-eq}
+\end{equation}
+The weight satisfies $w_j(x+y)\le w_j(x)w_j(y)$, and $w_j\le4^j$ on the
+displacement of a contact bond, because $\xi$ is at least the range of $J$.
+Use
+$D^{A\cup A'}(x,x';y,y')\le\tau(x'-x)\tau(y'-y)$ and
+\[
+ w_j(y'-x')\le w_j(x'-x)\,w_j(y-x)\,w_j(y'-y).
+\]
+By Proposition~\ref{base:spatial-moments},
+$\sum_v\tau(v)w_j(v)\le C_j\chi$, so the sums over $x',y'$ cost
+$C_j\chi^2w_j(y-x)$. The two contacts next to $x$ and $y$ cost another fixed
+factor, and $\sum_xJ(x-a)=1$. The bracket in
+\eqref{amp:internal-switching-eq} is therefore at most
+\begin{equation}
+ C_j\chi^2\left\langle\sum_{A\ne A'}W(A,A')^2
+       \sum_{a\in A,\,a'\in A'}w_j(a'-a)\right\rangle.
+ \label{amp:internal-contact-form}
+\end{equation}
+Resolve one factor $W(A,A')$ into its contact bond $(x_1,c_1)$, with
+$x_1\in A$ and $c_1\in A'$, and write the other as $G\chi Y$. Let $\mathbb Q$
+be the resolved pair law of Proposition~\ref{loss:spatial-path-errors}, in
+which $a$ and $a'$ are uniform vertices of the two clusters. Since the pair
+law has unit $G\chi^2$, and
+$w_j(a'-a)\le4^jw_j(x_1-a)w_j(a'-c_1)$, the expression
+\eqref{amp:internal-contact-form} is at most
+\[
+ C_j\chi^2\cdot G^2\chi^3\,
+       \mathbb Q\bigl[Y\,w_j(x_1-a)\,w_j(a'-c_1)\bigr].
+\]
+By \eqref{loss:contact-end-moments}, $\mathbb QY^2\le C$ and
+\[
+ \mathbb Q\,w_{4j}(x_1-a)+\mathbb Q\,w_{4j}(a'-c_1)\le C_jG^{-1}.
+\]
+Since $w_j^4=w_{4j}$, H\"older's inequality with exponents $2$, $4$ and $4$
+bounds the expectation by $C_jG^{-1/4}\cdot G^{-1/4}=C_jG^{-1/2}$. Altogether
+\[
+ \mathcal I[w_j;e_z]
+ \le\frac z{G\chi}\,C_jG^2\chi^5G^{-1/2}=C_jz\chi^4G^{1/2}.\qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Uniform and curvature bounds for the remainder]
+\label{clk:remainder-curvature}
+For some $c_{\rm rem}\in(0,1]$, uniformly on $0\le z\le1/2$ and $t\ge s_0$,
+\begin{align}
+ \sup_{|k|\xi\le1}|R^{(k)}(e_z)|
+       &\le C\lambda^{c_{\rm rem}}G\chi U_2,\\
+ \sup_{|k|\xi\le1}|\partial_{k_i}^{2j}R^{(k)}(e_z)|
+       &\le C_j\xi^{2j}\lambda^{-2}G\chi U_2
+                 \quad(j\ge1),\\
+ \left|\left.\Delta_kR^{(k)}(e_z)\right|_{k=0}\right|
+       &\le C\lambda^{c_{\rm rem}/2}G\chi U_2\xi^2 .
+ \label{clk:curvature-bounds}
+\end{align}
+Only finitely many values of $j$ are needed for the last
+assertion.
+\end{lemma}
+
+\begin{proof}
+\emph{The uniform bound.}
+Let $c_T>0$ be the rank-one exponent in Proposition~\ref{loss:path-errors}.
+The centred attachment terms
+$\mathcal A_x-\Lambda_k\mu_H$ and $\mathcal A_y-\Lambda_k\mu_H$, and the
+domain-change term $\mathcal D_+$, are the root residuals and the domain
+change of Proposition~\ref{loss:generator} at rank one, with the additional
+factor $e_z(N_F(b,c))$. By the last clause of
+Proposition~\ref{loss:path-errors} they have
+label-resolved positive majorants of total mass at most
+$C\lambda^{c_T}G\chi U_2=C\lambda^{1+c_T}G^3\chi^4$, and these remain majorants
+after the insertion of a weight in $[0,1]$ which is fixed at the seed and its
+contact ends. The factor $e_z(N_F(b,c))$ is such a weight.
+
+For the internal term use Lemma~\ref{clk:internal-switching} with $f=1$. Since
+$|e_k|=1$ and $n\operatorname{Lip}_d(e_z)\le z$, the last statement of that
+lemma and \eqref{clk:rank-one-errors} give
+\[
+ |\mathcal I[e_k;e_z]|
+ \le zG^3\chi^4\,\mathbb E^{\rm pair}[Y_{AA'}M_1]
+ \le C\lambda^{1+c}G^3\chi^4.
+\]
+As $G\chi U_2=\lambda G^3\chi^4$, the first assertion
+follows with $c_{\rm rem}=\min(c_T,c,1)$.
+
+\emph{High derivatives.}
+The terms in \eqref{clk:labelled-remainder} other than
+$\Lambda_k\mu_H^{(k)}$ are Fourier transforms of positive or
+absolutely dominated displacement measures, and can be differentiated under
+the sum. A $2j$th derivative of the phase is bounded in modulus by
+$\xi^{2j}w_j(y'-x')$. For the four noninternal functionals
+\eqref{loss:positive-spatial-terms} at rank one and
+\eqref{clk:labelled-moment} give
+\[
+ \mathcal A_x[w_j;1]+\mathcal A_y[w_j;1]\le C_j\chi^4,\quad
+ \mu_H[w_j;1]\le C_j\chi^3,\quad
+ \mathcal D_+[w_j;1]\le C_j\chi^4G^{3/2}B .
+\]
+Also $\Lambda_k=G\chi r_k$, and \eqref{loss:rayleigh-derivatives} gives
+$|\partial_{k_i}^l\Lambda_k|\le C_lG\chi\xi^l$ on the ball $|k|\xi\le1$.
+Leibniz's formula
+therefore bounds the $2j$th derivative of
+$\Lambda_k\mu_H^{(k)}$ by $C_jG\chi^4\xi^{2j}$.
+For the internal term, Lemma~\ref{amp:internal-moment} gives the bound
+$C_j\chi^4G^{1/2}\xi^{2j}$.
+
+Divide these estimates by $G\chi U_2=\lambda G^3\chi^4$.
+Since $B$ is bounded and $G\le1$, every quotient is at most
+\[
+ C_j\xi^{2j}\lambda^{-1}G^{-3}
+       \le C_j\xi^{2j}\lambda^{-1-3(0.287)}\le C_j\xi^{2j}\lambda^{-2},
+\]
+by the lower bound $G\ge c\lambda^{0.287}$ of Lemma~\ref{base:window}.
+The exponent two is independent of $j$. This proves
+the second assertion.
+
+\emph{Curvature.}
+Apply Lemma~\ref{base:interpolation} to
+$f(s)=R^{(se_i/\xi)}(e_z)/(G\chi U_2)$ with $m=j$,
+$\varepsilon=C\lambda^{c_{\rm rem}}$ and
+$K=C_j\lambda^{-2}$. The interpolated term has exponent
+$c_{\rm rem}(1-1/j)-2/j$, which is at least $c_{\rm rem}/2$ once
+$j\ge2(2+c_{\rm rem})/c_{\rm rem}$. Fix such a $j$.
+Sum the second derivatives over the six coordinate
+directions to obtain the final assertion.
+\end{proof}
+
+We also rewrite the exact spatial forcing in terms of $\Sigma$.
+
+\begin{lemma}[Spatial forcing in clock coordinates]\label{amp:centered-spatial}
+There is $c>0$ such that, for $t\ge s_0$,
+\begin{equation}
+ F_S=-\lambda\frac{P^{\rm sp}}{U_2\xi^2}
+                 -2\lambda\Sigma(t,0)+O(\lambda^{1+c}).
+ \label{amp:spatial-forcing-raw}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Corollary~\ref{ana:curvature} bounds the centred term $\Gamma_S$ of
+Lemma~\ref{base:curvature} by
+\[
+ \frac{|\Gamma_S|}{G^2\chi^3\xi^2}\le C\lambda^{1+c}.
+\]
+Compare the definition of $\mathcal Q$ in
+Section~\ref{sec:foundations} with \eqref{clk:labelled-measure}. This gives
+$\sum_z|z|^2\mathcal Q(z)=\mu_H[|\cdot|^2;1]=U_2\xi^2\Sigma(t,0)$, and
+therefore
+\[
+ \sum_z|z|^2\mathcal R(z)=P^{\rm sp}+2U_2\xi^2\Sigma(t,0).
+\]
+Insert this in \eqref{eq:spatial-forcing} and use
+$G^2\chi^3=U_2/\lambda$.
+\end{proof}
+
+\begin{proposition}[Spatial clock transport]\label{clk:spatial-transport}
+On $[s_0,T-1]$ the masses $\Sigma(t,0)$ and $|X(t,0)|$
+are bounded by a constant. Uniformly for $0<z\le1/2$,
+\begin{align}
+ [\partial_t+(1+z)\partial_z]\Sigma+2\Sigma
+   &=\frac{2[\Sigma(t,0)-\Sigma]}z+2H+\mathcal C^\xi(e_z)+\rho_3,\\
+ [\partial_t+(1+z)\partial_z]X+2X
+   &=\frac{2[X(t,0)-X]}z+\mathcal C^\xi(e_z)-2\mathcal C(e_z)
+                                          +\rho_3-2\rho_1,
+ \label{clk:spatial-transport-equations}
+\end{align}
+where $|\rho_3|\le C\lambda^{c_{\rm rem}/2}$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: an equation for the mass.}
+The measures and the attachment multiplier are invariant
+under coordinate reflection, so their first derivatives
+in $k$ vanish at zero. Moreover $-\Delta_k\log\widehat\tau(k)|_0=\xi^2$, and
+hence
+\[
+ -\Delta_k\Lambda_k|_0
+   =\partial_\beta\xi^2=G\chi\,\partial_t\xi^2=G\chi\xi^2(1+u).
+\]
+Apply $-\Delta_k$ at $k=0$ to \eqref{clk:labelled-evolution} with
+$\phi=1$, for which $\mathcal S1=3N$. Divide by $G\chi U_2\xi^2$, and use
+\[
+ \partial_t\log(U_2\xi^2)=4+2g+\lambda'/\lambda+u .
+\]
+The result is
+\begin{align*}
+ \partial_t\Sigma(t,0)
+ +(2+2g+\lambda'/\lambda+u)\Sigma(t,0)
+ ={}&2(1+u)H(t,0)
+   +\frac{3a_\beta\mu_H[|\cdot|^2;N]}{G\chi U_2\xi^2}\\
+ &+\mathcal C^\xi(1)
+   -\frac{\Delta_kR^{(k)}(1)|_0}{G\chi U_2\xi^2}.
+\end{align*}
+The first three terms on the right are nonnegative, and the last is
+$O(\lambda^{c_{\rm rem}/2})$. The coefficient of $\Sigma(t,0)\ge0$ is at most
+three. Hence $\partial_t\Sigma(t,0)+3\Sigma(t,0)\ge-C$.
+
+\emph{Step 2: boundedness of the masses.}
+Since $P^{\rm sp}\ge0$, \eqref{amp:spatial-forcing-raw} gives
+$2\lambda\Sigma(t,0)\le-F_S+C\lambda^{1+c}$. Integrate the spatial
+equation $u'+(1+g+u)u=F_S-2g$ over a unit interval $[l,l+1]\subset[s_0,T]$:
+\[
+ \int_l^{l+1}(-F_S)\,dl'
+ =u(l)-u(l+1)-\int_l^{l+1}\{(1+g+u)u+2g\}\,dl'\le C\lambda(l).
+\]
+As $\lambda\ge\lambda(l)/2$ on this interval, the average of $\Sigma(\cdot,0)$ over
+it is bounded. The differential inequality of Step 1 gives
+\[
+ \Sigma(l,0)\le e^3\{\Sigma(l',0)+C\}\qquad(l\le l'\le l+1).
+\]
+Average over $l'$ to obtain the pointwise bound for $l\le T-1$.
+Positivity of the measure defining $\Sigma$ yields $|\Sigma(t,z)|\le\Sigma(t,0)$ and
+$|X(t,z)|\le\Sigma(t,0)+2H(t,0)$ whenever $|1-z/n|\le1$. This covers real
+$z\in[0,1/2]$ and the complex disk used in
+Lemma~\ref{clk:analytic-transfer}. By Lemma~\ref{clk:masses},
+$H(t,0)\le3$.
+
+\emph{Step 3: the transport equations.}
+For general $e_z$ repeat the calculation of Step 1 with the test $e_z$. As in
+Corollary~\ref{clk:transport},
+\[
+ \frac{a_\beta}{G\chi}\mathcal Se_z
+ =-(1-z/n)\partial_ze_z+\frac{2(1-e_z)}z,\qquad
+ \partial_te_z=-z(\partial_t\log n)\partial_ze_z .
+\]
+This gives the first transport equation, with
+\[
+ \rho_3=
+ -\frac{\Delta_kR^{(k)}(e_z)|_0}{G\chi U_2\xi^2}
+ +2uH-(2g+\lambda'/\lambda+u)\Sigma
+       +\{z/n-z(\partial_t\log n-1)\}\partial_z\Sigma .
+\]
+The coefficient $2H$ arises from
+the curvature of the two factors $\Lambda_k$ in the exact generator, and
+the part proportional to $u$ has been included in $\rho_3$.
+The curvature bound, the mass bound,
+$|z\partial_z\Sigma|\le\Sigma(t,0)$, and
+\[
+ \partial_t\log n-1=g+(a_\beta+D_L^{-1})/(G\chi)=O(\lambda)
+\]
+bound $\rho_3$ by $C(\lambda^{c_{\rm rem}/2}+\lambda)$, and
+$c_{\rm rem}\le1$.
+Subtract twice the first equation of \eqref{clk:transport-equations}. That
+equation has damping one, so the subtraction leaves the additional terms
+$2H$ on the right and $-4H+2H$ from the change to damping two; these cancel.
+This is the second equation in \eqref{clk:spatial-transport-equations}.
+\end{proof}
+
+
+\paragraph{The spatial source.}
+To evaluate $\mathcal C^\xi(e_z)$ we need the continuum profile of a cycle
+with a phase between two marked clusters. For a rank $R\ge2$ put
+\begin{align}
+ c_R(w)&=\psi(w)^2\int_{\mathbb R^6}
+                      \psi(p)^R\psi(p+w)^2\,d\omega(p),\\
+ T_R(w,z)&=\psi(w)^2\int_{\mathbb R^6}
+                 \psi(p)^R\psi(p+w)^2g_z(\psi(p))\,d\omega(p).
+ \label{clk:two-frequency-profile}
+\end{align}
+The phase is between the two exterior volume vertices, which lie on adjacent
+clusters. The arc of the cycle through the seed carries frequency $p$ and
+the other arc carries $p+w$.
+
+\begin{lemma}[Curvature of the source profile]\label{clk:profile-curvature}
+For $R\ge2$ and $0\le z\le1/2$,
+\begin{equation}
+ -\Delta_wT_R(w,z)|_{w=0}
+  =S_R(z):=2\int_0^1(r^{R-2}+r^R)g_z(r)\,d\mathfrak m(r).
+ \label{clk:profile-curvature-formula}
+\end{equation}
+Every fixed derivative in $w$ is bounded uniformly in
+$w,z$. In particular
+$-\Delta c_R(0)=2k_R+2k_{R+2}$, and
+$-\Delta c_2(0)=2k_2+2k_4=11/5$.
+\end{lemma}
+
+\begin{proof}
+From $\nabla\psi^2=-\tfrac13\psi^3w$ and
+$|w|^2=12(\psi^{-1}-1)$ one computes, in six dimensions,
+\[
+ \Delta\psi^2=-2\psi^3+\tfrac16|w|^2\psi^4=-2\psi^4,
+ \qquad \nabla\psi^2(0)=0.
+\]
+Differentiate the two factors in
+\eqref{clk:two-frequency-profile} that depend on $w$; the cross term vanishes
+at $w=0$. Their contributions
+are $2\int\psi^{R+2}g_z(\psi)d\omega$ and
+$2\int\psi^{R+4}g_z(\psi)d\omega$, respectively, and
+\eqref{clk:radial-law} gives
+\eqref{clk:profile-curvature-formula}.
+Every fixed derivative of $\psi^2$ is bounded by a
+constant times $\psi^2$, and
+\[
+ \int\psi(p)^R\psi(p+w)^2d\omega(p)
+ \le\left(\int\psi^{2R}d\omega\right)^{1/2}
+      \left(\int\psi^4d\omega\right)^{1/2}<\infty .
+\]
+This justifies differentiation and proves the uniform
+derivative bounds. At $z=0$ use $\int_0^1r^{i}\,d\mathfrak m=k_{i+2}$; for
+$R=2$ the values are $k_2=1$ and $k_4=1/10$.
+\end{proof}
+
+\begin{proposition}[The spatial source law]\label{clk:spatial-source}
+For some $c_\xi>0$, uniformly for all $t\ge s_0$ and
+$0\le z\le1/2$,
+\begin{equation}
+ \left|\mathcal C^\xi(e_z)-C_{\rm sp}(z)\right|
+ \le C\lambda^{c_\xi},\qquad
+ C_{\rm sp}(z)=2\int_0^1(r+r^3)g_z(r)\,d\mathfrak m(r).
+ \label{clk:spatial-source-law}
+\end{equation}
+Also $P^{\rm sp}/(U_2\xi^2)=11/5+O(\lambda^{c_\xi})$.
+\end{proposition}
+
+The proof cuts the seed a fixed number of times. This leaves finitely many
+untested cycles, whose curvatures are known, and one tested cycle of large
+even rank. For the latter we first prove a law that is uniform in
+the frequency and then recover its curvature by interpolation against a
+crude bound for high derivatives.
+
+\begin{proof}
+\emph{Step 1: untested cycles.}
+Put $R=q+4$. The untested cycles below have ranks $3,\ldots,R-1$, and we need only their
+curvature, not their phased profile.
+Let $C_{r,1}(k)$ be the cycle of rank $r$ with volume marks on two adjacent
+clusters and the phase between their marked vertices.
+Theorem~\ref{cyc:spatial} evaluates its curvature at every fixed rank $r\ge2$:
+\[
+ \frac{-\Delta_kC_{r,1}(0)}{U_r\xi^2}
+ =2k_r+2r\,\ell_{r+2}+O(\lambda^{c_r}),\qquad
+ r\,\ell_{r+2}=\frac6{(r+1)(r+2)(r+3)}=k_{r+2}.
+\]
+By Lemma~\ref{clk:profile-curvature} the main term is $S_r(0)$. At $r=2$ this is the last
+assertion, since $P^{\rm sp}=-\Delta_kC_{2,1}(0)$.
+
+\emph{Step 2: the cut.}
+We cut the seed of $\mathcal C^{(k)}(e_z)$, that is, we expand $e_z(N_F(b,c))$
+by \eqref{clk:finite-cut} at the even order $q$, and raise the
+remainder by one with \eqref{clk:parity-cut}. The seed and the two exterior
+clusters form a cycle of rank three, and each cut adds one to the rank.
+Hence the remainder has the even rank
+$R=q+4\ge2700$, and the polynomial terms are $(-z)^i$ times the untested cycles
+$C_{3+i,1}(k)/U_{3+i}$, $0\le i\le R-4$.
+In the remainder term the exterior marked clusters are at positions zero and
+$R-1$; choose the test at position three. It is
+unmarked and isolated and lies on the seed arc. Keep
+the exterior vertices as labels, and let $\mathcal T^{(k)}(z)$ be this
+phased tested cycle in units $U_R$.
+
+\emph{Step 3: a uniform law for the tested cycle.}
+We claim that, for some fixed $c_1>0$,
+\begin{equation}
+ \sup_{|k|\xi\le1}|\mathcal T^{(k)}(z)-T_R(k\xi,z)|\le C\lambda^{2c_1}
+ \qquad(0\le z\le1/2).
+ \label{amp:tested-uniform}
+\end{equation}
+The cosine and
+sine of the phase are linear combinations of label
+weights in $[0,1]$, for example $\cos\theta=2\cdot\frac{1+\cos\theta}2-1$.
+The first assertion of
+Proposition~\ref{clk:cycle-law} therefore compares genuine and
+alternating phased sums with error $C\lambda^c$,
+uniformly in $k$ and $z$.
+
+Let $e$ be the exponent of Lemma~\ref{clk:one-block} and
+$a_0=\lambda^{e/3}$. If $z\ge a_0$, that lemma supplies the middle-block
+profile $g_z(\psi)$ with error $C\lambda^ez^{-2}\le C\lambda^{e/3}$.
+Reversing the cycle if necessary, place the two marked clusters at
+positions zero and one. The test then
+lies on the complementary arc, which carries frequency $p$, and
+Proposition~\ref{cyc:phased-trace} gives $T_R(k\xi,z)$
+with a fixed power error.
+
+If $z<a_0$, replace the test by one.
+Since $0\le1-e_z(N)\le zN/n$, the change in the genuine cycle is at most $z$
+times the untested genuine
+cycle with one clock factor $N/n$. Switching that
+separating bond produces a cycle of rank $R+1$ with
+two distinct single marks, in units $U_{R+1}$, and its mass is
+bounded by Theorem~\ref{cyc:fixed-rank}. The model
+change is at most
+$z\int\psi^{R+1}(p)\psi(p+w)^2d\omega(p)\le Cz$. The untested phased law at the
+even rank $R\ge2700$, uniform in $|k|\xi\le1$, is part of
+Theorem~\ref{cyc:spatial}. This proves
+\eqref{amp:tested-uniform}.
+
+\emph{Step 4: high derivatives.}
+We claim that for each fixed $j$
+\begin{equation}
+ \sup_{|k|\xi\le1}|\partial_{k_i}^{2j}\mathcal T^{(k)}(z)|
+       \le C_{j,R}\xi^{2j}\lambda^{-1}G^{-1/2}B^{R-2}
+       \le C_{j,R}\xi^{2j}\lambda^{-2}.
+ \label{amp:tested-derivative}
+\end{equation}
+The derivative of the phase is at most $\xi^{2j}w_j$ of the marked
+displacement. We take out the factor $\xi^{2j}$; dropping the test only
+increases the remaining positive sum, in which the weight is $w_j$. Keep the
+two contacts of the marked cluster $A$ at position zero and open the other
+$R-2$ contacts. By \eqref{cyc:collapse} with adjacent marks,
+the sum is at most
+\[
+ \frac{C_R}\lambda\int\left(\frac{N_C(x_2',v')}{n}\right)^{R-2}
+       w_j(v'-v)\,d\mathcal M ,
+\]
+where $v\in A$ and $v'\in C$ are the two marked vertices, $C$ is the
+collapsed cluster, and $(x_2,x_2')$ is the contact from which the opened
+bonds are counted. Resolve this contact as the selecting contact of the pair
+law; the other contact then gives the factor $Y$, and
+\[
+ w_j(v'-v)\le4^jw_j(x_2-v)w_j(v'-x_2').
+\]
+By \eqref{loss:contact-end-moments}, in the resolved pair law $\mathbb Q$ one
+has $\mathbb QY^2\le C$, every
+fixed moment of $w_j(x_2-v)$ and of $w_j(v'-x_2')$ is at most $CG^{-1}$, and
+the $p$th moment of $N_C(x_2',v')/n$ is at most $C_pB^pG^{-1}$. Here we have
+displayed the factor $B^p$, which comes from Lemma~\ref{base:pivotal-tail} and
+$n^{-1}=B\,a_\beta/\sqrt\zeta$. H\"older's inequality with exponents
+$2,4,8,8$, applied to $Y$, the pivotal factor and the two spatial factors,
+gives the first bound in \eqref{amp:tested-derivative}, because
+$\tfrac14+\tfrac18+\tfrac18=\tfrac12$. The second bound uses $B\le M_B$ and
+$G\ge c\lambda^{0.287}$. The exponent two is independent of $j$.
+
+\emph{Step 5: curvature of the tested cycle.}
+The derivatives of the model in $w=k\xi$ are bounded by
+Lemma~\ref{clk:profile-curvature}, so
+\eqref{amp:tested-derivative} also holds for the difference
+$\mathcal T^{(k)}(z)-T_R(k\xi,z)$.
+Apply Lemma~\ref{base:interpolation} to this difference
+at $k=se_i/\xi$, taking a fixed $j\ge2(1+c_1)/c_1$, so that
+$2c_1(1-1/j)-2/j\ge c_1$.
+Its second derivative at zero is $O(\lambda^{c_1})$. Summing over the
+coordinates,
+\[
+ -\Delta_k\mathcal T^{(k)}(z)|_0/\xi^2
+ =S_R(z)+O(\lambda^{c_1}).
+\]
+
+\emph{Step 6: recombination.}
+Switching acts only on bonds in the
+seed and does not move either exterior label, so the finite cut identity
+remains exact after taking curvature. The polynomial terms have curvatures
+$S_{3+i}(0)$ by Step 1, and the final term is the tested curvature of Step 5.
+Equation \eqref{clk:profile-curvature-formula} and
+the finite geometric sum give
+\[
+ \sum_{i<R-3}(-z)^iS_{3+i}(0)+(-z)^{R-3}S_R(z)
+      =2\int_0^1(r+r^3)g_z(r)\,d\mathfrak m(r).
+\]
+Only finitely many fixed-rank errors were added. This
+proves \eqref{clk:spatial-source-law}.
+\end{proof}
+
+
+Define
+\begin{equation}
+ X_*(z)=\frac13\int_0^1r(1+2r)g_z(r)\,d\mathfrak m(r),
+ \qquad X_*(0)=\frac3{20},\qquad x(t)=X(t,0)-\frac3{20}.
+ \label{clk:spatial-profile}
+\end{equation}
+Recall that $K_2$ is the damping-two kernel of Lemma~\ref{clk:stationary}.
+
+\begin{proposition}[Spatial transport and convergence]
+\label{amp:spatial-integral}
+For $s_0\le s\le t$ put
+\[
+ J_X(z)=\int_s^t\lambda(l)[X(l,z)-X_*(z)]\,dl.
+\]
+Then, for some fixed $c_x>0$,
+\[
+ J_X(z)=K_2(z)J_X(0)+O(z\lambda(s)^{c_x})
+       \qquad(0\le z\le1/2).
+\]
+On intervals with $\ell=\int_s^t\lambda\le\ell_0$,
+\begin{equation}
+ |J_X(0)|\le C\ell m^{-2}+\mathcal E_m(\lambda(s))
+                         \qquad(m\ge m_0).
+ \label{amp:spatial-block}
+\end{equation}
+At each fixed admissible $L$, the improper integral
+$\int_{s_0}^\infty\lambda(t)x(t)\,dt$ converges.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: the stationary profile.}
+By Propositions~\ref{clk:source-laws} and
+\ref{clk:spatial-source}, the source for $X$ in
+\eqref{clk:spatial-transport-equations} is
+\[
+ \mathcal C^\xi(e_z)-2\mathcal C(e_z)
+ =2\int_0^1 r^3g_z(r)\,d\mathfrak m(r)+O(\lambda^{c_x}).
+\]
+The profile \eqref{clk:spatial-profile}
+solves the stationary damping-two equation with this
+source,
+\[
+ (1+z)X_*'+2X_*=\frac{2[X_*(0)-X_*]}z
+       +2\int_0^1 r^3g_z(r)\,d\mathfrak m(r).
+\]
+To verify it, note that the coefficient of $(-z)^j$ in $X_*$ is
+$x_j=(k_{j+3}+2k_{j+4})/3$ and that in the source is
+$2k_{j+5}$. As in the proof of Lemma~\ref{clk:stationary}, the equation is
+equivalent to
+\[
+ (j+2)x_j=(j+3)x_{j+1}+2k_{j+5}\qquad(j\ge0),
+\]
+which follows from the rational formula for $k_j$.
+The value at zero is $(k_3+2k_4)/3=3/20$.
+
+\emph{Step 2: integrated transport.}
+Put $Z=X-X_*$. Subtracting the stationary equation from
+\eqref{clk:spatial-transport-equations} gives
+\[
+ [\partial_t+(1+z)\partial_z]Z+2Z=\frac{2[Z(t,0)-Z]}z+r_X,
+ \qquad|r_X|\le C\lambda^{c_x},
+\]
+where the error $r_X$ contains the two source errors, $\rho_3$ and
+$2\rho_1$, and is bounded for all $t\ge s_0$ by
+Lemma~\ref{clk:masses} and Proposition~\ref{clk:spatial-transport}.
+Multiply by $\lambda$ and integrate over $[s,t]$. The masses are bounded, so
+integration by parts gives
+\[
+ \left|\int_s^t\lambda\,\partial_lZ\,dl\right|
+ \le\bigl|[\lambda Z]_s^t\bigr|+\int_s^t|\lambda'||Z|\,dl\le C\lambda(s),
+\]
+while $\int_s^t\lambda|r_X|\,dl\le C\lambda(s)^{c_x}$ by
+\eqref{clk:power-integral}. After decreasing $c_x$ so that $c_x\le1$,
+\[
+ (1+z)J_X'(z)+\left(2+\frac2z\right)J_X(z)=\frac{2J_X(0)}z+\rho_X(z),
+ \qquad|\rho_X(z)|\le C\lambda(s)^{c_x}.
+\]
+Divide by $1+z$ and multiply by the integrating factor $z^2$:
+\[
+ (z^2J_X)'=\frac{2z}{1+z}J_X(0)+\frac{z^2}{1+z}\rho_X(z).
+\]
+Since $J_X$ is bounded near zero,
+\[
+ J_X(z)=\frac{2[z-\log(1+z)]}{z^2}J_X(0)
+       +\frac1{z^2}\int_0^z\frac{y^2\rho_X(y)}{1+y}\,dy .
+\]
+The coefficient of $J_X(0)$ is $K_2(z)$, and the last term is at most
+$Cz\lambda(s)^{c_x}$. This proves the first assertion.
+
+\emph{Step 3: filtering.}
+Suppose that $\ell\le\ell_0$, and let $E_X=J_X-K_2J_X(0)$. It is holomorphic
+near the disk $\mathcal D$ by the argument for the integrated errors in
+Lemma~\ref{clk:analytic-transfer}: near $\mathcal D$ one has $|1-z/n|<1$, so
+$X(l,\cdot)$ is a superposition of polynomials in $z$ which converges
+absolutely and is bounded by $\Sigma(l,0)+2H(l,0)\le C$, it is continuous in
+$l$, and holomorphy survives integration over $[s,t]$. Step 2 bounds it by
+$C\lambda(s)^{c_x}$ on the real interval $[1/8,3/8]$, and Step 2 of
+Proposition~\ref{clk:spatial-transport} bounds it by $C\ell_0$ on
+$\mathcal D$. Lemma~\ref{clk:analytic-transfer} therefore gives
+\begin{equation}
+ |\mathcal D_mJ_X-\kappa_mJ_X(0)|\le\mathcal E_m(\lambda(s)).
+ \label{amp:filtered-JX}
+\end{equation}
+On the other hand $X=\Sigma-2H$, $\mathcal D_me_\bullet=W_m\ge0$, and
+$\mathcal D_mX_*\ge0$ by \eqref{clk:filter-identities}. With
+$Y=(y'-x')/\xi$ as in \eqref{clk:spatial-observable}, and not the normalized
+rate of Lemma~\ref{amp:internal-moment}, this gives
+\[
+ |\mathcal D_m(X-X_*)|
+ \le H(|Y|^2W_m)+2H(W_m)+\mathcal D_mX_*
+ \le C F_m(1)m^{-3}+\mathcal E_m(\lambda).
+\]
+The three terms are bounded by Proposition~\ref{clk:exterior-cap},
+Proposition~\ref{clk:filtered-moments} and
+\eqref{clk:filter-localization}, respectively. Multiply by $\lambda$ and
+integrate. By \eqref{clk:power-integral} the integral of
+$\lambda\mathcal E_m(\lambda)$ is bounded by an admissible error in
+$\lambda(s)$, so
+\[
+ |\mathcal D_mJ_X|\le C\ell F_m(1)m^{-3}+\mathcal E_m(\lambda(s)).
+\]
+Combine this with \eqref{amp:filtered-JX} and divide by
+$\kappa_m\asymp F_m(1)/m$ to obtain
+\eqref{amp:spatial-block}.
+
+\emph{Step 4: convergence.}
+Use the coupling-halving blocks and sublinear orders
+$m_j$ of Theorem~\ref{boot:constant-B}. By Lemma~\ref{amp:sublinear} the sum
+over the blocks of the
+right sides of \eqref{amp:spatial-block} is finite.
+Hence the integrals over full blocks form an absolutely convergent
+series. The same estimate for each
+partial block tends to zero, so the Cauchy criterion
+holds at arbitrary terminal times. Since
+$J_X(0)=\int_s^t\lambda x\,dl$, this proves
+the last assertion.
+\end{proof}
+
+
+\paragraph{The amplitudes.}
+All the errors in the scalar flow are now either absolutely integrable or
+have convergent improper integrals.
+
+\begin{theorem}[Three positive limiting amplitudes]\label{amp:amplitudes}
+For each admissible fixed range $L$, there exist
+$c_G,c_V,c_S\in(0,\infty)$ such that
+\begin{gather*}
+ G(t)\sim c_Gt^{-2/7},\qquad
+ V(t)\sim c_Vt^{-4/7},\qquad
+ S(t)\sim c_St^{-1/21},\\
+ \lambda(t)\sim\frac2{21t},
+ \qquad C_4c_V^2/c_S^3=\frac2{21}.
+\end{gather*}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: the spatial forcing.}
+Lemma~\ref{amp:centered-spatial} and
+Proposition~\ref{clk:spatial-source} give
+\[
+ F_S=-\lambda\left(\frac{11}5+2\Sigma(t,0)\right)
+                         +O(\lambda^{1+c}).
+\]
+Since $\Sigma(t,0)=2H(t,0)+X(t,0)=\tfrac{43}{20}+2h+x$, this is
+\[
+ F_S=-\lambda\left(\tfrac{13}2+4h+2x\right)+O(\lambda^{1+c}),
+\]
+and $g=-3\lambda-2\lambda h+r_g$ then gives
+\begin{equation}
+ F_S-\frac{13}6g
+      =\lambda\left(\frac13h-2x\right)+r_s,\qquad
+ |r_s|\le C\lambda^{1+c}.
+ \label{amp:spatial-forcing}
+\end{equation}
+
+\emph{Step 2: corrected coordinates.}
+Put $\ell(t)=\int_{s_0}^t\lambda(l)\,dl$ and introduce
+\[
+ \mathcal G=\log G+3\ell,\qquad
+ \mathcal V_B=\log V+v+6\ell,\qquad
+ \mathcal S_B=\log S+u+\tfrac12\ell .
+\]
+The exact scalar equations and
+\eqref{amp:scalar-forcings}, \eqref{amp:spatial-forcing}
+give the triangular identities
+\begin{align*}
+ \mathcal G'&=-2\lambda h+r_g,\\
+ \mathcal V_B'&=-6\lambda(h+d)+r_v+2r_g-gv-v^2/3,\\
+ \mathcal S_B'&=-2\lambda x+r_s+r_g/6-gu-u^2.
+\end{align*}
+For the second, \eqref{eq:v-flow} gives
+$v+v'=(F_V-5g)+2g-gv-v^2/3$. For the third, \eqref{eq:u-flow} gives
+$u+u'=(F_S-\tfrac{13}6g)+\tfrac16g-gu-u^2$, and
+the $h$ terms cancel between
+$F_S-\tfrac{13}6g$ and $\tfrac16g$.
+
+The remainders $r_g,r_v,r_s$ and the quadratic terms are absolutely
+integrable by \eqref{clk:power-integral} and $|g|+|v|+|u|\le C\lambda$.
+Theorem~\ref{amp:scalar-integrals} and
+Proposition~\ref{amp:spatial-integral} show that the integrals of
+$\lambda h$, $\lambda d$ and $\lambda x$ converge. Hence all three
+coordinates have finite limits. Since $u,v=O(\lambda)\to0$,
+there are positive constants $a_G,a_V,a_S$ with
+\[
+ Ge^{3\ell}\longrightarrow a_G,\qquad
+ Ve^{6\ell}\longrightarrow a_V,\qquad
+ Se^{\ell/2}\longrightarrow a_S.
+\]
+
+\emph{Step 3: integration of the coupling.}
+Consequently
+\[
+ \lambda e^{21\ell/2}
+ =C_4\frac{(Ve^{6\ell})^2}{(Se^{\ell/2})^3}
+ \longrightarrow K:=C_4a_V^2/a_S^3\in(0,\infty).
+\]
+As $\ell'=\lambda$, the derivative of $e^{21\ell/2}$ tends to $21K/2$.
+Integration gives $e^{21\ell/2}\sim(21K/2)t$ and hence
+$t\lambda\to2/21$. Substitution in the three positive
+limits yields the asserted powers, with
+\[
+ c_G=a_G\left(\tfrac{21}2K\right)^{-2/7},\qquad
+ c_V=a_V\left(\tfrac{21}2K\right)^{-4/7},\qquad
+ c_S=a_S\left(\tfrac{21}2K\right)^{-1/21}.
+\]
+The relation $C_4c_V^2/c_S^3=2/21$ follows from
+$\lambda=C_4V^2/S^3$ and $t\lambda\to2/21$.
+\end{proof}
+
+\begin{corollary}[Return to the intensity]\label{amp:intensity}
+Let $\varepsilon=\beta_c-\beta$. At each admissible $L$, as
+$\varepsilon\downarrow0$,
+\[
+ \chi\sim\frac{|\log\varepsilon|^{2/7}}{c_G\varepsilon},
+ \qquad
+ \zeta\sim\frac{c_V}{c_G^2\varepsilon^2},\qquad
+ \xi\sim\left(\frac{c_S}{c_G}\right)^{1/2}
+          \varepsilon^{-1/2}|\log\varepsilon|^{5/42}.
+\]
+\end{corollary}
+
+\begin{proof}
+We have $d\beta/dt=e^{-t}/G(t)$. By Lemma~\ref{base:divergence} the critical
+intensity is finite and the susceptibility diverges there, so
+\[
+ \varepsilon=\int_t^\infty \frac{e^{-s}}{G(s)}\,ds
+ =\frac{e^{-t}}{G(t)}\int_0^\infty e^{-r}\frac{G(t)}{G(t+r)}\,dr.
+\]
+Theorem~\ref{amp:amplitudes} gives
+$G(t)/G(t+r)\to1$ for each fixed $r$, and also
+$G(t)/G(t+r)\le C(1+r)^{2/7}$ for all large $t$. Dominated convergence
+yields
+$\varepsilon\sim e^{-t}/G(t)$. (This is a case of Karamata's theorem on integrals
+of regularly varying functions; see \cite{BinghamGoldieTeugels1987}.)
+Taking logarithms, and using $\log G(t)=O(\log t)$, gives
+$t\sim|\log\varepsilon|$. Hence
+\[
+ \chi=e^t\sim\frac1{\varepsilon G(t)}
+       \sim\frac{|\log\varepsilon|^{2/7}}{c_G\varepsilon}.
+\]
+Substitute this in $\zeta=V\chi^2$
+and $\xi^2=S\chi$ and use the asymptotics of $V$ and $S$; the logarithmic
+powers are $-\tfrac47+\tfrac47=0$ and
+$\tfrac12(\tfrac27-\tfrac1{21})=\tfrac5{42}$.
+\end{proof}
+
+Theorem~\ref{amp:amplitudes} and Corollary~\ref{amp:intensity}, with the same
+three constants, prove Theorem~\ref{main:amplitudes} for every admissible $L$.

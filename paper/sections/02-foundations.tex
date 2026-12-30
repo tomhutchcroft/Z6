@@ -1,0 +1,1174 @@
+\section{Cluster evolution and stopped transport}
+\label{sec:foundations}
+
+
+This section sets up the exact part of the argument. We first record how
+expectations of cluster functions evolve as the intensity increases, and
+isolate in the second derivatives the variance of the attachment rate and
+two positive losses, $P$ and $Q$. We then establish the general facts about
+the model that are used throughout: divergence of the susceptibility at
+$\beta_c$, the pivotal formula, and the tree-graph bounds. The second
+subsection introduces the operators which describe attachment, and the
+quadratic equations satisfied by their fluctuations. The last subsection
+formulates the stopped interval on which the whole analysis takes place,
+and proves the comparisons between different times that make it usable.
+
+\subsection{Merger identities}
+
+
+On a finite vertex set $\Lambda$, give each bond an independent exponential
+clock of rate $J(a,b)=J(b,a)$, with $J(a,a)=0$.
+Rooted expectations on a finite graph use an independent uniform vertex
+of $\Lambda$. If $\pi_\beta$ is the
+partition into open clusters and $\pi^{A\cup B}$ is obtained by merging
+distinct blocks $A,B$, its generator is
+\begin{equation}\label{eq:generator}
+ \mathcal Lf(\pi)=\sum_{\{A,B\}\subset\pi}W(A,B)
+                   [f(\pi^{A\cup B})-f(\pi)].
+\end{equation}
+Indeed, conditional on the partition, every bond between distinct blocks is
+closed and its residual clock is exponential with its original rate. Thus
+$\partial_\beta\mathbb Ef=\mathbb E\mathcal Lf$. This is the generator of a
+stochastic coalescent \cite{Marcus1968,Lushnikov1978,Aldous1999} with a
+position-dependent rate.
+
+Write $a=|A|$, and use the per-vertex cluster average
+\[
+ \langle F(A)\rangle=\frac1{|\Lambda|}\mathbb E\sum_{A\in\pi}F(A).
+\]
+For a translation-invariant cluster function on the lattice, this becomes
+$\langle F\rangle=\mathbb E[F(K)/|K|]$. Sums over additional distinct
+clusters are inside the brackets. In particular
+\[
+ m_k=\mathbb E|K|^k=\langle a^{k+1}\rangle,\qquad
+ m_1=\chi,\qquad m_2=\chi\zeta.
+\]
+The volume-biased cluster law is
+\[
+ \widehat{\mathbb E}F=\frac{\mathbb E[|K|F(K)]}{\chi}
+                    =\frac{\langle a^2F\rangle}{\chi}.
+\]
+Set $Z_A=a/\zeta$; then $\widehat{\mathbb E}Z=1$.
+
+Conditional on a cluster $A$, the configuration on its complement is
+independent percolation with the same parameter. We denote its expectation
+by $\mathbb E^A$, its rooted clusters by $K_x^A$, and set
+\[
+ J_A(x)=\sum_{a\in A}J(a,x),\qquad
+ S_k(A)=\sum_{x\notin A}J_A(x)\mathbb E^A|K_x^A|^k,
+ \qquad D_k(A)=\frac{S_k(A)}{G|A|m_k}.
+\]
+On the lattice $J(a,x)=J(x-a)$.
+In particular $D=D_1$ is the normalized attachment rate. Quantities divided by
+$G$ are considered on the lattice for $\beta<\beta_c$, where $G>0$ by
+Lemma~\ref{base:divergence}, and on a finite graph when some bond has positive
+rate. At $\beta=0$ derivatives in $\beta$ are one-sided.
+
+\begin{lemma}\label{base:moment-generator}
+For every integer $k\ge1$,
+\begin{equation}\label{eq:moment-generator}
+ \partial_\beta m_k=\frac12\left\langle\sum_{B\ne A}W(A,B)
+           [(a+b)^{k+1}-a^{k+1}-b^{k+1}]\right\rangle.
+\end{equation}
+Consequently $\widehat{\mathbb E}D_1=1$ and
+$\widehat{\mathbb E}D_2=1+\gamma_V/3$, with $\gamma_V$ as below. The probability law on ordered
+joining pairs defined by
+\[
+ \mathbb E_{\mathrm p}F(A,B)=\frac1{G\chi^2}
+       \left\langle\sum_{B\ne A}abW(A,B)F(A,B)\right\rangle
+\]
+has both marginals $D_1\,d\widehat{\mathbb P}$; on the lattice these are laws of
+cluster shapes modulo translation, tested against translation-invariant
+functions. Moreover,
+\[
+ \gamma_V:=\partial_t\log V=3\widehat{\operatorname{Cov}}(D_1,Z),
+ \qquad t=\log\chi,
+ \qquad \partial_\beta=G\chi\partial_t.
+\]
+\end{lemma}
+\begin{proof}
+Apply \eqref{eq:generator} to $\sum_Aa^{k+1}$ and divide by $|\Lambda|$.
+For $k=1,2$ this gives
+\[
+ \partial_\beta\chi=\left\langle\sum_{B\ne A}abW(A,B)\right\rangle,
+ \qquad \partial_\beta m_2=3\left\langle\sum_{B\ne A}a^2bW(A,B)\right\rangle.
+\]
+Conditioning on $A$ changes the first expression to $\langle aS_1\rangle$.
+This proves normalization and the marginal formula. Dividing the second
+identity by $G\chi m_2$ gives
+$\partial_t\log m_2=3\mathbb E_{\mathrm p}Z=3+\gamma_V$, since
+$m_2=\chi^3V$. As $\mathbb E_{\mathrm p}Z=\widehat{\mathbb E}[D_1Z]$ and
+$\widehat{\mathbb E}D_1=\widehat{\mathbb E}Z=1$, this is the formula for
+$\gamma_V$. If we condition instead on the cluster carrying the factor $b$,
+the same sum becomes
+$\langle\sum_{B\ne A}a^2bW(A,B)\rangle=\langle aS_2\rangle
+=Gm_2\chi\widehat{\mathbb E}D_2$, whence
+$\widehat{\mathbb E}D_2=\mathbb E_{\mathrm p}Z=1+\gamma_V/3$.
+\end{proof}
+
+For $x\ge1$, let $\beta_x$ be the intensity with susceptibility $x$,
+and put $\beta(t)=\beta_{e^t}$. Subscripts $x,y$ on observables will
+refer to susceptibility, while $s,t,l$, as arguments or as subscripts, refer to
+its logarithm. Thus $\tau_x=\tau_t$ when $x=e^t$.
+
+
+For a deleted set $U$, put $m_k^U(x)=\mathbb E^U|K_x^U|^k$ and
+define the two-root exterior deficit
+\[
+ q_{kl}^U(x,y)=m_k^U(x)m_l^U(y)
+       -\mathbb E^U[|K_x^U|^k|K_y^U|^l; K_x^U\ne K_y^U].
+\]
+Deleted roots have moment zero. Let $\tau^U(x,x')$ be the probability that $x$
+and $x'$ are connected after deletion of $U$, which is zero when $x$ or $x'$
+lies in $U$. The vertex-resolved deficit is
+\[
+ D^U(x,x';y,y')=\tau^U(x,x')\tau^U(y,y')
+ -\mathbb P^U(x\leftrightarrow x',y\leftrightarrow y',x\not\leftrightarrow y).
+\]
+Thus $q_{11}^U(x,y)=\sum_{x',y'}D^U(x,x';y,y')$.
+For positive integers $k,l$, the boundary-contracted deficit is
+\[
+ q_{kl}(A)=\sum_{x,y\notin A}J_A(x)J_A(y)
+ \left[\mathbb E^A|K_x^A|^k\,\mathbb E^A|K_y^A|^l
+ -\mathbb E^A\bigl(|K_x^A|^k|K_y^A|^l
+                  \mathbf1_{\{K_x^A\ne K_y^A\}}\bigr)\right].
+\]
+All these deficits are nonnegative. To see this, expand the volume powers
+into ordered marks. On the event that the two marked connections occur in distinct clusters they have disjoint witnesses. By the BK inequality \cite{BK1985}, the probability of disjoint occurrence of these increasing events is at most the product of their probabilities. 
+Define
+\[
+ P=\left\langle\sum_{B\ne A}abW(A,B)^2\right\rangle,\quad
+ Q=\langle q_{11}\rangle,\quad
+ P_2=\left\langle\sum_{B\ne A}a^2bW(A,B)^2\right\rangle.
+\]
+The square in $P$ records a second contact between the same two clusters,
+where the two contacts may coincide.
+The deficit $Q$ records by how much the joint contribution of two distinct
+exterior clusters falls short of the product of the exterior means.
+
+Let $\widehat{\mathbb E}^{[2]}F=\langle a^3F\rangle/m_2$.
+Write $\mathfrak s_2=\chi\xi^2=\chi^2S$ and set
+\begin{align}
+ F_V&=\frac{\partial_\beta^2m_2}{G^2\chi^2m_2}-12-6\gamma_V-\frac23\gamma_V^2,
+       \label{eq:FV-definition}\\
+ F_S&=\frac{\partial_\beta^2\mathfrak s_2}{G^2\chi^2\mathfrak s_2}-6-4\gamma_S,
+ \qquad \gamma_S=\partial_t\log S.\label{eq:FS-definition}
+\end{align}
+Here and below, $\gamma_S$, $F_S$, $\lambda$ and any expression divided by $S$
+or $\xi$ require $\beta>0$, so that $\mathfrak s_2>0$.
+
+For a finite cluster $A$, let $c_A=a^{-1}\sum_{x\in A}x$ and
+$I_A=\sum_{x\in A}|x-c_A|^2$. Its exterior attachment measure is
+\[
+ s_A(z)=\sum_{x\notin A}J_A(x)\mathbb P^A(x\leftrightarrow z).
+\]
+Its mass, first moment and second moment about $c_A$ are $S_1(A)$,
+$\mathbf p_A$ and $T_A$. The displacement versions of the two losses are
+\begin{align*}
+ \mathcal P(z)&=\left\langle\sum_{B\ne A}W(A,B)^2
+                    \sum_{u\in A,v\in B}\mathbf1_{v-u=z}\right\rangle,\\
+ \mathcal Q(z)&=\Bigl\langle\sum_{x,y}J_A(x)J_A(y)\sum_u
+     \bigl[\tau^A(x,u)\tau^A(y,u+z)\\[-3pt]
+ &\hspace{40mm}
+       -\mathbb P^A(x\leftrightarrow u,\ y\leftrightarrow u+z,
+                                  K_x^A\ne K_y^A)\bigr]\Bigr\rangle.
+\end{align*}
+Both are positive by BK and have masses $P,Q$, respectively. Set
+$\mathcal R=\mathcal P+2\mathcal Q$, and write
+\[
+ P^{\rm sp}=\sum_z|z|^2\mathcal P(z).
+\]
+For later use we also write
+\[
+ \Gamma_V=6G^2\chi^3\zeta
+       [\operatorname{Var}_{[2]}(D_1)
+                   +\widehat{\operatorname{Cov}}(D_1,D_2)].
+\]
+
+\begin{proposition}[Exact forcing identities]\label{base:forcings}
+With $g=\partial_t\log G$, one has
+\begin{align}
+ g&=2\widehat{\operatorname{Var}}(D_1)
+                   -\frac{P+2Q}{G^2\chi^3},\label{eq:g-forcing}\\
+ F_V&=6\operatorname{Var}_{[2]}(D_1)
+      +6\widehat{\operatorname{Cov}}(D_1,D_2)
+      -\frac{3P_2+6\langle a q_{11}+q_{12}\rangle}
+                  {G^2\chi^3\zeta},\label{eq:volume-forcing}\\
+ F_S&=\frac{4\langle(S_1-G\chi a)(T_A-G\chi I_A)-|\mathbf p_A|^2\rangle
+                    -\sum_z|z|^2\mathcal R(z)}{G^2\chi^3\xi^2}.
+                    \label{eq:spatial-forcing}
+\end{align}
+\end{proposition}
+\begin{proof}
+Apply the generator to the ordered-pair sum for $\partial_\beta\chi$. A merger removes
+the two terms joining its own blocks. At each third block, its cross terms
+give an ordered path of length two. Consequently
+\[
+ \partial_\beta^2\chi=2\left\langle\sum_{B,C\ne A,\ B\ne C}
+                    bcW(A,B)W(A,C)\right\rangle-P.
+\]
+Conditioning on $A$ changes the sum to $S_1(A)^2-q_{11}(A)$. Hence
+$\partial_\beta^2\chi=2G^2\chi^3\widehat{\mathbb E}D_1^2-P-2Q$, which proves
+\eqref{eq:g-forcing}.
+
+For the volume identity apply the generator to
+$\sum_{A\ne B}a^2bW(A,B)$. After a merger of $A_1,A_2$, the terms involving
+a third cluster $C$ increase by
+\[
+ (2a_1a_2+a_2^2)cW(A_1,C)
+ +(2a_1a_2+a_1^2)cW(A_2,C)
+ +c^2a_2W(A_1,C)+c^2a_1W(A_2,C).
+\]
+Collect the middle cluster and symmetrize the ends. This gives
+\[
+ \partial_\beta^2m_2=6\langle aS_1^2+S_1S_2-aq_{11}-q_{12}\rangle-3P_2.
+\]
+Now $\widehat{\mathbb E}^{[2]}D_1=\widehat{\mathbb E}D_2
+=1+\gamma_V/3$, whereas $\widehat{\mathbb E}D_1=1$. Subtracting the
+corresponding products of means gives \eqref{eq:volume-forcing}.
+
+For displacement, $\mathfrak s_2=2\langle aI_A\rangle$. A merger creates the ordered
+pairs with one vertex on each side, so
+$\partial_\beta\mathfrak s_2=\langle I_AS_1+aT_A\rangle$. A second differentiation and the same
+conditioning give
+\[
+ \partial_\beta^2\mathfrak s_2=4\langle S_1T_A-|\mathbf p_A|^2\rangle-\sum_z|z|^2\mathcal R(z).
+\]
+The identity follows on subtracting
+$(6+4\gamma_S)G^2\chi^2\mathfrak s_2=4G\chi \partial_\beta\mathfrak s_2-2G^2\chi^2\mathfrak s_2$.
+\end{proof}
+
+\begin{corollary}[Scalar evolution]\label{base:exact-flow}
+Let $v=\gamma_V$ and $u=\gamma_S$. Then
+\begin{align}
+ v'+(1+g+v/3)v&=F_V-3g,\label{eq:v-flow}\\
+ u'+(1+g+u)u&=F_S-2g,\label{eq:u-flow}\\
+ \lambda'&=(2v-3u)\lambda.\label{eq:lambda-flow}
+\end{align}
+In these three equations the derivatives are in $t$; the first holds for
+$t\ge0$, and the other two for $t>0$, where $\mathfrak s_2>0$.
+\end{corollary}
+\begin{proof}
+Use $m_2=\chi^3V$ and $\mathfrak s_2=\chi^2S$. Twice differentiating gives
+\[
+ \frac{\partial_\beta^2m_2}{G^2\chi^2m_2}=(3+v)(4+g+v)+v',\qquad
+ \frac{\partial_\beta^2\mathfrak s_2}{G^2\chi^2\mathfrak s_2}=(2+u)(3+g+u)+u'.
+\]
+Substitution in \eqref{eq:FV-definition}--\eqref{eq:FS-definition} proves
+the first two equations. The last is the logarithmic derivative of
+$\lambda=C_4V^2/S^3$.
+\end{proof}
+
+
+We next collect the general facts about the model used below. We use the BK
+inequality for disjoint increasing connection events \cite{BK1985} and
+Harris's inequality \cite{Harris1960} (see also \cite{FKG1971}), which follows by induction on the number of independent
+bonds, using conditional covariance at the last bond. The BK inequality was
+extended to arbitrary events in \cite{Reimer2000}. Write
+$\tau(x)=\mathbb P(0\leftrightarrow x)$, and recall that $\tau^U(x,y)$, the
+two-point function after deletion of $U$, is zero when $x$ or $y$
+lies in $U$. The critical intensity is
+\[
+ \beta_c=\sup\{\beta\ge0:\chi(\beta)<\infty\}.
+\]
+By sharpness of the phase transition
+\cite{Menshikov1986,AizenmanBarsky1987,DCT2016} one also has
+$\beta_c=\inf\{\beta\ge0:\mathbb P_\beta(|K|=\infty)>0\}$, but we shall not need
+this.
+
+\begin{lemma}[Pivotal formula]\label{base:pivotal-formula}
+In a finite box at every intensity, and on $\mathbb Z^6$ below $\beta_c$,
+one has, for every deleted set $U$ and all $u,v$,
+\begin{equation}\label{eq:pivotal-formula}
+ \partial_\beta\tau^U(u,v)=\sum_{x,y}J(y-x)\,
+ \mathbb P^U(x\in K_u,\ y\in K_v,\ K_u\ne K_v),
+\end{equation}
+and consequently
+\begin{equation}\label{eq:first-merger-bound}
+ 0\le\partial_\beta\tau^U(u,v)
+ \le\sum_{x,y}\tau^U(u,x)J(y-x)\tau^U(y,v)
+ \le(\tau*J*\tau)(v-u).
+\end{equation}
+More generally, if $E$ is an increasing event depending on finitely many
+bonds, then $\partial_\beta\mathbb P(E)$ is the sum over bonds $e$ of $J(e)$
+times the probability that $e$ is closed and pivotal for $E$.
+\end{lemma}
+
+The last assertion is a form of the formula of Margulis \cite{Margulis1974}
+and Russo \cite{Russo1981}.
+\begin{proof}
+Suppose first that there are finitely many bonds, and let their intensities
+$\beta_e$ vary separately. Conditionally on the other bonds, $\mathbb P(E)$
+is affine in $1-e^{-\beta_eJ(e)}$, and its derivative in $\beta_e$ is
+$J(e)e^{-\beta_eJ(e)}$ times the probability that $e$ is pivotal. Pivotality
+does not depend on the state of $e$, so this is $J(e)$ times the probability
+that $e$ is closed and pivotal. Summing over $e$ proves the last assertion.
+For $E=\{u\leftrightarrow v\}$ a closed bond is pivotal exactly when it
+joins $K_u$ to $K_v$ and these are distinct, which is
+\eqref{eq:pivotal-formula}. Now condition on $K_u=C\ni x$. The configuration
+off $U\cup C$ is independent percolation, so the conditional probability of
+$\{y\in K_v,\,K_v\ne C\}$ is $\tau^{U\cup C}(y,v)\le\tau^U(y,v)$. This
+proves the second inequality in \eqref{eq:first-merger-bound}; the last is
+monotonicity in the domain. The passage to infinite volume is described
+after Lemma~\ref{base:divergence}; it uses only \eqref{eq:tree-volume} and
+the monotonicity of $\chi$.
+\end{proof}
+
+The next bounds are those of Aizenman and Newman \cite{AizenmanNewman1984},
+stated for deleted domains.
+
+\begin{lemma}[Tree-graph bounds]\label{base:tree-graph}
+Let $k\ge1$. In every domain, with $\tau^U$ its two-point function,
+\begin{equation}\label{eq:tree-graph}
+ \mathbb P^U(x_0,x_1,\ldots,x_k\text{ are connected})
+ \le\sum_{\mathfrak t}\ \sum_{y_1,\ldots,y_{k-1}}\ \prod_{e\in\mathfrak t}
+    \tau^U(e),
+\end{equation}
+where $\mathfrak t$ runs over the $(2k-3)!!$ trivalent trees with leaves
+labelled $0,\ldots,k$ (one tree with a single edge if $k=1$), the internal
+vertices are placed at $y_1,\ldots,y_{k-1}$, and the product is over the
+$2k-1$ edges. The right side is at most the same expression with $\tau^U$
+replaced by $\tau$. In particular
+\begin{equation}\label{eq:tree-volume}
+ m_k\le(2k-3)!!\,\chi^{2k-1},\qquad k\ge1.
+\end{equation}
+\end{lemma}
+\begin{proof}
+On the event in question choose a minimal open tree connecting the labelled
+points. It can be made trivalent by introducing zero-length edges at vertices of higher
+degree or at labelled points which are not leaves. Its edges then have disjoint
+open witnesses, and the BK inequality bounds the probability of each fixed shape
+and position by the product. Summing over the free points one leaf at a
+time gives a factor $\chi$ for every edge, which proves
+\eqref{eq:tree-volume}.
+\end{proof}
+
+The divergence of the susceptibility at $\beta_c$ and the lower bound in
+\eqref{eq:chi-lower} are also due to Aizenman and Newman
+\cite{AizenmanNewman1984}. Lower bounds for the critical point of percolation
+go back to \cite{Hammersley1957} and upper bounds to \cite{Hammersley1959}.
+
+\begin{lemma}[The critical intensity]\label{base:divergence}
+For every $L\ge1$ one has $1\le\beta_c<\infty$, and
+\begin{equation}\label{eq:chi-lower}
+ \chi(\beta)\ge\frac1{\beta_c-\beta}\quad(0\le\beta<\beta_c),
+ \qquad \chi(\beta_c)=\infty.
+\end{equation}
+Moreover $\partial_\beta\chi\le\chi^2$ and $0<G,V\le1$ below $\beta_c$, and
+$\chi$ is a strictly increasing bijection $[0,\beta_c)\to[1,\infty)$.
+\end{lemma}
+\begin{proof}
+Since $\sum_xJ(x)=1$, the expected number of open self-avoiding paths of
+length $n$ from the origin is at most $\beta^n$. Hence
+$\chi(\beta)\le(1-\beta)^{-1}$ for $\beta<1$, and $\beta_c\ge1$.
+For the upper bound, the nearest-neighbour bonds of
+$\mathbb Z^2\times\{0\}^4$ are independent and open with probability
+$1-e^{-\beta/D_L}$. If $\beta\ge D_L\log9$ each is closed with probability
+at most $1/9$. A finite planar cluster of the origin is surrounded by a
+closed dual circuit; there are at most $4n3^{n-1}$ such circuits of length
+$n\ge4$, so the cluster is finite with probability at most
+$\sum_{n\ge4}4n3^{n-1}9^{-n}=\frac19$. Thus $\chi(\beta)=\infty$, and
+$\beta_c\le D_L\log9$.
+
+To prove \eqref{eq:chi-lower}, let $\Lambda_n=[-n,n]^6$ with free boundary,
+let $\chi_n(x)$ be the expected size of the cluster of $x$ in $\Lambda_n$,
+and put $f_n=\max_x\chi_n(x)$. The bound \eqref{eq:first-merger-bound},
+which holds in $\Lambda_n$ at every $\beta\ge0$, gives after summation over
+$v$
+\[
+ \partial_\beta\chi_n(x)\le f_n\chi_n(x)\le f_n^2 .
+\]
+A maximum of finitely many continuously differentiable functions is locally
+Lipschitz, so $\beta+1/f_n(\beta)$ is nondecreasing. That is, for
+$\beta\le\beta'$,
+\[
+ \frac1{f_n(\beta)}\le\frac1{f_n(\beta')}+\beta'-\beta .
+\]
+Since $\chi_n(0)\le f_n\le\chi$ and $\chi_n(0)\uparrow\chi$, also
+$f_n\uparrow\chi$, in $[1,\infty]$. Let $n\to\infty$ with $\beta'>\beta_c$,
+where $\chi(\beta')=\infty$, and then let $\beta'\downarrow\beta_c$. This
+gives $1/\chi(\beta)\le\beta_c-\beta$ for every $\beta\le\beta_c$, which is
+\eqref{eq:chi-lower}, including the case $\beta=\beta_c$.
+
+Below $\beta_c$, summing \eqref{eq:first-merger-bound} gives
+$\partial_\beta\chi\le\chi^2$, so $G\le1$; and
+$V=m_2/\chi^3\le1$ by \eqref{eq:tree-volume}. The singleton cluster of the
+origin has probability $e^{-\beta}$, and every bond at the origin joins it
+to a cluster of size at least one, so
+$\partial_\beta\chi\ge\langle aS_1\mathbf1_{\{a=1\}}\rangle\ge e^{-\beta}>0$.
+Hence $G>0$, and $V>0$ trivially. The bijection follows from monotonicity,
+the continuity proved below, $\chi(0)=1$, and \eqref{eq:chi-lower}.
+\end{proof}
+
+Thus $t=\log\chi$ ranges over $[0,\infty)$ as $\beta$ ranges over
+$[0,\beta_c)$, and either variable determines the other.
+
+By \eqref{eq:tree-volume},
+$\mathbb E e^{\theta|K|}<\infty$ whenever $2\theta\chi^2<1$. A cluster of
+$\ell^\infty$ radius $r$ has at least $r/L$ vertices, so the radius has an exponential
+tail as well. The exponential decay of the volume below $\beta_c$ was proved in
+\cite{AizenmanNewman1984}; on analyticity
+in the intensity see also \cite{Kesten1981}. Since $\chi$ is monotone, both tails are uniform on every
+compact interval of $[0,\beta_c)$. In particular every fixed marked sum and
+every fixed spatial moment occurring below is locally uniformly integrable
+in $\beta$. The range $L$ is fixed in statements of this kind, and no
+uniformity in $L$ is claimed.
+
+All identities may first be proved in a free box, or in the complement of a
+deleted set in such a box. To pass to the lattice,
+fix a compact subcritical interval, and let the box and the lattice use the
+same bonds. Discard every explored cluster which leaves the $\ell^\infty$ ball of radius $r$
+about its root, and every marked sum with more than $r$ marks or vertices.
+For one exploration, the bonds within distance $r+L$ of the root determine
+whether it is discarded, and determine the cluster if it is not. A fixed
+expression contains a bounded number of successive explorations, separated by
+single contact bonds, so after the truncation it depends only on the bonds
+within a finite distance $b(r,L)$ of its root. The expressions in the box and
+on the lattice therefore agree for roots at distance greater than $b(r,L)$ from
+the boundary. For fixed $r$ and $L$, the proportion of the
+remaining roots tends to zero as the box grows. The probability of a discarded exploration,
+multiplied by any fixed polynomial weight, tends to zero as $r\to\infty$,
+uniformly on the interval and in the size of the box. Integrate each finite-volume derivative identity in $\beta$,
+pass to the limit by this uniform integrability, and then differentiate:
+the limiting right-hand side is continuous by the same truncation. This
+justifies the identities and their stated derivatives on $\mathbb Z^6$.
+The same procedure applies to signed spatial expressions by bounding their
+absolute values by the corresponding positive marked sums. It applies as
+well to expectations containing conditional expectations in the exterior
+of an explored cluster, such as $S_k(A)$ and $q_{kl}(A)$: after the
+truncation the exterior expectation depends on finitely many bonds, and
+both it and its $\beta$-derivative are bounded by a polynomial in $|A|$ and
+the susceptibility moments, uniformly on the interval. The dependence on
+$\beta$ of the test and of the law of $A$ may therefore be differentiated
+separately and added. Finally, the generator identity
+\eqref{eq:generator} and the conditional independence off an explored
+cluster hold without change when the bonds have arbitrary individual rates,
+with $W$ formed from those rates.
+
+
+\subsection{Exploration and attachment}
+
+The next lemma bounds an intensity derivative by the cost of an
+exploration. For the mean cluster size an inequality of this kind, as in the
+last assertion of the lemma, is due to Durrett and Nguyen
+\cite[Section~5]{DurrettNguyen1985}. A proof by the martingale of an exploration,
+which also covers truncated volumes, is given in
+\cite[Lemma~III.2.2]{Hutchcroft2025III}. Related inequalities appear
+in
+\cite{OSSS2005,SchrammSteif2010,DuminilCopinRaoufiTassion2019,Hutchcroft2020,DewanMuirhead2022}.
+
+
+\begin{lemma}[Exploration score]\label{base:score}
+Let $\beta>0$. Consider an exploration from a fixed vertex which queries only
+bonds of positive rate, each at most once, and always from
+a discovered to an undiscovered vertex, which is discovered if the bond is
+open. The choice of the next query and the decision to stop are functions of
+the transcript which do not depend on $\beta$. The transcript may include
+auxiliary marks, independent of the bonds and with a law not depending on
+$\beta$. If the number of queries is bounded, $X$ is the number of
+discovered vertices, and $Y$ is a bounded function of the transcript, also not
+depending on $\beta$, then
+\[
+ \partial_\beta\mathbb E_\beta Y=\mathbb E_\beta[Y\mathcal S],\qquad
+ \mathbb E_\beta\mathcal S=0,\qquad
+ \mathbb E_\beta\mathcal S^2\le\beta^{-2}\mathbb E_\beta(X-1),
+\]
+where
+\[
+ \mathcal S=\sum_{e\text{ queried}}
+ \left[\frac{J(e)e^{-\beta J(e)}}{1-e^{-\beta J(e)}}
+                 \mathbf1_{\{e\text{ open}\}}
+       -J(e)\mathbf1_{\{e\text{ closed}\}}\right].
+\]
+Consequently $B=\sqrt V/G\ge\beta$ below criticality.
+\end{lemma}
+\begin{proof}
+Condition on all auxiliary marks. Differentiate the product of the conditional probabilities of the bond answers along each terminal branch, then average over the marks. This interchange is valid because the query bound and local finiteness leave only finitely many possible lists of bond answers and queried bonds, and $Y$ is bounded. The marks have zero score. Each query score is
+a martingale difference. For a bond of rate $J$ and open probability $p$,
+its conditional variance is $J^2(1-p)/p\le\beta^{-2}p$, since
+$\beta J\le2\sinh(\beta J/2)$. Scores of different queries are uncorrelated, and the expected number of
+successful queries is $\mathbb E(X-1)$. For the final assertion explore the whole cluster in
+a finite box and take $Y=|K|$. Since $\mathbb E\mathcal S=0$, we may subtract
+$\mathbb E|K|$ from $Y$ in $\mathbb E[Y\mathcal S]$, and Cauchy--Schwarz gives
+\[
+ (\partial_\beta\chi)^2\le\beta^{-2}(\chi-1)\operatorname{Var}|K|
+              \le\beta^{-2}\chi m_2.
+\]
+Pass to infinite volume and divide by $\chi^4$.
+\end{proof}
+
+Put $j=D_L^{-1}$, the rate of every bond of positive rate, and
+\[
+ a_\beta=\frac{j}{e^{\beta j}-1}\quad(\beta>0),\qquad
+ n_\chi=\frac{G\chi}{a_\beta}\quad(0<\beta<\beta_c).
+\]
+If $x,y$ are connected, let $N(x,y)$ be the number of open bonds whose
+deletion separates them. Such bonds are linearly ordered along any simple
+connection from $x$ to $y$.
+
+The next lemma is a change of weight. It is not the switching lemma for random
+currents \cite{Aizenman1982}.
+
+\begin{lemma}[Switching]\label{base:switching}
+Let $\beta>0$. For a nonnegative function of a configuration with $r$ specified
+distinct closed bonds of rate $j$, opening those bonds changes their probability weight by
+$[(1-e^{-\beta j})/e^{-\beta j}]^r$. Consequently a sum carrying the rate
+$j^r$ can be written as $a_\beta^r$ times the corresponding sum over the
+opened bonds. In particular, for $0<\beta<\beta_c$ and with
+\[
+ \mathsf P F=\frac1\chi\mathbb E\sum_{x\in K}F(\omega,0,x),
+\]
+where $F$ may depend on the whole configuration $\omega$ of open bonds, one has
+\[
+ \partial_\beta\tau(x)=a_\beta\mathbb E[N(0,x)\mathbf1_{\{x\in K\}}],
+ \qquad \mathsf P N=n_\chi.
+\]
+\end{lemma}
+\begin{proof}
+Condition on all bonds except the specified ones and compare their product
+weights. For the derivative of a connection use
+Lemma~\ref{base:pivotal-formula}: a closed pivotal bond becomes
+an open separating bond under this operation. Sum over the bond and then
+over $x$. The last identity follows from $\partial_\beta\chi=G\chi^2$.
+\end{proof}
+
+
+Put $\mu=\tau/\chi$. On the torus $\mathbb T^6=(-\pi,\pi]^6$, write
+\[
+ \varphi_k=\widehat\mu(k),\qquad
+ d\nu(k)=\xi^6\frac{dk}{(2\pi)^6},\qquad
+ \psi(w)=\frac1{1+|w|^2/12}.
+\]
+Positive definiteness of the connection matrix
+\cite[Lemma~3.3]{AizenmanNewman1984} gives $0\le\varphi_k\le1$.
+The singleton cluster has probability $e^{-\beta}$, so the cluster
+representation below strengthens this to
+\[
+ \varphi_k\ge e^{-\beta}/\chi>0.
+\]
+The second moment and lattice symmetry give
+\begin{equation}\label{eq:small-frequency}
+ 1-\varphi_k\le\frac{|k|^2\xi^2}{12}.
+\end{equation}
+The square diagram and its normalized version are
+\[
+ \square=\tau^{*4}(0),\qquad
+ \Delta=\frac{V^2}{\chi}\square
+       =\frac{\lambda}{C_4}\int\varphi_k^4\,d\nu(k).
+\]
+Polar coordinates give, for $r>3$,
+\begin{equation}\label{eq:continuum-integrals}
+ \int_{\mathbb R^6}\psi(w)^r\frac{dw}{(2\pi)^6}
+ =\frac{27}{\pi^3(r-1)(r-2)(r-3)}.
+\end{equation}
+At $r=4$ this is $C_4$.
+For continuum integrals we also use the measure
+\[
+ d\omega(w)=\frac{dw}{(2\pi)^6C_4}.
+\]
+
+For each $k$, consider functions of finite clusters satisfying
+$f(A+x)=e^{ik\cdot x}f(A)$. On the square-integrable ones we use the inner
+product $(f,g)=\widehat{\mathbb E}[\overline f g]$, with $\|f\|_2^2=(f,f)$. Define
+\[
+ X_k(A)=\frac1{|A|}\sum_{x\in A}e^{ik\cdot x},\qquad
+ (T_kf)(A)=\frac1{G\chi|A|}\mathbb E^A
+              \sum_B |B|W(A,B)f(B).
+\]
+The pair law makes $T_k$ self-adjoint and
+$(f,T_kg)=\mathbb E_{\mathrm p}[\overline{f(A)}g(B)]$.
+Mass transport \cite{BenjaminiLyonsPeresSchramm1999,LyonsPeres2016}, that is, rerooting at a uniform vertex of the cluster, gives
+$\|X_k\|_2^2=\varphi_k$. Put
+\[
+ r_k=\frac{(X_k,T_kX_k)}{\varphi_k},\qquad
+ N_k=T_kX_k-r_kX_k,\qquad A_k=\|N_k\|_2^2 .
+\]
+These quantities are defined at every frequency, because $\varphi_k>0$.
+Thus $N_k\perp X_k$ and
+$A_0=\widehat{\operatorname{Var}}D_1=:\eta_1$. Finally put
+$n_2=D_2-\widehat{\mathbb E}D_2$ and
+$\eta_2=\widehat{\mathbb E}n_2^2$.
+
+The Rayleigh quotient $r_k$ governs the evolution of the two-point function.
+By the pair law and \eqref{eq:pivotal-formula}, followed by rerooting,
+\[
+ (X_k,T_kX_k)=\frac1{G\chi^2}
+ \Bigl\langle\sum_{B\ne A}W(A,B)\sum_{u\in A,\,v\in B}
+       e^{ik\cdot(v-u)}\Bigr\rangle
+ =\frac{\partial_\beta\widehat\tau(k)}{G\chi^2}.
+\]
+Since $\partial_\beta=G\chi\partial_t$ and $\widehat\tau=\chi\varphi$, we
+obtain
+\begin{equation}\label{eq:omega-identity}
+ \frac{\partial_\beta\widehat\tau(k)}{G\chi^2}=r_k\varphi_k,
+ \qquad \partial_t\varphi_k=(r_k-1)\varphi_k .
+\end{equation}
+
+Deleting vertices only decreases exterior clusters. Hence
+$\mathbb E^A|K_x^A|^k\le m_k$, and since $\sum_xJ_A(x)\le|A|$,
+\begin{equation}\label{eq:domain-monotone}
+ 0\le S_k(A)\le|A|m_k,\qquad 0\le D_k(A)\le G^{-1}.
+\end{equation}
+
+The volume-marked probability kernel is
+\[
+ q(x)=\frac{\mathbb E[|K|\mathbf1_{\{x\in K\}}]}{m_2},\qquad
+ \widehat q(k)=\widehat{\mathbb E}[Z|X_k|^2],\qquad
+ I=\int\widehat q(k)^2\,d\nu(k).
+\]
+Both $\mu$ and $q$ have mass one. We use scaled spatial norms
+$\|f\|_{(p)}=\xi^{6(1-1/p)}\|f\|_{\ell^p}$; Fourier norms with measure
+$\nu$ have the corresponding normalization.
+
+The operator used to evaluate cycles keeps alternate clusters independent.
+For finite sets $A,C$, put
+\[
+ \mathcal K(A,C)=\sum_{u,v}J_A(u)\tau^{A\cup C}(u,v)J_C(v).
+\]
+Choose a translation-covariant anchor for every nonempty finite set, and let
+$\widehat\pi$ be the volume-biased law of its anchored shape. Define
+the self-adjoint operator $\mathcal B_k$ on $L^2(\widehat\pi)$ by the kernel
+\begin{equation}\label{eq:alternating-kernel}
+ \mathcal B_k(A,C)=\frac1{G^2\chi ac}
+       \sum_z e^{ik\cdot z}\mathcal K(A,C+z).
+\end{equation}
+The Fourier phase includes the actual anchors. This is independent,
+up to a unitary change of coordinates, of the anchoring convention.
+Let $\Pi_k$ be orthogonal projection onto $X_k$ and
+$u_k=X_k/\sqrt{\varphi_k}$.
+
+
+
+For disjoint deterministic finite sets $A,C$, with $A$ nonempty, let
+\begin{align*}
+ \ell_{m,A}(C)=\sum_xJ_A(x)
+       \bigl(\mathbb E^A|K_x^A|^m-
+             \mathbb E^{A\cup C}|K_x^{A\cup C}|^m\bigr),\\
+ L_m(A,C)=\frac{\ell_{m,A}(C)}{Gm_m|A|},\qquad
+ Y(A,C)=\frac{W(A,C)}{G\chi}.
+\end{align*}
+The unnormalized loss $\ell_{m,A}(C)$ is also defined by the same sum for $A=\varnothing$, in which case it is zero.
+Kernels in a deleted set are extended by zero on that set. Thus all the
+$\ell_{m,A}(C)$ are nonnegative and at most $S_m(A)$, so that
+\begin{equation}\label{eq:loss-monotone}
+ 0\le L_m(A,C)\le D_m(A)\le G^{-1}.
+\end{equation}
+The same bounds hold for the modulus of a loss in which the counted
+vertices carry unimodular phases, since the difference of the two exterior
+sums is then a sum of phases over the lost vertices.
+
+\begin{lemma}[Quadratic evolution]\label{base:variance-evolution}
+At every subcritical intensity, the variances are continuously
+differentiable and satisfy
+\begin{align}
+ A_k'+(3+2g-2r_k)A_k
+ &\le3\operatorname{Re}(N_k,T_kN_k)
+       +4\mathbb E_{\mathrm p}[|N_k(C)|L_1(A,C)]\notag\\
+ &\quad+2\mathbb E_{\mathrm p}[|N_k(A)|Y]
+       +2\mathbb E_{\mathrm p}[(|A|/|C|)L_1^2],\label{eq:A-evolution}\\
+ \eta_2'+(3+2g+2v)\eta_2
+ &\le2(1+v/3)\widehat{\mathbb E}(n_2n_1)
+       +3(n_2,T_0n_2)\notag\\
+ &\quad+4(T_0n_2,Zn_1)
+       +2\mathbb E_{\mathrm p}[Z_C|n_2(A)|Y]\notag\\
+ &\quad+4\mathbb E_{\mathrm p}[|n_2(C)|L_2]
+       +4\mathbb E_{\mathrm p}[Z_A|n_2(C)|L_1]\notag\\
+ &\quad+2\mathbb E_{\mathrm p}[(|A|/|C|)L_2^2].\label{eq:eta-evolution}
+\end{align}
+Here $n_1=D_1-1$ and the derivatives are in $t$.
+\end{lemma}
+\begin{proof}
+We give the unnormalized computation, which also specifies every loss
+term. Write $\mathsf T f(A)=\mathbb E^A\sum_CW(A,C)f(C)$, with scalar
+product $\langle\overline f g\rangle$. For the additive Fourier mark
+$F(A)=\sum_{x\in A}e^{ik\cdot x}$, put
+$s=\mathsf TF$, $\alpha=\langle\overline F s\rangle/\langle|F|^2\rangle$,
+and $n=s-\alpha F$. Denote the loss in $s(A)$ on deleting $C$ by
+$\ell_A(C)$; its modulus is at most $\ell_{1,A}(C)$.
+
+At a merger,
+$n(A\cup C)=n(A)+n(C)-\ell_A(C)-\ell_C(A)$.
+At fixed $A$, differentiation in the exterior gives
+\[
+ \partial_\beta s(A)=\mathsf Ts(A)
+       -\mathbb E^A\sum_CW(A,C)\ell_C(A).
+\]
+Indeed a merger of exterior clusters $C,E$ creates
+$W(A,C)F(E)+W(A,E)F(C)$, and restoring the deleted $A$ in the second
+attachment produces precisely the displayed loss. Orthogonality
+$\langle\overline nF\rangle=0$ removes $\alpha'$. Combining the fixed-set
+derivative with the merger of the sampled cluster gives
+\[
+ \partial_\beta\langle|n|^2\rangle
+ =2\alpha\langle|n|^2\rangle+3\langle n,\mathsf Tn\rangle
+  -2\operatorname{Re}\langle\overline nH\rangle+\mathcal Y,
+\]
+where
+\[
+ H(A)=\mathbb E^A\sum_CW(A,C)[\ell_A(C)+2\ell_C(A)],\qquad
+ \mathcal Y=\frac12\left\langle\sum_CW(A,C)
+                     |\ell_A(C)+\ell_C(A)|^2\right\rangle.
+\]
+The coefficient three consists of two fixed-set derivatives and one
+quadratic merger term.
+
+For the same-end term use the exact identity
+\[
+ \mathbb E^A\sum_CW(A,C)\ell_{m,A}(C)
+       =\mathbb E^A\sum_CW(A,C)^2|C|^m.
+\]
+To verify it, expand both boundary weights as $J_A(x)J_A(y)$ and condition
+on $K_x^A$: restoring that cluster at $y$ adds its own volume if
+$y\in K_x^A$ and the conditional exterior moment otherwise. This is just
+the tower property. For the far-end term exchange $A,C$. For the square
+use $|z+w|^2\le2|z|^2+2|w|^2$. Finally
+$\alpha=G\chi r_k$ and
+$\langle|n|^2\rangle=G^2\chi^3 A_k$. These substitutions give
+\eqref{eq:A-evolution}, including its constants.
+
+For the marked equation set $e_m=S_m-c_ma$ with
+$c_m=\langle aS_m\rangle/\chi$. Then
+$c_1=G\chi$, $c_2=Gm_2(1+v/3)$ and
+$\langle e_2^2\rangle=G^2m_2^2\chi\eta_2$. Expanding
+$(|C|+|E|)^2-|C|^2$ at an exterior merger gives
+\[
+ \partial_\beta S_2=\mathsf TS_2+2\mathsf T(aS_1)
+ -\mathbb E^A\sum_CW(A,C)
+          [\ell_{2,C}(A)+2|C|\ell_{1,C}(A)].
+\]
+Together with the merger of $A$, centering now gives
+\begin{align*}
+ \partial_\beta\langle e_2^2\rangle
+ ={}&4c_1\langle e_2^2\rangle+3\langle e_2,\mathsf Te_2\rangle
+       +2c_2\langle e_2e_1\rangle+4\langle e_2,\mathsf T(ae_1)\rangle\\
+ &-2\langle e_2H_2\rangle+\mathcal Y_2,
+\end{align*}
+where $H_2(A)$ is the sum with integrand
+$W(A,C)[\ell_{2,A}(C)+2\ell_{2,C}(A)+2|C|\ell_{1,C}(A)]$, and
+$\mathcal Y_2$ is the corresponding squared merger loss. Apply the
+same-end identity again, together with pair symmetry and the square inequality, then divide by
+$G^3m_2^2\chi^2$. The normalization contributes $7+2g+2v$, of which the
+term $4c_1$ removes four. This proves \eqref{eq:eta-evolution}.
+\end{proof}
+
+
+\subsection{Stopped evolution and transport}
+
+
+The rest of the paper is a continuity argument. We assume that the scalar
+slopes $g,v$ and the coupling have nearly their predicted values, that the
+fluctuations are small, and that $B$ is bounded, on an interval
+$[s_0,T]$. From this we derive strictly better versions of the same bounds
+with constants independent of $T$, so that the interval can never end.
+
+\begin{definition}\label{boot:provisional}
+Fix $0<\delta\le10^{-8}$, an entry time $s_0$, and $M\ge2$.
+The provisional bounds $\mathrm{PB}_M(\delta)$ on $[s_0,T]$ are
+\[
+ \left|\frac g\lambda+3\right|\le\delta,\qquad
+ \left|\frac v\lambda+6\right|\le\delta,\qquad
+ \left|\frac{\lambda'}{\lambda^2}+\frac{21}{2}\right|\le\delta,
+ \qquad \eta_1+\eta_2+\sup_kA_k\le\lambda,
+ \qquad B\le M.
+\]
+An interval on which these bounds hold is called a stopped interval.
+All stopped estimates include the entry history below $s_0$ specified next.
+Their constants are independent of $T$.
+\end{definition}
+
+Estimates at a time $t$ in $[s_0,T]$ look back over an interval of length
+$O(\log(1/\lambda(t)))$, which may extend below $s_0$. The following
+definition lists what is needed there. Write $j=D_L^{-1}$,
+$R=1+\log(1/j)$ and $q_J=\sum_x|x|^2J(x)$.
+
+\begin{definition}[Entry history]\label{base:entry-history}
+The entry time is $s_0=R^2$. The \emph{entry history} consists of the
+following properties, for prescribed finite lists of moment orders, ranks
+and lookback lengths, with constants independent of $L$.
+\begin{enumerate}
+\item[(H0)] $s_0/\log D_L\to\infty$ as $L\to\infty$; in particular
+$e^{-s_0/4}$ is smaller than any fixed power of $j$.
+\item[(H1)] On $[C_{\mathrm b}R,s_0]$, for a fixed constant $C_{\mathrm b}$: $G$, $V$ and $S/q_J$ are $1+o(1)$,
+$\lambda\asymp j$, and $|g|+|v|+|u|\le Cj$. All fixed normalized volume and
+spatial moments, the energy $I$, and the scaled weak $L^{3/2}$ norm of
+$J*\mu$ are bounded. Moreover $\frac12\le\beta\le\frac32$ and
+$\max_{J(x)>0}|x|\le\xi$.
+\item[(H2)] On $[s_0/32,s_0]$ the scalar, square and operator profiles of
+Section~\ref{sec:operator-profiles} hold with $j$ in place of $\lambda$ in the
+error terms and frequency cutoffs, and so does the first bound in
+\eqref{eq:primitive-boundary}. Normalizations keep the coupling $\lambda$; thus
+\eqref{eq:square-rate} becomes $|\Delta/\lambda-1|\le Cj^{\alpha_0/4}$.
+\item[(H3)] On $[s_0/32,s_0]$ the spatial, high-frequency energy,
+common-boundary, large-contact,
+mixed-return, positive-pair and triple-contact estimates of
+Section~\ref{sec:concentration} hold with $j$ in place of $\lambda$, and
+$n_\chi^{-1}+(D_LG\chi)^{-1}\le C_Aj^A$ for every fixed $A$.
+\item[(H4)] On $[s_0/4,s_0]$ the provisional bounds hold with $\delta/4$ in
+place of $\delta$ in the three slope conditions, together with
+$\eta_1+\eta_2+\sup_kA_k\le Cj^2R^2$, $B=1+o(1)$,
+$p_2:=P/(G^2\chi^3)\le6\lambda$ and
+$Q/(G^2\chi^3)\le3\lambda$. On $[s_0/2,s_0]$ all prescribed unmarked and
+marked profiles hold.
+\item[(H5)] There is $d>0$, depending only on the prescribed finite range of ranks, such that
+the following holds on $[s_0/8,s_0]$ for all ranks in that range. The equations of
+Propositions~\ref{cyc:generator} and~\ref{cyc:spatial-remainder}, divided by their units
+as in \eqref{cyc:generator-error} and \eqref{cyc:spatial-equation}, and the equations
+\eqref{loss:normalized-H}--\eqref{loss:normalized-spatial}, hold with all errors at most
+$Cj^d$. The scalar and spatial cycle laws of Theorems~\ref{cyc:fixed-rank}
+and~\ref{cyc:spatial-cycle} hold with errors at most $Cj^d$. The normalized cycle and deficit
+quantities in these equations are at most $C_\nu j^{-\nu}$ for every prescribed $\nu>0$. The
+deficit families satisfy the bound of Corollary~\ref{loss:boundary}, with $j$ in place of
+$\lambda$, at every odd rank $N\ge2701$ in the range.
+\end{enumerate}
+\end{definition}
+
+The entry history is a statement about the model at large range, and
+contains no hypothesis on the stopped interval. It is proved in
+Section~\ref{sec:entry}, where Corollary~\ref{entry:history} collects the
+items; until then it is a standing assumption. We call $[s_0/2,T]$ the
+\emph{available history}; by Lemma~\ref{base:window} below it contains every
+window used at times in $[s_0,T]$. Section~\ref{sec:entry} uses the
+results of the earlier sections in the following sense only.
+
+\begin{remark}[Repeating a proof with another small parameter]
+\label{base:rerun}
+Several proofs below use the provisional bounds only through finitely many
+inequalities in which $\lambda$ is a small parameter. If those inequalities
+hold on some interval with $\lambda$ replaced by a comparable small constant
+$j$, the proof gives its conclusion there with $j$ in place of $\lambda$ in the
+error terms, thresholds and frequency cutoffs. In exact identities, and in
+normalizations such as $\Delta/\lambda$, the coupling itself is kept. We
+then say that the proof applies with $j$. The hypotheses which are
+replaced, and the reason for each replacement, are given at each such place.
+\end{remark}
+
+Unless stated otherwise, every auxiliary moment order, rank, and
+tolerance is fixed before $L$ is chosen. Constants may depend on these
+choices and on $M$, but are uniform in $L$ and in the stopping time.
+Statements about the limit at one fixed range explicitly permit the
+starting time to depend on the moment order.
+
+\begin{lemma}[Continuity]\label{base:continuity}
+As functions of $t\in[0,\infty)$, the quantities
+$G,V,B,g,v,\eta_1,\eta_2$ and $\sup_kA_k$ are finite and continuous. The
+same holds for $S,\lambda,u$ and $\lambda'$ on $(0,\infty)$.
+\end{lemma}
+\begin{proof}
+The change of variables between $\beta$ and $t$ is a $C^1$ diffeomorphism
+by Lemma~\ref{base:divergence}. The scalar quantities are obtained, by
+quotients and powers with nonvanishing denominators, from
+$\chi,m_2,\mathfrak s_2$ and their first two derivatives, which are
+continuous by the transfer to infinite volume described above. For
+$S,\lambda,u,\lambda'$ this uses $\mathfrak s_2>0$, which holds exactly
+when $\beta>0$. For the variances, truncate the explored
+cluster and the exterior clusters. The truncated versions of
+$(X_k,T_kX_k)$ and $\|T_kX_k\|_2^2$ are finite sums of trigonometric
+polynomials in $k$ with coefficients continuous in $\beta$, and the
+discarded terms tend to zero uniformly in $k$ and locally uniformly in
+$\beta$, because the phases have modulus one. Since
+$\varphi_k\ge e^{-\beta}/\chi$, it follows that $A_k(t)$ is jointly
+continuous on $\mathbb T^6\times[0,\infty)$. Its maximum over the compact
+torus is therefore continuous in $t$. The argument for $\eta_2$ is the same.
+\end{proof}
+
+\begin{lemma}[Scale comparisons]\label{base:window}
+Under the provisional bounds, with $\lambda_* =\lambda(s_0)$ and
+$s_0\le t\le T$,
+\[
+ \lambda_*^{-1}+(21/2-\delta)(t-s_0)
+ \le\lambda(t)^{-1}
+ \le\lambda_*^{-1}+(21/2+\delta)(t-s_0).
+\]
+Furthermore $|u/\lambda+1/2|\le\delta$, $|g|+|v|+|u|\le10\lambda$,
+and
+\[
+ G(t)\ge G(s_0)(\lambda(t)/\lambda_*)^{\theta_0},
+ \qquad \theta_0=\frac{3+\delta}{21/2-\delta}<0.287.
+\]
+In particular $G\ge c\lambda^{0.287}$ and $V\ge\beta^2G^2$ on the
+available history. For every fixed $K\ge0$, if $s_0\le t\le T$ and
+$0\le t-s\le K\log(1/\lambda(t))$,
+\[
+ \lambda(s)\le2\lambda(t),\quad
+ \frac{G(s)}{G(t)}=1+O_K(\lambda(t)\log(1/\lambda(t))),\quad
+ \frac{\xi(s)^2}{\xi(t)^2}
+ =e^{s-t}[1+O_K(\lambda(t)\log(1/\lambda(t)))].
+\]
+The analogous relation holds for $\zeta(s)/\zeta(t)$ with $e^{2(s-t)}$.
+Every such window lies in the available history for
+large enough $L$.
+Throughout that history $1/2\le\beta\le2$, $G,V,S,\lambda$ are
+decreasing, $t\le C/\lambda(t)$, and
+\[
+ p_2:=\frac P{G^2\chi^3}=\mathbb E_{\mathrm p}Y\le6\lambda,
+ \qquad \frac Q{G^2\chi^3}\le3\lambda.
+\]
+For every fixed $A>0$, after increasing the range threshold,
+\[
+ n_\chi^{-1}+(D_LG\chi)^{-1}\le C_A\lambda^A.
+\]
+\end{lemma}
+\begin{proof}
+Integrate the reciprocal-coupling inequality. Since
+$\lambda'/\lambda=2v-3u$, the claimed bound for $u$ follows from the first
+three provisional inequalities. Integrate $g$ against $d\log\lambda$ to
+obtain the lower bound for $G$; use Lemma~\ref{base:score} for $V$.
+For the numerical exponent,
+\[
+ \theta_0-\frac27=\frac{9\delta}{73.5-7\delta}\le\frac\delta8 .
+\]
+As $\lambda\le\lambda_*\le1$ and $G(s_0)=1+o(1)$ by (H1), we even have
+$G\ge c\lambda^{2/7+\delta/8}$.
+The history comparisons follow by integrating the logarithmic
+derivatives on an interval of the stated length; below $s_0$ the same
+derivatives are controlled by (H1) and (H4), with $\lambda\asymp j$.
+Since $\lambda_*\asymp j$, we have
+$\lambda(t)^{-1}\le C(D_L+t)$, while
+$s_0/\log D_L\to\infty$ by (H0). Hence
+$t-K\log(C(D_L+t))\ge s_0/2$ for $t\ge s_0$ and large $L$.
+
+To see that $t\le C/\lambda(t)$, note that $s_0\lambda_*\le CjR^2\to0$.
+For $t\ge s_0$ the lower bound on $\lambda(t)^{-1}$ therefore gives
+$\lambda(t)^{-1}\ge\lambda_*^{-1}+10(t-s_0)\ge t$ for large $L$. Below $s_0$ the
+assertion follows from $t\le s_0$ and $\lambda\asymp j$.
+
+Positivity of the two losses in \eqref{eq:g-forcing}, with
+$2\eta_1\le2\lambda$ and $-g\le(3+\delta)\lambda$, gives
+$P+2Q\le(5+\delta)\lambda G^2\chi^3$, hence the two loss bounds. By (H1)
+the entry intensity lies in $[1/2,3/2]$. The remaining intensity increment
+is
+\[
+ \int_{s_0}^{t}\frac{dl}{G(l)e^{l}}
+ \le\frac{C}{G(s_0)e^{s_0}},
+\]
+because $|g|\le10\lambda$, and this is smaller than $1/2$.
+The polynomial lower bounds for $G,\lambda$ and the exponentially
+large entry susceptibility give the last assertion for bounded $t-s_0$, and
+in general because $e^{t}$ dominates every power of
+$\lambda(t)^{-1}\le C(D_L+t)$ when $t\ge s_0$. The signs of the
+provisional slopes, which below $s_0$ are those in (H4), give the stated
+monotonicity.
+\end{proof}
+
+
+Couple all intensities by the bond clocks. For $s\le t$, put
+$y=e^s$, $x=e^t$, and let $A_t$ be the later cluster containing an
+$s$-cluster $A$. Define
+\[
+ (\mathcal P_{s,t}f)(A)=\frac{y}{x|A|}
+       \mathbb E[|A_t|f(A_t)\mid A_s=A],\qquad
+ D_{s,t}=\mathcal P_{s,t}1.
+\]
+The two subscripts distinguish these operators from the displacement loss
+$\mathcal P(z)$.
+
+\begin{lemma}[Future volume]\label{base:future-volume}
+The operators are positive, compose, and preserve the biased mean:
+\[
+ \mathcal P_{s,l}\mathcal P_{l,t}=\mathcal P_{s,t},\qquad
+ \widehat{\mathbb E}_s\mathcal P_{s,t}f
+       =\widehat{\mathbb E}_tf.
+\]
+If $|g|\le g_*<1$ on $[s,t]$, then
+\[
+ \|D_{s,t}\|_\infty\le C_{g_*}/G(s),\qquad
+ \|\mathcal P_{s,t}f\|_p
+       \le\|D_{s,t}\|_\infty^{1-1/p}\|f\|_p,
+\]
+and
+\[
+ D_{s,t}-1=\int_s^t\mathcal P_{s,l}(D_1(l)-1)\,dl.
+\]
+Thus its $L^1$ and $L^2$ norms are at most
+$\int_s^t\sqrt{\eta_1(l)}\,dl$ and
+$C_{g_*} G(s)^{-1/2}\int_s^t\sqrt{\eta_1(l)}\,dl$, respectively.
+For a Fourier mark,
+\begin{equation}\label{eq:plane-wave-transport}
+ \mathcal P_{s,t}X_k=\frac{\varphi_t(k)}{\varphi_s(k)}X_k
+       +\int_s^t\frac{\varphi_t(k)}{\varphi_l(k)}
+                         \mathcal P_{s,l}N_k(l)\,dl.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The future conditional law depends only on the present cluster, so the
+tower property proves composition. Rerooting at a uniform vertex in the
+earlier cluster proves the mean identity. Conditional H\"older then proves
+the $L^p$ bound. If $p_A(v)$ is the chance that $v$ joins the wired seed
+$A$ by the later time, the elementary sprinkling bound is
+\[
+ p_A(v)\le\mathbf1_A(v)
+   +(\beta_x-\beta_y)\sum_{a\in A,w}J(w-a)\tau_x(v-w).
+\]
+It gives $D_{s,t}\le y/x+y(\beta_x-\beta_y)\le C_{g_*}/G(s)$.
+Differentiate at the terminal time. The conditional volume gain is
+$S_1(A_t)$; after normalization the derivative is
+$\mathcal P_{s,t}(D_1-1)$. This proves the integral identity and its norm
+bounds. The same argument with the additive mark $|A|X_k(A)$ gives
+$\partial_t\mathcal P_{s,t}X_k=(r_k-1)\mathcal P_{s,t}X_k+
+\mathcal P_{s,t}N_k$. Since $\varphi_k'=(r_k-1)\varphi_k$ by
+\eqref{eq:omega-identity}, variation of
+constants proves \eqref{eq:plane-wave-transport}.
+\end{proof}
+
+We also use the exact exterior formula behind the seed bound.
+With $\delta\beta=\beta(t)-\beta(s)$ and $\vartheta=e^{s-t}$,
+\begin{equation}\label{eq:future-exterior}
+ D_{s,t}(A)=\vartheta+
+ \frac{e^s}{e^t|A|}\mathbb E_t^A
+      \sum_C|C|(1-e^{-\delta\beta W(A,C)}).
+\end{equation}
+The terminal configuration off $A$ is independent percolation, and its
+cluster $C$ joins $A$ exactly when at least one residual boundary clock
+rings. Distinct exterior clusters have disjoint sets of these clocks.
+The analogous formula holds for any additive mark.
+
+\begin{lemma}[Two growing seeds]\label{base:two-seeds}
+Given an earlier joining pair $A,B$, let their later clusters be $A_t,B_t$.
+The measure
+\[
+ \frac{y^2}{x^2|A||B|}
+ \mathbb P(u\in A_t,v\in B_t,A_t\ne B_t\mid A,B)
+\]
+is bounded pointwise by $y^2p_A(u)p_B(v)/(x^2|A||B|)$. This domination
+also holds for ordered tuples of terminal vertices on either side. Its
+mean mass in the earlier pair law is $G(t)/G(s)$. Under the provisional
+bounds, with $h=t-s$,
+\[
+ \mathbb E_{\mathrm p,s}\|\text{upper measure}-\text{lower measure}\|_1
+       \le C( h+h^2)\lambda(s)G(s)^{-3/2}.
+\]
+\end{lemma}
+\begin{proof}
+Grow $A$ in the complement of $B$. Conditional on its terminal cluster
+$C$, survival as a distinct cluster costs
+$e^{-(\beta_x-\beta_y)W(C,B)}$. On survival grow $B$ in the complement of
+$C$. Restoring the deleted sets with fresh bonds couples these clusters
+below independent single-seed clusters. On merger set both lower clusters
+empty. This proves the pointwise and tuple assertions. Sum an earlier
+contact over the earlier subclusters of two distinct terminal clusters:
+the sum is exactly their terminal contact weight. The mean mass is
+therefore $G(t)/G(s)$.
+
+The upper mass is $D_{s,t}(A)D_{s,t}(B)$. Put $X=D_{s,t}-1$ and
+$e=D_1(s)-1$. Each pair marginal is $(1+e)d\widehat{\mathbb P}_s$.
+The preceding lemma gives $\widehat{\mathbb E}X=0$,
+$\|X\|_2\le Ch\sqrt{\lambda(s)/G(s)}$ and $\|X\|_\infty\le C/G(s)$.
+It follows that
+\[
+ |\mathbb E_{\mathrm p}X_A|\le Ch\lambda(s)/\sqrt{G(s)},\qquad
+ \mathbb E_{\mathrm p}X_A^2
+ \le C\lambda(s)[h^2/G(s)+h/G(s)^{3/2}].
+\]
+Expand the upper mass, use pair symmetry and Cauchy--Schwarz, and bound
+$|1-G(t)/G(s)|\le Ch\lambda(s)$.
+\end{proof}
+
+
+For integers $k\ge1$ put $z_k=m_k/(\chi\zeta^{k-1})$, so $z_1=z_2=1$ and
+$z_k=\widehat{\mathbb E}Z^{k-1}$.
+
+\begin{proposition}\label{base:moments}
+For every fixed integer $n\ge1$, the provisional bounds and the entry history
+imply $z_k\le C_n$ for $1\le k\le n$, provided $L$ is sufficiently large in
+terms of this finite list. The constants are uniform in the stopping time.
+\end{proposition}
+\begin{proof}
+We give the two stages of the moment argument. Fix a terminal time $t$,
+write $d=\lambda(t)$, and take
+$y=d^{10(n+1)}e^t$, $s=\log y$, $h=t-s$, $G=G(s)$.
+These times lie in the available history. For an earlier cluster define
+\[
+ U_i(A)=\frac{y}{e^t|A|\zeta(t)^i}
+              \mathbb E[|A_t|^{i+1}\mid A_s=A].
+\]
+Rerooting gives $\widehat{\mathbb E}_sU_i=z_{i+1}(t)$.
+The two-seed comparison gives
+\begin{equation}\label{eq:moment-pair-upper}
+ \mathbb E_{\mathrm p,t}Z_A^iZ_B^j
+       \le\frac{G(s)}{G(t)}\mathbb E_{\mathrm p,s}U_i(A)U_j(B).
+\end{equation}
+Exposing the distinct exterior clusters hit by a wired seed, and grouping
+the $i+1$ sampled vertices according to those clusters, gives
+\begin{equation}\label{eq:seed-volume-bound}
+ U_i(A)\le\frac{C_i}{G}z_{i+1}(t)
+       +C_i d^{10(n+1)}G^{-2i-2}(1+Z_A^i),\qquad i<n.
+\end{equation}
+Here is the count. Suppose that $b$ of the marks lie in $A$ and that $l$
+distinct exterior clusters carry $k_1,\ldots,k_l\ge1$ marks, so that
+$b+\sum_rk_r=i+1$. By BK the contribution to the conditional expectation of
+$|A_t|^{i+1}$ is at most
+\[
+ C_i|A|^b[(\beta(t)-\beta(s))|A|]^l\prod_{r=1}^l m_{k_r}(t).
+\]
+Put $\vartheta=y/e^t=d^{10(n+1)}$, and use $y(\beta(t)-\beta(s))\le C/G$ and
+$\zeta(s)/\zeta(t)\le2\vartheta^2$. The contribution to $U_i(A)$ is at most
+\[
+ C_i\vartheta^{2b+l-1}G^{-l}Z_A^{b+l-1}\prod_{r=1}^l z_{k_r}(t).
+\]
+The case $b=0$, $l=1$ is the first term in \eqref{eq:seed-volume-bound}. In
+every other case $2b+l-1\ge1$ and $0\le b+l-1\le i$. Since
+$z_k(t)\le C_kG^{-2(k-1)}$, by \eqref{eq:tree-volume} and the score bound,
+the total power of $G^{-1}$ is at most
+$l+2(i+1-b-l)\le2i+2$, which gives the second term.
+
+Call the second term in \eqref{eq:seed-volume-bound} $R_i(A)$.
+The tree bound at $s$, the pair marginal $D_1\le1/G$, and
+$G\ge c d^{0.29}$ show that every pair expectation containing $R_i$
+and at most one other $U_j$, $j<n$, is $O_n(d)$.
+Using $\|D_1(s)-1\|_2\le\sqrt{2d}$ and the future-volume lemma gives
+\begin{align*}
+ \mathbb E_{\mathrm p,t}Z_A^i
+ &\le\left[1+C_n(1+h)\sqrt{d/G^3}\right]z_{i+1}(t)+C_nd,\\
+ \mathbb E_{\mathrm p,t}Z_A^iZ_B^j
+ &\le C_nG^{-1}z_{i+1}(t)z_{j+1}(t)+C_nd\qquad(i,j\ge1).
+\end{align*}
+The exact moment equation is
+\begin{equation}\label{eq:z-flow}
+ z_k'+[2k-1+(k-1)v]z_k
+       =\frac12\sum_{i=1}^k\binom{k+1}{i}
+                       \mathbb E_{\mathrm p}Z_A^{i-1}Z_B^{k-i}.
+\end{equation}
+The two pure terms have total coefficient $k+1$. The preceding bounds
+leave damping at least $(k-2)/2$ for $k\ge3$. Induction gives
+$z_k\le C_kG^{2-k}$ for $k\ge2$.
+
+For $3\le k\le6$ one can improve this immediately. At time $t$ the variable
+$D_2$ has mean $1+v/3$ and variance $\eta_2\le d$ under
+$\widehat{\mathbb P}$, and $0\le D_2\le G(t)^{-1}$ by
+\eqref{eq:domain-monotone}. For $2\le j\le5$ its centred absolute moment of
+order $j$ is therefore at most $CdG(t)^{2-j}\le C$, because
+$G(t)\ge cd^{0.287}$, and its $L^j$ norm is bounded.
+Pair symmetry and logarithmic convexity
+bound every mixed expectation in \eqref{eq:z-flow}, before its binomial
+coefficient, by
+$\widehat{\mathbb E}[Z^{k-2}D_2]
+\le z_k^{(k-2)/(k-1)}\|D_2\|_{k-1}$.
+Young's inequality absorbs a small multiple of $z_k$, proving boundedness
+through order six, in particular $z_3\le C$.
+
+For all higher fixed orders, use the evolution of a single future volume
+mark. The generator gives
+\[
+ \partial_lU_1(s,l)+(1+v(l))U_1(s,l)
+ =D_{s,l}+\mathcal P_{s,l}[D_2(l)-1+2Z(D_1(l)-1)].
+\]
+The transported error has $L^1$ norm at most $C\sqrt d$ because $z_3$ is
+bounded. Hence
+$\|U_1(s,t)-1\|_1\le2e^{-h/2}+C(1+h)\sqrt d$.
+For $U_0=D_{s,t}$ the same bound holds without the initial term.
+The set $D_1(s)>2$ has pair probability at most $2\eta_1(s)$.
+Split there, use \eqref{eq:seed-volume-bound} on the other end, and retain
+the preceding $O_n(d)$ bounds for $R_i$. Equation
+\eqref{eq:moment-pair-upper} becomes
+\[
+ \mathbb E_{\mathrm p,t}Z_A^iZ_B^j
+ \le(1+C_nd^{1/5})z_{i+1}(t)+C_nd,\qquad j=0,1.
+\]
+The error before replacing it by $d^{1/5}$ is bounded by
+$C_n[(1+h)\sqrt d/G+d/G^2+hd]$; $G\ge cd^{0.29}$ verifies that replacement.
+Interpolate a mixed pair moment between $(k-2,1)$ and $(1,k-2)$.
+Subtracting the pure terms in \eqref{eq:z-flow} now gives
+$z_k'+(k-2)z_k/2\le C_nz_{k-1}$. Induction and the bounded entry values
+prove the proposition.
+\end{proof}
+

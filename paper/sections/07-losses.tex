@@ -1,0 +1,1361 @@
+\section{Positive deficits and the loss coefficients}
+\label{sec:deficit-flow}\label{loss:section}
+
+Deleting a cluster lowers the two-point function and the volumes of the
+clusters outside it. The resulting exterior deficit is the integrand of the
+loss $Q$, and with an extra volume mark or a displacement it gives the loss
+terms in the equations for $V$ and $S$. The direct loss $P$ is a closed
+cycle of two contacts, and is covered by Section~\ref{cyc:section}. This
+section evaluates the deficits.
+
+The method is as follows. A deficit is regarded as the closing link of an
+open path of $n$ clusters, $n\ge1$. Differentiating in $\beta$ gives an
+exact, linear and positive hierarchy: the equation of rank $n$ contains the
+deficits of rank $n+1$ and the cycles of rank $n+2$, whose values are known.
+The remaining terms are errors, controlled by the pair estimates of
+Section~\ref{sec:concentration}. Solving the hierarchy downward from a
+single large rank $N$ requires only an upper bound at rank $N$. There we
+replace the deficit by the event that its two roots are connected, which
+closes the path into a cycle of rank $N+1$. The cycle is $O(N^{-3})$ and the
+propagation to rank one costs a factor $O(N^2)$, so that the unknown
+boundary value contributes only $O(1/N)$.
+
+The outcome is Corollary~\ref{loss:one-loop}, which supplies the numbers
+$3$, $15$ and $13/2$ in the forcings of the flow. The error bounds for the
+paths of rank one are used again in Sections~\ref{clk:section}
+and~\ref{sec:continuation-amplitudes}, and are therefore proved with an
+arbitrary weight in $[0,1]$ on the seed and in absolute value.
+Corollary~\ref{loss:early-calibration} repeats the argument on an interval
+where the slopes are only known to be small; it starts the flow in
+Section~\ref{sec:entry}.
+
+Except in Corollary~\ref{loss:early-calibration}, all estimates are uniform
+on a stopped interval $[s_0,T]$ of Definition~\ref{boot:provisional}, with
+its entry history. The exact identities, namely
+Lemmas~\ref{loss:deficit-order}, \ref{loss:collapse},
+\ref{loss:domain-identity} and~\ref{loss:positive-closure} and
+Proposition~\ref{loss:generator}, hold for all $0<\beta<\beta_c$.
+
+\subsection{Positive path identities}
+
+We use the rooted moments $m_p^U$ and the exterior deficits
+$q_{pq}^U,D^U$ from Section~\ref{sec:foundations}. Kernels with a
+deleted root are zero.
+
+\begin{lemma}[Deficit positivity and domain order]\label{loss:deficit-order}
+For $U\subset U'$,
+\[
+ 0\le q_{pq}^{U'}(u,v)\le q_{pq}^U(u,v)
+ \le\mathbb E^U[|K_u|^{p+q};v\in K_u].
+\]
+The corresponding assertions hold for $D$, with upper bound the probability that its four roots belong to one cluster.
+\end{lemma}
+\begin{proof}
+It is enough to argue in a finite box, where we also allow an arbitrary
+intensity for every edge; the finite moment bounds then give the lattice
+assertions. Write $A=K_u$, $C=K_v$, and omit $U$ from the notation. By
+definition,
+\[
+ q_{pq}(u,v)=\mathbb E|A|^p\,\mathbb E|C|^q
+      -\mathbb E[|A|^p|C|^q;A\ne C].
+\]
+The distinct-cluster term is at most the product by
+Lemma~\ref{cyc:sequential}, so $q_{pq}\ge0$. Moreover
+\[
+ \mathbb E[|A|^{p+q};A=C]-q_{pq}(u,v)
+ =\operatorname{Cov}(|K_u|^p,|K_v|^q)\ge0
+\]
+by Harris's inequality \cite{Harris1960}. For $D$ one replaces the two powers by the increasing
+indicators of the two prescribed connections.
+
+To prove the domain order, let the edge intensities increase at
+nonnegative rates $H(e)$, and put $W_H(A,F)=\sum_{a\in A,f\in F}H(a,f)$. The
+bonds between two distinct clusters are closed, and their residual opening
+clocks are independent exponential variables. Hence, as in
+\eqref{eq:generator}, distinct clusters $A,F$ merge at rate $W_H(A,F)$. For
+the same reason as in the homogeneous case, the configuration off an explored
+cluster is independent percolation with the same edge intensities. Set
+$m_p(u)=\mathbb E|K_u|^p$ and $\Delta_p(a,b)=(a+b)^p-a^p\ge0$. The product
+of the two means has derivative
+\[
+ m_q(v)\,\mathbb E\sum_{F\ne A}W_H(A,F)\Delta_p(|A|,|F|)
+ +m_p(u)\,\mathbb E\sum_{F\ne C}W_H(C,F)\Delta_q(|C|,|F|).
+\]
+In the distinct-cluster term, a merger of $A$ with a cluster $F\ne C$
+changes $|A|^p|C|^q$ by $\Delta_p(|A|,|F|)|C|^q$, a merger of $C$ with
+$F\ne A$ changes it by $|A|^p\Delta_q(|C|,|F|)$, and a merger of $A$ with
+$C$ removes it. Subtracting, the derivative of $q_{pq}(u,v)$ is
+\begin{align*}
+ &\mathbb E\sum_{F\ne A}W_H(A,F)\Delta_p(|A|,|F|)
+       \{m_q(v)-|K_v|^q\mathbf1_{\{K_v\ne A,F\}}\}\\
+ +{}&\mathbb E\sum_{F\ne C}W_H(C,F)\Delta_q(|C|,|F|)
+       \{m_p(u)-|K_u|^p\mathbf1_{\{K_u\ne C,F\}}\}\\
+ +{}&\mathbb E[W_H(A,C)|A|^p|C|^q;A\ne C].
+\end{align*}
+Condition on $A$ and $F$ in the first line. The conditional mean of
+$|K_v|^q\mathbf1_{\{K_v\ne A,F\}}$ is the rooted moment off $A\cup F$, which
+is at most $m_q(v)$. The second line is treated in the same way, and the
+third is positive. Thus $q_{pq}$ is nondecreasing in every edge intensity.
+The calculation for $D$ is identical, with $\Delta_p,\Delta_q$ replaced by the
+nonnegative increments of the two indicators.
+
+Finally, a vertex all of whose edges have intensity zero is isolated, and
+does not affect the clusters of other roots. The domain $U'$ is therefore
+obtained from $U$ by giving zero intensity to the edges which meet
+$U'\setminus U$, if neither root lies in $U'$. If a root lies in $U'$ then
+$q_{pq}^{U'}(u,v)=0$. This proves the domain order.
+\end{proof}
+
+The deficits can also be computed by revealing one of the two root
+clusters. For a cluster $C$ off $U$, define
+\begin{align*}
+ \lambda_C^{U,(m)}(v)&=m_m^U(v)-m_m^{U\cup C}(v),\\
+ \Lambda_k^U(C;v)&=\sum_y e^{ik\cdot y}
+                  (\tau^U(v,y)-\tau^{U\cup C}(v,y)),
+ \qquad \widehat Z_k(C)=\sum_{y\in C}e^{ik\cdot y}.
+\end{align*}
+Then
+\begin{equation}\label{loss:deficit-revealing}
+\begin{aligned}
+ q_{1m}^U(u,v)&=\mathbb E^U[|K_u|\lambda_{K_u}^{U,(m)}(v)],\\
+ \sum_{z,y}e^{ik\cdot(y-z)}D^U(u,z;v,y)
+ &=\mathbb E^U[\widehat Z_{-k}(K_u)\Lambda_k^U(K_u;v)].
+\end{aligned}
+\end{equation}
+Indeed, given $K_u=C$, the configuration off $U\cup C$ is independent
+percolation, so the conditional mean of $|K_v|^m\mathbf1_{\{K_v\ne C\}}$ is
+$m_m^{U\cup C}(v)$; this includes the case $v\in C$, in which both are zero.
+Multiplying by $|C|$, taking expectations, and subtracting from
+$\mathbb E^U|K_u|\,m_m^U(v)$ proves the first identity. The second follows in
+the same way from the indicators $\mathbf1_{\{z\in K_u\}}$ and
+$\mathbf1_{\{y\in K_v\}}$, after multiplication by $e^{ik\cdot(y-z)}$ and
+summation.
+For disjoint sets $B,C$ the deletion increments are additive in the ordered form
+\begin{equation}\label{loss:ordered-increments}
+ \lambda_{B\cup C}^{U,(m)}=\lambda_B^{U,(m)}+\lambda_C^{U\cup B,(m)},
+ \qquad
+ \Lambda_k^U(B\cup C;\cdot)=\Lambda_k^U(B;\cdot)+\Lambda_k^{U\cup B}(C;\cdot).
+\end{equation}
+
+For an ordered tuple $A_1,\ldots,A_n$ of distinct clusters, put
+\[ U=\bigcup_iA_i,\qquad W_-=\prod_{i<n}W(A_i,A_{i+1}).\]
+Define
+\begin{align*}
+ H_n(k)&=\left\langle\!\left\langle\sum W_-
+ \sum_{u,v}J_{A_1}(u)J_{A_n}(v)
+ \sum_{z,y}e^{ik\cdot(y-z)}D^U(u,z;v,y)
+ \right\rangle\!\right\rangle,\\
+ A_{n,i}&=\left\langle\!\left\langle\sum W_-|A_i|
+       \sum_{u,v}J_{A_1}(u)J_{A_n}(v)q_{11}^U(u,v)
+ \right\rangle\!\right\rangle,\\
+ K_n&=\left\langle\!\left\langle\sum W_-
+       \sum_{u,v}J_{A_1}(u)J_{A_n}(v)q_{12}^U(u,v)
+ \right\rangle\!\right\rangle.
+\end{align*}
+Write $H_n=H_n(0)$ and
+\[
+ h_n=\frac{H_n}{U_{n+1}},\qquad
+ h^A_{n,i}=\frac{A_{n,i}}{U_{n+1}\zeta},\qquad
+ h^K_n=\frac{K_n}{U_{n+1}\zeta},\qquad
+ h^\xi_n=\frac{-\Delta_kH_n(0)}{U_{n+1}\xi^2}.
+\]
+These are nonnegative, since the deficits are; the spatial measure of $H_n$ is
+positive and, by the reflection symmetry of $J$, invariant under the
+coordinate reflections. Here $A_{n,i}$ carries an extra volume mark on the
+$i$-th path cluster, and $K_n$ carries it on the second exterior root.
+For a cycle of two clusters $W_\circ=W(A_0,A_1)^2$. The definitions of the
+losses in Section~\ref{sec:foundations} are therefore, in the present
+notation,
+\begin{equation}\label{loss:rank-one-identities}
+ P=C_{2,1},\quad Q=H_1,\quad P_2=C_{2;(0,0,1)},\quad
+ \langle a q_{11}+q_{12}\rangle=A_{1,1}+K_1,
+ \quad \widehat{\mathcal R}(k)=C_{2,1}(k)+2H_1(k).
+\end{equation}
+The last identity is the Fourier transform of
+$\mathcal R=\mathcal P+2\mathcal Q$.
+
+\begin{lemma}[Collapse of a path]\label{loss:collapse}
+Let $\Psi(U,b,c)$ depend on the union of a path, two endpoint labels, and the configuration off that union, but not on its internal partition. Then
+\[
+ \left\langle\!\left\langle\sum W_-
+       \sum_{b\in A_1,c\in A_n}\Psi(U,b,c)
+ \right\rangle\!\right\rangle
+ =a_\beta^{n-1}
+ \left\langle\!\left\langle\sum_{b,c\in F}
+       \binom{N_F(b,c)}{n-1}\Psi(F,b,c)
+ \right\rangle\!\right\rangle.
+\]
+The formula holds for complex integrable weights. An additional path volume mark is bounded by $|F|$ after collapse.
+\end{lemma}
+\begin{proof}
+Resolve each of the $n-1$ contacts into a closed bond and apply the switching identity, Lemma~\ref{base:switching}. Opening the selected bonds merges the path into the cluster $F$ without changing its exterior configuration. Each selected bond is pivotal between $b$ and $c$, and their order is forced by the order of the path. Conversely, closing any $n-1$ pivotal bonds gives exactly one ordered path tuple. Thus the multiplicity is the displayed binomial and the switching factor is $a_\beta^{n-1}$. The identity is first established for positive weights and then by positive and negative parts. Every old path cluster is a subset of $F$, which proves the marked inequality.
+\end{proof}
+
+For a shape $A$ put
+$\mathcal L(A)=|A|^{-2}\xi^{-2}\sum_{x,y\in A}|x-y|^2$.
+In the two-contact measure $\mathcal M$ of \eqref{cyc:two-contact-measure} we now
+write $F$ for the second cluster and $c_1,c_2\in F$ for the endpoints in $F$ of the
+two contacts, and put
+$\mathfrak q=N_F(c_1,c_2)/(n_\chi\sqrt{Z_F})$.
+
+\begin{lemma}[Polynomial weights in the two-contact measure]\label{loss:polynomial-weights}
+For every fixed $\epsilon>0$ and nonnegative integers $j_1,j_2,j_3,j_4$,
+\begin{equation}\label{loss:polynomial-weights-eq}
+ \int(1+Z_A)^{j_1}(1+\mathcal L(A))^{j_2}
+      (1+Z_F)^{j_3}(1+\mathfrak q)^{j_4}\,d\mathcal M
+ \le C\lambda^{1-\epsilon}.
+\end{equation}
+The same bound holds under the one-contact pair law with a contact endpoint $c_1\in F$ and a uniform vertex $y\in F$, multiplied by $Y$, with $\mathfrak q$ replaced by
+$N_F(c_1,y)/(n_\chi\sqrt{Z_F})$.
+\end{lemma}
+\begin{proof}
+The proof first bounds an arbitrary moment by a fixed power of $\lambda^{-1}$, and
+then uses that the measure itself has mass $O(\lambda)$.
+
+\emph{Pivotal moments with inverse volume scale.} We claim that, for each
+fixed $j,j'$, in every deleted domain $S$,
+\begin{equation}\label{loss:pivotal-scaled-shell}
+ \mathbb E^S\sum_{y\in K_u}
+ (1+Z_{K_u})^{j'}
+ \left(1+\frac{N(u,y)}{n_\chi\sqrt{Z_{K_u}}}\right)^j
+ \le C_{j,j'}\chi(1+t)B^j.
+\end{equation}
+On a dyadic shell $m/2<|K_u|\le m$, the truncated exponential moment
+\eqref{ana:pivotal-exp} is in the variable $a_\beta N/\sqrt m$, while
+$a_\beta n_\chi/\sqrt\zeta=B^{-1}$. The elementary inequality
+$x^j\le C_je^{cx}$ bounds the shell by $C_j\chi B^j$. There are
+$O(1+\log\zeta)\le O(1+t)$ shells below $2\zeta$, because
+$\zeta=V\chi^2\le\chi^2$. Above it, Cauchy--Schwarz with the pivotal bound of
+order $2j$ and a volume moment of order $2j'+3$ gives a summable geometric
+tail $C\chi B^j(\zeta/m)$. This proves \eqref{loss:pivotal-scaled-shell}.
+
+\emph{Polynomial moments.} Let $\mathbb Q$ denote the one-contact pair law
+retaining $c_1$ and the uniform mark $y$. It is a probability law; its shape
+marginal is $\mathbb P_{\rm p}$. Use the attachment row \eqref{ana:row-operator} resolved at $c_1,y$. Conditionally on $A$ under $\mathbb Q$, this row has to be divided by $D(A)$. That divisor cancels against the marginal density $D(A)$ relative to $\widehat{\mathbb P}$. Thus we apply \eqref{loss:pivotal-scaled-shell} off $A$ in the unnormalized row, sum $\sum_{c_1}J_A(c_1)\le |A|$, and divide by $G\chi|A|$. This costs one factor $G^{-1}$. The volume moments and Proposition~\ref{base:spatial-moments} control the remaining factors under $\widehat{\mathbb P}$. Let $g$ be the polynomial in the statement, with $\mathfrak q$
+replaced by $N_F(c_1,y)/(n_\chi\sqrt{Z_F})$. Then, for every fixed $s$,
+\begin{equation}\label{loss:Q-polynomial}
+ \mathbb Qg^s\le C_s(1+t)G^{-1}B^{sj_4}\le C_s\lambda^{-2}.
+\end{equation}
+The last step uses $B\le M$ and the bounds $t\le C/\lambda$ and
+$G\ge c\lambda^{0.287}$ of Lemma~\ref{base:window}.
+
+\emph{Use of the small mass.} We have $\mathbb QY\le6\lambda$, by
+\eqref{cyc:two-contact-measure}, and $\mathbb QY^2\le C$, by
+Lemma~\ref{cyc:pair-tails}. Split at $g=\lambda^{-\epsilon/2}$. For any
+integer $s\ge1$,
+\[
+ \mathbb Q(Yg)
+ \le6\lambda^{1-\epsilon/2}
+ +\lambda^{s\epsilon/2}(\mathbb QY^2)^{1/2}
+          (\mathbb Qg^{2s+2})^{1/2}
+ \le6\lambda^{1-\epsilon/2}+C_s\lambda^{s\epsilon/2-1}.
+\]
+Choose $s\ge4/\epsilon$.
+
+\emph{Return to two contacts.} For every $y\in F$,
+$N_F(c_1,c_2)\le N_F(c_1,y)+N_F(c_2,y)$, since a bond separating $c_1$ from
+$c_2$ separates one of them from $y$. Resolve the uniform mark of $F$ in
+$\mathcal M$, apply this inequality to its polynomial, and sum the unused
+contact, which gives $W(A,F)=G\chi Y$. Symmetry between the two contacts
+bounds the original integral by $2^{j_4+1}\mathbb Q(Yg)$. This proves both
+assertions.
+\end{proof}
+
+\begin{proposition}[Two-end deficits and chord losses]\label{loss:two-end-deficit}
+For distinct clusters $A,C$ set
+\[
+ M_m(A,C)=\frac{\sum_{u,v}J_A(u)J_C(v)q_{1m}^{A\cup C}(u,v)}
+                {(G\chi)^2|A||C|\zeta^{m-1}},\qquad m=1,2.
+\]
+Then, for some $c>0$,
+\begin{equation}\label{loss:two-end-deficit-eq}
+ \mathbb E_{\rm p}\bigl[Y\{M_1+M_2+(Z_A+Z_C)M_1\}\bigr]
+ \le C\lambda^{1+c}.
+\end{equation}
+Every fixed-rank deficit-path chord loss, including a path volume mark or the family $K_n$, is at most
+$C_nG\chi U_{n+1}\zeta^a\lambda^c$, where $a=0$ or $1$ is its number of extra marks.
+\end{proposition}
+\begin{proof}
+\emph{The deficit without a rate.} The deficit is at most the product of the
+two rooted moments, hence
+\[
+ M_m(A,C)\le D_1(A)D_m(C)\le G^{-2}.
+\]
+By the definition of the pair law, $\mathbb E_{\rm p}M_1=H_2/(G^3\chi^4)$.
+Lemma~\ref{loss:collapse} with $n=2$ gives
+$H_2=a_\beta\int N\,d\mu_H$ for the deficit measure $\mu_H$ of
+Corollary~\ref{ana:removal-moments}. Since $a_\beta n_\chi=G\chi$, that
+corollary gives, for every fixed $\nu>0$,
+\[
+ \mathbb E_{\rm p}M_1
+ =\frac1{G^2\chi^3}\int\frac N{n_\chi}\,d\mu_H
+ \le C_\nu\lambda^{1-\nu}.
+\]
+
+For $M_2$ use \eqref{loss:deficit-revealing}, and couple the cluster of $v$ in
+the domain $A\cup C\cup K_u$ with the cluster of $v$ in $A\cup C$. Their
+sizes satisfy $c'\le c$, and for $h\ge1$,
+\begin{equation}\label{loss:square-increment}
+ c^2-c'^2\le2h\zeta(c-c')+c^2\mathbf1_{\{c>h\zeta\}} .
+\end{equation}
+The first term reproduces $q_{11}$. In the second, restore both domains and
+use a high volume moment. This gives
+\[
+ M_2\le2hM_1+C_{j}G^{-2}h^{-j}.
+\]
+Choose $h=\lambda^{-\nu/2}$ and then $j$ large; thus
+$\mathbb E_{\rm p}M_2\le C_\nu\lambda^{1-\nu}$, after decreasing $\nu$.
+
+\emph{The weighted bound.} Let $\mathcal D=1+D_1+D_2$, and let $\kappa_0$ be
+the exponent in Proposition~\ref{cyc:weighted-contact}. Cauchy--Schwarz, together with
+$M_m\le\mathcal D(A)\mathcal D(C)$ and \eqref{cyc:weighted-contact-eq}, gives
+\[
+ \mathbb E_{\rm p}(YM_m)
+ \le\{\mathbb E_{\rm p}[Y^2\mathcal D(A)\mathcal D(C)]\,
+            \mathbb E_{\rm p}M_m\}^{1/2}
+ \le C\lambda^{(1+\kappa_0+1-\nu)/2}=C\lambda^{1+3\kappa_0/8},
+\]
+where $\nu=\kappa_0/4$. The volume-weighted assertion follows by capping
+$Z_A+Z_C$ at $\lambda^{-\kappa_0/16}$ and controlling the complementary pair
+tail with $M_m\le G^{-2}$ and \eqref{cyc:all-power-tail}.
+
+\emph{Chords in a path.} For a chord between positions $j<l$ of an
+$n$-cluster path, retain one contact between these positions and open all
+other $n-2$ contacts. The two resulting clusters contain the two path ends
+and the two chord endpoints. The extra chord is at most their joining rate.
+Every opened bond is pivotal between the retained contact endpoint and the
+endpoint label of its side. Let $N_*$ be the sum of these two pivotal
+distances. The normalized chord is then bounded by the two-end measure in
+\eqref{loss:two-end-deficit-eq} times $C_n(1+N_*/n_\chi)^{n-2}$.
+On $\{N_*/n_\chi\le\lambda^{-\alpha}\}$ take $\alpha$ sufficiently small
+after $n$. On the complement, the two-end density at fixed endpoint labels is
+bounded by $C/G^2$ relative to two uniform volume labels, since the two
+endpoint $J$ sums are at most one and $q_{1m}\le C\chi^2\zeta^{m-1}$.
+Lemma~\ref{cyc:pair-tails} makes this tail arbitrarily small. An extra mark is
+at most $\zeta(Z_A+Z_C)$ and uses the same cap. This proves the final
+assertion.
+\end{proof}
+
+For $U'\supset U$ write
+\[
+ F_{p,q}^{U'}=\sum_{u,v}J_{A_1}(u)J_{A_n}(v)q_{pq}^{U'}(u,v),
+ \qquad
+ F^{U'}(k)=\sum_{u,v,z,y}J_{A_1}(u)J_{A_n}(v)
+                 e^{ik\cdot(y-z)}D^{U'}(u,z;v,y).
+\]
+The weights $J_{A_1},J_{A_n}$ remain those of the original path when $U'$ changes.
+
+We also need the loss of phased volume. For disjoint sets $B,U$ the function
+$L^{(k)}(B,U)$, which already occurred in
+Proposition~\ref{cyc:spatial-remainder}, is given by
+\begin{equation}\label{loss:phased-loss}
+ G\chi|B|L^{(k)}(B,U)=\sum_xJ_B(x)\Lambda^B_{-k}(U;x)
+ =\sum_xJ_B(x)\sum_ye^{-ik\cdot y}
+     \{\tau^B(x,y)-\tau^{B\cup U}(x,y)\}.
+\end{equation}
+The braces are nonnegative, by the monotone coupling of the two domains.
+Hence
+\[
+ |L^{(k)}(B,U)|\le L^{(0)}(B,U)=L_1(B,U).
+\]
+
+\begin{proposition}[Exact path hierarchy]\label{loss:generator}
+For every $n\ge1$,
+\begin{align}
+ \partial_\beta H_n(k)&=2G\chi r_kH_n(k)+(n+2)H_{n+1}(k)
+                       +C_{n+2,1}(k)+E_n(k),\label{loss:generator-H}\\
+ \partial_\beta A_{n,i}&=3G\chi A_{n,i}
+ +(i+1)A_{n+1,i+1}+(n-i+2)A_{n+1,i}
+ +C_{n+2;(0,1,i+1)}+E^A_{n,i},\label{loss:generator-A}\\
+ \partial_\beta K_n&=3G\chi K_n+(n+2)K_{n+1}+2A_{n+1,n+1}
+ +C_{n+2;(0,1,1)}+G\chi\zeta(1+\gamma_V/3)H_n+E^K_n.
+ \label{loss:generator-K}
+\end{align}
+The remainder is the sum of root residuals, a negative chord loss, and domain
+changes. Explicitly, with $C$ denoting an exterior cluster off $U$,
+\begin{align*}
+ \operatorname{Res}_n(k)
+ &=G\chi\left\langle\!\left\langle\sum W_-\sum_{u,v}J_{A_1}(u)J_{A_n}(v)
+ \mathbb E^U\left[|K_u|(N_{-k}(K_u)-L^{(k)}(K_u,U))
+                         \Lambda_k^U(K_u;v)\right]
+ \right\rangle\!\right\rangle
+ \\ &\quad+\text{the term with the two roots and the two signs exchanged},\\
+ \operatorname{Ch}_n(k)
+ &=\left\langle\!\left\langle\sum W_-F^U(k)
+                      \sum_{j<l}W(A_j,A_l)\right\rangle\!\right\rangle,\\
+ \operatorname{DD}_n(k)
+ &=\left\langle\!\left\langle\sum W_-\mathbb E^U
+         \sum_CW(U,C)(F^{U\cup C}(k)-F^U(k))
+ \right\rangle\!\right\rangle,\\
+ E_n(k)&=\operatorname{Res}_n(k)-\operatorname{Ch}_n(k)+\operatorname{DD}_n(k).
+\end{align*}
+For $E^A_{n,i}$ set $k=0$ in these three terms, insert $|A_i|$ and add
+\[
+ \operatorname{Res}^{\rm mk}_{n,i}
+ =G\chi\left\langle\!\left\langle\sum W_-|A_i|\rho_1(A_i,U\setminus A_i)F_{1,1}^U
+ \right\rangle\!\right\rangle,
+\]
+\[
+ \operatorname{DD}^{\rm mk}_{n,i}
+ =\left\langle\!\left\langle\sum W_-\mathbb E^U
+ \sum_CW(A_i,C)|C|(F_{1,1}^{U\cup C}-F_{1,1}^U)
+ \right\rangle\!\right\rangle.
+\]
+Here $\rho_m(A,S)=D_m(A)-\widehat{\mathbb E}D_m-L_m(A,S)$ is the centred
+attachment in the domain with $S$ deleted, as in Proposition~\ref{cyc:generator}.
+For $E^K_n$, use $F_{1,2}$ in the chord and domain terms; its root residual inside the same sums is
+\[
+ G\chi\mathbb E^U\left[
+ |K_u|\rho_1(K_u,U)\lambda_{K_u}^{U,(2)}(v)
+ +\{2|K_v|^2\rho_1(K_v,U)+\zeta|K_v|\rho_2(K_v,U)\}
+       \lambda_{K_v}^{U,(1)}(u)\right].
+\]
+\end{proposition}
+\begin{proof}
+Work in a finite volume and separate the derivative into that of the outer
+distinct path tuple and that of the exterior deficit.
+
+\emph{The outer tuple.} Merging two members removes the tuple, and gives
+$-\operatorname{Ch}$. A merger with an exterior cluster splits a path position
+when its two incident factors lie on opposite pre-merger clusters. The incident
+factors are its two path contacts, or an end contact and the corresponding $J$
+test, or the two $J$ tests when $n=1$. There are $n$ possible positions, each
+giving one copy of $H_{n+1}$. If both factors stay on the old cluster, only
+the exterior domain changes; summing the rates over positions gives $W(U,C)$
+and hence $\operatorname{DD}$.
+
+\emph{An attached cluster at a root.} We first compute the mean phased volume
+attached to a cluster $B$ in the domain off $U\cup B$. Conditioning on the
+root of the attached cluster,
+\[
+ \mathbb E^{U\cup B}\sum_CW(B,C)\widehat Z_{-k}(C)
+ =\sum_xJ_B(x)\sum_ye^{-ik\cdot y}\tau^{U\cup B}(x,y).
+\]
+If only $B$ is deleted, the corresponding sum is, by the definitions of $T_k$
+and $N_k$,
+\[
+ G\chi|B|(T_{-k}X_{-k})(B)
+ =G\chi\{r_k\widehat Z_{-k}(B)+|B|N_{-k}(B)\},
+\]
+since $r_{-k}=r_k$. The difference of the two sums is
+\eqref{loss:phased-loss}. Therefore
+\begin{equation}\label{loss:attachment-sum}
+ \mathbb E^{U\cup B}\sum_CW(B,C)\widehat Z_{-k}(C)
+ =G\chi\{r_k\widehat Z_{-k}(B)
+             +|B|(N_{-k}(B)-L^{(k)}(B,U))\}.
+\end{equation}
+
+\emph{The exterior deficit.} Use \eqref{loss:deficit-revealing}. Merging the
+two exterior roots removes their distinct-cluster term and closes the path
+into $C_{n+2,1}$. Now let $K_u=B$ grow by an exterior cluster $C\ne B$, which
+may contain $v$. In the derivative of the product of the two rooted means, the
+second root contributes its mean off $U$. In the distinct-cluster term it
+contributes its mean off $U\cup B\cup C$, which is zero if $v\in B\cup C$. The
+difference between the two contributions is
+\[
+ \mathbb E^U\sum_{C\ne B}W(B,C)\widehat Z_{-k}(C)\Lambda_k^U(B\cup C;v).
+\]
+Split the deletion increment in the order $B,C$, as in
+\eqref{loss:ordered-increments}. Its $\Lambda_k^{U\cup B}(C;v)$ part is, by
+\eqref{loss:deficit-revealing}, the deficit appended at that end, giving
+$H_{n+1}$. The other part contains the attachment sum
+\eqref{loss:attachment-sum}, whose two pieces give $G\chi r_kH_n$ and the
+stated root residual. The second root contributes one further appended path and
+one further mean term. Together with the outer $n$ splittings this proves
+\eqref{loss:generator-H}.
+
+\emph{A marked path cluster.} For $A_{n,i}$ the mark is frozen in the inner
+derivative. Splitting a position before $i$ shifts the mark to $i+1$,
+splitting one after $i$ leaves it at $i$, and splitting $i$ gives both
+choices. Including the two appended-root terms gives multiplicities $i+1$ and
+$n-i+2$. In a same-side merger at $i$ expand
+\[
+ (|A_i|+|C|)F^{U\cup C}-|A_i|F^U
+ =|A_i|(F^{U\cup C}-F^U)+|C|F^U+|C|(F^{U\cup C}-F^U).
+\]
+The middle term has mean $G\chi|A_i|F^U$ plus its marked residual; the last is
+$\operatorname{DD}^{\rm mk}$. This proves \eqref{loss:generator-A}.
+
+\emph{A marked exterior root.} For $K_n$, the squared exterior root grows by
+$2|B||C|+|C|^2$. In the appended part these give $2A_{n+1,n+1}$ and
+$K_{n+1}$. In the retained-root part their conditional means give
+$2G\chi K_n$ and $G\chi\zeta(1+\gamma_V/3)H_n$, with the two displayed residual
+brackets. The simple root gives the third $G\chi K_n$ and its appended path.
+The remaining outer terms were already counted. This proves
+\eqref{loss:generator-K}.
+
+Every finite-volume summand is a polynomially bounded linked cluster kernel;
+the moment bounds justify its infinite-volume limit and differentiation on
+compact subcritical intervals.
+\end{proof}
+
+\begin{lemma}[An additive domain-change identity]\label{loss:domain-identity}
+Fix a deleted set $F$, integers $s,p\ge1$, and nonnegative vertex weights
+$j_1,j_2,j_3$ of finite support. Put
+$W_a(C)=\sum_{x\in C}j_a(x)$,
+$l_m^{(a)}(C)=\sum_xj_a(x)\lambda_C^{F,(m)}(x)$,
+and let $q_{sp}^{F'}[j_1,j_2]$ denote the corresponding weighted deficit for $F'\supset F$. Then
+\begin{align}
+ &\mathbb E^F\sum_CW_3(C)
+    \{q_{sp}^{F}[j_1,j_2]-q_{sp}^{F\cup C}[j_1,j_2]\}\notag\\
+ &\quad=\mathbb E^F\sum_CW_3(C)
+ \{W_1(C)|C|^sl_p^{(2)}(C)+W_2(C)|C|^pl_s^{(1)}(C)
+                    -l_s^{(1)}(C)l_p^{(2)}(C)\}.
+ \label{loss:domain-identity-eq}
+\end{align}
+For the point-resolved deficit, replace $|C|^s,|C|^p$ by the relevant connection indicators and $l$ by the point-resolved deletion increments. In particular its left side is nonnegative and is bounded by the first two positive terms on the right.
+
+For weights of infinite support, take the difference of the two deficits at each fixed pair of vertices, before the summation against $j_1$ and $j_2$, and move the last term to the left side. The identity then holds in $[0,\infty]$, with the same bound.
+\end{lemma}
+\begin{proof}
+Fix a vertex $w$ and expose $C=K_w^F$. Let $\phi,\psi$ be nonnegative increasing cluster functionals of at most polynomial growth in the cluster size, extended by zero to a deleted root. Put
+The Markov property gives
+$\mathbb E\Lambda_\phi(u)=\mathbb E[\phi(K_u);w\in K_u]$.
+The change of the product of two rooted means is therefore
+\[
+ \mathbb E^F\psi(K_v)\mathbb E\Lambda_\phi(u)
+ +\mathbb E^F\phi(K_u)\mathbb E\Lambda_\psi(v)
+ -\mathbb E[\Lambda_\phi(u)\Lambda_\psi(v)].
+\]
+The distinct-cluster expectation changes on the disjoint union of the events $w\in K_u$ and $w\in K_v$. On the first, condition on $C=K_u$: its contribution is
+$\mathbb E[\phi(C)1_{u\in C}\mathbb E^{F\cup C}\psi(K_v)]$.
+Subtracting this from the corresponding product term leaves
+$\mathbb E[\phi(C)1_{u\in C}\Lambda_\psi(v)]$.
+The second event gives the symmetric expression. Multiply by $j_1(u)j_2(v)j_3(w)$ and sum. Taking $\phi(C)=|C|^s$, $\psi(C)=|C|^p$ proves \eqref{loss:domain-identity-eq}; taking point indicators proves its resolved version. Nonnegativity follows from Lemma~\ref{loss:deficit-order}. If the supports are infinite, truncate the weights and move the last term to the left side. The differences of deficits at fixed vertices are nonnegative, again by Lemma~\ref{loss:deficit-order}, so all four sums increase to their limits by monotone convergence.
+\end{proof}
+
+\begin{proposition}[Path error reduction]\label{loss:remainder}\label{loss:path-errors}
+For every fixed finite rank range there is $c>0$ such that, uniformly on $|k|\xi\le1$,
+\begin{equation}\label{loss:path-errors-eq}
+ \frac{|E_n(k)|}{G\chi U_{n+1}}
+ +\max_i\frac{|E^A_{n,i}|}{G\chi U_{n+1}\zeta}
+ +\frac{|E^K_n|}{G\chi U_{n+1}\zeta}
+ \le C\lambda^c.
+\end{equation}
+The bounds hold for the sum of the absolute root-residual and domain-change contributions, not merely for their signed sum. At rank one this includes the attachment and domain-change errors in the equations for $\mu_H$ and $\mu_{ZH}+\mu_K$ in Proposition~\ref{clk:generator}, in units $G\chi U_2$ and $G\chi U_2\zeta$, respectively. Their total masses are $\mu_H(1)=H_1$ and $(\mu_{ZH}+\mu_K)(1)=A_{1,1}+K_1$.
+At rank one the bounds remain valid after multiplying the
+label-resolved integrands by any measurable weight in $[0,1]$
+depending on the retained seed and its contact labels. The weight
+is held fixed during the exterior attachment and deletion operations.
+\end{proposition}
+\begin{proof}
+The plan is to collapse each path to a single cluster $F$, so that the error
+becomes a two-cluster test multiplied by a polynomial in the pivotal distance.
+Where the pivotal distance is at most $\lambda^{-\alpha}n_\chi$ the test is one
+of those in Proposition~\ref{ana:pair-forcing}, and gains a power. The
+complement is treated by Lemma~\ref{loss:polynomial-weights}.
+
+\emph{Step 1: the pair tests.}
+Let $\mathcal T$ be the sum of the finite collection of nonnegative pair tests in Proposition~\ref{ana:pair-forcing}: the tests
+\[
+ \mathbb E_{\rm p}[Z_A^iZ_C^jY(f(A)+L_m(A,C))],
+\]
+\[
+ \mathbb E_{\rm p}[Z_A^iZ_C^j(f(C)+L_m(C,A))L_{m'}(A,C)],
+ \qquad
+ \mathbb E_{\rm p}\left[Z_A^iZ_C^j\frac{|A|}{|C|}
+                      L_m(A,C)L_{m'}(A,C)\right],
+\]
+where $i+j\le2$, $m,m'\in\{1,2\}$, and
+$f\in\{|D_1-1|,|D_2-\widehat{\mathbb E}D_2|,|N_k|\}$. The function $|N_k|$ is
+admissible there because $\varphi_k\ge11/12$ on the ball $|k|\xi\le1$. By
+\eqref{ana:pair-same}--\eqref{ana:pair-square-mixed}, with a supremum over the
+frequency ball,
+\[
+ \mathcal T\le C\lambda^{1+c_{\mathrm a}}.
+\]
+Write
+\[
+ \mathcal N_n=G^{n+2}\chi^{n+3}=G\chi U_{n+1}/\lambda ,
+\]
+so that the assertion is a bound $C\lambda^{1+c}$ in units of $\mathcal N_n$.
+Collapse each path into $F$ by Lemma~\ref{loss:collapse}, and split at
+$\Theta_\alpha=\{N_F(b,c)\le\lambda^{-\alpha}n_\chi\}$. On this event the
+switching polynomial $a_\beta^{n-1}\binom{N_F}{n-1}$ is at most
+$(G\chi\lambda^{-\alpha})^{n-1}$, since $a_\beta n_\chi=G\chi$.
+
+\emph{Step 2: root residuals on $\Theta_\alpha$.}
+
+For the $H$ root residual, sum first over the exterior root opposite $C=K_u$. This gives
+$\sum_vJ_F(v)\lambda_C^{F,(1)}(v)=G\chi|F|L_1(F,C)$.
+Sum the other root and use the pair law. Dividing by $\mathcal N_n$ gives at most
+\[
+ 2\lambda^{-(n-1)\alpha}
+ \mathbb E_{\rm p}[(|N_k(C)|+L_1(C,A))L_1(A,C)].
+\]
+For the $K$ root residuals, the three resulting pair tests are
+\[
+ (|D_1(C)-1|+L_1(C,A))L_2(A,C),
+\]
+\[
+ 2Z_C(|D_1(C)-1|+L_1(C,A))L_1(A,C),\qquad
+ (|D_2(C)-\widehat{\mathbb E}D_2|+L_2(C,A))L_1(A,C).
+\]
+Their unit is $\mathcal N_n\zeta$. For $A_{n,i}$, its extra mark is bounded by $|F|=\zeta Z_F$, inserting one allowed power of $Z_A$ in these tests.
+
+\emph{Step 3: unmarked domain changes on $\Theta_\alpha$.}
+Apply Lemma~\ref{loss:domain-identity} with $j_1=J(b,\cdot)$,
+$j_2=J(c,\cdot)$, $j_3=J_F$, and sum over $b,c\in F$ after bounding the
+switching polynomial. The two positive terms give $2\mathbb E_{\rm p}(YL_1)$;
+the absolute value of the negative term gives
+$\mathbb E_{\rm p}[(|A|/|C|)L_1^2]$. Thus the bound is
+$C\mathcal N_n\lambda^{-(n-1)\alpha}\mathcal T$.
+For $K$, the terms are $YL_2$, $YZ_CL_1$, and
+$(|A|/|C|)L_1L_2$, all in $\mathcal T$ after division by $\zeta$. An
+additional path mark again inserts $Z_A$. The phase-resolved identity has
+modulus bounded by the same three positive terms.
+
+\emph{Step 4: the residual at a marked path cluster.}
+First use the common-cluster upper bound of Lemma~\ref{loss:deficit-order}.
+This closes the deficit by a cluster carrying its two volume labels. Keep the
+marked path cluster $A$ intact and open the complementary chain into $C$. Its
+root-residual bracket is bounded by $|D_1(A)-1|+L_1(A,C)$ and the closing double
+mark is at most $|C|^2$. Let $x_1',x_2'$ be the ends in $C$ of the two contacts
+of $A$. The $n-1$ opened contacts are pivotal in $C$ between $x_1'$ and $x_2'$,
+so the switching polynomial is now
+$a_\beta^{n-1}\binom{N_C(x_1',x_2')}{n-1}$. For this term we therefore split
+according to whether $N_C(x_1',x_2')\le\lambda^{-\alpha}n_\chi$, in place of
+$\Theta_\alpha$. When this holds, the residual is at most
+$C\lambda^{-(n-1)\alpha}$ times
+\[
+ \mathbb E_{\rm p}[YZ_C(|D_1(A)-1|+L_1(A,C))]\le\mathcal T,
+\]
+in the unit $\mathcal N_n\zeta$. When it fails, bound the bracket by $C/G$ and
+use $N_C(x_1',x_2')\le N_C(x_1',v')+N_C(x_2',v')$ for a uniform vertex $v'$ of
+$C$. The two contacts are exchangeable, so \eqref{cyc:all-power-tail} applies to
+both distances and makes the contribution smaller than any prescribed power of
+$\lambda$. This residual needs no further estimate in Step 5.
+
+\emph{Step 5: root residuals off $\Theta_\alpha$.}
+We give the tail bounds explicitly because the inverse volume in this collapse
+cannot be discarded. Put
+\[
+ h_F(b,c)=\mathbb E^F\sum_C|C|^2J_C(b)J_C(c).
+\]
+The crude root bracket is at most $C/G$, and the deficit is bounded by a common
+cluster. Summing the root tests, the root residual at fixed $b,c$ is at most
+$G\chi\cdot(C/G)\,h_F(b,c)=C\chi h_F(b,c)$. Moreover
+$\sum_{b,c\in F}h_F(b,c)=\mathbb E^F\sum_C|C|^2W(C,F)^2$, whereas the density of
+$G^2\chi^3\mathcal M$ on two clusters $C,F$ is $|C||F|W(C,F)^2$. Write $A$ for $C$ in $\mathcal M$. Let $\Phi$ be a nonnegative translation-invariant function of $F$, its internal configuration and the two vertices $b,c$, identified on the right with the two contact ends in $F$. Write $N=N_F(b,c)$. Then
+\begin{equation}\label{loss:root-change}
+ \left\langle\!\left\langle\sum_{b,c\in F}h_F(b,c)\Phi\right\rangle\!\right\rangle
+ =G^2\chi^3\int\frac{Z_A}{Z_F}\Phi\,d\mathcal M.
+\end{equation}
+On $\Theta_\alpha^c$ we have $Z_F^{-1}\le\lambda^{2\alpha}\mathfrak q^2$, by the
+definition of $\mathfrak q$. Insert also
+$\mathbf1_{\Theta_\alpha^c}\le\lambda^{s\alpha}(N/n_\chi)^s$.
+All remaining factors are positive powers of $1+Z_A,1+Z_F,1+\mathfrak q$. Lemma~\ref{loss:polynomial-weights}, with $\epsilon=1/2$, bounds the tail by
+\[
+ C\mathcal N_nG^{-1}\lambda^{(s+2)\alpha+1/2}.
+\]
+Choose $s$ after any prescribed tail power. For a $K$ residual, the deficits multiplying the two brackets with $\rho_1$ are $q_{12}$ and $q_{21}$, and their common-cluster bounds have $|C|^3$ in place of $|C|^2$. The bracket with $\rho_2$ multiplies $\zeta q_{11}$, whose bound is $\zeta|C|^2$. After division by the additional unit $\zeta$, the factor $Z_A$ in \eqref{loss:root-change} is thus replaced by $Z_A^2+Z_A$, up to a constant. An extra mark on a path cluster multiplies the bound by $Z_F$. Lemma~\ref{loss:polynomial-weights} covers all these factors.
+
+\emph{Step 6: domain changes off $\Theta_\alpha$.}
+Using the additive identity before any crude bound avoids an extra unbounded
+factor $\zeta/(G\chi)$. Let
+\[
+ W_b(C)=\sum_{u\in C}J(b,u),\qquad
+ l_c(C)=\sum_vJ(c,v)\lambda_C^{F,(1)}(v)\le\chi .
+\]
+The conditional identity
+\[
+ \mathbb E^F\sum_CW(F,C)l_b(C)
+ =\mathbb E^F\sum_CW(F,C)W_b(C)|C|
+\]
+follows by exposing the cluster at the vertex weighted by $J_F$. Consequently the absolute domain change at fixed $b,c$ is bounded by
+\[
+ 2\chi\mathbb E^F\sum_CW(F,C)|C|\{W_b(C)+W_c(C)\}.
+\]
+Reroot at $C$. In the $W_b$ term the retained contact ends at $b$ in $F$ and the unused vertex $c$ is its uniform volume mark. Interchange $b,c$ in the $W_c$ term. This gives $\mathbb Q$ of Lemma~\ref{loss:polynomial-weights} weighted by $Y$. For an integer $s\ge1$ put $d=n-1+s$ and
+\[
+ g=(1+Z_F)^{\lceil d/2\rceil}
+     \left(1+\frac{N}{n_\chi\sqrt{Z_F}}\right)^d
+ \ge (N/n_\chi)^d.
+\]
+Inserting $\lambda^{s\alpha}(N/n_\chi)^s$ on $\Theta_\alpha^c$ therefore bounds this tail by
+\[
+ C\mathcal N_nG^{-1}\lambda^{s\alpha}\mathbb Q(Yg)
+ \le C\mathcal N_nG^{-1}\lambda^{s\alpha+1/2}.
+\]
+For $K$, the analogous bound has factor $2\chi\zeta(1+Z_C)$; for $A$ it has factor $\zeta Z_F$. They only raise fixed polynomial degrees in the same lemma.
+
+\emph{Step 7: the marked domain change.}
+Lemma~\ref{loss:deficit-order} makes it nonpositive term by term. Replace
+$W(A_i,C)$ by $W(U,C)$, collapse, and split according to whether
+$|C|\le\lambda^{-\gamma}\zeta$. On $\Theta_\alpha$ the part with
+$|C|\le\lambda^{-\gamma}\zeta$ is bounded by
+\[
+ C\mathcal N_n\zeta\lambda^{-(n-1)\alpha-\gamma}
+                      \mathbb E_{\rm p}(YL_1).
+\]
+For the mark tail, let
+\[
+ q_{11}(F)=\sum_{b,c\in F}\sum_{u,v}J(b,u)J(c,v)q_{11}^F(u,v).
+\]
+The common-cluster upper bound gives
+\[
+ q_{11}(F)\le G^2\chi^2\zeta|F|R_F(YZ_C),\qquad
+ \mathbb E^F\sum_CW(F,C)|C|\mathbf1_{\{Z_C>\lambda^{-\gamma}\}}
+ =G\chi|F|R_F\mathbf1_{\{Z_C>\lambda^{-\gamma}\}}.
+\]
+Cauchy--Schwarz first in the row, whose mass is at most $G^{-1}$, and then in the shape law bounds their normalized product by
+\[
+ G^{-1}\mathbb P_{\rm p}(Z_C>\lambda^{-\gamma})^{1/2}
+       \{\mathbb E_{\rm p}(Y^2Z_C^2)\}^{1/2}.
+\]
+This is an arbitrary power after increasing the volume moment order. Off
+$\Theta_\alpha$ the marked domain change at fixed $b,c$ is at most a constant
+times $\chi|F|h_F(b,c)$; the factor $|F|$ cancels the inverse volume in
+\eqref{loss:root-change}, and Lemma~\ref{loss:polynomial-weights} gives the
+same arbitrary-power conclusion.
+
+\emph{Step 8: conclusion.}
+Choose $\alpha=c_{\mathrm a}/(8n)$ and $\gamma=c_{\mathrm a}/4$, and choose $s$
+so that every tail is at most $C\mathcal N_n\lambda^2$ in its unit. The total
+loss on $\Theta_\alpha$, and in the main part of Step 4, is less than
+$(n-1)\alpha+\gamma\le\frac38c_{\mathrm a}$, so these terms are at most
+$C\mathcal N_n\lambda^{1+c_{\mathrm a}/2}$ in their units. Add the chord estimate of Proposition~\ref{loss:two-end-deficit} and divide by $G\chi U_{n+1}=\lambda\mathcal N_n$. This proves \eqref{loss:path-errors-eq}.
+
+At rank one no pivotal polynomial is present, so the root and unmarked domain bounds follow directly from the pair tests. The marked domain argument remains valid with $\alpha=0$. The root terms were bounded after taking absolute values, and the domain identity was applied before summing the seed labels. A fixed seed-label weight in $[0,1]$ therefore only decreases every positive majorant. These estimates control the sum of absolute contributions and prove the stated scalar clock remainders, including their weighted versions.
+\end{proof}
+
+
+\subsection{Spatial control and rank descent}
+
+
+\begin{proposition}[Spatial path errors]\label{loss:spatial-path-errors}
+For every fixed rank $n$ and every fixed $j\ge1$, uniformly on $|k|\xi\le1$,
+\begin{equation}\label{loss:high-derivative}
+ |\partial_{k_e}^{2j}E_n(k)|\le C_{n,j}G\chi U_{n+1}\xi^{2j}\lambda^{-2}.
+\end{equation}
+Consequently, for some $c_n>0$,
+\[
+ \frac{|\Delta_kE_n(0)|}{G\chi U_{n+1}\xi^2}\le C_n\lambda^{c_n}.
+\]
+These conclusions also apply to the rank-one residual formed by the attachment and domain-change terms in \eqref{clk:labelled-remainder}, expanded as in the proof below.
+They are uniform after inserting the fixed seed-label weights from
+Proposition~\ref{loss:path-errors}; the weights are independent of
+the Fourier frequency.
+\end{proposition}
+\begin{proof}
+Derivatives of the phases produce displacement moments. We bound them on
+each of the positive terms of which $E_n$ is composed, at a cost of a fixed
+power of $\lambda^{-1}$ which does not depend on the order; interpolation with
+the small bound of Proposition~\ref{loss:path-errors} then gives a small second
+derivative.
+
+For a nonnegative function $f$ of the marked displacement, let $H_n[f]$, $\operatorname{Ch}_n[f]$ denote the positive path and chord functionals. Let $\operatorname{DD}_n^+[f]$ use the nonnegative pointwise deficit difference
+$D^U-D^{U\cup C}$. Finally let
+\[
+\begin{aligned}
+ X_n[f]=\Big\langle\!\Big\langle&\sum W_-\sum_{u,v}J_{A_1}(u)J_{A_n}(v)
+ \mathbb E^U\sum_{C\ne K_u}W(K_u,C)\\
+ &\quad\times\sum_{w\in C,y}f(y-w)
+ (\tau^U(v,y)-\tau^{U\cup K_u}(v,y))
+ \Big\rangle\!\Big\rangle,
+\end{aligned}
+\]
+and let $X'_n[f]$ be the corresponding functional for the second root: $u$ and
+$v$ are interchanged in the exterior expectation, but not in
+$J_{A_1}(u)J_{A_n}(v)$, and $f(y-w)$ is replaced by $f(w-y)$. The reflection is
+needed because the new volume vertex $w$ now replaces the vertex carrying the
+positive sign in the phase. All five functionals are positive.
+With $e_k(x)=e^{ik\cdot x}$, the two pieces of \eqref{loss:attachment-sum} show
+that $\operatorname{Res}_n(k)=X_n[e_k]+X'_n[e_k]-2G\chi r_kH_n[e_k]$. Hence
+\begin{equation}\label{loss:positive-remainder}
+ E_n(k)=X_n[e_k]+X'_n[e_k]-2G\chi r_kH_n[e_k]
+                -\operatorname{Ch}_n[e_k]-\operatorname{DD}_n^+[e_k].
+\end{equation}
+No cancellation will be used for their high moments.
+
+Set $w_j(x)=(1+|x|/\xi)^{2j}$. It satisfies
+$w_j(x+y)\le w_j(x)w_j(y)$ and is at most $4^j$ on a contact bond. The spatial moment bounds give
+$\sum_x\tau(x)w_j(x)\le C_j\chi$ and
+$\sum_x\sigma(x)w_j(x)\le C_j$, where $\sigma=\partial_\beta\tau/(G\chi^2)$.
+In the resolved pair law $\mathbb Q$ let $x_1\in A$ and $c_1\in F$ be the contact endpoints and $y$ the uniform mark of $F$. Retain also a uniform vertex of $A$, and take it as the origin $0$. Then
+\begin{equation}\label{loss:contact-end-moments}
+\begin{gathered}
+ \mathbb QY^2\le C,
+ \quad\mathbb Q\left(\frac{N_A(0,x_1)}{n_\chi}\right)^p
+       +\mathbb Q\left(\frac{N_F(c_1,y)}{n_\chi}\right)^p\le C_pG^{-1},\\
+ \mathbb Qw_j(x_1)+\mathbb Qw_j(y-c_1)\le C_jG^{-1}.
+\end{gathered}
+\end{equation}
+For the first side, sum the exterior contact and its volume at cost $\chi$ and use the ordinary rooted pivotal or spatial moment. For the second, condition on $A$ and use the domain-uniform pivotal estimate or restore the two-point function. These operations give exactly the displayed single factor $G^{-1}$.
+
+The bounds needed for the five positive terms are
+\begin{equation}\label{loss:positive-spatial-terms}
+\begin{aligned}
+ H_n[w_j]&\le C\chi^{n+2}G^{n-1}B^{n-1},\\
+ X_n[w_j]+X'_n[w_j]&\le C\chi^{n+3}G^{n-1}B^{n-1},\\
+ \operatorname{Ch}_n[w_j]&\le C\chi^{n+3}G^{n-1/2}B^{n-1},\\
+ \operatorname{DD}_n^+[w_j]&\le C\chi^{n+3}G^{n+1/2}B^n.
+\end{aligned}
+\end{equation}
+We verify each bound. Replace the deficit in $H_n$ by the product of its two two-point functions and split the displacement at its roots. Summing these two factors costs $C\chi^2w_j(v-u)$. For $X_n$, condition on $K_u$, restore the attached cluster, and split at its attaching bond. Its two exterior two-point sums and one volume sum cost $C\chi^3w_j(v-u)$. In both cases it remains to bound the endpoint path kernel. Collapse it and root at its first endpoint. Cauchy--Schwarz gives
+\[
+ (G\chi)^{n-1}\mathbb E\sum_{c\in K_0}
+        (N(0,c)/n_\chi)^{n-1}w_j(c)
+ \le C\chi(G\chi)^{n-1}B^{n-1}.
+\]
+This proves the first two bounds.
+
+For a chord joining positions $j<l$, fix $j\le i<l$, retain the contact between $A_i$ and $A_{i+1}$ and open the other $n-2$ path contacts. The extra contact remains the rate $Y$ between two distinct clusters. After replacing the deficit by two two-point functions as above, the remaining expectation is
+\[
+ C(G\chi)^{n-2}G^2\chi^3\,\mathbb Q\left[
+ YX_1^{i-1}X_2^{n-1-i}w_j(x_1)w_j(y-c_1)\right],
+\]
+where $X_1=N_A(0,x_1)/n_\chi$ and $X_2=N_F(c_1,y)/n_\chi$.
+Cauchy--Schwarz in $Y$ followed by H\"older with four equal factors bounds the expectation by $CB^{n-1}G^{-1/2}$. Multiplying by the deficit cost $C\chi^2$ proves the chord bound. Retaining $Y$ is necessary here: replacing this second contact by an independent two-point loop would not give a uniform bound.
+
+For the domain change, apply the point-resolved identity in Lemma~\ref{loss:domain-identity} and drop its last negative term. Sum one exterior two-point function, at cost $C\chi$. Collapse the path. Reroot at the vertex $z$ in the newly attached cluster $C$; the retained contact and the other endpoint label give
+\[
+ C\chi(G\chi)^{n-1}G^2\chi^3
+ \mathbb Q\left[Y X_2^{n-1}w_j(y-c_1)w_j(x_1)\right].
+\]
+Cauchy--Schwarz in $Y$, followed by H\"older for the remaining factors, bounds the expectation by $CB^nG^{-1/2}$. This proves the last bound.
+
+A derivative of order $l\le2j$ of a phase is bounded by $\xi^lw_j$. Apply
+Leibniz's rule to $r_kH_n(k)$. By \eqref{eq:omega-identity},
+$r_k=\widehat\sigma(k)/\varphi(k)$. The transforms $\widehat\sigma$ and
+$\varphi$ have derivatives of order $l$ at most $C_l\xi^l$, by the two moment
+bounds just recorded, and $\varphi(k)\ge11/12$ on the ball. Hence
+\begin{equation}\label{loss:rayleigh-derivatives}
+ |\partial_{k_e}^lr_k|\le C_l\xi^l\qquad(|k|\xi\le1,\ l\le2j).
+\end{equation}
+Therefore every term of \eqref{loss:positive-remainder}, after $2j$ derivatives, is at most
+\begin{align*}
+ C_{n,j}\xi^{2j}\chi^{n+3}G^{n-1}B^n
+ &=C_{n,j}G\chi U_{n+1}\xi^{2j}\lambda^{-1}G^{-3}B^n\\
+ &\le C_{n,j}G\chi U_{n+1}\xi^{2j}\lambda^{-2}.
+\end{align*}
+Here we used $\chi^{n+3}G^{n-1}=G\chi U_{n+1}\,\lambda^{-1}G^{-3}$, $B\ge1/2$,
+$G\le1$ and $G^{-3}\le C\lambda^{-0.861}$.
+This proves \eqref{loss:high-derivative} with exponent independent of $j$.
+Apply Lemma~\ref{base:interpolation} to
+\[
+ s\longmapsto\frac{E_n(se/\xi)}{G\chi U_{n+1}}.
+\]
+Proposition~\ref{loss:path-errors} bounds it by $C\lambda^c$, and its
+derivative of order $2j$ is at most $C\lambda^{-2}$. Interpolation bounds the
+second derivative by a constant times $\lambda^{c(1-1/j)-2/j}$, and a fixed
+large $j$ makes the exponent positive. Summing
+coordinate curvatures proves the conclusion. The rank-one positive
+terms are the unnormalized attachment and domain-change terms of the
+exact clock generator. The same five moment bounds apply to each
+term before their Fourier phases are combined. A frequency-independent
+seed-label weight in $[0,1]$ decreases each of these positive spatial
+moment bounds. The smallness estimate with the same weight is supplied
+by Proposition~\ref{loss:path-errors}, so the interpolation is uniform
+over those weights as well.
+\end{proof}
+
+
+For a shape weight $\Phi\ge0$ let
+$S_R[\Phi]=\langle\!\langle\sum W_\circ\zeta^2\Phi(A_0)\rangle\!\rangle$
+be a closing cycle with all its shape weight at position zero.
+
+\begin{lemma}[Positive closure]\label{loss:positive-closure}
+For every $n\ge1$,
+\[
+ H_n\le S_{n+1}[Z^2],\qquad
+ K_n\le\zeta S_{n+1}[Z^3],\qquad
+ A_{n,i}\le C_{n+1;(0,0,i)},\qquad
+ -\Delta_kH_n(0)\le\xi^2S_{n+1}[Z^2\mathcal L].
+\]
+\end{lemma}
+\begin{proof}
+Replace $q_{1m}^U(u,v)$ by the common-cluster upper bound in Lemma~\ref{loss:deficit-order}. Conditional on the path tuple, expose that exterior cluster $C$. Summing $u,v\in C$ against the two endpoint $J$ weights produces $W(A_1,C)W(A_n,C)$, closing the path. For $H_n$ the new cluster carries $|C|^2$, for $K_n$ it carries $|C|^3$, and for $A_{n,i}$ the additional mark stays at position $i$. For the spatial expression apply the point-resolved bound first, then sum the two volume labels with $|y-z|^2$. Their sum in $C$ is $\zeta^2\xi^2Z_C^2\mathcal L(C)$.
+\end{proof}
+
+\begin{proposition}[Closure with a capped monotone weight]\label{loss:closure}
+For every even $R\ge2700$, there is $d_R>0$ such that
+\begin{equation}\label{loss:closure-eq}
+ \frac{S_R[\Phi]}{U_R}
+ \le 2\widehat{\mathbb E}\Phi\,k_{R-3}+C_R\lambda^{d_R},
+ \qquad \Phi\in\{Z^2,Z^3,Z^2\mathcal L\}.
+\end{equation}
+The three expectations in the leading constants are bounded independently of $R$.
+\end{proposition}
+\begin{proof}
+For $\Lambda\ge1$, set
+$\Phi_\Lambda=\min(\Phi,\Lambda Z^2)$.
+The whole shape weight is increasing under enlargement of a set. For $Z^2\mathcal L$ this follows from
+$Z_A^2\mathcal L(A)=(\zeta^2\xi^2)^{-1}\sum_{x,y\in A}|x-y|^2$. The minimum of two increasing weights is increasing.
+
+Colour the closing position even. Conditional on the odd sets, sequential exposure bounds the genuine cycle with this whole weight and increasing small-cluster cutoff by its odd-first version. Apply the parity identity \eqref{cyc:parity-eq}. In the $I$ term the closing weight is fixed by the even shapes, so the odd-domain enlargement is valid. In the next two displays $G,J^{\rm o},I^{\rm e}$ are raw per-site sums with all volume weight written explicitly. Dropping the cutoff in the alternating term gives
+\[
+ G[\zeta^2\Phi_\Lambda;Z_i\ge\lambda^\gamma]
+ \le I^{\rm e}[\zeta^2\Phi_\Lambda]
+ +J^{{\rm o},\gamma}[\zeta^2\Phi_\Lambda(1-e^{-\beta\mathfrak B})].
+\]
+Both the boundary term and the discarded genuine small-cluster term are at most $\Lambda$ times the two-coincident-mark errors of Theorem~\ref{cyc:decorated}. Thus, in cycle units,
+\[
+ S_R[\Phi_\Lambda]/U_R
+ \le I^{\rm e}[\zeta^2\Phi_\Lambda]/U_R+C_R\Lambda\lambda^{c_R}.
+\]
+The dominated-mark clause of Theorem~\ref{cyc:marked-trace}, applied to $\Phi_\Lambda/\Lambda\le Z^2$, evaluates the first term with scalar coefficient
+$p_k(\Phi_\Lambda)=\widehat{\mathbb E}[\Phi_\Lambda|X_k|^2]/\varphi(k)$.
+Since $|X_k|\le1$ and $\varphi(k)\ge\psi(k\xi)/2$ on the coefficient ball,
+$p_k(\Phi_\Lambda)\le2\widehat{\mathbb E}\Phi/\psi(k\xi)$.
+Extend the resulting positive integral to all frequencies. Since
+$k_r=\int\psi^{r+2}d\omega=6/\{(r-1)r(r+1)\}$, its value is
+$2\widehat{\mathbb E}\Phi\int\psi^{R-1}d\omega
+=2\widehat{\mathbb E}\Phi\,k_{R-3}$.
+The trace and comparison error is $C_R\Lambda\lambda^{d}$ for some $d>0$.
+
+For $\Phi=Z^3$ or $Z^2\mathcal L$,
+\[
+ 0\le\Phi-\Phi_\Lambda\le\Lambda^{-1}\Psi,
+ \qquad \Psi=Z^4\quad\text{or}\quad Z^2\mathcal L^2,
+\]
+by $(x-\Lambda)_+\le x^2/\Lambda$. For $\Phi=Z^2$ there is no tail. Collapse the complement of the closing cluster, as in \eqref{cyc:unseeded-collapse}; with $q=R-2$ this gives
+\[
+ \frac{S_R[\Psi]}{U_R}
+ \le\lambda^{-1}\int\frac{\Psi(A)}{Z_A}
+           Z_F^{q/2-1}\mathfrak q^q\,d\mathcal M.
+\]
+The exponents are nonnegative: $q/2-1\ge0$, and $\Psi/Z_A$ is $Z_A^3$ or $Z_A\mathcal L(A)^2$. Lemma~\ref{loss:polynomial-weights} therefore bounds the last expression by $C_{R,\epsilon}\lambda^{-\epsilon}$. Choose $\Lambda=\lambda^{-d/2}$ and $\epsilon=d/4$. This proves \eqref{loss:closure-eq} with $d_R=d/4$.
+The moment bounds control $\widehat{\mathbb E}Z^2$ and
+$\widehat{\mathbb E}Z^3$. They also give, uniformly in $R$,
+\[
+ \widehat{\mathbb E}Z^2\mathcal L\le
+ (\widehat{\mathbb E}Z^4)^{1/2}
+ (\widehat{\mathbb E}\mathcal L^2)^{1/2}\le C.
+\]
+\end{proof}
+
+\begin{corollary}[Large-rank boundary]\label{loss:boundary}
+For every odd $N\ge2701$,
+\[
+ 0\le h_N,h^K_N,h^\xi_N,\max_i h^A_{N,i}
+ \le C_MN^{-3}+C_N\lambda^{d_N}.
+\]
+Only the error constant and exponent may depend on $N$.
+\end{corollary}
+\begin{proof}
+Since $N+1$ is even and at least $2702$, Lemma~\ref{loss:positive-closure} and Proposition~\ref{loss:closure} apply at the cycle rank $R=N+1$, and $k_{N-2}\le CN^{-3}$. The bound for $A_{N,i}$ uses the fixed-rank three-mark cycle law, Theorem~\ref{cyc:fixed-rank}, at rank $N+1$, whose leading value $k_{N+1}+2k_{N+2}$ is also at most $CN^{-3}$.
+\end{proof}
+
+
+It remains to descend from the rank $N$ to the rank one.
+
+
+Dividing the exact equations by their units gives
+\begin{align}
+ \dot h_n+a_nh_n&=(n+2)h_{n+1}+c_{n+2,1}+\epsilon_n,
+ \qquad a_n=n+(n+1)\gamma_G+\dot\lambda/\lambda,\label{loss:normalized-H}\\
+ \dot h^A_{n,i}+(a_n+1+\gamma_V)h^A_{n,i}
+ &=(i+1)h^A_{n+1,i+1}+(n-i+2)h^A_{n+1,i}
+                  +c_{n+2;(0,1,i+1)}+\epsilon^A_{n,i},\label{loss:normalized-A}\\
+ \dot h^K_n+(a_n+1+\gamma_V)h^K_n
+ &=(n+2)h^K_{n+1}+2h^A_{n+1,n+1}+c_{n+2;(0,1,1)}
+                  +(1+\gamma_V/3)h_n+\epsilon^K_n.\label{loss:normalized-K}
+\end{align}
+By Proposition~\ref{loss:path-errors}, all displayed errors are power-small on each fixed finite rank range. For the spatial family, \eqref{eq:omega-identity} gives $G\chi r_k=\partial_\beta\log\widehat\tau(k)$. As $-\Delta_k\log\widehat\tau(0)=\xi^2$, differentiation in $\beta$ and $\partial_\beta=G\chi\partial_t$ yield
+$-\Delta_kr_k(0)=\partial_t\xi^2=\xi^2(1+\gamma_S)$. Differentiating \eqref{loss:generator-H} twice, with the gradient cross terms vanishing by reflection symmetry, gives
+\begin{equation}\label{loss:normalized-spatial}
+ \dot h^\xi_n+(a_n+1+\gamma_S)h^\xi_n
+ =(n+2)h^\xi_{n+1}+c^\xi_{n+2,1}+2(1+\gamma_S)h_n+\epsilon^\xi_n,
+\end{equation}
+where $\epsilon^\xi_n$ is power-small by Proposition~\ref{loss:spatial-path-errors}.
+
+Put
+\[
+ \sigma_n=2k_{n+1}+(n+2)\ell_{n+3},\qquad
+ \sigma_r^C=2k_r+2r\ell_{r+2}.
+\]
+The stationary values of the four families are
+$k_{n+1}$, $k_{n+2}$, $k_{n+1}+2k_{n+2}$, and $\sigma_n$.
+Indeed, their four identities are
+\begin{align*}
+ nk_{n+1}&=(n+2)k_{n+2}+k_{n+2},\\
+ (n+1)k_{n+2}&=(n+3)k_{n+3}+k_{n+3},\\
+ (n+1)(k_{n+1}+2k_{n+2})
+ &=(n+2)(k_{n+2}+2k_{n+3})+2k_{n+3}
+       +(k_{n+2}+2k_{n+3})+k_{n+1},\\
+ (n+1)\sigma_n&=(n+2)\sigma_{n+1}+\sigma^C_{n+2}+2k_{n+1}.
+\end{align*}
+They follow by substitution from the recurrences
+$(r-1)k_r=(r+2)k_{r+1}$ and $r\ell_{r+2}=(r+4)\ell_{r+3}$.
+
+Before the descent we need a bound with an arbitrarily small loss. It is what
+allows the $O_N(\lambda)$ perturbations of the coefficients to be treated as
+sources.
+
+\begin{lemma}[Crude bounds at fixed rank]\label{loss:crude-bounds}
+For every fixed $n$ and $\nu>0$, on the stopped interval,
+\[
+ h_n+\max_ih^A_{n,i}+h^K_n+h^\xi_n\le C_{n,\nu}\lambda^{-\nu}.
+\]
+\end{lemma}
+\begin{proof}
+\emph{Unmarked paths.} By Lemma~\ref{loss:collapse}, and with $\mu_H$ as in
+Corollary~\ref{ana:removal-moments},
+\[
+ H_n\le a_\beta^{n-1}\int N^{n-1}\,d\mu_H
+ =(G\chi)^{n-1}\int(N/n_\chi)^{n-1}\,d\mu_H
+ \le C_{n,\nu}(G\chi)^{n-1}G^2\chi^3\lambda^{1-\nu}.
+\]
+The right side is $C_{n,\nu}U_{n+1}\lambda^{-\nu}$.
+
+\emph{Moments of any order.} The remaining families carry one more factor,
+whose moments must be bounded by a power of $\lambda^{-1}$ that does not depend
+on their order. Averaged pivotal moments (Lemma~\ref{base:pivotal-tail}) and
+volume moments give, for all fixed $p\ge0$,
+\begin{equation}\label{loss:rooted-crude}
+ a_\beta^{n-1}\mathbb E\sum_{c\in K_0}N(0,c)^{n-1}Z_{K_0}^p
+ \le a_\beta^{n-1}
+ \Bigl(\mathbb E\sum_{c\in K_0}N(0,c)^{2n-2}\Bigr)^{1/2}
+ \bigl(\chi\widehat{\mathbb E}Z^{2p}\bigr)^{1/2}
+ \le C_{n,p}\chi(G\chi)^{n-1}B^{n-1}.
+\end{equation}
+
+\emph{A mark on a path cluster.} Replace $|A_i|$ by
+$|A_i|(|A_i|/\zeta)^{p}$ in the definition of $A_{n,i}$. After collapse this
+weight is at most $\zeta Z_F^{p+1}$, and $q_{11}^F\le\chi^2$. Since each sum of
+$J$ is at most one, \eqref{loss:rooted-crude}, with $p+1$ in place of $p$, bounds
+the result by
+\[
+ C_{n,p}\zeta\,\chi^3(G\chi)^{n-1}B^{n-1}
+ =C_{n,p}U_{n+1}\zeta\,\lambda^{-1}G^{-2}B^{n-1}.
+\]
+Split $A_{n,i}$ according to whether $|A_i|\le\lambda^{-\nu/2}\zeta$. The first
+part is at most $\lambda^{-\nu/2}\zeta H_n$. The second is at most
+$\lambda^{p\nu/2}$ times the last display.
+
+\emph{A mark on an exterior root.} Here the mark cannot simply be truncated,
+because the deficit is a difference. For the coupled volumes $c'\le c$ in
+$q_{12}^U(u,v)=\mathbb E^U[|K_u|(m_2^U(v)-m_2^{U\cup K_u}(v))]$ use
+\eqref{loss:square-increment} with $h=\lambda^{-\nu/2}$. (Equivalently, write
+$c^2=c\min(c,h\zeta)+c(c-h\zeta)_+$, a sum of two nondecreasing functions, of
+which the first has increments at most $2h\zeta(c-c')$.) This yields
+\[
+ q_{12}^U(u,v)\le2\lambda^{-\nu/2}\zeta q_{11}^U(u,v)
+ +C_p\lambda^{p\nu/2}\chi^2\zeta .
+\]
+The first term contributes $2\lambda^{-\nu/2}\zeta H_n$ to $K_n$. By
+\eqref{loss:rooted-crude} with $p=0$, the second contributes at most
+$C_{n,p}\lambda^{p\nu/2}U_{n+1}\zeta\lambda^{-1}G^{-2}B^{n-1}$.
+
+\emph{Spatial paths.} Split $|x|^2$ at $|x|=\lambda^{-\nu/4}\xi$. The first part
+contributes at most $\lambda^{-\nu/2}\xi^2H_n$ to $-\Delta_kH_n(0)$. On the
+second, $|x|^2\le\xi^2\lambda^{(p-1)\nu/2}w_p(x)$, and
+\eqref{loss:positive-spatial-terms} bounds its contribution by
+$C_{n,p}\lambda^{(p-1)\nu/2}U_{n+1}\xi^2\lambda^{-1}G^{-2}B^{n-1}$.
+
+In all three cases use the unmarked bound with $\nu/2$ in place of $\nu$, and
+$G^{-2}\le C\lambda^{-1}$. Taking $p$ with $(p-1)\nu/2\ge2$ proves the lemma.
+\end{proof}
+
+\begin{theorem}[Uniform loss descent]\label{loss:descent}
+Fix a finite target rank $n_0$ and a tolerance $\epsilon>0$. There is a single odd
+$N\ge\max(2701,n_0+1,C_M/\epsilon)$ such that, after choosing the finite moment orders and then $L$ sufficiently large, uniformly on the stopped interval $[s_0,T]$,
+\begin{equation}\label{loss:descent-eq}
+ \max_{n\le n_0}\left\{
+ |h_n-k_{n+1}|+\max_i|h^A_{n,i}-k_{n+2}|
+ +|h^K_n-k_{n+1}-2k_{n+2}|+|h^\xi_n-\sigma_n|
+ \right\}\le\epsilon.
+\end{equation}
+The choices are independent of $T$. In particular no limit of ranks is taken along the stopped interval.
+\end{theorem}
+\begin{proof}
+The four families satisfy linear equations whose coefficients are positive
+integers up to $O_N(\lambda)$. We subtract the stationary solution and solve
+from rank $N$ downward by Lemma~\ref{cyc:resolvent}.
+
+\emph{Step 1: starting time and initial values.}
+Start the equations at $s=s_0/2$. On $[s,s_0]$ the sources, path errors,
+boundary bound and crude bounds which are used below are part of the entry
+history, item~(H5) of Definition~\ref{base:entry-history}; there $\lambda$ is
+comparable with $j$. On $[s_0,T]$ they are the results of this section. The
+initial values at $s$ are bounded by a fixed power of $\lambda(s)^{-1}$. This
+is also seen directly from the bounds in the proof of
+Lemma~\ref{loss:crude-bounds}: the entry window has $G,V$ bounded below, so no
+factor exponential in $s$ remains after division by the units.
+
+\emph{Step 2: the perturbed equations.}
+On the fixed rank range through $N+2$, Lemma~\ref{loss:crude-bounds} bounds all
+normalized quantities by $C_N\lambda^{-\nu}$. The damping coefficients
+$a_n$, $a_n+1+\gamma_V$, $a_n+1+\gamma_S$ differ from $n,n+1,n+1$ by
+$O_N(\lambda)$, and the coefficients $1+\gamma_V/3$, $1+\gamma_S$ differ from
+one by $O(\lambda)$. Taking $\nu<1$, all these changes can be moved to a
+power-small source. The scalar and spatial cycle sources have power-small errors by Theorems~\ref{cyc:fixed-rank} and \ref{cyc:spatial-cycle}, and the errors $\epsilon_n,\epsilon^A_{n,i},\epsilon^K_n,\epsilon^\xi_n$ are power-small.
+
+Let $e_n,e^A_{n,i},e^K_n,e^\xi_n$ be the differences from the four stationary values. By the stationary identities they solve, up to power-small sources,
+\begin{equation}\label{loss:discrepancies}
+\begin{aligned}
+ \dot e_n+ne_n&=(n+2)e_{n+1},\\
+ \dot e^A_{n,i}+(n+1)e^A_{n,i}
+   &=(i+1)e^A_{n+1,i+1}+(n-i+2)e^A_{n+1,i},\\
+ \dot e^K_n+(n+1)e^K_n&=(n+2)e^K_{n+1}+2e^A_{n+1,n+1}+e_n,\\
+ \dot e^\xi_n+(n+1)e^\xi_n&=(n+2)e^\xi_{n+1}+2e_n.
+\end{aligned}
+\end{equation}
+Define
+\[
+ \Theta_N(t)=C_N\lambda(t)^{d}
+       +C_Ne^{-(t-s)/2}\lambda(s)^{-C_N},
+\]
+with $d>0$ small enough for every source and boundary in this finite system. Lemma~\ref{cyc:resolvent} absorbs all power-small sources and the initial values into $C_N\Theta_N$; backward comparability of $\lambda$ and the exponential holding times give constants uniform in $T$.
+
+\emph{Step 3: the first two families.}
+The multiplier \eqref{cyc:hierarchy-multiplier} from $N$ to $n$ has parameters
+$a=0$, $b=2$ for $e_n$ and $a=1$, $b=3$ for $e^A$. It is therefore
+\[
+ \prod_{l=n}^{N-1}\frac{l+2}{l}=\frac{N(N+1)}{n(n+1)},
+ \qquad
+ \prod_{l=n}^{N-1}\frac{l+3}{l+1}=\frac{(N+1)(N+2)}{(n+1)(n+2)},
+\]
+respectively. The boundary errors are $O_M(N^{-3})+O_N(\lambda^d)$, by Corollary~\ref{loss:boundary} and the size of the stationary values. Thus, for $n\le N$,
+\begin{equation}\label{loss:first-two-descent}
+ |e_n|\le\frac{C_M}{Nn(n+1)}+\Theta_N,
+ \qquad
+ \max_i|e^A_{n,i}|\le\frac{C_M}{N(n+1)(n+2)}+\Theta_N.
+\end{equation}
+
+\emph{Step 4: the last two families.}
+The remaining sources at rank $r$ are $2e^A_{r+1,r+1}+e_r$ and $2e_r$. Here
+$a=1$ and $b=2$, so that the propagation multiplier from $r$ to $n$ is
+$(r+1)/(n+1)$, and the final holding-time integral is $1/(r+1)$. Every source
+thus has weight $1/(n+1)$. By \eqref{loss:first-two-descent} the total
+contribution of either pair of sources is, apart from $C_N\Theta_N$, at most
+\[
+ \frac{2C_M}{N(n+1)}
+ \sum_{r=n}^{N-1}\left\{\frac1{r(r+1)}+
+                           \frac1{(r+2)(r+3)}\right\}
+ \le\frac{2C_M}{N(n+1)}\left\{\frac1n+\frac1{n+2}\right\}
+ \le\frac{4C_M}{Nn(n+1)}.
+\]
+The boundary multiplier is $(N+1)/(n+1)$. The boundary value and its stationary
+value are $O_M(N^{-3})$ for $h^K$. For $h^\xi$ the stationary value
+$\sigma_N$ is also $O(N^{-3})$, since $\ell_{N+3}=O(N^{-4})$. The boundary thus
+contributes $O_M(N^{-2})$, apart from $C_N\Theta_N$.
+
+\emph{Step 5: choice of constants.}
+Every target-rank discrepancy is at most $C_M'/N+C_N\Theta_N$, with $C_M'$
+independent of $N$. The constant $C_M$ in the statement is taken large enough
+that $N\ge C_M/\epsilon$ makes the sum of the four first terms at most
+$\epsilon/2$. With this one rank $N$ chosen, fix all required moment orders. Lemma~\ref{base:window} makes the damped entry term smaller than every power of $\lambda(t)$ for $t\ge s_0$, uniformly in $T$. Finally choose $L$ so that the remaining power errors are at most $\epsilon/2$. This proves \eqref{loss:descent-eq}.
+\end{proof}
+
+At rank one the preceding results give the losses in the scalar equations.
+
+\begin{corollary}[The one-loop coefficients]\label{loss:coefficients}\label{loss:one-loop}
+For every prescribed tolerance $\epsilon>0$, the stopped hypotheses and sufficiently large $L$ imply, uniformly on $[s_0,T]$,
+\[
+ \left|\frac P{U_2}-1\right|+
+ \left|\frac Q{U_2}-1\right|+
+ \left|\frac{P_2}{U_2\zeta}-\frac32\right|+
+ \left|\frac{A_{1,1}}{U_2\zeta}-\frac14\right|+
+ \left|\frac{K_1}{U_2\zeta}-\frac32\right|<\epsilon,
+\]
+\[
+ \left|\frac{-\Delta C_{2,1}(0)}{U_2\xi^2}-\frac{11}{5}\right|
+ +\left|\frac{-\Delta H_1(0)}{U_2\xi^2}-\frac{43}{20}\right|<\epsilon.
+\]
+Consequently the three positive loss combinations have coefficients
+\begin{equation}\label{loss:three-coefficients}
+ \frac{P+2Q}{U_2}=3+o_L(1),\qquad
+ \frac{3P_2+6(A_{1,1}+K_1)}{U_2\zeta}=15+o_L(1),\qquad
+ \frac{\sum_x|x|^2\mathcal R(x)}{U_2\xi^2}=\frac{13}{2}+o_L(1),
+\end{equation}
+where each $o_L(1)$ is uniform on stopped intervals. By the exact identities \eqref{eq:g-forcing}, \eqref{eq:volume-forcing} and
+\eqref{eq:spatial-forcing}, whose variance and centred terms are $o_L(\lambda)$ by
+Theorem~\ref{ana:concentration} and Corollary~\ref{ana:curvature}, it follows that
+$g=-3\lambda+o_L(\lambda)$,
+$F_V=-15\lambda+o_L(\lambda)$, and
+$F_S=-\tfrac{13}{2}\lambda+o_L(\lambda)$.
+\end{corollary}
+\begin{proof}
+Use Theorem~\ref{cyc:fixed-rank} for $P,P_2$, Theorem~\ref{cyc:spatial-cycle} for the direct spatial cycle, and Theorem~\ref{loss:descent} at rank one for the deficit terms. The rational values are
+$k_2=1$, $k_3=1/4$, $\ell_4=1/20$,
+$\sigma_1=2+3\ell_4=43/20$, and
+$\sigma_2^C=2+4\ell_4=11/5$.
+Then
+$1+2=3$,
+$3(3/2)+6(1/4+3/2)=15$, and
+$11/5+2(43/20)=13/2$.
+Here $P_2$ is the cycle of rank two with a double and a single mark, whose
+value is $k_2+2k_3=3/2$, while $A_{1,1}$ and $K_1$ have the values $k_3=1/4$
+and $k_2+2k_3=3/2$.
+The exact identities \eqref{loss:rank-one-identities} identify these with the original losses. The variance and centred terms in \eqref{eq:g-forcing}--\eqref{eq:spatial-forcing} are power-small relative to $\lambda$ by Theorem~\ref{ana:concentration} and Corollary~\ref{ana:curvature}. Dividing the scalar identities by their natural units therefore proves the last assertion.
+\end{proof}
+
+The last result of this section calibrates the coefficients on an interval
+where only the order of magnitude of $\lambda$ and of the slopes is known. It
+is applied once, in Section~\ref{sec:entry}, to start the flow. Since the
+stopped hypotheses are not available there, we state exactly what is used.
+
+\begin{corollary}[Calibration from a coarse history]\label{loss:early-calibration}
+Let $[a,b]$ be a susceptibility-time interval, with $a\ge0$, and let $j\downarrow0$ be independent of time. Suppose on this interval that
+\begin{equation}\label{loss:coarse-scalars}
+ c j\le\lambda\le Cj,\qquad c\le G,V\le C,\qquad B\le M,
+\end{equation}
+\begin{equation}\label{loss:coarse-drifts}
+ |\gamma_G|+|\gamma_V|+|\gamma_S|
+       +|\dot\lambda/\lambda|\le Cj,\qquad
+ \eta_1+\eta_2+\sup_k A_k\le Cj,
+ \qquad \frac{P+Q}{G^2\chi^3}\le Cj,
+\end{equation}
+and that, for some fixed $K_0\ge1$,
+\begin{equation}\label{loss:coarse-length}
+ 1+t\le j^{-K_0}.
+\end{equation}
+Assume also $1/2\le\beta\le2$, $\xi\ge\max_{J(x)>0}|x|$, and
+$n_\chi^{-1}+(D_LG\chi)^{-1}\le j^{20}$ on this history.
+Assume the finite volume, spatial and pivotal moment bounds, the scalar and operator profiles, and the common-boundary, large-contact, triple-contact and pair-forcing estimates hold there with $j$ in place of $\lambda$. These are the estimates in Propositions~\ref{base:moments}, \ref{base:spatial-moments}, \ref{base:profiles}, \ref{base:operator}, \ref{ana:large-contact-hs}, \ref{ana:triple-contact}, \ref{ana:pair-forcing} and Lemmas~\ref{base:pivotal-tail}, \ref{base:small-seed}, \ref{ana:common-mass}, for the finite rank and moment orders selected below. Assume also that the normalized initial cycle and deficit quantities in these finite families are bounded by a fixed power of $j^{-1}$.
+
+For every fixed target rank and tolerance $\epsilon>0$, there are a finite rank $N$, a constant $K$ and a number $j_0>0$, depending on $K_0$ and on the constants in the hypotheses but not on $a$, $b$ or $j$, such that, for $0<j<j_0$, the cycle, spatial-cycle and loss conclusions above hold to tolerance $\epsilon$ on
+\[
+ [a+K\log(1/j),b].
+\]
+In particular the seven normalized quantities in Corollary~\ref{loss:one-loop} have the stated limiting values there. No specified leading values of $\gamma_G/j$, $\gamma_V/j$ or $\gamma_S/j$ are required in these hypotheses.
+
+More precisely, for every fixed finite range of ranks there are $K_1,K_2,d>0$ such that, with $a_*=a+K_1\log(1/j)$, the following hold.
+\begin{enumerate}
+\item[(i)] On $[a_*,b]$ the equations of Proposition~\ref{cyc:generator},
+Proposition~\ref{cyc:spatial-remainder} and
+\eqref{loss:normalized-H}--\eqref{loss:normalized-spatial} hold with all errors,
+in the natural units, at most $Cj^d$. The normalized cycle and deficit quantities in them are at most
+$C_\nu j^{-\nu}$ for each fixed $\nu>0$, and the deficit families satisfy the
+boundary bound of Corollary~\ref{loss:boundary} with $j$ in place of $\lambda$.
+\item[(ii)] On $[a_*+K_2\log(1/j),b]$ the scalar and spatial cycle laws of
+Theorems~\ref{cyc:fixed-rank} and~\ref{cyc:spatial-cycle} hold with errors at
+most $Cj^d$.
+\end{enumerate}
+\end{corollary}
+
+The hypothesis \eqref{loss:coarse-length} is needed because $\log\zeta$, which
+is of order $t$, enters the bound \eqref{loss:pivotal-scaled-shell}. On a
+stopped interval the bound $t\le C/\lambda$ plays this role. The interval $[a,b]$ may
+otherwise be arbitrarily long, and the conclusion is uniform in $b$ as long as
+$1+b\le j^{-K_0}$.
+
+\begin{proof}
+The proofs of Sections~\ref{sec:contacts}, \ref{cyc:section} and of this section
+use the stopped hypotheses only through finitely many bounds. We list the
+replacements, then the estimates of Section~\ref{sec:contacts} which are not
+among the hypotheses, and then repeat the cycle and deficit arguments.
+
+\emph{Step 1: replacement of the stopped bounds.}
+Every truncation threshold in the preceding proofs is a fixed power of
+$\lambda$, and is replaced by the same power of $j$; by
+\eqref{loss:coarse-scalars} this changes only constants. (Where the letter
+$j$ already denotes an integer in those proofs, as in the order $2j$ of a derivative in
+Proposition~\ref{loss:spatial-path-errors} or the power $h^{-j}$ in the proof of
+Proposition~\ref{loss:two-end-deficit}, it keeps that meaning.) The other facts are
+replaced as follows.
+\begin{itemize}
+\item The lower bound $G\ge c\lambda^{0.287}$ of Lemma~\ref{base:window} becomes
+$G\ge c$. It was used only to bound powers of $G^{-1}$, so every exponent which
+was positive before is at least as large now.
+\item The loss bounds $P\le6\lambda G^2\chi^3$ and $Q\le3\lambda G^2\chi^3$
+become the last bound in \eqref{loss:coarse-drifts}. They were used only as
+upper bounds of order $\lambda$ for the normalized two-contact masses.
+\item The comparisons between times $l<t$ with $t-l\le K_1\log(1/j)$ follow by
+integration of \eqref{loss:coarse-drifts}: each of $G,V,S,\lambda$ changes by a
+factor $\exp\{O(K_1j\log(1/j))\}\to1$. Similarly $n_\chi^{-1}$ and
+$(D_LG\chi)^{-1}$ are at most $j^{20}$ by hypothesis.
+\item The bound $1+t\le C/\lambda$ becomes $1+t\le j^{-K_0}$. It is used
+only for the shell count in \eqref{loss:pivotal-scaled-shell}, treated in
+Step~3.
+\end{itemize}
+After fixing the finite families below, choose $K_1$ so large that all their
+logarithmic lookbacks from a time $t\ge a_*$ stay in $[a,b]$. In particular the
+lookbacks in Lemma~\ref{clk:thinning}, as used in Section~\ref{cyc:section},
+are bounded: there $\chi$ changes by a factor at most $3$, and the drifts
+contribute $O(j)$ to its scalar error.
+
+Section~\ref{cyc:section} also uses Lemma~\ref{op:scalar} on the ball
+$|k|\xi\le2j^{-1/128}$, which is larger than that of
+Proposition~\ref{base:profiles}. With $K_1\ge1$ the lemma holds with $d=j$ at every
+$t\ge a_*$, by the scalar comparison in the proof of
+Corollary~\ref{base:early-profiles}. That argument uses only the fourth spatial
+moments, the bounds \eqref{loss:coarse-drifts} and a history of length
+$\log(1/j)$. The functions $f$ in the pair-forcing estimates now satisfy
+$\widehat{\mathbb E}f^2\le Cj$, and are divided by a constant before these
+estimates are applied.
+
+\emph{Step 2: the remaining contact estimates.}
+Five further estimates are used below. Each of them follows from the hypotheses
+by its own proof.
+\begin{itemize}
+\item The contact moments \eqref{ana:contact-global} hold at every subcritical
+intensity in $[1/2,2]$, with explicit dependence on $\eta_1$, the volume moments and $B$,
+which are bounded here.
+\item Lemma~\ref{cyc:pair-tails} uses the volume moments, $\eta_1$, the
+pair-rate moments just mentioned, the averaged pivotal moments, and $B\le M$.
+Since $G\ge c$, its final choice of a large power involves no factor $G^{-1}$.
+\item Corollary~\ref{ana:removal-moments} uses the pivotal moments, the masses
+$P,Q\le CjG^2\chi^3$, $B\le M$ and a lower bound on $G$. It gives normalized
+moments at most $C_{q,\nu}j^{1-\nu}$.
+\item Lemma~\ref{cyc:shell-attachment} uses the preceding pair tails, volume
+moments, Lemma~\ref{base:small-seed}, and
+$h/(2G\chi)\le\Delta\beta\le Ch/(G\chi)$ for the time step $\log(1+h)$, which is
+at most a multiple of $\log(1/j)$. If $G$ were constant one would have
+$\Delta\beta=h/(G\chi)$ exactly, since $d\beta/dt=(G\chi)^{-1}$; the comparison
+of $G$ in Step~1 changes this by a factor $1+o(1)$.
+\item Proposition~\ref{cyc:weighted-contact} uses the triple-contact estimate,
+which is assumed, $\operatorname{Var}_{\widehat{\mathbb P}}\mathcal D\le Cj$, the
+two lemmas just discussed, and
+\[
+ \mathbb E_{\rm p}L_1
+ =\eta_1-\frac12\left(\gamma_G+\frac P{G^2\chi^3}\right)\le Cj,
+\]
+which follows from \eqref{loss:coarse-drifts}.
+\end{itemize}
+
+\emph{Step 3: polynomial weights.}
+In Lemma~\ref{loss:polynomial-weights}, the bound \eqref{loss:Q-polynomial}
+becomes
+\[
+ \mathbb Qg^s\le C_s(1+t)G^{-1}B^{sj_4}\le C_sj^{-K_0},
+\]
+and $\mathbb QY\le Cj$, $\mathbb QY^2\le C$. Therefore
+\[
+ \mathbb Q(Yg)\le Cj^{1-\epsilon'/2}+C_sj^{s\epsilon'/2-K_0/2},
+\]
+where $\epsilon'$ is the exponent called $\epsilon$ in that lemma. For
+$s\ge(K_0+2)/\epsilon'$ the right side is at most $Cj^{1-\epsilon'}$. The conclusion
+\eqref{loss:polynomial-weights-eq} thus holds with $j$, with a constant which
+also depends on $K_0$. The other steps of its proof are unchanged.
+
+\emph{Step 4: cycles and paths at fixed rank.}
+With these inputs the marked trace, the positive comparison and the catalogue
+of Section~\ref{cyc:section} give the cycle laws at a fixed large even rank with
+error $O(j^c)$, and Propositions~\ref{cyc:generator}
+and~\ref{cyc:spatial-remainder} have errors $O(j^c)$. Here and below $c>0$
+depends only on the chosen finite family. Likewise
+Propositions~\ref{loss:two-end-deficit}, \ref{loss:path-errors},
+\ref{loss:spatial-path-errors} and~\ref{loss:closure},
+Corollary~\ref{loss:boundary} and Lemma~\ref{loss:crude-bounds} hold with $j$
+in place of $\lambda$. Their proofs use, besides the exact identities, only
+the pair-forcing estimate, the polynomial weights, the estimates of Step~2, the
+fixed volume and spatial moments, and $G\ge c$. For the cycle quantities use
+\eqref{cyc:crude-bound} and \eqref{cyc:spatial-crude}. This proves~(i), since the
+exact cycle and deficit equations are unchanged.
+
+\emph{Step 5: integration from $a_*$.}
+Each normalized damping coefficient is its positive integer value plus $O_N(j)$, and every other coefficient perturbation is $O_N(j)$. By~(i), with $\nu<1$, their products with the normalized quantities are a positive power of $j$. The spatial source equations use $\gamma_S$ only through these perturbations. By~(i), the quantities are also at most $j^{-C_N}$ at $a_*$. Starting their equations there, the finite positive representation of Lemma~\ref{cyc:resolvent} bounds every initial contribution by
+\begin{equation}\label{loss:coarse-initial}
+ C_N e^{-(t-a_*)/2}j^{-C_N}
+\end{equation}
+and every accumulated source error by $C_Nj^{c_N}$; backward comparability of
+$\lambda$ is not needed, because $j$ does not depend on time. For the cycles
+the boundary value at the large even rank is known up to $O(j^c)$, and
+\eqref{loss:coarse-initial} is at most $C_Nj$ once $t-a_*\ge K_2\log(1/j)$
+with $K_2>2(C_N+1)$. This proves~(ii).
+
+For the deficits, choose the one boundary rank $N$ large enough that the boundary
+contributions in \eqref{loss:first-two-descent} and its last two
+counterparts are at most $\epsilon/3$. The constant in the boundary bound
+depends on the constants in the hypotheses, and so does $N$. Fix all moment
+orders, then $K_1$ as above, and then $K_2$ large enough for the finitely many
+cycle and deficit equations. Set $K=K_1+2K_2$, so that the cycle laws in the
+sources of the deficit equations hold from $a_*+K_2\log(1/j)$ on; the deficit
+equations are started at that time. The initial contribution is then at most
+$C_Nj$ for $t\ge a+K\log(1/j)$. Finally choose $j_0$ so that this term and all
+power errors total at most $2\epsilon/3$. No choice depends on $a$ or $b$.
+\end{proof}
+

@@ -1,0 +1,2286 @@
+\section{Finite contact cycles}
+\label{cyc:section}
+
+The losses $P$, $P_2$ and $\mathcal P$ of Section~\ref{sec:foundations} are
+sums over pairs of clusters with two contacts. They are the shortest members
+of a family of sums over cycles of clusters, each in contact with the next.
+In this section we compute every cycle sum of fixed length, with two or three
+volume marks occupying at least two positions, or with a displacement between
+two marks at distinct positions, up to a relative error
+which is a positive power of $\lambda$. The main results needed later are
+Theorems~\ref{cyc:fixed-rank} and~\ref{cyc:spatial-cycle}, which give the
+direct losses in Section~\ref{sec:deficit-flow}, and
+Theorem~\ref{cyc:decorated}, which allows bounded tests of pivotal distances
+and is used in the clock equations. Later sections also use the alternating
+traces of Theorem~\ref{cyc:marked-trace} and Proposition~\ref{cyc:phased-trace},
+the comparison of Proposition~\ref{cyc:comparison}, the tested block of
+Lemma~\ref{cyc:tested-block}, and the hierarchy of Lemma~\ref{cyc:resolvent}.
+
+The argument has two parts. A cycle of large even length is compared with an
+\emph{alternating} cycle, in which every second cluster is sampled
+independently. An alternating cycle is the trace of a power of the operator
+$\mathcal B_k$, which is nearly of rank one by
+Section~\ref{sec:operator-profiles}, so its value can be read off from the
+scalar profiles. The merger evolution then expresses the $t$-derivative of a
+cycle sum of length $r$ through cycle sums of length $r+1$, and this linear
+hierarchy is solved downwards from one large length. The large length is
+needed twice: it makes the frequency integral converge against the available
+operator error, and it separates the clusters whose dependence has to be
+removed.
+
+The provisional bounds $\mathrm{PB}_M(\delta)$ on $[s_0,T]$ and the entry
+history are in force throughout, and $L$ is sufficiently large in terms of
+the finitely many ranks, moment orders and exponents which are fixed. No
+exponent of $\lambda$ below depends on $M$ or on the entry data. We write
+$D=D_1$ and recall that $(T_0f)(A)=R_A[f(C)]$, so that $T_01=D$ and
+$T_0Z=D_2$.
+
+
+\subsection{Alternating traces and exposure}
+We use the natural cycle units and continuum constants
+\[
+ U_r=\chi(G\chi)^r\lambda,\qquad
+ T_r=\chi(G\chi)^r,\qquad
+ k_r=\frac6{(r-1)r(r+1)}.
+\]
+The unit $T_r$ is the size of a path with $r$ contacts, and the factor
+$\lambda$ is the cost of closing the path to a cycle. The unit $T_r$ is a
+number, and should not be confused with the operators $T_k$ and $T_0$. By
+\eqref{eq:continuum-integrals},
+\begin{equation}\label{cyc:k-integral}
+ \int_{\mathbb R^6}\psi(w)^{r+2}\,d\omega(w)=k_r\qquad(r\ge2).
+\end{equation}
+In sums over several clusters, double brackets denote the same per-site
+average as the brackets of Section~\ref{sec:foundations}. Mass transport
+\cite{BenjaminiLyonsPeresSchramm1999} allows any resolved vertex label to be used as the root, including when
+some labels coincide.
+
+For a cyclically ordered tuple of $r$ distinct clusters, put
+$W_\circ=\prod_{j=0}^{r-1}W(A_j,A_{j+1})$, with $A_r=A_0$. If
+$\mathbf a=(a_0,\ldots,a_{r-1})$ is a list of nonnegative integers of total
+degree $n$, define
+\begin{equation}\label{cyc:definition}
+ C_{r;\mathbf a}
+ =\Big\langle\!\Big\langle
+    \sum_{A_0,\ldots,A_{r-1}\ {\rm distinct}}
+    W_\circ\prod_j|A_j|^{a_j}
+   \Big\rangle\!\Big\rangle,
+ \qquad c_{r;\mathbf a}=\frac{C_{r;\mathbf a}}{U_r\zeta^{n-2}}.
+\end{equation}
+We also index these sums by the list of marked positions, written in
+parentheses and with multiplicity: $C_{r;(0,0)}$ has two marks at position
+$0$, that is $a_0=2$, and $C_{r;(0,0,i)}$ has $a_0=2$, $a_i=1$. For two
+single marks at distinct positions $0,i$ we write $C_{r,i}$ and $c_{r,i}$.
+
+\subsubsection*{Two clusters with two contacts}
+In this section $\mathcal M$ denotes, in place of the measure used in
+Section~\ref{ana:section}, the positive two-contact measure, in units $G^2\chi^3$, on
+two distinct clusters $A,C$, uniform labels $v\in A$, $v'\in C$, and ordered
+contact bonds $(x_j,x'_j)$, $j=1,2$, with $x_j\in A$ and $x_j'\in C$. The
+contacts may coincide. By the definitions of $P$, $Y$ and the pair law, and
+by Lemma~\ref{base:window},
+\begin{equation}\label{cyc:two-contact-measure}
+ \mathcal M(1)=\frac{P}{G^2\chi^3}\le6\lambda,
+ \qquad \int f(A,C)\,d\mathcal M=\mathbb E_{\mathrm p}[Yf(A,C)].
+\end{equation}
+
+A cycle collapses to this measure when all contacts not incident to $A_0$ are
+opened. Let $C$ be the cluster formed by $A_1,\ldots,A_{r-1}$, let $x_1'$ and
+$x_2'$ be the ends in $C$ of the contacts of $A_0$ with $A_1$ and with
+$A_{r-1}$, and let $v'$ be the second mark, which lies in the piece $A_i$. Let
+$N_-$ be the number of pivotal bonds in $C$ separating $x'_1$ from both $v'$
+and $x'_2$, and $N_+$ the number separating $x'_2$ from both $v'$ and $x'_1$.
+Then, for every nonnegative or bounded $g$,
+\begin{equation}\label{cyc:collapse}
+ c_{r,i}[g(A_0,\cup_{j\ne0}A_j)]
+ =\frac1\lambda\int n_\chi^{-(r-2)}
+       \binom{N_-}{i-1}\binom{N_+}{r-i-1}g(A,C)\,d\mathcal M .
+\end{equation}
+Indeed the opened bonds are pivotal between $x'_1$ and $x'_2$, and hence are
+linearly ordered. Conversely, closing any $i-1$ of the bonds counted by $N_-$
+and any $r-i-1$ of those counted by $N_+$ recovers precisely one original
+tuple. By Lemma~\ref{base:switching} each switched contact carries a factor
+$a_\beta$, and $G^2\chi^3a_\beta^{r-2}/U_r=\lambda^{-1}n_\chi^{-(r-2)}$.
+
+The bonds counted by $N_-$ separate $x_1'$ from $v'$, and those counted by
+$N_+$ separate $x_2'$ from $v'$. Therefore
+$N_-\le N_C(x_1',v')$ and $N_+\le N_C(x_2',v')$. In the remainder of the
+section $N_*$ denotes a sum of a bounded number of such distances, each from a
+contact end to a uniform volume label of the same cluster. By the symmetry
+between the two contacts and between the two clusters, the integral of a power
+of $N_*$ against $\mathcal M$ is at most a constant times that of
+$N_C(x_1',v')$. Lemma~\ref{cyc:pair-tails} therefore applies to $N_*$, with
+$(x_1,x_1')$ as the selecting contact.
+
+Suppose now that $n=3$ and $\mathbf a$ is supported on at least two positions.
+Two marks at different positions are used in \eqref{cyc:collapse}. The third
+becomes a further uniform vertex of $A$ or $C$, and costs at most $Z_A+Z_C$ in
+the normalized sum. For every fixed rank and every fixed $\nu>0$, it follows
+that
+\begin{equation}\label{cyc:crude-bound}
+ c_{r,i}+c_{r;\mathbf a}\le C_{r,\nu}\lambda^{-\nu}
+ \quad(n=3,\ \mathbf a\hbox{ supported on at least two positions}).
+\end{equation}
+To see this, let $\Xi=1+Z_A+Z_C+Y+N_*/n_\chi$. The normalized sums are at most
+$C\lambda^{-1}\int\Xi^{r-1}\,d\mathcal M$. On $\Xi\le\lambda^{-\nu/(2r)}$ use
+$\mathcal M(1)\le6\lambda$; on the complement use \eqref{cyc:all-power-tail}
+with a sufficiently large prescribed power.
+
+
+\subsubsection*{Marked blocks}
+Let $\mathcal H_k$ be the Hilbert space of covariant cluster functions of
+frequency $k$, with inner product $\widehat{\mathbb E}\overline f g$. Put
+$u_k=X_k/\sqrt{\varphi_k}$ and $\Pi_k=|u_k\rangle\langle u_k|$; thus $u_0=1$.
+A bounded multiplier $f$ of frequency $k_1-k_2$ maps $\mathcal H_{k_2}$ to $\mathcal H_{k_1}$. For an unbounded volume multiplier we take the domain $\{v\in\mathcal H_{k_2}:fv\in\mathcal H_{k_1}\}$.
+
+For fixed endpoint sets $A,C$, define
+\[
+ \kappa_f(A,C)=\mathbb E^{A\cup C}
+       \sum_E W(A,E)W(E,C)f(E).
+\]
+Its translation Fourier transform, divided by $G^2\chi|A||C|$, is the kernel of
+the marked block $\mathcal B_f(k)$. At $f=1$ this is the operator $\mathcal B_k$
+of \eqref{eq:alternating-kernel}. If $f$ also depends on the internal
+configuration of $E$ or on the two contacts, resolve $W(A,E)W(E,C)$ into its
+contact bonds and insert $f$ in the resolved sum. For a covariant multiplier $f$ of frequency $k_1-k_2$ bounded in modulus by a polynomial in the cluster size, the same formula at actual lattice positions defines a block $\mathcal B_f(k_2\to k_1)$ between the two frequency spaces. In every case,
+if $|f|\le f'$ then the modulus of the kernel of $\mathcal B_f$ is at most the
+kernel of $\mathcal B_{f'}(0)$.
+
+\begin{lemma}[Positive kernel and common boundary]\label{cyc:kernel-bound}
+The zero-frequency kernel obeys
+\begin{equation}\label{cyc:sharp-kernel}
+ 0\le\mathcal B_0(A,C)\le G^{-1}\min\{D(A),D(C)\},
+ \qquad \|\mathcal B_0\|_{\rm HS}^2\le CG^{-1}.
+\end{equation}
+More generally, for $b\ge0$,
+\begin{equation}\label{cyc:marked-kernel}
+ 0\le\mathcal B_{Z^b}(0)(A,C)\le G^{-1}(T_0Z^b)(A).
+\end{equation}
+For a bounded multiplier $f$,
+\begin{equation}\label{cyc:marked-boundary}
+ \mathcal B_f=T M_fT-\mathcal R_f,
+ \qquad |\mathcal R_f|\le\|f\|_\infty\mathcal R_1
+\end{equation}
+as kernels between the appropriate frequency spaces, where $M_f$ is
+multiplication by $f$. Here $\mathcal R_1$ is taken at zero frequency; it is
+nonnegative and symmetric, and its row sum $\varrho(A)$ satisfies
+$\widehat{\mathbb E}\varrho=\epsilon\le C\lambda^{3/5}$. If $f\ge0$ is a
+translation-invariant function of the cluster, then $\mathcal R_f\ge0$ at zero
+frequency.
+\end{lemma}
+\begin{proof}
+Restore only $C$ in the middle connection and sum over its translations. Since
+$\sum_zJ_{C+z}(x)=|C|$ for every $x$,
+\[
+ \sum_z\kappa_{Z^b}(A,C+z)
+ \le |C|\sum_uJ_A(u)\,\mathbb E^A\bigl[|K_u^A|\,Z_{K_u^A}^b\bigr]
+ =|C|\,G\chi|A|\,(T_0Z^b)(A).
+\]
+Division by $G^2\chi|A||C|$ proves \eqref{cyc:marked-kernel}. At $b=0$ the
+right side is $G^{-1}D(A)$, and symmetry gives the first bound in
+\eqref{cyc:sharp-kernel}. Put $b_0=\mathcal B_01$. By
+\eqref{eq:operator-global}, $\|b_0\|_2\le\|\mathcal B_0\|\le33/32$, and
+$\|D\|_2^2=1+\eta_1\le2$. Hence
+\[
+ \|\mathcal B_0\|_{\rm HS}^2
+ \le G^{-1}\widehat{\mathbb E}(Db_0)
+ \le G^{-1}\|D\|_2\|b_0\|_2\le CG^{-1}.
+\]
+
+For \eqref{cyc:marked-boundary}, fix the middle cluster $E$ and two endpoint
+shapes $A,C$, which may overlap each other but not $E$. In $TM_fT$, the cluster
+$E$ is sampled off $A$ and then $C$ is sampled off $E$. Relative to the product
+of the three full-space cluster probabilities, the bonds which are no longer
+required to be closed twice contribute $\exp\{\beta[W(E,A)+W(E,C)]\}$. In the
+alternating block $E$ is sampled off $A\cup C$, which contributes
+$\exp\{\beta W(E,A\cup C)\}$. Since
+$W(E,A)+W(E,C)-W(E,A\cup C)=W(E,A\cap C)$, the alternating weight is the
+attachment-product weight times $e^{-\beta W(E,A\cap C)}$. The difference is
+the positive measure with factor $1-e^{-\beta W(E,A\cap C)}$. Phases of modulus one preserve total variation. For a bounded multiplier $f(E)$ the bound is multiplied by $\|f\|_\infty$, and the difference is nonnegative if $f\ge0$ and there is no phase. For $f=1$ this is
+the measure in \eqref{ana:boundary-form}, whose mass is $\epsilon$; integration
+in the other endpoint defines the row $\varrho$. The bound on $\epsilon$ is
+\eqref{eq:primitive-boundary}.
+\end{proof}
+
+The next lemma replaces a block with a bounded multiplier by a rank-one
+operator, after excluding the few shapes on which the boundary row $\varrho$ is
+large.
+
+\begin{lemma}[Compression of marked blocks]\label{cyc:compressed-block}
+Put $e=1/288$, $\Omega_+=\lambda^{-1/128}$,
+$\mathcal S=\{\varrho\le\lambda^{1/100}\}$ and $Q=\mathbf1_{\mathcal S}$; until the end of
+Proposition~\ref{cyc:phased-trace}, $Q$ is this projection and not the exterior deficit. On
+$|k|\xi\le2\Omega_+$,
+\[
+ \|(T_k-r_k\Pi_k)Q\|\le C\lambda^{e/2}.
+\]
+For $|k_j|\xi\le2\Omega_+$ and any bounded multiplier $f$ of frequency $k_1-k_2$,
+\begin{equation}\label{cyc:compressed-block-eq}
+ Q\mathcal B_f(k_2\to k_1)Q
+ =r_{k_1}r_{k_2}\langle u_{k_1},fu_{k_2}\rangle
+ |Qu_{k_1}\rangle\langle Qu_{k_2}|
+ +O_{\rm op}(\|f\|_\infty\lambda^{e/2}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $\mathcal R_1(k)=T_k^2-\mathcal B_k$. Its kernel is dominated by the
+symmetric nonnegative kernel $\mathcal R_1$, so Schur's inequality \cite{Grafakos2014} gives
+$|(w,\mathcal R_1(k)w)|\le\widehat{\mathbb E}[\varrho|w|^2]$ at every
+frequency. Let $v$ be supported on $\mathcal S$ and decompose
+$v=\alpha u_k+v_\perp$. Because $T_ku_k=r_ku_k+N_k/\sqrt{\varphi_k}$,
+\[
+ (T_k-r_k\Pi_k)v=\alpha N_k/\sqrt{\varphi_k}+T_kv_\perp .
+\]
+By Lemma~\ref{op:scalar}, $\varphi_k\ge c\Omega_+^{-2}$ on this ball, so
+$\|N_k\|_2^2/\varphi_k=A_k/\varphi_k\le C\lambda^{1-2/128}$. For the other
+term use the operator estimate \eqref{eq:wide-operator} and
+$\Pi_kv_\perp=0$. They give
+\[
+ \|T_kv_\perp\|^2=(v_\perp,[\mathcal B_k+\mathcal R_1(k)]v_\perp)
+ \le C\lambda^e\|v_\perp\|^2
+       +\widehat{\mathbb E}[\varrho|v_\perp|^2].
+\]
+Here $|v_\perp|^2\le2|v|^2+2|\alpha u_k|^2$. The $v$ term is at most
+$2\lambda^{1/100}\|v\|^2$, while
+\[
+ \widehat{\mathbb E}[\varrho|u_k|^2]\le\epsilon\|u_k\|_\infty^2
+ \le\epsilon/\varphi_k\le C\lambda^{3/5-2/128}.
+\]
+All these exponents are at least $e$, which proves the first assertion.
+
+For the second, \eqref{cyc:marked-boundary} gives
+$Q\mathcal B_fQ=QT_{k_1}M_fT_{k_2}Q-Q\mathcal R_fQ$. The last term has norm at
+most $\|f\|_\infty\lambda^{1/100}$ by Schur's test. Apply the first assertion to
+$T_{k_2}Q$ and, after taking adjoints, to $QT_{k_1}$. The rates $r_{k_j}$ are
+bounded by Lemma~\ref{op:scalar}, so expanding the product proves
+\eqref{cyc:compressed-block-eq}.
+\end{proof}
+
+Write $\mathcal B^n(A,C;z)$ for the kernel of the $n$-fold block at a fixed
+relative translation $z$, so that
+$\mathcal B_k^n(A,C)=\sum_ze^{ik\cdot z}\mathcal B^n(A,C;z)$. The following
+bound will be used to detach a long run of blocks from a cycle.
+
+\begin{lemma}[Endpoint runs]\label{cyc:endpoint-runs}
+The function $F(A)=\|\mathcal B_0^{48}(A,\cdot)\|_2$ satisfies
+\[
+ \widehat{\mathbb E}F^2\le C,\qquad F\le CG^{-2}.
+\]
+For every fixed $q\ge352$,
+\begin{equation}\label{cyc:run-integral}
+ \int\|\mathcal B_k\|^q\,d\nu(k)\le C_q,
+\end{equation}
+and, for every fixed $n\ge448$,
+\begin{equation}\label{cyc:endpoint-runs-eq}
+ \xi^6|\mathcal B^n(A,C;z)|\le C_nF(A)F(C).
+\end{equation}
+\end{lemma}
+\begin{proof}
+At zero frequency write $\mathcal B_0=\Pi_0+E_0$, where
+$\|E_0\|\le C\lambda^{1/288}$ by \eqref{eq:wide-operator}. Every term in the
+expansion of $\mathcal B_0^{48}$ containing $\Pi_0$ has bounded Hilbert--Schmidt
+norm. The all-error term is bounded by
+\[
+ \|E_0^{48}\|_{\rm HS}
+ \le C(G^{-1/2}+1)(C\lambda^{1/288})^{47}\le C,
+\]
+because $G\ge c\lambda^{0.287}$ and $47/288-0.287/2>0$. Since
+$\widehat{\mathbb E}F^2=\|\mathcal B_0^{48}\|_{\rm HS}^2$, this proves the first
+assertion. The kernel bound $\mathcal B_0\le G^{-2}$, which follows from
+\eqref{cyc:sharp-kernel} and $D\le G^{-1}$, and the bounded norm of
+$\mathcal B_0^{47}$ give the pointwise assertion.
+
+For \eqref{cyc:run-integral}, the part $|k|\xi\le\Omega_+$ is at most
+\[
+ C_q\int_{|w|\le\Omega_+}(\psi(w)^2+C\lambda^{1/288})^q\,dw
+ \le C_q(1+\lambda^{q/288-6/128})\le C_q .
+\]
+Outside, retain two Hilbert--Schmidt factors and use \eqref{eq:wide-tail} and
+the integrated bound in \eqref{eq:operator-global}. The result is at most
+$C_qG^{-4}\lambda^{(q-2)/288}\le C_q$, because $350/288-4(0.287)>0$.
+
+Finally, Fourier inversion gives
+$\xi^6|\mathcal B^n(A,C;z)|\le\int|\mathcal B_k^n(A,C)|\,d\nu(k)$. The kernel
+of $\mathcal B_k^{48}$ is dominated by that of $\mathcal B_0^{48}$. Applying
+Cauchy--Schwarz to the first and last $48$ factors bounds the integrand by
+$F(A)F(C)\|\mathcal B_k\|^{n-96}$, and $n-96\ge352$.
+\end{proof}
+
+\subsubsection*{Alternating cycles}
+An alternating cycle of rank $r=2m$ is defined by sampling the even clusters
+independently, and sampling each odd cluster independently in the complement of
+its two even neighbours. Contacts and volume marks have the weights in
+\eqref{cyc:definition}. A test at an odd position is a function
+$\phi_i(N_i)\in[0,1]$ of the pivotal distance between its contact ends. Let
+$I_{r;\mathbf a}$ denote this measure in units $U_r\zeta^{n-2}$. We call an odd
+position, and its block, \emph{ordinary} if it carries neither a mark nor a
+test.
+
+\begin{lemma}[Trace identity and truncation]\label{cyc:trace-identity}
+Let $M_{2j}$ be multiplication by the even mark and $g_{2j+1}$ the odd mark or
+test, where a mark of degree $a$ is $Z^a$. Then
+\begin{equation}\label{cyc:trace-identity-eq}
+ I_{r;\mathbf a}\left[\prod_i\phi_i\right]
+ =\frac1{C_4}\int
+ \operatorname{Tr}\big(M_0\mathcal B_{g_1}(k)M_2
+           \mathcal B_{g_3}(k)\cdots M_{r-2}\mathcal B_{g_{r-1}}(k)\big)
+ \,d\nu(k).
+\end{equation}
+Here $\operatorname{Tr}$ is the sum of the cyclic product of the kernels over the even
+shapes. It converges absolutely, and for $r\ge4$ it is the operator trace.
+Suppose in addition that, when each marked even position is assigned to one
+adjacent odd block, at least two of the $r/2$ odd blocks are ordinary and have no
+even mark assigned to them. With at most four marked positions and three tests
+this holds for all $r\ge18$. Then a fixed power of each volume may be inserted at
+the marked positions at a cost at most $C\lambda^{-C_r}$, where the exponent
+$C_r$ is independent of the inserted powers. Consequently truncating every marked
+volume at $\lambda^{-\nu}$ costs $O(\lambda^P)$ for any prescribed fixed $P$,
+after selecting sufficiently many fixed volume moments.
+\end{lemma}
+\begin{proof}
+Represent each even cluster by its anchored shape and a translation $v_j$, with
+$v_0=v_m=0$. The sum of a cluster weight $\pi(A)F(A)$ over all translations
+equals $\chi\widehat{\mathbb E}[|A|^{-2}\sum_vF(A+v)]$. Conditional on the even
+clusters, the sum over the odd cluster between two of them is the kernel
+$\kappa_{g_{2j+1}}$. The increments $d_j=v_{j+1}-v_j$ are constrained only by
+$\sum_jd_j=0$. Fourier inversion replaces this constraint by a single integral
+over $dk/(2\pi)^6=\xi^{-6}d\nu(k)$ of the product of the Fourier transforms of
+these kernels. The factors $|A|^{-2}$ cancel the endpoint cardinalities
+$G^2\chi|A||C|$ in the block normalization. The remaining prefactor is
+$\chi^{2m}G^{2m}\zeta^n\xi^{-6}$. Since $\chi\lambda=C_4\zeta^2/\xi^6$, division
+by $U_r\zeta^{n-2}$ gives \eqref{cyc:trace-identity-eq}.
+
+Here is an explicit bound justifying both the identity and the truncation. By
+\eqref{cyc:marked-kernel} and
+$(T_0Z^b)^2\le D\,T_0Z^{2b}\le G^{-1}T_0Z^{2b}$, for fixed nonnegative integers
+$a,b,c$,
+\begin{align}
+ \|Z^a\mathcal B_{Z^b}(k)Z^c\|_{\rm HS}^2
+ &\le G^{-2}(\widehat{\mathbb E}Z^{2c})\,
+       \widehat{\mathbb E}[Z^{2a}(T_0Z^b)^2]\notag\\
+ &\le G^{-3}(\widehat{\mathbb E}Z^{2c})\,
+       \mathbb E_{\mathrm p}[Z_A^{2a}Z_C^{2b}]
+ \le C_{a,b,c}G^{-3}.\label{cyc:marked-hs}
+\end{align}
+Tests decrease the absolute kernel. Absorb each even mark into its assigned
+block. Retain the integrated Hilbert--Schmidt norms of two ordinary blocks to
+which no mark is assigned, bound each block with a mark by
+\eqref{cyc:marked-hs}, and bound every other block by $33/32$. The trace
+inequality \cite{Simon2005}
+\[
+ |\operatorname{Tr}(A_1\cdots A_m)|\le
+ \|A_i\|_{\rm HS}\|A_j\|_{\rm HS}\prod_{l\ne i,j}\|A_l\|
+ \qquad(i\ne j)
+\]
+and Cauchy--Schwarz in frequency, with \eqref{eq:operator-global}, give
+$C\lambda^{-C_r}$ with an exponent independent of the volume powers. A discarded
+volume tail is bounded by $\lambda^{\nu j}Z^j$ times the original weight; choose
+$j$ to exceed $(P+C_r)/\nu$. Positivity permits this estimate before taking
+Fourier transforms.
+
+At a fixed subcritical intensity all needed moments are finite. The kernels are
+dominated by those at zero frequency without tests, so it is enough to bound the
+cyclic sum of the latter. If $m\ge2$, absorb each even mark into the following block.
+By \eqref{cyc:marked-hs} every factor is then Hilbert--Schmidt, so the product is trace
+class and its cyclic sum is at most the product of the Hilbert--Schmidt norms. If
+$m=1$, the sum is at most
+$G^{-1}\widehat{\mathbb E}[Z^{a_0}T_0Z^{a_1}]<\infty$ by \eqref{cyc:marked-kernel}.
+These bounds are uniform in the frequency and justify the use of Fubini's theorem
+and of Fourier inversion. Finally, four marks and three tests occupy at most seven blocks, and
+$r/2\ge9$ if $r\ge18$.
+\end{proof}
+
+We can now evaluate an alternating cycle. In the statement, $w_a$ is the
+profile of a volume mark of degree $a$: by Proposition~\ref{base:profiles},
+$\langle u_k,Z^au_k\rangle=w_a(\psi(k\xi))+O(\lambda^{\kappa_*})$.
+
+\begin{theorem}[Marked alternating trace]\label{cyc:marked-trace}
+Let $r\ge4n+1408$ be even, $0\le n\le4$, and let $a_i\le2$ have total degree
+$n$. There are at most three tested positions, each odd and unmarked, with
+unmarked even neighbours; no two tested odd positions are at cyclic distance
+two. Assume
+\[
+ |\langle u_k,\mathcal B_{\phi_i}(k)u_k\rangle
+            -\psi(k\xi)^2\varpi_i(k\xi)|\le\varepsilon_1,
+ \qquad0\le\varpi_i\le1,
+ \quad |k|\xi\le\Omega_0=\lambda^{-10^{-6}},
+\]
+where $\varpi_i$ is measurable, and extend $\varpi_i$ to a measurable function on
+$\mathbb R^6$ with values in $[0,1]$.
+Then, with $w_0=1$, $w_1(u)=u$, $w_2(u)=u+2u^2$,
+\begin{equation}\label{cyc:marked-trace-eq}
+ \left|I_{r;\mathbf a}\left[\prod_i\phi_i\right]
+ -\int_{\mathbb R^6}\psi(w)^r\prod_jw_{a_j}(\psi(w))
+                           \prod_i\varpi_i(w)\,d\omega(w)\right|
+ \le C_r(\varepsilon_1+\lambda^{c_{\rm tr}}),
+ \qquad c_{\rm tr}=2\cdot10^{-6}.
+\end{equation}
+A volume mark at an even position may instead be a shape multiplier
+$0\le f\le Z^{a_i}$; its factor is then
+$p_f(w)=\langle u_{w/\xi},fu_{w/\xi}\rangle$, and the model integral is
+restricted to $|w|\le\Omega_0$. Uniformly in $f$,
+\begin{equation}\label{cyc:dominated-profile}
+ 0\le p_f(w)\le\frac{2\widehat{\mathbb E}f}{\psi(w)}
+ \qquad(|w|\le\Omega_0).
+\end{equation}
+For an otherwise unmarked cycle, a single shape test $0\le f\le1$ at either
+parity has mass at most $C_r(\widehat{\mathbb E}f+\lambda^{c_{\rm tr}})$.
+\end{theorem}
+\begin{proof}
+Write $w=k\xi$. We insert the projection $Q$ of
+Lemma~\ref{cyc:compressed-block} at the even positions, replace each block by
+its rank-one part, and bound separately the large frequencies and every word
+containing an error. The rank condition ensures that enough ordinary blocks are
+always left for the integration over $k$. Let $p$ be their number; then
+$p\ge r/2-n-3\ge352$.
+
+\emph{Step 1: volume caps.} Take $\nu=1/28800$ and cap the volume marks at
+$\Lambda=\lambda^{-\nu}$. Lemma~\ref{cyc:trace-identity} makes the discarded
+mass $O(\lambda)$. Bounding the capped marks by constants loses at most
+$\Lambda^n=\lambda^{-n\nu}$, and $n\nu\le1/7200$.
+
+\emph{Step 2: exceptional even shapes.} We insert $Q$ at every even position.
+Let $p_{\rm ex}=\widehat{\mathbb P}(\mathcal S^c)$. Markov's inequality gives
+$p_{\rm ex}\le\epsilon\lambda^{-1/100}\le C\lambda^{59/100}$. The positive
+discarded mass is at most $\Lambda^n$ times the corresponding unmarked and
+untested mass, summed over the even positions. For $m=r/2$, cyclicity, kernel
+domination and \eqref{cyc:sharp-kernel} give
+\[
+ |\operatorname{Tr}(\mathbf1_{\mathcal S^c}\mathcal B_k^m)|
+ \le\|\mathcal B_k\|^{m-2}\|\mathbf1_{\mathcal S^c}\mathcal B_k\|_{\rm HS}^2
+ \le\|\mathcal B_k\|^{m-2}
+   G^{-1}\widehat{\mathbb E}[\mathbf1_{\mathcal S^c}D\,\mathcal B_01].
+\]
+Write $D=1+d$ and $\mathcal B_01=1+h$. Then $\|d\|_2\le\lambda^{1/2}$ and
+$\|h\|_2\le\|\mathcal B_0-\Pi_0\|\le C\lambda^{1/288}$, whence
+\[
+ \widehat{\mathbb E}[\mathbf1_{\mathcal S^c}D\,\mathcal B_01]
+ \le p_{\rm ex}+\sqrt{p_{\rm ex}}\,(\lambda^{1/2}+C\lambda^{1/288})
+             +C\lambda^{1/2+1/288}.
+\]
+Since $m-2\ge352$, \eqref{cyc:run-integral} bounds the frequency integral. The
+smallest exponent after the factor $G^{-1}$ and the cap loss is
+$59/200+1/288-0.287-n\nu>1/100$. Thus removing the exceptional even shapes costs
+$O(\lambda^{1/100})$.
+
+\emph{Step 3: large frequencies.} Outside $|w|\le\Omega_+$ every ordinary block
+has norm at most $C\lambda^{1/288}$. Two integrated Hilbert--Schmidt factors
+give the bound
+\[
+ C_r\Lambda^nG^{-4}\lambda^{(p-2)/288}
+ \le C_r\lambda^{350/288-1.148-n\nu}=O(\lambda^{1/100}).
+\]
+
+\emph{Step 4: words containing an error.} On $|w|\le\Omega_+$ decompose each
+ordinary block as
+\[
+ Q\mathcal B_kQ
+ =\psi(w)^2|Qu_k\rangle\langle Qu_k|+Q E_kQ,
+ \qquad\|E_k\|\le C\lambda^{1/288},
+\]
+and use Lemma~\ref{cyc:compressed-block} for every marked odd block, whose error
+has norm at most $C\Lambda^{a_i}\lambda^{1/576}$. No restriction on the parity or
+adjacency of volume marks is used here. In a word containing a rank-one factor
+and an error, cut the trace at the rank-one factor and choose one error; the
+trace is then at most the product of the operator norms. At most two ordinary
+factors are consumed in this choice. Summing over the remaining ordinary choices
+gives
+\[
+ C_r\Lambda^n\lambda^{1/576}
+ \int_{|w|\le\Omega_+}(\psi(w)^2+C\lambda^{1/288})^{p-2}\,dw
+ \le C_r\lambda^{1/576-n\nu}.
+\]
+The integral is bounded: its profile part is integrable and its constant part
+has exponent $(p-2)/288-6/128>0$. If no rank-one factor occurs, all ordinary
+blocks are errors; keeping two Hilbert--Schmidt factors gives the bound of
+Step~3. A rank-one factor $|Qu\rangle\langle Qu|$ need not be a projection; only
+its rank and norm are used.
+
+\emph{Step 5: the word without errors.} Replacing $Qu$ by $u$ costs at most
+$\|\mathbf1_{\mathcal S^c}u_k\|_2\le\sqrt{p_{\rm ex}/\varphi_k}
+\le C\Omega_+\sqrt{p_{\rm ex}}$ per occurrence. Even integration over the entire
+ball leaves the positive exponent $59/200-7/128-n\nu$. Since each tested block
+lies between two untested odd blocks and has unmarked even neighbours, it
+contributes its scalar matrix element. An odd block with a volume mark
+contributes $r_k^2p_f(w)$, and an even mark contributes $p_f(w)$, where $f$ is
+the capped mark. On $|w|\le\Omega_0$, Proposition~\ref{base:profiles} supplies
+$r_k=\psi(w)+O(\lambda^{\kappa_*})$ and
+$p_{Z^a}=w_a(\psi(w))+O(\lambda^{\kappa_*})$ for $a=1,2$. The errors multiply
+integrable remaining ordinary factors; their integral is
+$C_r(\varepsilon_1+\lambda^{\kappa_*})$. Replacing capped scalar marks by full
+ones costs an arbitrary power, since
+$\widehat{\mathbb E}[Z^a|u_k|^2;Z>\Lambda]
+\le\varphi_k^{-1}\widehat{\mathbb E}[Z^a;Z>\Lambda]$ and the order of the volume
+moment is at our disposal.
+
+\emph{Step 6: intermediate frequencies.} On $\Omega_0<|w|\le\Omega_+$ no marked
+profile is needed. By $|X_k|\le1$ and Lemma~\ref{op:scalar}, a marked scalar
+factor is bounded by $C/\varphi_k\le C/\psi(w)$. An odd marked block includes the
+two factors $r_k=O(\psi(w))$, and an isolated tested block has bounded norm. The
+full integrand is therefore at most $C_r\psi(w)^{r-n-2q}$, where $q\le3$ is the
+number of tests. Its integral over the annulus is
+$O(\Omega_0^{6-2(r-n-2q)})$. This is smaller than $\lambda^{c_{\rm tr}}$, since
+$10^{-6}(2(r-n-2q)-6)\ge2\cdot10^{-3}$. The continuum model has the same tail
+bound. This proves \eqref{cyc:marked-trace-eq}.
+
+\emph{Step 7: dominated marks.} For an even dominated mark retain $p_f$ rather
+than replace it by a scalar polynomial. The same estimates are uniform because
+$f\le Z^{a_i}$. Inequality \eqref{cyc:dominated-profile} follows from
+$|u_k|^2\le1/\varphi_k\le2/\psi(w)$. If $0\le f\le1$ is the only mark, the
+integrand of the word without errors is bounded on $|w|\le\Omega_0$ by
+$C\,\widehat{\mathbb E}f\,\psi^{r-1}$ at either parity, and all errors have the
+preceding positive powers. This proves the final assertion.
+\end{proof}
+
+\begin{proposition}[Two-frequency alternating trace]\label{cyc:phased-trace}
+Put single volume marks at positions $0$ and $i$ of an even cycle, and multiply
+their resolved labels $x,y$ by $e^{ik\cdot(y-x)}$, where $|k|\xi\le1$. Allow at
+most one isolated pivotal test on the complementary arc from $i$ to $r$, with
+scalar factor $\varpi$ as in Theorem~\ref{cyc:marked-trace}. Then, for
+$r\ge1424$,
+\begin{equation}\label{cyc:phased-trace-eq}
+ I_{r,i}\left[e^{ik\cdot(y-x)}\phi\right]
+ =\psi(k\xi)^2\int
+       \psi(p)^{r-i+1}\psi(p+k\xi)^{i+1}\varpi(p)\,d\omega(p)
+       +O_r(\varepsilon_1+\lambda^{c_{\rm tr}}).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Resolve the relative translations of even shapes as in
+\eqref{cyc:trace-identity-eq}. The phase contributes $e^{ik\cdot d_j}$ for each
+increment on the arc between the marks. Fourier inversion therefore assigns a
+frequency $p+k$ to that arc and $p$ to the other. The mark at $0$ becomes
+multiplication by $ZX_{-k}$. The other mark becomes multiplication by $ZX_k$ if
+$i$ is even, and the mixed block $\mathcal B_{ZX_k}(p\to p+k)$ if $i$ is odd.
+Their cyclic product has a trace on the shape space at frequency $p$. Integrating this trace against $d\nu(p)/C_4$ imposes $\sum_j d_j=0$ and gives the alternating sum, as in \eqref{cyc:trace-identity-eq}.
+
+After capping and inserting $Q$, Lemma~\ref{cyc:compressed-block} applies to
+every shape-marked block at its own frequencies. By
+\eqref{eq:mixed-frequency-vertex}, the two vertex factors are, up to complex
+conjugation, both equal to
+\[
+ \langle u_{p+k},ZX_k u_p\rangle
+ =\psi(k\xi)\sqrt{\psi(p\xi)\psi((p+k)\xi)}
+       +O(\Omega_0^2\lambda^{\kappa_*}).
+\]
+If $i$ is even, the $i/2$ and $(r-i)/2$ odd blocks on the two arcs give the leading factor $\psi((p+k)\xi)^i\psi(p\xi)^{r-i}\varpi(p\xi)$, with $\varpi=1$ in the absence of a test. For odd $i$, the $(i-1)/2$ and $(r-i-1)/2$ remaining blocks and the two rates of the mixed block give the same leading factor. Including the two vertex factors and rescaling $p$ by $\xi$ gives the integrand in \eqref{cyc:phased-trace-eq}.
+
+It remains to control the shifted frequency regions. Evaluate scalar
+coefficients on $|p|\xi\le\Omega_0/2$, so that both frequencies lie in the
+coefficient ball. On the wider annulus use
+$\psi((p+k)\xi)\asymp\psi(p\xi)$, valid uniformly for $|k|\xi\le1$, and the cap
+and moment bounds in the preceding proof. If $|p|\xi>\Omega_+$, both scaled
+frequencies have modulus at least $\Omega_+/2$. Between $\Omega_+/2$ and
+$2\Omega_+$, \eqref{eq:wide-operator} bounds the operator norm by
+$C\Omega_+^{-4}+C\lambda^{1/288}\le C\lambda^{1/288}$; beyond $\Omega_+$ use
+\eqref{eq:wide-tail}. Thus every ordinary exterior factor has the required small
+norm, and two integrated Hilbert--Schmidt factors finish the tail. The integrals
+for words with errors and for exceptional even shapes retain their ordinary
+factors and are bounded as before, with comparable arguments $p$ and $p+k$. This
+proves the displayed error uniformly in $k$.
+\end{proof}
+
+
+\subsubsection*{Labelled graphs and exposures}
+We next set up the comparison between genuine and alternating sums. The same
+comparison is needed for cycles, for open paths, and for the graphs obtained from
+a path by adding one contact. Fix therefore a connected bipartite graph of
+contacts, without self-contacts but possibly with parallel ones. Resolve every
+contact into its two endpoint labels, and resolve every volume factor into vertex
+labels. At position $i$, write $L_i$ for its labels. A cluster test is zero unless
+all labels of $L_i$ belong to the indicated cluster. The two parity classes will be
+called even and odd; either colouring is permitted for a path.
+
+There are five measures on such labelled configurations.
+\begin{enumerate}
+\item[$G$:] all positions are distinct clusters of one configuration;
+\item[$J^{\rm o}$:] the odd positions are distinct clusters of one configuration,
+and, conditionally on their union $S_{\rm o}$, the even positions are independent
+clusters in its complement;
+\item[$I$:] the even positions are independent full-space clusters, and the odd
+positions are distinct clusters in the complement of their union $S_{\rm e}$;
+\item[$I^{\rm all}$:] as $I$, but the odd positions are independent clusters off
+$S_{\rm e}$;
+\item[$I^{\rm e}$:] as $I$, but each odd position is an independent cluster off just
+its own even neighbours.
+\end{enumerate}
+The letters also denote the measures after summing labels with their contact
+weights, per site. We call $G$ the \emph{genuine} law and $J^{\rm o}$ the
+\emph{odd-first} law; for an even cycle, $I^{\rm e}$ is the alternating law of the
+last subsection. When $G$ is followed by a test in square brackets, or carries a cutoff
+$\gamma$ or $\Gamma$ as a superscript, it denotes the genuine law and not the scale
+$G=\partial_\beta\chi/\chi^2$. The unit is $T_s\zeta^{d-2}$ for a graph with $s$ contacts and $d$ volume labels, or $U_r\zeta^{d-2}$ for a cycle of rank $r$. Square brackets denote integration of a test. After summing over labels we use these five letters in square-bracket expressions for normalized measures, except when we explicitly divide by the unit or specify a raw sum. A numerator displayed over its unit is the raw per-site sum.
+
+We use one convention throughout about per-site sums. Every test of the clusters
+and labels is assumed to be invariant under a common translation of the
+configurations, the sets and the labels. The per-site sum is then the sum over all
+labels but one, with the remaining label fixed at the origin, and it does not depend
+on which label is fixed. All comparisons below are inequalities between
+probabilities with every label fixed, which are afterwards summed over the labels.
+Changing the root is therefore free and involves no factor $|A_i|^{-1}$.
+
+Let $n_{\rm e}(x)=\sum_{i\ {\rm even}}1_{\{x\in A_i\}}$ and set
+\begin{equation}\label{cyc:shared-boundary}
+ \mathfrak B=\sum_{i\ {\rm even}}W(A_i,S_{\rm o})-W(S_{\rm e},S_{\rm o})
+ =\sum_x J_{S_{\rm o}}(x)(n_{\rm e}(x)-1)_+.
+\end{equation}
+Thus $\mathfrak B\ge0$. Since $(n-1)_+\le\binom n2$,
+\[
+ \mathfrak B\le\sum_{j\ {\rm odd}}\ \sum_{i<i'\ {\rm even}}
+                W(A_j,A_i\cap A_{i'}).
+\]
+
+\begin{lemma}[Exact parity exchange]\label{cyc:parity}
+For every measurable tuple weight $F$ for which the expressions exist,
+\begin{equation}\label{cyc:parity-eq}
+ I[F]=J^{\rm o}[F e^{-\beta\mathfrak B}].
+\end{equation}
+This is an identity of labelled measures; $F$ need not be monotone, positive, or
+factorized. It remains true if prescribed groups of odd positions are required to
+represent one common cluster, distinct groups representing distinct clusters.
+\end{lemma}
+\begin{proof}
+Let $\mathbb V\subset\mathbb Z^6$ be any set of vertices. If $A_1,\ldots,A_m$ are
+disjoint finite subsets of $\mathbb V$ with prescribed connected internal configurations $\sigma_j$, the
+probability that they are clusters of percolation on $\mathbb V$ is
+\[
+ \prod_jp(\sigma_j)\exp\left\{-\beta\left[
+ \sum_{j<j'}W(A_j,A_{j'})+
+ W\left(\bigcup_jA_j,\mathbb V\setminus\bigcup_jA_j\right)\right]\right\}.
+\]
+All these interactions are finite, because $J$ is summable. Fix the labels, the sets
+and the internal configurations at all positions.
+Use this formula for the distinct class and its one-cluster version for every
+independent position, each in its own domain. Both measures vanish if an odd and an even set overlap, and
+the internal factors and the interactions between distinct odd clusters are the
+same in both. Apart from these, the exponent, divided by $-\beta$, is
+\begin{align*}
+ \text{under }J^{\rm o}:\quad&
+ W(S_{\rm o},\mathbb V\setminus S_{\rm o})
+ +\sum_{i\ {\rm even}}W\bigl(A_i,(\mathbb V\setminus S_{\rm o})\setminus A_i\bigr),\\
+ \text{under }I:\quad&
+ \sum_{i\ {\rm even}}W(A_i,\mathbb V\setminus A_i)
+ +W\bigl(S_{\rm o},\mathbb V\setminus(S_{\rm e}\cup S_{\rm o})\bigr).
+\end{align*}
+The second minus the first is
+$\sum_{i\ {\rm even}}W(A_i,S_{\rm o})-W(S_{\rm e},S_{\rm o})=\mathfrak B$.
+This proves the identity for each fixed choice of labels, finite sets and internal
+configurations. There are countably many such choices, and the clusters are finite almost
+surely. Multiplication by $F$ and summation therefore prove the identity for nonnegative $F$,
+and then for every $F$ which is integrable under $I$. Groups of
+coinciding odd positions change only the definition of the distinct odd tuple.
+\end{proof}
+
+We shall also use the simplest exchange. For a tuple $O$ of disjoint sets, let
+$\pi^{\mathbb U}(O)$ be the probability that they are clusters of percolation on the
+vertex set $\mathbb U$, and write $\mathbb U\setminus O$ for the complement of their
+union. For a further set $E$ disjoint from these,
+\begin{equation}\label{cyc:exchange}
+ \pi^{\mathbb U}(O)\,\pi^{\mathbb U\setminus O}(E)
+ =\pi^{\mathbb U}(E)\,\pi^{\mathbb U\setminus E}(O),
+\end{equation}
+since both sides are the probability that the sets of $O$ and $E$ are all clusters
+of one configuration. Internal configurations may be prescribed as well.
+
+\begin{lemma}[Sequential exposure]\label{cyc:sequential}
+Let $f\ge0$ be coordinatewise nondecreasing in $m$ finite clusters, including their
+internal open configurations; the order is inclusion of vertices and open bonds. In
+any fixed deleted domain, the measure of $m$ distinct clusters tested by $f$ is at
+most the measure of $m$ independent clusters tested by $f$. For a product
+$f=\prod_if_i$ of increasing one-cluster functions, the independent expectation is
+at most the unrestricted same-configuration expectation.
+\end{lemma}
+\begin{proof}
+Let $v_1,\ldots,v_m$ be the roots and take independent configurations
+$\omega_1,\ldots,\omega_m$ in the given domain. Expose the cluster $\widetilde K_1$
+of $v_1$ in $\omega_1$. Then expose the cluster $\widetilde K_2$ of $v_2$ in
+$\omega_2$ with $\widetilde K_1$ deleted, and continue; put
+$\widetilde K_i=\varnothing$ if $v_i$ has already been deleted. Multiplying
+conditional cluster probabilities, we see that on the event that no root is deleted
+the killed tuple has the law of the clusters of $v_1,\ldots,v_m$ in one
+configuration, on the event that these are distinct. Extend $f$ by zero when some
+coordinate is empty; it remains nondecreasing. The measure of distinct clusters
+tested by $f$ is therefore
+\[
+ \mathbb E\bigl[f(\widetilde K_1,\ldots,\widetilde K_m);
+      \text{no root is deleted}\bigr]
+ \le\mathbb E f(\widetilde K_1,\ldots,\widetilde K_m).
+\]
+Since $\widetilde K_i$ is contained in the cluster of $v_i$ in $\omega_i$,
+monotonicity proves the first assertion. Harris's inequality applied successively
+to the increasing random variables $f_i(K_{v_i})$ proves the product assertion.
+Bounded truncations and monotone convergence remove boundedness assumptions.
+\end{proof}
+
+For a cutoff $\gamma>0$, a superscript $\gamma$ imposes $Z_{A_i}\ge\lambda^\gamma$
+at every position. An \emph{identification} is a pair consisting of a partition of
+the even positions and a partition of the odd positions, not both trivial. The
+corresponding identified genuine graph has one distinct cluster for every block,
+and all the original contacts and labels. Write $E_{\rm id}$ for the sum of the
+genuine masses, with the cutoff, of all these graphs. We split it as
+$E_{\rm id}=E_{\rm id}^{\rm e}+E_{\rm id}^{\rm o}$, where $E_{\rm id}^{\rm e}$
+contains the identifications with trivial odd partition and $E_{\rm id}^{\rm o}$ the
+others. Put also
+\[
+ E_{\rm bd}=J^{{\rm o},\gamma}[1-e^{-\beta\mathfrak B}],\qquad
+ E_{\rm del}=I^{{\rm e},\gamma}-I^{{\rm all},\gamma},
+\]
+the latter for the untested deletion loss. All these quantities include the
+specified volume marks and their normalization.
+
+\begin{proposition}[Positive sandwich]\label{cyc:comparison}
+For products of increasing cluster tests taking values in $[0,1]$,
+\begin{equation}\label{cyc:positive-sandwich}
+ I^{{\rm e},\gamma}[F]-(I^{{\rm e},\gamma}-I^{{\rm all},\gamma})[F]-E_{\rm id}
+ \le G^\gamma[F]\le I^{{\rm e},\gamma}[F]+E_{\rm bd}.
+\end{equation}
+The boundary and identification errors may be evaluated without the bounded tests.
+The deletion term retains its test; when $F=1$ it is $E_{\rm del}$. The upper
+inequality also holds for a jointly increasing test of the odd clusters and
+increasing tests of the even clusters. It is uniform in any further fixed label
+weight $0\le b\le1$. Moreover
+$G^\gamma[F]\le J^{{\rm o},\gamma}[F]\le G^\gamma[F]+E_{\rm id}^{\rm e}$.
+\end{proposition}
+\begin{proof}
+The cutoffs $Z\ge\lambda^\gamma$ and the containment of labels are increasing
+one-cluster tests, so they may be included in $F$, and we omit the superscript
+$\gamma$. Fix all labels.
+
+\emph{Upper bound.} Condition on the odd clusters in $G$ and apply
+Lemma~\ref{cyc:sequential} to the even clusters in their complement. This gives
+$G[F]\le J^{\rm o}[F]$. By Lemma~\ref{cyc:parity},
+\[
+ J^{\rm o}[F]=I[F]+J^{\rm o}[F(1-e^{-\beta\mathfrak B})]
+ \le I[F]+E_{\rm bd}.
+\]
+Conditional on the independent even sets, sequential exposure gives
+$I[F]\le I^{\rm all}[F]$, and enlarging each odd domain gives
+$I^{\rm all}[F]\le I^{\rm e}[F]$.
+
+\emph{Lower bound.} Conditionally on the odd clusters, Harris's inequality bounds
+the product of the independent even expectations by the expectation of the product
+in one configuration. The resulting even clusters are distinct, or realize a
+nontrivial partition of the even positions. Hence
+$J^{\rm o}[F]\le G[F]+E_{\rm id}^{\rm e}$. Since $e^{-\beta\mathfrak B}\le1$, this
+gives $G[F]\ge I[F]-E_{\rm id}^{\rm e}$.
+
+Apply Harris's inequality in the same way to the odd clusters of $I^{\rm all}$, given
+the even ones. Besides $I[F]$, one obtains the analogous laws in which the odd
+positions realize a nontrivial partition. For each such partition,
+Lemma~\ref{cyc:parity} bounds the law by its odd-first version, and Harris's
+inequality on the even class bounds that version by the sum over all partitions of
+the even positions, the trivial one included, of the identified genuine graphs.
+These are the graphs counted in $E_{\rm id}^{\rm o}$, whence
+$I^{\rm all}[F]\le I[F]+E_{\rm id}^{\rm o}$. Together,
+\[
+ G[F]\ge I[F]-E_{\rm id}^{\rm e}\ge I^{\rm all}[F]-E_{\rm id}
+ =I^{\rm e}[F]-(I^{\rm e}-I^{\rm all})[F]-E_{\rm id}.
+\]
+
+\emph{Joint tests and label weights.} For a joint odd test, the first even
+comparison is unchanged because that test is fixed after conditioning on the odd
+clusters. The parity identity is valid without factorization. The comparisons
+$I\le I^{\rm all}\le I^{\rm e}$ need joint coordinatewise monotonicity, not a product.
+This proves the asserted upper bound. A fixed label weight multiplies every
+inequality before the labels are summed, so every unweighted error dominates its
+weighted version.
+\end{proof}
+
+For a single block the comparison is simpler, and holds for tests which are not
+monotone.
+
+\begin{lemma}[A tested two-contact block]\label{cyc:tested-block}
+Let $0\le\phi\le1$ be any measurable test on the middle cluster of a two-contact
+path, with its contact labels fixed, and let $P_\phi(k)$ be the genuine path
+measure, normalized by $G^2\chi^3$ and with phase $e^{ik\cdot(y-x)}$ on the two
+endpoint volume labels. Then
+\begin{equation}\label{cyc:tested-block-eq}
+ \left|(X_k,\mathcal B_\phi(k)X_k)-P_\phi(k)\right|
+ \le \frac{Q}{G^2\chi^3}+\epsilon\le C\lambda^{3/5}.
+\end{equation}
+The estimate is uniform in $k$ and the test.
+\end{lemma}
+\begin{proof}
+Use the middle cluster as the odd class. In $J^{\rm o}$, the two endpoint clusters
+are independent in its complement. After resolving their volume labels and contacts,
+their excess over the distinct endpoint law is precisely the deficit defining $Q$.
+Dropping $\phi$ and the modulus-one phase bounds the difference by
+$Q/(G^2\chi^3)$, which is at most $C\lambda$. There is only one odd cluster, so
+$I=I^{\rm all}=I^{\rm e}$; its Fourier representation is
+$(X_k,\mathcal B_\phi(k)X_k)$. By \eqref{cyc:parity-eq} the modulus of
+$J^{\rm o}-I$ is at most the $J^{\rm o}$ mass of
+$1-e^{-\beta W(E,A\cap C)}$, where $E$ is the middle cluster and $A,C$ are the
+endpoints. By \eqref{cyc:exchange} this is the measure in
+Lemma~\ref{cyc:kernel-bound}, of mass $\epsilon\le C\lambda^{3/5}$.
+\end{proof}
+
+
+\subsection{Boundary and deletion estimates}
+
+We now estimate the errors in \eqref{cyc:positive-sandwich}: identifications, small
+clusters, shared boundary, and deletion. The first step is to truncate volumes,
+rates and attachment factors. After truncation, contacts and unmarked leaves can be
+removed from a graph at the cost of small negative powers of $\lambda$, and only a
+few minimal graphs have to be estimated.
+
+Constants may depend on a fixed graph. Every graph below is connected and has no
+self-contacts; parallel contacts are permitted. It has $s\ge1$ contacts, a vertex
+set $\mathsf V$, and $d$ volume labels with $2\le d\le4$. Its natural non-loop unit
+is $T_s\zeta^{d-2}$. For two positions $i\ne j$ write
+$Y_{ij}=W(A_i,A_j)/(G\chi)$.
+
+\begin{lemma}[Domination of an odd-first path]\label{cyc:odd-first-domination}
+Consider a path with $s$ contacts and $d$ volume labels, with either colouring. Let
+$k_i$ be the total number of contact and volume labels at $i$, and let $\gamma>0$.
+\begin{enumerate}
+\item[(i)] For every position $i$ and every nonnegative shape function $g$,
+\[
+ \frac{J^{{\rm o},\gamma}[g(A_i)]}{T_s\zeta^{d-2}}
+ \le G^{-s}\,\widehat{\mathbb E}[Z^{k_i-2}g;Z\ge\lambda^\gamma]
+ \prod_{j\ne i}\widehat{\mathbb E}[Z^{k_j-2};Z\ge\lambda^\gamma].
+\]
+\item[(ii)] For every contact $pq$ and every nondecreasing $h\ge0$,
+\[
+ \frac{J^{{\rm o},\gamma}[h(Y_{pq})]}{T_s\zeta^{d-2}}
+ \le G^{1-s}\,\mathbb E_{\rm p}\bigl[Z_A^{k_p-2}Z_C^{k_q-2}h(Y);
+        Z_A,Z_C\ge\lambda^\gamma\bigr]
+ \prod_{j\ne p,q}\widehat{\mathbb E}[Z^{k_j-2};Z\ge\lambda^\gamma].
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Fix the labels. The test at every position other than those singled out is an
+increasing one-cluster test.
+
+(i) Restore the full-space domain of every even position other than $i$. If $i$ is
+odd, condition on $A_i$. The other odd positions are distinct clusters off $A_i$;
+by Lemma~\ref{cyc:sequential} they may be replaced by independent clusters, and then
+by full-space ones. If $i$ is even, \eqref{cyc:exchange}, with $E=A_i$ and $O$ the
+distinct odd tuple, shows that $A_i$ has its full-space law and that the odd
+positions are distinct clusters off $A_i$. They are replaced in the same way. In
+neither case was monotonicity of $g$ used. Now sum the labels along the path. A
+position with $k$ labels contributes $\chi\zeta^{k-2}\widehat{\mathbb E}Z^{k-2}$, with
+the test and cutoff inserted, and $\sum_i(k_i-2)=d-2$. Division of
+$\chi^{s+1}\zeta^{d-2}$ by the unit gives $G^{-s}$.
+
+(ii) Let $p$ be the odd one of the two positions. Restore the domains of all even
+positions other than $q$. Given the odd tuple, the function
+$h(W(A_p,A_q)/(G\chi))$ is nondecreasing in $A_q$, so the domain of $A_q$ may be
+enlarged from the complement of $S_{\rm o}$ to that of $A_p$. Finally replace the
+odd positions other than $p$ by independent full-space clusters, as in (i). The
+clusters $A_p,A_q$ are now two distinct clusters of one configuration, and the
+weights of their contact and labels form the pair law, with unit $G\chi^2$.
+\end{proof}
+
+\begin{lemma}[Truncation of a cluster graph]\label{cyc:graph-truncation}
+Fix $s,d,\gamma,P>0$. Restrict every cluster to $Z\ge\lambda^\gamma$. The genuine or
+odd-first graph mass of the event
+\[
+ \mathcal X=\{\max_iZ_i>\lambda^{-\gamma}\}
+ \cup\{\max_i(D_1(A_i)\vee D_2(A_i))>\lambda^{-3\gamma}\}
+ \cup\{\max_{ij}W(A_i,A_j)/(G\chi)>\lambda^{-\gamma}\}
+\]
+is at most $C\lambda^P T_s\zeta^{d-2}$. The odd-first assertion is needed and
+asserted only for paths and even cycles. In the last maximum $i\ne j$ are
+arbitrary positions for a genuine graph, and are joined by a contact in the
+odd-first case. For every fixed $\nu>0$, the same bound holds for the event
+$\{\max_iZ_i>\lambda^{-\nu}\}$, with the cutoff $Z\ge\lambda^\gamma$ unchanged.
+
+For a genuine graph, if it contains a cycle its full mass is at most
+$C\lambda^{1-30s\gamma}T_s\zeta^{d-2}$. If every contact lies on a cycle and
+$s\ge|\mathsf V|+1$, the stronger bound is
+$C\lambda^{1+\kappa_0-30s\gamma}T_s\zeta^{d-2}$.
+\end{lemma}
+
+The loop bounds rest on three minimal graphs. A \emph{theta graph} consists of
+three internally disjoint paths between two vertices, and a \emph{figure eight} of
+two cycles with exactly one common vertex. Two parallel contacts count as a cycle.
+
+\begin{lemma}[Loop cores]\label{cyc:loop-cores}
+For every fixed $\nu>0$ and $s$, the genuine mass, in units $T_s$, with two volume
+labels and without a volume cutoff, is at most
+\begin{enumerate}
+\item[(a)] $C\lambda^{1-\nu}$ for a cycle with $s$ contacts and labels at two
+different positions;
+\item[(b)] $C\lambda^{1+\kappa_0-\nu}$ for a theta graph with $s$ contacts and
+labels at its two branch vertices;
+\item[(c)] $C\lambda^{1+\kappa_0-\nu}$ for a figure eight with $s$ contacts and one
+label on each cycle away from the common vertex.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) By \eqref{cyc:definition} the mass is $\lambda c_{s,i}$, so this is
+\eqref{cyc:crude-bound}.
+
+(b) Let $A$ be the cluster at one branch vertex. Keep its three contacts and open the
+other $s-3$. The clusters other than $A$ merge into one cluster $H$, in which each
+opened bond separates one of the three contact ends from the label $v'$ at the other
+branch vertex. Given $A$, $H$, the three contacts and $v'$, the number of original
+tuples is therefore at most $N_*^{s-3}$. By Lemma~\ref{base:switching} the mass in
+units $T_s$ is at most
+\[
+ C\,\mathbb E_{\rm p}\bigl[Y^2(N_*/n_\chi)^{s-3}\bigr],
+\]
+where the three contacts of the pair are independently chosen with probability
+proportional to $J$, and any of them may be taken as the selecting one. On
+$(N_*/n_\chi)^{s-3}\le\lambda^{-\nu}$ use
+$\mathbb E_{\rm p}Y^2\le C\lambda^{1+\sigma}$ from
+Proposition~\ref{ana:triple-contact}, where $\sigma=8\kappa_0$. The rest is smaller
+than every fixed power, by Lemma~\ref{cyc:pair-tails}.
+
+(c) Let $A$ be the cluster at the common vertex. Keep its four contacts and open all
+others. The two cycles give two distinct clusters $H_1,H_2$ off $A$, each with two
+contacts to $A$ and a uniform label. In units $T_s$ the mass is at most a constant
+times
+\[
+ \frac1{(G\chi)^4\chi}\left\langle\sum_A
+ \mathbb E^A\sum_{H_1\ne H_2}\prod_{a=1,2}
+ W(A,H_a)^2|H_a|\Bigl(\frac{N_{*,a}}{n_\chi}\Bigr)^{s_a}\right\rangle,
+\]
+where $N_{*,a}$ is the sum of the two pivotal distances in $H_a$ from the contact
+ends to the label, and $s_1+s_2=s-4$. First restrict both pivotal factors to be at
+most $\lambda^{-\nu/2}$ and bound them by these constants. The remaining weights
+are increasing, so Lemma~\ref{cyc:sequential} replaces $H_1,H_2$ by independent
+clusters off $A$. Since
+$\mathbb E^A\sum_HW(A,H)^2|H|=(G\chi)^2|A|R_AY$, this part is at most
+\[
+ C\lambda^{-\nu}\widehat{\mathbb E}(R_AY)^2\le C\lambda^{1+\kappa_0-\nu}
+\]
+by \eqref{cyc:row-contact-eq}. On the complement one pivotal factor is large. For any
+$U\supset A$ and any $q$, Cauchy--Schwarz gives
+\begin{align*}
+ &\mathbb E^U\sum_HW(A,H)^2|H|\Bigl(\frac{N_*}{n_\chi}\Bigr)^q\\
+ &\qquad\le\left\{\mathbb E^U\sum_HW(A,H)|H|
+       \Bigl(\frac{N_*}{n_\chi}\Bigr)^{2q}\right\}^{1/2}
+ \left\{\mathbb E^A\sum_HW(A,H)^3|H|\right\}^{1/2}\\
+ &\qquad\le C_q(G\chi)^2|A|\,G^{-1/2}\,(R_AY^2)^{1/2}.
+\end{align*}
+Here the first factor is estimated by \eqref{ana:pivotal-moments}, which holds in
+every domain, and in the second the domain was enlarged for the increasing weight.
+Apply this first to $H_2$, given $A$ and $H_1$, and then to $H_1$. Markov's
+inequality with a large moment gives an arbitrary power $\lambda^{P}$ in front of
+$G^{-1}\widehat{\mathbb E}R_A(Y^2)=G^{-1}\mathbb E_{\rm p}Y^2$. This contribution is
+negligible.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{cyc:graph-truncation}]
+\emph{Step 1: a polynomial bound for genuine graphs.} We claim that for all fixed
+powers $q_i,q$ the genuine mass with the insertion
+$\prod_i(1+Z_i)^{q_i}(1+\max Y_{ij})^q$, the maximum being over the contacts, is at
+most
+\begin{equation}\label{cyc:polynomial-cost}
+ C(G^{-1}\lambda^{-\gamma})^{|\mathsf V|}T_s\zeta^{d-2},
+\end{equation}
+where $C$, but not the exponent, depends on the powers. To see this, choose a
+contact of maximal rate and a spanning tree containing it. Every discarded contact
+has at most the maximal rate. Remove successively the leaves of the tree other than
+the ends of the chosen contact. If a leaf attached to $A$ has $j$ volume labels,
+then, in the complement of the union $U$ of the other clusters, its sum is at most
+\[
+ \sum_{x\in A,\,y}J(x-y)\,\mathbb E^U\bigl[|K_y|^j(1+Z_{K_y})^{q'};
+            Z_{K_y}\ge\lambda^\gamma\bigr]
+ \le C\,G\chi\,\zeta^j\,Z_A\,G^{-1}\lambda^{-\gamma}.
+\]
+At the end there remains the pair law, with fixed powers of $Z_A$, $Z_C$ and $Y$, the
+powers of the volumes being at least $-1$. Lemma~\ref{cyc:pair-tails} proves the
+claim.
+
+\emph{Step 2: genuine tails.} Markov's inequality with a high power of $Z_i$ or
+$Y_{ij}$ and \eqref{cyc:polynomial-cost} give the volume tails, at level
+$\lambda^{-\gamma}$ or $\lambda^{-\nu}$, and the rate tails for contacts. If $ij$ is not a
+contact, bound the indicator by $\lambda^{\gamma q}Y_{ij}^q$ and add $ij$ to the graph
+as a contact, with the insertion $Y_{ij}^{q-1}$. For the attachment tails, we may take
+$\gamma<1/10$: we have $D_1,D_2\le G^{-1}\le C\lambda^{-0.287}$, so for
+$\gamma\ge1/10$ the event is empty when $L$ is large. On the complement of the volume
+and rate tails, delete contacts at a cost $\lambda^{-\gamma}$ each until a spanning tree
+remains, and then remove its leaves, by Step~1, until only position $i$ is left. The
+total cost is a fixed power of $\lambda^{-1}$, multiplying
+\[
+ \widehat{\mathbb P}\{\lambda^\gamma\le Z\le\lambda^{-\gamma},\
+       D_1\vee D_2>\lambda^{-3\gamma}\}.
+\]
+Cover the range of $Z$ by $O(\log(1/\lambda))$ dyadic shells and use
+Lemma~\ref{cyc:shell-attachment} with $\varepsilon=\gamma/2$. For
+$z\ge\lambda^\gamma/2$ its threshold is
+$1+\lambda^{-\gamma}z^{-1/2}\le1+\sqrt2\lambda^{-3\gamma/2}<\lambda^{-3\gamma}$, so each
+shell has an arbitrarily small power probability.
+
+\emph{Step 3: odd-first tails on a path.} Apply
+Lemma~\ref{cyc:odd-first-domination}(i) with $g$ the indicator of a volume or
+attachment tail at $i$. The exponents $k_j-2$ are at least $-1$, and a power $-1$
+costs only $\lambda^{-\gamma}$. The volume moments, and the shell estimate of Step~2, make
+the result smaller than any prescribed power. For the rate of a contact $pq$ apply
+part (ii) with $h(y)=1_{\{y>\lambda^{-\gamma}\}}$ and Lemma~\ref{cyc:pair-tails}.
+
+\emph{Step 4: odd-first tails on an even cycle.} Let $e'$ be a contact of minimal
+rate. If its rate is at most $G\chi\lambda^{-\gamma}$, bound its weight by this number and
+remove it. The remaining graph is a path with the same law of the clusters, and the
+event concerns a position or another contact; Step~3 absorbs the cost
+$\lambda^{-\gamma}$. If the minimal rate exceeds $G\chi\lambda^{-\gamma}$, let $e^*\ne e'$ be a
+contact whose rate is maximal among the others. Then
+\[
+ \prod_eW_e\le W_{e^*}\prod_{e\ne e'}W_e,
+\]
+and Lemma~\ref{cyc:odd-first-domination}(ii) applies to the path without $e'$, to the
+contact $e^*$, and to $h(y)=y\,1_{\{y>\lambda^{-\gamma}\}}$.
+
+\emph{Step 5: reduction to a core.} Consider a genuine graph on the complement of
+$\mathcal X$. Moving a volume label from one position to another costs at most a
+volume ratio $\lambda^{-2\gamma}$, and dropping a label costs at most $\lambda^{-\gamma}$ in the
+natural units. Thus we may leave exactly two labels at any required positions, at a
+total cost at most $\lambda^{-8\gamma}$. A contact can be deleted at a cost
+$\lambda^{-\gamma}$. An unmarked leaf attached to $A$ can then be summed, at a cost at most
+\begin{equation}\label{cyc:leaf-sum}
+ \sum_{x\in A,\,y}J(x-y)\,\mathbb P^U(|K_y|\ge\lambda^\gamma\zeta)
+ \le G\chi\lambda^{-\gamma}Z_AD(A)\le G\chi\lambda^{-5\gamma}
+ \qquad(U\supset A).
+\end{equation}
+So, given a connected subgraph with the two labels on it, choose a minimal connected
+spanning subgraph of the whole graph which contains it. First delete all other contacts, and
+then remove leaf by leaf the trees which hang from the given subgraph. There are at most $s$ removals. Reduction to a
+core therefore loses at most $\lambda^{-(5s+8)\gamma}$. With $\nu\le s\gamma$ in
+Lemma~\ref{cyc:loop-cores}, the total loss is at most $\lambda^{-30s\gamma}$.
+
+If the graph contains a cycle, take this cycle as the core and put the labels at two of
+its positions; part (a) of Lemma~\ref{cyc:loop-cores} gives the first bound. Suppose
+that every contact lies on a cycle and $s\ge|\mathsf V|+1$. Let $\mathsf C$ be a cycle.
+Not all contacts are in $\mathsf C$, and by connectedness there is a contact
+$e\notin\mathsf C$ with an end $p$ on $\mathsf C$. Follow a cycle through $e$ from $p$,
+along $e$ first, until it meets $\mathsf C$ again, at $q$. If $q\ne p$, the traversed
+path and $\mathsf C$ form a theta graph; if $q=p$, they form a figure eight. Take this
+as the core and use part (b) or (c).
+\end{proof}
+
+\begin{corollary}[Identifications]\label{cyc:identifications}
+For fixed rank $r$ and $0<\gamma\le\kappa_0/(60r)$, every identification error in
+\eqref{cyc:positive-sandwich}, with two, three or four marks, is at most
+$C\lambda^{\kappa_0/2}$ in cycle units. The marks may coincide.
+\end{corollary}
+\begin{proof}
+An identification within the parity classes creates no self-contact. The image of the
+original cycle is a closed walk which uses each of the $r$ contacts exactly once.
+Hence it is connected and every contact lies on a cycle, while the number of vertices
+is at most $r-1$. Apply the last assertion of Lemma~\ref{cyc:graph-truncation} and
+divide by the additional factor $\lambda$ in $U_r$.
+\end{proof}
+
+
+\subsubsection*{Small clusters}
+The sandwich carries the cutoff $Z\ge\lambda^\gamma$. We now bound the mass which it
+discards, first for genuine sums and then for alternating ones. The reason is that a
+position in a cycle or path typically contains a number of pivotal bonds of order
+$n_\chi$, and this is very unlikely in a cluster of much smaller volume.
+
+\begin{lemma}[Small pieces with two seeded marks]\label{cyc:small-genuine}
+For fixed $r\ge3$, two or three marks occupying at least two positions, and
+$0<\gamma\le1$, the genuine cycle mass of the event that some $Z_i<\lambda^\gamma$ is at
+most $C\lambda^{\gamma/16}$ for two marks and $C\lambda^{\gamma/32}$ for three marks, in
+cycle units. For an open path of $n$ contacts with endpoint marks the corresponding
+bound is $C\lambda^{\gamma/16}$ in $T_n$ units, or $C\lambda^{\gamma/32}$ with one further
+volume mark.
+\end{lemma}
+\begin{proof}
+Put $m=\lfloor n_\chi\lambda^{\gamma/8}\rfloor$, which is large. We separate the cuts for
+which the small piece contains few pivotal bonds from the others.
+
+\emph{Cycles, few pivotal bonds.} Fix the small position, choose a marked position
+different from it, retain the two contacts of the latter, and open all others. By
+\eqref{cyc:two-contact-measure}, the resulting two-contact measure has mass at most
+$6\lambda$. In the opened cluster $H$ the pieces are determined by $r-2$ cuts among the
+ordered pivotal bonds between $x_1'$ and $x_2'$. The choices for which the small piece
+has fewer than $4m+8$ of these bonds number at most $C_r(m+1)(1+N_*)^{r-3}$. After
+division by $n_\chi^{r-2}$ this is at most $C\lambda^{\gamma/8}$ times a fixed
+polynomial in $N_*/n_\chi$. Truncate the polynomial at $\lambda^{-\gamma/32}$, with its
+tail controlled by Lemma~\ref{cyc:pair-tails}; a third mark is truncated at the same
+level. The capped contributions are at most $C\lambda^{3\gamma/32}$ for two marks and
+$C\lambda^{\gamma/16}$ for three. The tails are smaller than the asserted bounds after
+increasing the fixed moment order.
+
+\emph{Cycles, many pivotal bonds.} For every other cut, the small piece contains at
+least $4m+8$ consecutive pivotal bonds of the connection from $x_1'$ to $x_2'$. The
+connection to the uniform label $v'$ leaves this pivotal path at one place, so at least
+$m$ consecutive ones among them lie on the pivotal path from $x_1'$ to $v'$ or on that
+from $x_2'$ to $v'$. The components between these bonds are contained in the small piece
+and have total volume at most $\lambda^\gamma\zeta$. By \eqref{ana:short-interval}, after
+summing the selecting contact as in Lemma~\ref{cyc:pair-tails}, this event has pair
+probability at most
+\[
+ CG^{-1}\bigl(G^{-1}\lambda^{-\gamma/8}\bigr)^2
+ \exp\left\{-c\frac{a_\beta m}{\sqrt{\lambda^\gamma\zeta}}\right\}
+ \le CG^{-3}\lambda^{-\gamma/4}\exp\{-cM^{-1}\lambda^{-3\gamma/8}\}.
+\]
+Here we used $\chi/(a_\beta n_\chi)=G^{-1}$ and
+$a_\beta n_\chi/\sqrt\zeta=G\chi/\sqrt\zeta=B^{-1}\ge M^{-1}$. Cauchy--Schwarz and the
+rate, pivotal and volume moments make this contribution smaller than every fixed power
+of $\lambda$. Sum over the small position.
+
+\emph{Paths.} For a path, open its $n$ contacts. Its exact measure is
+\[
+ n_\chi^{-n}\mathbb E_\bullet\binom Nn,
+ \qquad\mathbb E_\bullet f=\chi^{-1}\mathbb E\sum_{z\in K_0}f(\omega,z),
+\]
+where $N=N(0,z)$. Number the pivotal bonds $1,\ldots,N$, let $i_1<\cdots<i_n$ be the cut
+bonds, and put $i_0=0$, $i_{n+1}=N+1$. The number of cut sets with some gap
+$i_{j+1}-i_j\le m+8$ is at most $(n+1)(m+8)(N+1)^{n-1}$. Their normalized contribution
+is $O(\lambda^{\gamma/8})$, because all moments of $N/n_\chi$ under $\mathbb E_\bullet$ are
+bounded when $B\le M$. On all other cut sets a small piece realizes the event bounded by
+\eqref{ana:short-interval}. An additional normalized mark is at most the total $Z$; cap
+it at $\lambda^{-\gamma/32}$ and use a sufficiently high volume moment on its complement.
+This proves the path statements.
+\end{proof}
+
+If both marks are at the same position, no label is available in the other clusters,
+and the previous argument has to be modified.
+
+\begin{lemma}[An unseeded closing cluster]\label{cyc:small-unseeded}
+For even $r\ge6$ and $0<\gamma\le1$, the genuine cycle with both marks at one position
+has mass at most $C\lambda^{\gamma/320}$, in cycle units, on the event that any cluster has
+$Z<\lambda^\gamma$.
+\end{lemma}
+\begin{proof}
+Keep the two contacts at the doubly marked cluster $A$ and open the others into a
+cluster $H$. For a nonnegative translation-invariant test $g$ of $A=A_0$ and $H=\bigcup_{j\ne0}A_j$ alone, switching gives the exact formula
+\begin{equation}\label{cyc:unseeded-collapse}
+ c_{r;(0,0)}[g]
+ =\lambda^{-1}\int n_\chi^{-(r-2)}
+       \binom{N_H(x'_1,x'_2)}{r-2}\frac{Z_A}{Z_H}g\,d\mathcal M.
+\end{equation}
+The inverse factor $Z_H^{-1}$ is the removal of the otherwise uniform mark of $H$; it
+cannot be bounded by a positive volume moment. Put $\gamma'=\nu=\gamma/64$. We divide the
+integral into three regions.
+
+\emph{Step 1: $Z_H<\lambda^{\gamma'}$.} On a shell $h/2<Z_H\le h$, the truncated
+exponential pivotal estimate \eqref{ana:pivotal-exp} gives, for each fixed $q$,
+\[
+ \mathbb E_{\rm p}\left[
+ \left(\frac{N_H(x',v)}{n_\chi}\right)^q;
+ |H|\le h\zeta\right]
+ \le C_qG^{-1}(B\sqrt h)^q\qquad(h\zeta\ge2).
+\]
+Indeed, use the estimate before summing the selecting contact, exactly as in the last
+part of the proof of Lemma~\ref{cyc:pair-tails}. If $h\zeta<2$, then $H$ is a single
+vertex and $N_H=0$, so there is nothing to bound. The distance between the two contact
+ends is at most the sum of the two distances to the uniform mark $v$. Put
+$s_i=N_H(x'_i,v)/n_\chi$ and $g_h=Z_As_i^{r-2}1_{\{|H|\le h\zeta\}}$. H\"older's
+inequality with exponent $p_0>1$, followed by two applications of Cauchy--Schwarz, gives
+\begin{align*}
+ \int g_h\,d\mathcal M
+ \le(6\lambda)^{1-1/p_0}
+ \Bigl\{&(\mathbb E_{\rm p}Y^2)^{1/2}
+ (\mathbb E_{\rm p}Z_A^{4p_0})^{1/4}\\
+ &\times(\mathbb E_{\rm p}[s_i^{4p_0(r-2)};|H|\le h\zeta])^{1/4}
+ \Bigr\}^{1/p_0}.
+\end{align*}
+By the preceding estimate and the bounded rate and volume moments, this is at most
+\[
+ C\lambda^{1-1/p_0}G^{-1/(4p_0)}(B\sqrt h)^{r-2}.
+\]
+Since
+$N_H(x'_1,x'_2)/n_\chi\le s_1+s_2$ and $Z_H^{-1}\le2/h$ on the shell, its contribution to
+\eqref{cyc:unseeded-collapse} is at most
+\[
+ C\lambda^{-1/p_0}G^{-1/(4p_0)}B^{r-2}h^{(r-4)/2}.
+\]
+The sum over $h=2^{-j}\lambda^{\gamma'}$ converges for $r\ge6$ and is at most a constant
+times its first term. Since $B\le M$ and $G^{-1}\le C\lambda^{-0.287}$, taking
+$p_0\ge8/\gamma'$ makes its value at most $C\lambda^{\gamma'/5}$.
+
+\emph{Step 2: $Z_H\ge\lambda^{\gamma'}$ and $Z_A\le\lambda^{-\nu}$.} Here
+$|A|^2\le\lambda^{-\nu-\gamma'}|A||H|$. Resolve the mark of $H$ into the pieces formed by
+the cuts. The resulting sum is a sum of ordinary two-seeded cycles, each containing the
+original small piece. Lemma~\ref{cyc:small-genuine} gives at most
+$C\lambda^{\gamma/16-\nu-\gamma'}=C\lambda^{\gamma/32}$.
+
+\emph{Step 3: $Z_H\ge\lambda^{\gamma'}$ and $Z_A>\lambda^{-\nu}$.} Bound
+$Z_A/Z_H$ by $\lambda^{-\gamma'}Z_A$. Formula \eqref{cyc:unseeded-collapse} then has only
+positive volume powers and is an all-power tail of the two-contact measure.
+
+The first region gives the weakest exponent, $\gamma'/5=\gamma/320$.
+\end{proof}
+
+\begin{lemma}[Small alternating clusters]\label{cyc:small-alternating}
+At every even rank covered by Theorem~\ref{cyc:marked-trace}, with at most four volume
+marks, if $0<\gamma\le c_{\rm tr}$, the alternating cycle mass of
+$\min_iZ_i<\lambda^\gamma$ is at most $C\lambda^{\gamma/8}$ in cycle units.
+\end{lemma}
+\begin{proof}
+Cap each marked volume at $\lambda^{-\nu}$ with $\nu=\gamma/40$. The complementary mass is
+$O(\lambda)$ by Lemma~\ref{cyc:trace-identity}. The capped marks cost at most
+$\lambda^{-4\nu}=\lambda^{-\gamma/10}$. The final assertion of
+Theorem~\ref{cyc:marked-trace} bounds an unmarked cycle with test
+$1_{\{Z<\lambda^\gamma\}}$ by
+$C(\widehat{\mathbb P}(Z<\lambda^\gamma)+\lambda^{c_{\rm tr}})$.
+
+To bound this probability, choose an earlier susceptibility $y$ with
+$y/\chi=B\lambda^{\gamma/2}$. By window comparability $\beta_\chi-\beta_y\le2/(Gy)$, so
+$(\beta_\chi-\beta_y)\sqrt{\lambda^\gamma\zeta}\le2\sqrt\zeta/(BG\chi)=2$.
+Lemma~\ref{base:small-seed} gives
+$\widehat{\mathbb P}_\chi(Z<\lambda^\gamma)\le C y/\chi\le CM\lambda^{\gamma/2}$. After
+multiplication by $\lambda^{-\gamma/10}$ both exponents are at least $\gamma/8$. Sum over the
+fixed positions.
+\end{proof}
+
+
+\subsubsection*{Shared boundary}
+The boundary error $E_{\rm bd}$ involves an odd cluster and two even clusters which
+overlap. We first remove the rest of a path, and then estimate the short path which
+contains these three clusters.
+
+\begin{lemma}[Pruning in the odd-first law]\label{cyc:pruning}
+Let a path have $n$ contacts, at most four marks, and cutoff $Z\ge\lambda^\Gamma$, where
+$0<\Gamma\le1/10$. Let $\mathsf Q$ be a subpath with $s\ge1$ contacts containing every mark.
+If $0\le\Phi\le1$ depends on positions of $\mathsf Q$, is invariant under common
+translations, and is nondecreasing in its even sets, then, for every fixed $P$,
+\[
+ \frac{J_{\rm path}^{{\rm o},\Gamma}[\Phi]}{T_n\zeta^{d-2}}
+ \le\lambda^{-5\Gamma(n-s)}
+       \frac{J_{\mathsf Q}^{{\rm o},\Gamma}[\Phi]}{T_s\zeta^{d-2}}
+       +C\lambda^P.
+\]
+\end{lemma}
+\begin{proof}
+Use a label of $\mathsf Q$ as the root. Remove a leaf $\ell$ outside $\mathsf Q$, with
+neighbour $u$. Before this removal insert
+$\iota_u=1_{\{Z_u\le\lambda^{-\Gamma},D(A_u)\le\lambda^{-3\Gamma}\}}$.
+Lemma~\ref{cyc:graph-truncation} makes the complement smaller than any prescribed power.
+The insertion has to be made anew at each step, because $\iota_u$ is not an increasing
+test and is dropped after the leaf has been summed.
+
+If $u$ is odd, the even leaf is conditionally independent of the other even positions
+given the odd ones, and \eqref{cyc:leaf-sum} with $U=S_{\rm o}$ bounds its sum by
+$G\chi\lambda^{-5\Gamma}$. If $u$ is even, write $S'$ for the union of the odd sets other
+than $A_\ell$. Restore $A_\ell$ in the domains of every even position other than $u$;
+this increases their tests and $\Phi$. Then exchange $A_\ell$ and $A_u$ by
+\eqref{cyc:exchange}, with $\mathbb U=\mathbb Z^6\setminus S'$:
+\[
+ \pi^{\mathbb U}(A_\ell)\pi^{\mathbb U\setminus A_\ell}(A_u)
+ =\pi^{\mathbb U}(A_u)\pi^{\mathbb U\setminus A_u}(A_\ell).
+\]
+The leaf is now a cluster off $S'\cup A_u$, and \eqref{cyc:leaf-sum} applies. In both
+cases the remaining law is precisely the odd-first law of the shorter path. Repeating
+$n-s$ times proves the assertion. Choose the tail power initially as $P+n+1$; since
+$5\Gamma\le1/2$, all accumulated errors remain $O(\lambda^P)$.
+\end{proof}
+
+\begin{lemma}[Boundary of a path]\label{cyc:path-boundary}
+A path of $n\ge2$ contacts, with endpoint marks and optionally one further normalized
+volume mark, satisfies, in $T_n$ units,
+\[
+ J^{{\rm o},\Gamma}[1-e^{-\beta\mathfrak B}]
+ \le C\lambda^{1-(30n+35)\Gamma}G^{-1/2},
+ \qquad 0<\Gamma\le\frac1{1000(n+1)}.
+\]
+Both colourings are allowed.
+\end{lemma}
+\begin{proof}
+The bound on $\mathfrak B$ after \eqref{cyc:shared-boundary} and the subadditivity of
+$u\mapsto1-e^{-\beta u}$ reduce the claim to the test $f=1-e^{-\beta W(O,E\cap E')}$ for one
+odd set $O$ and two even sets $E,E'$.
+
+\emph{Step 1: reduction to a short path.} Truncate as in Lemma~\ref{cyc:graph-truncation}.
+The optional mark costs $\lambda^{-\Gamma}$, and moving the other two marks to $O,E'$ costs
+$\lambda^{-4\Gamma}$. Let $\mathsf Q$ be the shortest subpath containing $O,E,E'$, labelled
+so that $E$ is an end; it has $s\le n$ contacts. Drop the previous caps and apply
+Lemma~\ref{cyc:pruning} with $\Phi=f$, which is increasing in each even set. The pruning
+cost is $\lambda^{-5\Gamma(n-s)}$. Let $\mathsf L$ be the neighbour of $E$ in $\mathsf Q$.
+
+\emph{Step 2: a large contact at $E$.} Suppose first that
+$W(\mathsf L,E)>G^{3/2}\chi$. Drop $f$ and insert the factor
+$W(\mathsf L,E)/(G^{3/2}\chi)$, which adds a parallel contact. The graph is still
+bipartite and has $s+1$ contacts. By Proposition~\ref{cyc:comparison} its odd-first mass
+is at most the sum of its genuine mass and of the genuine masses of its even
+identifications. All these graphs contain a cycle, so Lemma~\ref{cyc:graph-truncation}
+bounds this part by
+\[
+ C\lambda^{1-30(s+1)\Gamma}/\sqrt G.
+\]
+
+\emph{Step 3: a small contact at $E$.} If $W(\mathsf L,E)\le G^{3/2}\chi$, use
+\[
+ f\le\beta\sum_{z\in E'}J_O(z)1_{\{z\in E\}}.
+\]
+Given the odd sets, summing the unmarked even endpoint $E$ with $z\in E$ costs at most
+\[
+ \sqrt G\,G\chi\,\mathbb P^{S_{\rm o}}(|K_z|\ge\lambda^\Gamma\zeta)
+ \le\sqrt G\,G\chi^2\lambda^{-\Gamma}/\zeta.
+\]
+The sum over $z$ supplies $\beta W(O,E')$. The graph with $E$ removed and this contact
+added is bipartite, has $s$ contacts, and contains a cycle. As in Step~2, its mass is at
+most $C\lambda^{1-30s\Gamma}$ in its units. The bounds $V\ge\beta^2G^2$ and $\beta\ge1/2$ give
+\[
+ \frac{\beta\sqrt G\,G\chi^2}{\zeta}
+ =\frac{\beta G^{3/2}}V\le\frac C{\sqrt G}.
+\]
+Thus this part is at most $C\lambda^{1-(30s+1)\Gamma}/\sqrt G$.
+
+Including the mark and pruning costs gives the loss
+$\Gamma+4\Gamma+5\Gamma(n-s)+30\Gamma(s+1)\le(30n+35)\Gamma$. The discarded tails are
+absorbed in this bound.
+\end{proof}
+
+\begin{proposition}[Boundary of a long cycle]\label{cyc:cycle-boundary}
+For every even $R\ge90$, put $\Gamma_R=1/(2400R)$. For $0<\gamma\le\Gamma_R$, a cycle of
+rank $R$ with two or three marks has
+\[
+ J^{{\rm o},\gamma}[1-e^{-\beta\mathfrak B}]
+ \le C_R\lambda^{1/80}
+\]
+in cycle units. Two marks are allowed on the same cluster.
+\end{proposition}
+\begin{proof}
+Since $0<\lambda<1$ and $\gamma\le\Gamma_R$, the event $Z_i\ge\lambda^\gamma$ is contained in
+$Z_i\ge\lambda^{\Gamma_R}$. The integrand is nonnegative, so it suffices to prove the
+estimate with the fixed cutoff $\Gamma_R$. As before, fix
+$f=1-e^{-\beta W(O,E\cap E')}$, and work on the complement of the all-power tails of
+Lemma~\ref{cyc:graph-truncation}. The idea is to cut the cycle at a contact of small
+rate, and to use Proposition~\ref{ana:large-contact-hs} if there is none.
+
+\emph{Step 1: a small contact away from $E,E'$.} Let $A\notin\{E,E'\}$ be an even position
+with odd neighbours $H,K$, and suppose that $W(A,H)\le\ell G\chi$, where
+$\ell=\sqrt G\lambda^{1/40}$. Move the marks to $H,K$ at a cost of at most
+$\lambda^{-6\Gamma_R}$. Remove the contact $AH$ at cost $\ell G\chi$ and sum $A$ through its
+remaining contact at cost $G\chi\lambda^{-5\Gamma_R}$. The remaining odd-first path has
+$R-2$ contacts, with test $f$ and marks at its ends; it still contains $O,E,E'$.
+Lemma~\ref{cyc:path-boundary}, together with $T_{R-2}(G\chi)^2/U_R=\lambda^{-1}$, bounds
+this part by
+\[
+ C\bigl(\lambda+\ell G^{-1/2}\lambda^{-(30R-14)\Gamma_R}\bigr).
+\]
+Since $(30R-14)\Gamma_R<1/80$, this is $O(\lambda^{1/80})$. Sum over the possible small
+contacts.
+
+\emph{Step 2: all these contacts large.} On the remaining event every contact incident
+to an even position other than $E,E'$ has rate greater than $\ell G\chi$. Drop $f$. Cut
+one contact incident to $E$, at cost $G\chi\lambda^{-\Gamma_R}$, and move the marks to the
+ends of the resulting path, at cost $\lambda^{-6\Gamma_R}$. Of its $R-1$ contacts, $R-4$ are
+restricted to be large. Restore the even domains. With the even sets fixed, the odd
+connection and large-rate tests are increasing one-cluster tests, so
+Lemma~\ref{cyc:sequential} makes the odd clusters independent, and their domains can
+then be restored. Hence all positions are now independent full-space shapes. The
+normalized path is an operator product with $R-4$ large-rate kernels $H_\ell$ and three
+unrestricted kernels, which are $G^{-1}$ times the projection onto constants. The former
+have norm at most $C\lambda^{1/20}$ by Proposition~\ref{ana:large-contact-hs}. The
+endpoint vectors are $1$, or $Z$ if a third mark is present, and have bounded $L^2$ norm.
+The contribution is therefore
+\[
+ C\lambda^{-1-7\Gamma_R}G^{-3}(C\lambda^{1/20})^{R-4}
+ \le C_R\lambda
+\]
+for fixed $R\ge90$ and sufficiently small $\lambda$, since
+$-1-7\Gamma_R-3(0.287)+86/20>1$. Summing over the finitely many triples $O,E,E'$ proves
+the bound.
+\end{proof}
+
+
+\subsubsection*{Open paths}
+The deletion error compares, at each odd position, a cluster off its two neighbours
+with the cluster off all even positions. We control the near part of this deletion by
+a mass argument: the genuine open path and its alternating version have the same mass up
+to a power, so nothing can be lost between them. For an open path with $n$ contacts, let
+$M_n$ denote its normalized genuine mass with one mark at each end, and $M_{n,j}$ its
+mass with one additional normalized mark at position $j$.
+
+\begin{lemma}[A coefficient bound]\label{cyc:coefficient-bound}
+Let $n\ge1$ and $f\in C^{n+1}([0,1])$ with $|f|\le\varepsilon$ and $|f^{(n+1)}|\le K$,
+where $0<\varepsilon\le K$. Then
+\[
+ |f^{(n)}(0)|\le C_nK^{n/(n+1)}\varepsilon^{1/(n+1)}.
+\]
+\end{lemma}
+\begin{proof}
+Use the $n$th forward difference at $0$ with spacing
+$u=(\varepsilon/K)^{1/(n+1)}/n\le1/n$. Its quotient by $u^n$ is $f^{(n)}(\theta)$ for some
+$0\le\theta\le nu$, and is at most $2^n\varepsilon u^{-n}$ in modulus. Hence
+$|f^{(n)}(0)|\le2^n\varepsilon u^{-n}+Knu$, and both terms have the asserted form.
+\end{proof}
+
+\begin{proposition}[Individual open-path laws]\label{cyc:open-path}
+For every fixed even $n\ge2$, put
+\[
+ \Gamma_n=\frac1{1000(n+1)},\qquad
+ c_n=\min\left(\frac{\Gamma_n}{32},\frac{\kappa_*}{4}\right).
+\]
+Uniformly in $0\le j\le n$,
+\begin{equation}\label{cyc:open-path-eq}
+ |M_n-1|+|M_{n,j}-1|\le C_n\lambda^{c_n}.
+\end{equation}
+The same is true with cutoff $Z\ge\lambda^{\Gamma_n}$. In the alternating law, deleting
+all even sets from each odd domain loses at most $C_n\lambda^{c_n}$, with endpoint marks
+and possibly one mark at an odd position; this holds with or without the cutoff
+$Z\ge\lambda^{\Gamma_n}$.
+\end{proposition}
+\begin{proof}
+We first find $M_n$ and the sum of the $M_{n,j}$ from the thinning of a connection. We
+then bound each $M_{n,j}$ from above by an alternating path. Since the sum is known,
+these upper bounds are matched from below.
+
+\emph{Step 1: generating functions.} Switching the $n$ contacts gives
+\[
+ M_n=n_\chi^{-n}\mathbb E_\bullet\binom Nn,
+ \qquad
+ \sum_{j=0}^nM_{n,j}=n_\chi^{-n}\mathbb E_\bullet\left[Z\binom Nn\right].
+\]
+The second identity holds because the volumes of the pieces after the cuts sum to the
+volume of the original cluster. Define, for $0\le\vartheta\le1$,
+\[
+ g(\vartheta)=\mathbb E_\bullet(1-\vartheta/n_\chi)^N,\qquad
+ h(\vartheta)=\mathbb E_\bullet[Z(1-\vartheta/n_\chi)^N].
+\]
+Then
+\[
+ g^{(n)}(0)=(-1)^nn!\,M_n,\qquad
+ h^{(n)}(0)=(-1)^nn!\sum_jM_{n,j}.
+\]
+The derivatives of each fixed order are bounded on $[0,1]$, by the pivotal and volume
+moments and $B\le M$. We claim that
+\begin{equation}\label{cyc:thinning-functions}
+ g(\vartheta)=(1+\vartheta)^{-1}+O(\lambda),\qquad
+ h(\vartheta)=(1+\vartheta)^{-2}+O(\lambda^{1/3}).
+\end{equation}
+
+The first law is \eqref{clk:scalar-thinning}. The proof of this part of Lemma~\ref{clk:thinning} uses only switching, the exact inequality
+\eqref{clk:thinning-inequality}, and the scale comparisons and the bound for $P$ in
+Lemma~\ref{base:window}. It uses no result of the present section. For the second, couple the terminal configuration to its thinning in which each open bond is kept with probability
+$1-\vartheta/n_\chi$. This is percolation at a susceptibility $y$ with
+$\chi/y=1+\vartheta+O(\lambda)$, again by \eqref{clk:scalar-thinning}. Write
+$K_0^\chi\supset K_0^y$ for the two clusters. For a connection $0\leftrightarrow z$ in the
+terminal configuration, survival of all its pivotal bonds is necessary for its survival.
+Hence the difference $d(z)$ between $(1-\vartheta/n_\chi)^{N(0,z)}$ and the conditional
+probability that $z\in K_0^y$ is nonnegative. Its total expectation is
+$\chi g(\vartheta)-y=O(\lambda\chi)$. Therefore
+\[
+ \chi\zeta h(\vartheta)
+ =\mathbb E[|K_0^\chi||K_0^y|]
+   +\mathbb E\Bigl[|K_0^\chi|\sum_{z\in K_0^\chi}d(z)\Bigr].
+\]
+In the last term cap $|K_0^\chi|/\zeta$ at $\lambda^{-1/2}$. The capped part is
+$O(\lambda^{-1/2}\zeta\cdot\lambda\chi)$, and on the tail $\sum_zd(z)\le|K_0^\chi|$ and a
+volume moment give the same bound $O(\chi\zeta\sqrt\lambda)$. For the first term,
+Lemma~\ref{base:future-volume} gives
+\[
+ \mathbb E[|K_0^\chi||K_0^y|]
+ =\chi\zeta_y\widehat{\mathbb E}_y[Z D_{\log y,t}],
+ \quad
+ \|D_{\log y,t}-1\|_2\le C\sqrt{\lambda/G}\le C\lambda^{0.356}.
+\]
+The time difference is bounded, so $\zeta_y/\zeta=(y/\chi)^2(1+O(\lambda))$.
+Cauchy--Schwarz now gives the second part of \eqref{cyc:thinning-functions}.
+
+Apply Lemma~\ref{cyc:coefficient-bound} to the differences between $g,h$ and their
+limits, with a constant $K$ and with $\varepsilon=C\lambda$, respectively
+$\varepsilon=C\lambda^{1/3}$. The $n$th derivatives of the limits at $0$ are $(-1)^nn!$ and
+$(-1)^n(n+1)!$. Consequently
+\begin{equation}\label{cyc:path-sum}
+ |M_n-1|\le C_n\lambda^{1/(n+1)},
+ \qquad
+ \left|\sum_{j=0}^nM_{n,j}-(n+1)\right|
+ \le C_n\lambda^{1/(3(n+1))}.
+\end{equation}
+
+\emph{Step 2: alternating representations.} Fix $j$ and colour the path so that position
+$j$ is odd. Resolve the translations of the even shapes as in the proof of
+Lemma~\ref{cyc:trace-identity}. The increments of an open path are summed without a
+constraint, so there is no frequency integral, and each block enters at zero frequency; put
+$\mathcal B=\mathcal B_0$. The end cluster with a contact and a volume label carries the
+volume-biased law, which gives the vector $1$. If the two ends are even, there are $n/2$ odd positions, and
+each is one block. The alternating masses without and with the mark at $j$ are
+\[
+ (1,\mathcal B^{n/2}1),\qquad
+ (1,\mathcal B^a\mathcal B_Z\mathcal B^b1),\quad a+b+1=n/2 .
+\]
+If the ends are odd, an end cluster is attached to one even neighbour $A$ only. With one
+label, respectively with two, its sum is
+\[
+ \mathbb E^A\sum_CW(A,C)|C|=G\chi|A|\,D_1(A),\qquad
+ \mathbb E^A\sum_CW(A,C)|C|^2=G\chi\zeta|A|\,D_2(A).
+\]
+There are $n/2-1$ blocks between the $n/2$ even positions, and the masses with the
+additional mark at an end or at an interior odd position are
+\[
+ (D_2,\mathcal B^{n/2-1}D_1),\qquad
+ (D_1,\mathcal B^a\mathcal B_Z\mathcal B^bD_1),\quad a+b+1=n/2-1 .
+\]
+
+\emph{Step 3: their upper bounds.} At zero frequency
+$\mathcal B=\Pi_0+O_{\rm op}(\lambda^{\kappa_*})$, $D_1=1+O_{L^2}(\lambda^{1/2})$, and
+$D_2=1+\gamma_V/3+O_{L^2}(\lambda^{1/2})$. Every vector $\mathcal B^a1$ or
+$\mathcal B^aD_1$ is consequently $1+O_{L^2,n}(\lambda^{\kappa_*})$, which settles the
+expressions without $\mathcal B_Z$. In the others cap $Z$ at
+$\Lambda=\lambda^{-\kappa_*/16}$. The tail is $O(\lambda^2)$ by \eqref{cyc:marked-hs}, and
+$\|\mathcal B_{Z1_{Z\le\Lambda}}\|\le2\Lambda$ since the kernels are nonnegative. For the
+constant matrix coefficient, \eqref{cyc:marked-boundary} and positivity of the remainder
+give
+\[
+ (1,\mathcal B_{Z1_{Z\le\Lambda}}1)
+ \le\widehat{\mathbb E}[Z\,1_{\{Z\le\Lambda\}}D_1^2]
+ \le1+C\Lambda\sqrt{\eta_1}+C\Lambda\eta_1.
+\]
+Thus every alternating mass is at most $1+O_n(\lambda^{\kappa_*/4})$.
+
+\emph{Step 4: conclusion for the masses.} Insert the cutoff $\Gamma_n$ and apply the upper
+bound in \eqref{cyc:positive-sandwich}. The cutoff costs $C\lambda^{\Gamma_n/32}$ by
+Lemma~\ref{cyc:small-genuine}. The boundary error is bounded by
+Lemma~\ref{cyc:path-boundary}; its exponent exceeds $1/2$, because
+$(30n+35)\Gamma_n<0.035$ and $G^{-1/2}\le C\lambda^{-0.144}$. Hence each
+$M_{n,j}\le1+C_n\lambda^{c_n}$. Subtract the other $n$ upper bounds from
+\eqref{cyc:path-sum} to obtain the matching lower bound. The cutoff version follows from
+the small-piece bound.
+
+\emph{Step 5: the deletion loss.} The upper bound in the proof of
+Proposition~\ref{cyc:comparison} gives
+$G^{\Gamma_n}\le I^{{\rm all},\Gamma_n}+E_{\rm bd}$. Here
+$G^{\Gamma_n}\ge1-C_n\lambda^{c_n}$ by Step~4, whereas
+$I^{\rm e}\le1+C_n\lambda^{\kappa_*/4}$ by Step~3. Therefore
+\[
+ I^{\rm e}-I^{{\rm all},\Gamma_n}\le C_n\lambda^{c_n}.
+\]
+Both $I^{\rm e}-I^{\rm all}$ and
+$I^{{\rm e},\Gamma_n}-I^{{\rm all},\Gamma_n}$ are nonnegative and at most the left side.
+\end{proof}
+
+
+\subsubsection*{Distant deletions}
+In an alternating cycle we bound the mass of configurations in which a simple open path between labels of an odd cluster meets a distant even cluster. We count vertices on these paths with weights $F$ at the two even neighbours of the odd cluster. One ordering of the vertices leads to the marked block $\mathcal B_Z(0)$, so we first bound this operator.
+
+\begin{lemma}[The volume-marked block]\label{cyc:volume-endpoint}
+The operator $\mathcal B_Z(0)$ is bounded on $L^2(\widehat{\mathbb P})$ uniformly in $t$.
+In particular $(F,\mathcal B_Z(0)F)\le C$ for the function $F$ of
+Lemma~\ref{cyc:endpoint-runs}.
+\end{lemma}
+\begin{proof}
+Let $\mathsf K(A,C)\ge0$ be the kernel of $\mathcal B_Z(0)$. By \eqref{cyc:marked-kernel}
+and symmetry,
+\begin{equation}\label{cyc:volume-kernel}
+ \mathsf K(A,C)\le G^{-1}\min\{D_2(A),D_2(C)\}.
+\end{equation}
+We estimate its row sums $b=\mathsf K1$, apply Schur's test where $b\le2$, and use the
+Hilbert--Schmidt norm on the exceptional rows.
+
+\emph{Step 1: rows.} Apply \eqref{cyc:marked-boundary} to $Z\wedge n$, whose boundary
+remainder is nonnegative, and let $n\to\infty$. Since $T_01=D$, this gives
+\[
+ b\le T_0(ZD)\le T_0Z+T_0(Z|D-1|)=D_2+\rho,\qquad \rho:=T_0(Z|D-1|).
+\]
+By symmetry of $T_0$ and H\"older's inequality,
+\[
+ \widehat{\mathbb E}\rho=\widehat{\mathbb E}[DZ|D-1|]
+ \le\|Z\|_4\|D\|_4\|D-1\|_2\le C\sqrt\lambda .
+\]
+Here $\|D-1\|_2^2=\eta_1\le\lambda$. On $\{D>2\}$ we have $D\le2(D-1)$ and
+$D\le G^{-1}$, so
+$\widehat{\mathbb E}D^4\le16+4G^{-2}\eta_1\le C$. Also
+$\widehat{\mathbb E}|D_2-1|\le|\gamma_V|/3+\sqrt{\eta_2}\le C\sqrt\lambda$.
+
+\emph{Step 2: exceptional rows.} Let $U=\{b>2\}$. There $b\le2(b-1)$, and
+$(b-1)_+\le|D_2-1|+\rho$, whence
+\[
+ \widehat{\mathbb E}[b;U]\le C\sqrt\lambda .
+\]
+Bound one factor of $\mathsf K^2$ by $G^{-1}D_2(C)$ if $D_2(C)\le2$, and both factors if
+$D_2(C)>2$, where $D_2(C)\le2(D_2(C)-1)$. This gives
+\[
+ \mathsf K(A,C)^2\le2G^{-1}\mathsf K(A,C)+4G^{-2}(D_2(C)-1)^2 .
+\]
+Integrate over $A\in U$ and all $C$. The mean of $(D_2-1)^2$ is
+$\eta_2+\gamma_V^2/9\le C\lambda$, so
+\[
+ \|1_U\mathsf K\|_{\rm HS}^2
+ \le C\left(\frac{\sqrt\lambda}G+\frac\lambda{G^2}\right)\le C,
+\]
+since $G\ge c\lambda^{0.287}$.
+
+\emph{Step 3: the norm.} The kernel $1_{U^c}\mathsf K1_{U^c}$ has row and column sums at
+most $2$, so its norm is at most $2$ by Schur's test. The parts $1_U\mathsf K$ and
+$1_{U^c}\mathsf K1_U$ have norm at most $\|1_U\mathsf K\|_{\rm HS}$. Hence
+$\|\mathcal B_Z(0)\|\le2+2\|1_U\mathsf K\|_{\rm HS}\le C$. The last assertion follows from
+$\widehat{\mathbb E}F^2\le C$.
+\end{proof}
+
+\begin{lemma}[Separated path intersection]\label{cyc:intersection}
+Consider an alternating cycle with at most four volume marks, each position carrying at
+most two. Let $j$ be odd and $l$ even, and suppose both arcs between them contain at least
+$449$ blocks. Let $\Gamma_j$ be the union of the simple paths in $A_j$ between its contact
+and volume labels. One additional vertex of $A_j$ may be summed with weight
+$\lambda^{-\gamma}/\zeta$; it then counts as one of these labels. Then
+\[
+ I^{\rm e}[1_{\{\Gamma_j\cap A_l\ne\varnothing\}}]
+ \le C\lambda^{2/5-22\gamma}
+\]
+in cycle units, for $0<\gamma\le1/100$.
+\end{lemma}
+\begin{proof}
+\emph{Step 1: detaching the two runs.} Cap $Z$ at $\lambda^{-\gamma}$ at every marked
+position and at position $j$; by Lemma~\ref{cyc:trace-identity} this costs $O(\lambda)$.
+Drop all marks except those needed in $\Gamma_j$, losing at most $\lambda^{-4\gamma}$. Keep
+the block at $j$ with its even neighbours $E,E'$, and the shape $A_l$. The two
+complementary runs have at least $448$ blocks. Lemma~\ref{cyc:endpoint-runs} bounds their
+spatial kernels by $C\xi^{-6}F(E')F(A_l)$ and $C\xi^{-6}F(A_l)F(E)$. For fixed shapes the
+sum over translations of $A_l$ of the intersection count $|\Gamma_j\cap A_l|$ is
+$|\Gamma_j||A_l|$. After the overall Fourier normalization this leaves
+\begin{equation}\label{cyc:intersection-reduced}
+ C\xi^{-6}\zeta\,
+ \widehat{\mathbb E}[F^2Z]\;
+ \widehat{\mathbb E}^{\otimes2}
+ \left[F(E)F(E')\frac{\Gamma^\#(E,E')}{G^2\chi|E||E'|}\right]
+\end{equation}
+times the losses. Here $\Gamma^\#(E,E')$ is the middle-block sum, including the sum over
+relative translations of $E,E'$, of the number of vertices in the path union; labels at
+$j$ are normalized by $\zeta^{-1}$.
+
+\emph{Step 2: a single base point.} Let $b$ and $c$ be the contact ends in $A_j$ of the
+contacts with $E$ and $E'$. Every simple path $\mathsf p$ between two labels lies in the
+union of simple paths from $b$ to these labels. Indeed, follow a path from $b$ to its
+first vertex on $\mathsf p$ and continue along $\mathsf p$ in either direction. One of the
+two resulting simple paths contains any specified vertex of $\mathsf p$. It is therefore
+enough to count the vertices $u$ on simple paths from $b$ to $c$, and on simple paths from
+$b$ to one volume label $v$, with $c$ in the same cluster.
+
+\emph{Step 3: paths from $b$ to $c$.} A vertex $u$ on such a path has disjoint connections
+$b\leftrightarrow u$ and $u\leftrightarrow c$. By the BK inequality, and enlarging domains,
+their probability is at most the product of the two-point functions off $E$ and off $E'$.
+Summing the two attachment rows gives the contribution
+$(G\chi)^2|E||E'|D(E)D(E')$ to $\Gamma^\#$. The corresponding part of the last
+expectation in \eqref{cyc:intersection-reduced} is at most
+\[
+ \chi\,(F,D)^2\le C\chi .
+\]
+
+\emph{Step 4: paths from $b$ to $v$.} Take a simple path from $b$ to $v$ through $u$, and
+follow an open path from $c$ to its first vertex $y$ on it. We distinguish the position of
+$y$.
+
+If $y$ lies between $u$ and $v$, or $y=u$, then $b\leftrightarrow u$ occurs disjointly from
+the event that $u,c,v$ are connected. Sum over $b$ and over $u$ off $E$, and over $v$, $c$
+and the translation off $E'$. This gives at most
+\[
+ G\chi|E|D(E)\cdot G\chi\zeta|E'|D_2(E'),
+\]
+and after normalization of the label $v$ the contribution to the last expectation in
+\eqref{cyc:intersection-reduced} is at most $\chi(F,D)(F,D_2)\le C\chi$.
+
+If $y$ lies between $b$ and $u$, the event that $b,c,u$ are connected occurs disjointly
+from $u\leftrightarrow v$. We keep the triple together to obtain the uniform bound in the marked-block normalization. The sum over $v$ is at most $\chi$. The sum over
+$u$, the contacts and the translation $z$ of $E'$ is then
+\[
+ \sum_z\mathbb E^{E\cup(E'+z)}\sum_CW(E,C)W(C,E'+z)|C|
+ =\zeta\,G^2\chi|E||E'|\,\mathcal B_Z(0)(E,E').
+\]
+After normalization of the label $v$, the contribution to the last expectation is at most
+$\chi(F,\mathcal B_Z(0)F)$, which is at most $C\chi$ by Lemma~\ref{cyc:volume-endpoint}.
+
+\emph{Step 5: exponents.} We have
+$\widehat{\mathbb E}[F^2Z]\le C\lambda^{-\gamma}$: on $Z\le\lambda^{-\gamma}$ use the second
+moment of $F$, and on the complement use $F\le CG^{-2}$ and a high volume moment. A volume
+label at $j$ which is not an endpoint costs at most $\lambda^{-\gamma}$ after the cap, and
+the weight of the additional vertex contains a further factor $\lambda^{-\gamma}$. Together
+with the marks elsewhere, all losses are at most $\lambda^{-8\gamma}$. Finally
+\[
+ \frac{\zeta\chi}{\xi^6}=\frac{\lambda}{C_4V}\le C\lambda^{0.426},
+\]
+because $V\ge\beta^2G^2\ge c\lambda^{0.574}$. The result is at most
+$C\lambda^{0.426-8\gamma}+C\lambda$, which is stronger than the assertion.
+\end{proof}
+
+\begin{lemma}[A local cycle test]\label{cyc:local-test}
+Let $\mathsf Q$ be $q+1$ consecutive positions, with $q$ even and both ends even, inside a
+cycle of rank $r\ge\max(1424,q+896)$. Let $0\le f\le1$ depend only on its sets, odd internal
+configurations, contact labels, and independent auxiliary randomness, but not on the volume
+labels, and be invariant under common translations. Let $a(f)$ be its alternating open-path mass in $T_q$ units with one
+mark at each end. For any fixed $\nu>0$, an alternating cycle with at most four volume marks
+satisfies
+\[
+ I^{\rm e}[f]\le C\left\{\lambda+
+ \lambda^{-4\nu}\left(\sqrt{a(f)}+\lambda^{c_{\rm tr}}\right)\right\}.
+\]
+\end{lemma}
+\begin{proof}
+Cap all marks at $\lambda^{-\nu}$; the tail costs $O(\lambda)$ and the cap costs
+$\lambda^{-4\nu}$, after which the cycle is unmarked. Let $b\ge1$. At either endpoint of
+$\mathsf Q$, the single-shape-test clause of Theorem~\ref{cyc:marked-trace} gives mass at
+most $C(b^{-2}+\lambda^{c_{\rm tr}})$ to $F>b$, because $\widehat{\mathbb E}F^2\le C$. On the
+complement, the remaining run has $(r-q)/2\ge448$ blocks, so its spatial kernel is at most
+$Cb^2\xi^{-6}$ by Lemma~\ref{cyc:endpoint-runs}. After summing the open kernel over
+$\mathsf Q$, the cycle is bounded by $Cb^2a(f)$. Altogether the capped and unmarked mass is
+at most
+\[
+ C\bigl(b^{-2}+\lambda^{c_{\rm tr}}+b^2a(f)\bigr).
+\]
+For $0<a(f)\le1$ choose $b=a(f)^{-1/4}$. For $a(f)=0$ let $b\to\infty$. For $a(f)>1$ use the
+bounded unmarked trace.
+\end{proof}
+
+\begin{proposition}[All-even deletion]\label{cyc:deletion}
+Put $q_0=1794$ and
+\[
+ \gamma_* =\min\{c_{\rm tr},c_{q_0}/2,1/1000\}.
+\]
+At every even rank $r\ge2700$, with at most four volume marks, each position carrying at
+most two, and $0<\gamma\le\gamma_*$,
+\[
+ 0\le I^{{\rm e},\gamma}-I^{{\rm all},\gamma}
+ \le C_r\lambda^{\gamma/9}
+\]
+in cycle units.
+\end{proposition}
+\begin{proof}
+Use the same independent even shapes and, at each odd position $j$, the same
+configuration for all domain restrictions. Let $b$ and $c$ be the two contact labels at $j$.
+Let $O_j$ be the cluster of $b$ off the two neighbours of $j$, $O_j^{\rm near}$ the cluster of
+$b$ after deleting all even positions within cyclic distance $897$, and $O_j^{\rm all}$ the
+cluster of $b$ after all even sets have been deleted. The last two are empty if $b$ itself is
+deleted. None of these sets depends on the volume labels. We say that a label at $j$ is lost
+in a restricted cluster if it does not belong to it. Put
+$m=\lambda^\gamma\zeta$. A configuration contributes to the deletion error only if, at some
+$j$, a label is lost in $O_j^{\rm all}$ or $|O_j^{\rm all}|<m$. The loss is due to small clusters, to the near deletion, or to the far
+deletion.
+
+\emph{Step 1: small clusters.} First discard $|O_j|<4m$ for any $j$.
+Lemma~\ref{cyc:small-alternating}, with the harmless fixed factor four in its cutoff,
+bounds this by $C\lambda^{\gamma/8}$.
+
+\emph{Step 2: near deletion.} For $|O_j|\ge4m$, failure of the near restriction is charged
+to the two local tests
+\[
+ f_1=1_{\{b\notin O_j^{\rm near}\text{ or }c\notin O_j^{\rm near}\}},
+ \qquad
+ f_2=1_{\{|O_j|\ge4m\}}\frac{|O_j\setminus O_j^{\rm near}|}{|O_j|}.
+\]
+Both are invariant under common translations. They are functions of the sets, of the internal
+configuration of $O_j$ and of its contact labels, and do not depend on the volume labels. If
+the volume falls below $2m$, then at least
+half of $O_j$ is lost, and the indicator of this event is at most $2f_2$. For the loss of a
+volume label, fix the sets and the contact labels and sum over the volume labels at $j$. Losing one
+normalized volume mark costs at most $Z_jf_2$, and losing either of two costs at most
+$2Z_j^2f_2$. Thus the near loss is bounded by the ordinary marked measures with tests $f_1$
+and $4f_2$.
+
+These tests depend only on the $q_0+1$ positions $j-897,\ldots,j+897$, whose ends are even.
+Consider the open path on these positions. For this path $O_j^{\rm near}$ is the cluster
+after deletion of all even sets, so Proposition~\ref{cyc:open-path} gives
+$a(f_1)\le C\lambda^{c_{q_0}}$. Since $|O_j|\ge4m$ on the support of $f_2$,
+\[
+ f_2\le\frac{\lambda^{-\gamma}}4\,\frac{|O_j\setminus O_j^{\rm near}|}\zeta ,
+\]
+and an additional volume mark at $j$ is lost whenever it lies in
+$O_j\setminus O_j^{\rm near}$. Hence the same proposition, with this additional mark, gives
+$a(f_2)\le C\lambda^{c_{q_0}-\gamma}\le C\lambda^{c_{q_0}/2}$. Use Lemma~\ref{cyc:local-test}
+with $\nu=c_{q_0}/64$. The near loss is at most
+\[
+ C\left[\lambda+
+ \lambda^{-c_{q_0}/16}
+ (\lambda^{c_{q_0}/4}+\lambda^{c_{\rm tr}})\right]
+ \le C\lambda^{\gamma/4}.
+\]
+Here $c_{\rm tr}\ge c_{q_0}/4$, since $c_{q_0}\le1/(32000\cdot1795)$, and
+$\gamma\le c_{q_0}/2$.
+
+\emph{Step 3: far deletion.} Suppose that all labels lie in $O_j^{\rm near}$ and
+$|O_j^{\rm near}|\ge2m$. If a label is lost in $O_j^{\rm all}$, then every simple path in
+$O_j^{\rm near}\subset O_j$ from $b$ to this label intersects a far even set, that is, one at
+cyclic distance at least $899$; if the label is $b$, the path is the single vertex $b$. If the
+volume falls below $m$, at least $m$ vertices $w$ are
+lost, each because every path in $O_j^{\rm near}$ from $b$ to $w$ intersects a far
+even set. This event is at most the sum over $w\in O_j$, with weight
+$m^{-1}=\lambda^{-\gamma}/\zeta$, of the indicators of such intersections. Each arc to a far
+set contains the required $449$ blocks. Lemma~\ref{cyc:intersection} bounds every such
+charge by $C\lambda^{2/5-22\gamma}$. Sum over the fixed pairs of positions.
+
+All three contributions are at most $C_r\lambda^{\gamma/9}$.
+\end{proof}
+
+
+\subsubsection*{The comparison theorem}
+We collect the estimates. The rank bound $2700$ is dictated by the length
+$q_0+896=2690$ in Lemma~\ref{cyc:local-test}. The number of marks and the separation of the
+tests are those needed in Theorem~\ref{cyc:marked-trace} and in Section~\ref{clk:section}.
+
+\begin{theorem}[Finite decorated-cycle catalogue]\label{cyc:catalogue}\label{cyc:decorated}
+Fix a finite collection of even ranks $r\ge2700$. At each rank allow at most four volume
+marks, at most two at any one position; the two mandatory marks may coincide. Allow at most
+three pivotal tests at odd unmarked positions, with unmarked even neighbours and no two
+tested odd positions at distance two. Each test takes values in $[0,1]$ and is nonincreasing
+in the pivotal distance between its contact labels. Fix $\gamma\le\gamma_*$ small enough for
+the finitely many identification and boundary estimates; it suffices that
+$\gamma\le\min\{\kappa_0/(60r),1/(2400r)\}$ for every rank $r$ in the collection. Then every
+genuine small-cluster, alternating small-cluster, identification, shared-boundary, and
+deletion error is $O(\lambda^c)$ for one $c>0$ depending only on this finite catalogue and on
+$\gamma$.
+
+Consequently the upper inequality of \eqref{cyc:positive-sandwich} holds, without cutoff and
+up to $C\lambda^c$, for every jointly nonincreasing function of the selected pivotal
+distances with values in $[0,1]$, uniformly after insertion of a fixed label weight
+$0\le b\le1$. The untested total masses have a matching lower bound. For $b=1$ and a product
+of individual tests which satisfy the scalar approximation in Theorem~\ref{cyc:marked-trace}, the
+alternating quantity is evaluated by that theorem. Its dominated shape-mark and
+two-frequency versions are given there and in Proposition~\ref{cyc:phased-trace}.
+\end{theorem}
+
+A two-sided assertion for tested cycles does not follow from
+\eqref{cyc:positive-sandwich} by dropping the test from the deletion term. It requires the
+quantitative transfer in Lemma~\ref{clk:monotone-transfer}.
+
+\begin{proof}
+\emph{Step 1: two and three marks.} These are covered by the preceding estimates. Since no
+position has more than two marks, three marks occupy at least two positions, and
+Lemma~\ref{cyc:small-genuine} applies to the genuine small clusters. The same holds for two
+marks at different positions. Two marks on the same cluster are covered by
+Lemma~\ref{cyc:small-unseeded}, and cannot be obtained by dropping a mark from a seeded
+placement. The remaining errors are bounded by Lemma~\ref{cyc:small-alternating},
+Corollary~\ref{cyc:identifications}, and Propositions~\ref{cyc:cycle-boundary}
+and~\ref{cyc:deletion}, which count labels and allow this placement.
+
+\emph{Step 2: four marks.} Corollary~\ref{cyc:identifications},
+Lemma~\ref{cyc:small-alternating} and Proposition~\ref{cyc:deletion} were proved for four
+marks. There remain the genuine small-cluster error and the boundary error, both of which
+are integrals over cycles without identifications. Remove one label, at position $j$ say,
+so that the three retained labels still occupy at least two positions; this is possible
+because no position has more than two marks. Let $\nu>0$ be less than half the smallest
+exponent obtained in Step~1 for three marks. On $Z_j\le\lambda^{-\nu}$ the four-mark error is
+at most $\lambda^{-\nu}$ times the corresponding three-mark error.
+
+On $Z_j>\lambda^{-\nu}$ consider first the genuine cycle. Retain the two contacts at $A_j$
+and open all other contacts. Let $a_j\in\{1,2\}$ be the number of marks at $j$. The
+remaining weight, in normalized units, is at most
+\[
+ \lambda^{-1}\int
+ (1+N_*/n_\chi)^{r-2}
+ Z_A^{a_j-1}Z_H^{3-a_j}1_{\{Z_A>\lambda^{-\nu}\}}\,d\mathcal M .
+\]
+All volume powers are nonnegative, and Lemma~\ref{cyc:pair-tails} makes it smaller than any
+prescribed power. For the boundary error drop the factor $1-e^{-\beta\mathfrak B}$ and use the
+odd-first tail of Lemma~\ref{cyc:graph-truncation} with the cutoff $\lambda^\gamma$ and the
+independent level $\lambda^{-\nu}$. Two parameters are needed here: the three-mark exponent is
+at most $\gamma/32$, so $\nu<\gamma$. Take the minimum of the finitely many resulting
+exponents.
+
+\emph{Step 3: tests.} Opening bonds, or enlarging a configuration, can only decrease the
+number of pivotal bonds between labels which are already connected. Indeed, let a bond be
+pivotal for such a connection in the larger configuration. Its removal disconnects the
+labels there, and hence also in the smaller configuration, so it is open and pivotal in the
+smaller configuration. Extend a nonincreasing test of the pivotal distances by zero when its
+labels are disconnected. The resulting function of the clusters is increasing. The tested
+positions are odd, so the joint version of the upper inequality in
+Proposition~\ref{cyc:comparison} applies. Label weights are inserted before all comparisons
+and are bounded by one in the errors. The cutoff is removed from the genuine mass by the
+small-cluster estimate, and from the upper bound by positivity.
+
+Taking all tests equal to one, and using in addition the deletion and identification errors
+and the alternating small clusters, gives the lower comparison of total masses. The
+alternating evaluation uses the separation of tests in the statement and their product form; no
+evaluation is asserted for a general joint test or label weight, or for arbitrary phase or
+inverse-volume decorations.
+\end{proof}
+
+
+\subsection{Evolution of finite cycles}
+
+Theorem~\ref{cyc:decorated} evaluates cycles of large even rank. We now go down to the
+small ranks. Differentiation in $\beta$ merges clusters; a merger at a position of a cycle
+either splits this position into two, which increases the rank by one, or adds volume to a
+mark. This gives a linear system which expresses the rank-$r$ cycles through those of rank
+$r+1$, with a small remainder. The system is stable in the direction of decreasing rank,
+and its stationary solution is the family $k_r$.
+
+Write $c_{r,i}=C_{r;(0,i)}/U_r$ for two distinct marked positions, and write
+$c_{r;\mathbf i}=C_{r;\mathbf i}/(U_r\zeta)$ for three marks occupying at least two
+positions. Set
+\[
+ k_{r;\mathbf i}=\begin{cases}
+ k_{r+1},&\text{three distinct positions},\\
+ k_r+2k_{r+1},&\text{one position doubled}.
+ \end{cases}
+\]
+In a cycle let $\mathsf S_j=\bigcup_{l\ne j}A_l$, and put
+\[
+ \rho_m(A,S)=D_m(A)-\widehat{\mathbb E}D_m-L_m(A,S)\qquad(m=1,2).
+\]
+Recall that $\widehat{\mathbb E}D_1=1$ and $\widehat{\mathbb E}D_2=1+\gamma_V/3$.
+
+\begin{proposition}[Cycle generator and its remainder]\label{cyc:generator}
+For two marks the exact equation is
+\begin{equation}\label{cyc:generator-two}
+ \partial_\beta C_{r,i}
+ =2G\chi C_{r,i}+(i+1)C_{r+1,i+1}+(r-i+1)C_{r+1,i}+E_{r,i},
+\end{equation}
+where
+\[
+ E_{r,i}=G\chi\sum_{j\in\{0,i\}}
+ \left\langle\!\left\langle\sum |A_0||A_i|W_\circ\rho_1(A_j,\mathsf S_j)
+ \right\rangle\!\right\rangle
+ -\left\langle\!\left\langle\sum |A_0||A_i|W_\circ
+      \sum_{j<l}W(A_j,A_l)\right\rangle\!\right\rangle.
+\]
+For three distinct marks, $3G\chi C_{r;\mathbf i}$ replaces the first term and there are
+$r+3$ rank-$(r+1)$ terms, obtained by splitting a position and distributing its labels; the
+residual has one term with $\rho_1$ for each of the three marks. For a doubled mark the
+exact terms are $3G\chi C_{r;\mathbf i}$, $r+2$ rank-$(r+1)$ terms retaining a double mark,
+two terms with three distinct marked positions, and $G\chi\zeta(1+\gamma_V/3)C_{r,i}$. If
+the double mark is at $0$ and the single one at $i$, its residual is
+\begin{align*}
+ G\chi\Bigl\langle\!\Bigl\langle\sum W_\circ\bigl[&
+   2|A_0|^2|A_i|\rho_1(A_0,\mathsf S_0)+|A_0|^2|A_i|\rho_1(A_i,\mathsf S_i)\\
+ &+\zeta|A_0||A_i|\rho_2(A_0,\mathsf S_0)\bigr]\Bigr\rangle\!\Bigr\rangle
+\end{align*}
+minus the chord term, which has the same extra contact as above. For every fixed finite
+rank range there is $c>0$ such that
+\begin{equation}\label{cyc:generator-error}
+ \frac{|E_{r,i}|}{G\chi U_r}
+ +\frac{|E_{r;\mathbf i}|}{G\chi U_r\zeta}
+ \le C\lambda^{2c}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+\emph{Step 1: the exact equation.} Apply the merger generator to the tuple sum on a finite
+graph. A tuple containing both merging clusters disappears, giving the chord loss. If
+exactly one merging cluster is at position $j$, expand its two incident contact sums on the
+union. The two cross terms place the two pre-merger clusters consecutively and give the
+rank-$(r+1)$ cycles. Each unmarked position contributes one such term. A marked position
+contributes two, according to which of the two clusters carries its mark. Thus the arc from
+$0$ to $i$ is lengthened by $i+1$ of these terms: $i-1$ from its interior and one from each
+end. The complementary arc gives $r-i+1$.
+
+If both contacts stay on the old cluster $A_j$ and the mark is in the newly attached
+cluster, the conditional expectation of the sum of $W(A_j,F)|F|$ over the exterior
+clusters $F$ is
+\[
+ G\chi|A_j|\bigl(D_1(A_j)-L_1(A_j,\mathsf S_j)\bigr).
+\]
+Its mean-one part gives $G\chi C_{r,i}$ for each mark, and the rest gives the displayed
+residual. If the mark stays on the old cluster as well, nothing has changed except for the
+merger rate, which cancels against the loss term of the generator.
+
+With three distinct marks the same expansion gives one additional term for each label, so
+there are $r+3$ terms. At a doubled position use
+$(|A|+|F|)^2=|A|^2+2|A||F|+|F|^2$, where $F$ is the attached cluster. The cross-contact
+terms give $r+2$ doubled placements and two separated ones. For the same-contact term $|F|^2$
+the conditional expectation of the sum of $W(A,F)|F|^2$ is
+$G\chi\zeta|A|(D_2(A)-L_2(A,\mathsf S))$, and the part $\widehat{\mathbb E}D_2=1+\gamma_V/3$ of
+$D_2$ gives the stated two-mark source. This accounts for every term of the expansion and its
+multiplicity. Polynomial volume domination permits exhaustion of the lattice.
+
+\emph{Step 2: attachment residuals.} To bound a residual at position $0$, retain the two
+contacts of $A_0=A$ and open the other $r-2$ contacts. The deleted union $\mathsf S_0$
+becomes the other collapsed cluster $H$, so the loss is exactly $L_m(A,H)$. By
+\eqref{cyc:collapse} the normalized residual is at most
+\begin{equation}\label{cyc:residual-integral}
+ \lambda^{-1}\int (1+N_*/n_\chi)^{r-2}
+       (|D_m(A)-\widehat{\mathbb E}D_m|+L_m(A,H))\,d\mathcal M,
+\end{equation}
+with at most one additional factor $Z_A+Z_H$ for the third mark. Cap each of these at most
+$r-1$ factors at $\lambda^{-\alpha}$, $\alpha=\kappa_0/(16r)$. The tail is $O(\lambda)$ by
+Lemma~\ref{cyc:pair-tails}, since the bracket is at most $C/G$. The capped part is bounded
+by \eqref{cyc:first-contact-error} or \eqref{cyc:second-contact-error}, divided by $\lambda$
+and multiplied by $\lambda^{-r\alpha}$. It is $O(\lambda^{\kappa_0/4})$, since
+$3\kappa_0/8-\kappa_0/16>\kappa_0/4$.
+
+\emph{Step 3: chords.} For a chord $A_j$--$A_l$, choose two retained contacts which separate
+the cycle into two arcs, each containing one chord endpoint and one of the marks $0,i$. This
+is possible for every cyclic order of the two endpoints and the two marked positions, also
+when some of them coincide. Open the other contacts. Both arcs become marked clusters $A,H$,
+and the extra chord is at most $W(A,H)$. The normalized bound is
+\[
+ C_r\lambda^{-1}\int(1+N_*/n_\chi)^{r-2}Y\,d\mathcal M
+ \le C_r\lambda^{-r\alpha-1}\mathbb E_{\rm p}Y^2+C\lambda.
+\]
+Proposition~\ref{ana:triple-contact} gives a positive power. A third mark costs one further
+positive volume factor and is covered by the same cap. Taking $c\le\kappa_0/16$ proves
+\eqref{cyc:generator-error} uniformly over the fixed rank range.
+\end{proof}
+
+The resulting system is solved by the following lemma. It keeps all signs positive, and is
+also used for the deficits in Section~\ref{loss:section}.
+
+\begin{lemma}[Finite positive hierarchy]\label{cyc:resolvent}
+On a compact interval, let $f_{n,i}$, $n_0\le n\le N$, be a finite family of continuous
+functions, differentiable for $n<N$, and let $S_{n,i}$ be bounded measurable functions such that
+\[
+ \dot f_{n,i}+(n+a)f_{n,i}
+ =(n+b)\sum_jp_n(i,j)f_{n+1,j}+S_{n,i},\qquad n<N,
+\]
+where each $p_n(i,\cdot)$ is a probability vector and $n+a>0$, $n+b>0$ throughout the finite
+rank range. Choose positive weights recursively by
+\[
+ w_{n_0}=1,\qquad
+ w_{n+1}=w_n\frac{n+a}{n+b},\qquad x_{n,i}=f_{n,i}/w_n.
+\]
+Let a chain $(R_u,J_u)$ jump from rank $n$ to $n+1$ at rate $n+a$ and choose its new index
+with transition $p_n$. If $\tau_N$ is its first hitting time of $N$, then for $s\le t$ in this interval and $h=t-s$,
+\begin{align*}
+ x_{n,i}(t)={}&\mathbb E_{n,i}[x_{N,J_{\tau_N}}(t-\tau_N);\tau_N\le h]
+ +\mathbb E_{n,i}[x_{R_h,J_h}(s);\tau_N>h]\\
+ &+\mathbb E_{n,i}\int_0^{\tau_N\wedge h}
+                 S_{R_u,J_u}(t-u)/w_{R_u}\,du.
+\end{align*}
+The propagation multiplier from a value at rank $r$ to rank $n$ is
+\begin{equation}\label{cyc:hierarchy-multiplier}
+ Q_{n,r}=\prod_{l=n}^{r-1}\frac{l+b}{l+a}.
+\end{equation}
+A source at rank $r$ is multiplied by $Q_{n,r}/(r+a)$ in the time-uniform supremum bound.
+For every $0<q<n+a$, the hitting time satisfies
+\[
+ \mathbb E_{n,i}e^{q\tau_N}
+       =\prod_{l=n}^{N-1}\frac{l+a}{l+a-q}<\infty.
+\]
+\end{lemma}
+\begin{proof}
+The identity $w_{n+1}/w_n=(n+a)/(n+b)$ transforms the equation into the backward equation of
+the stated chain with source $S/w$. The process
+\[
+ x_{R_u,J_u}(t-u)+\int_0^uS_{R_v,J_v}(t-v)/w_{R_v}\,dv
+\]
+is bounded and has zero drift up to $\tau_N\wedge h$. Optional stopping in this finite-state chain proves
+the formula. The holding times are independent exponentials of rates $n+a,\ldots,N-1+a$,
+giving the displayed exponential moment. Multiplying the unnormalized single-step
+variation-of-constants factors gives \eqref{cyc:hierarchy-multiplier}; integrating a constant
+source against its final exponential holding kernel supplies $1/(r+a)$.
+\end{proof}
+
+\begin{theorem}[Fixed-rank scalar cycles]\label{cyc:fixed-rank}
+For each fixed rank $r\ge2$ and all two- and three-mark placements occupying at least two
+positions, there is $c_r>0$ such that, on $[s_0,T]$,
+\[
+ |c_{r,i}-k_r|+|c_{r;\mathbf i}-k_{r;\mathbf i}|\le C_r\lambda^{c_r}.
+\]
+For even $r\ge2700$ the same-cluster two-mark cycle also satisfies
+$c_{r;(0,0)}=k_{r-1}+2k_r+O_r(\lambda^{c_r})$.
+\end{theorem}
+\begin{proof}
+\emph{Step 1: one large rank.} At a fixed even rank $R\ge\max(r,2700)$,
+Theorem~\ref{cyc:decorated} compares genuine and alternating masses, and
+Theorem~\ref{cyc:marked-trace} evaluates the latter. Two distinct marks contribute
+$\psi^{R+2}$, three distinct marks $\psi^{R+3}$, and a double and a single mark contribute
+$\psi^{R+2}(1+2\psi)$. By \eqref{cyc:k-integral} their integrals are $k_R$, $k_{R+1}$ and
+$k_R+2k_{R+1}$, respectively. The same-cluster two-mark profile is $\psi^{R+1}(1+2\psi)$,
+giving $k_{R-1}+2k_R$ directly at this rank.
+
+\emph{Step 2: the normalized equation.} Divide \eqref{cyc:generator-two} by $G\chi U_r$ and
+put $\theta_r=r\gamma_G+\dot\lambda/\lambda$. Since
+$\partial_t\log U_r=r+1+\theta_r$, the two-mark equation is
+\[
+ \dot c_{r,i}+(r-1)c_{r,i}
+ =(i+1)c_{r+1,i+1}+(r-i+1)c_{r+1,i}+O(\lambda^c).
+\]
+Here $|\theta_r|\le C_r\lambda$, and the product $\theta_rc_{r,i}$ is a power error by
+\eqref{cyc:crude-bound}. The constants solve the equation without its error, because
+$(r-1)k_r=(r+2)k_{r+1}$. Subtract them.
+
+\emph{Step 3: the starting time.} We also need the hierarchy for some time before $s_0$. By
+item~(H5) of Definition~\ref{base:entry-history} the normalized equations, with power errors, the cycle laws, in particular at rank $R$, and polynomial bounds for all terms hold on $[s_0/8,s_0]$. Moreover
+$|\dot\lambda|\le\lambda/2$ on $[s_0/8,T]$: before $s_0$ this follows from (H1), since
+$\dot\lambda/\lambda$ is a fixed linear combination of $\gamma_G,\gamma_V,\gamma_S$, and after
+$s_0$ from Lemma~\ref{base:window}. Hence, for $0<c\le1$ and $t-u\ge s_0/8$,
+\begin{equation}\label{cyc:backward-lambda}
+ \lambda(t-u)^c\le e^{u/2}\lambda(t)^c .
+\end{equation}
+
+Let $t\ge s_0/4$ and apply Lemma~\ref{cyc:resolvent} from $s=s_0/8$, with $a=-1$, $b=2$ and
+$N=R$. The damping is at least $1$. By \eqref{cyc:backward-lambda} and the exponential moment
+of $\tau_R$ of order $1/2$, the rank-$R$ values and the source contribute $O_R(\lambda(t)^c)$.
+The initial term is at most
+\[
+ C_R\,\mathbb P(\tau_R>t-s)\,\lambda(s)^{-C}\le C_Re^{-t/4}\lambda(s)^{-C},
+\]
+because $t-s\ge t/2$. It is smaller than every fixed power of $\lambda(t)$, by (H0) and
+because $\lambda(t)^{-1}\le\lambda(s_0)^{-1}+C(t-s_0)$ for $t\ge s_0$. This proves the
+two-mark law, in fact on $[s_0/4,T]$.
+
+\emph{Step 4: three marks.} For three distinct marks the unit has the additional factor
+$\zeta$, so the damping is $r$, up to $O(\lambda)$, and the row sum is $r+3$; the parameters
+are $a=0$, $b=3$. The constants solve the equation because $rk_{r+1}=(r+3)k_{r+2}$. For a
+doubled mark the additional source consists of the two-mark family, which has just been
+controlled, and of two terms with three distinct marks. The parameters are $a=0$, $b=2$, and
+the fixed point follows from
+\[
+ r(k_r+2k_{r+1})=(r+2)(k_{r+1}+2k_{r+2})+2k_{r+2}+k_r.
+\]
+We use the same positive representation twice. The equation for three distinct marks has no
+two-mark source, so it may be started at $s=s_0/8$, which gives its law on $[s_0/4,T]$ as in
+Step~3. Both sources of the doubled family are then controlled on $[s_0/4,T]$. Starting that
+family at $s=s_0/4$ proves the three-mark conclusion on $[s_0/2,T]$. This descent does not
+assert a small-rank law for two marks on one cluster.
+\end{proof}
+
+
+\subsubsection*{Displacement between the marks}
+We need the same information for cycles weighted by the squared distance between the two marks.
+It is obtained by inserting a phase, for which the generator error is small at every frequency
+$|k|\xi\le1$, and differentiating twice at $k=0$. The derivatives of the error are controlled
+by interpolation between its smallness and crude bounds for its high derivatives.
+
+Let $C_{r,i}(k)$ retain the two distinct mark vertices $x\in A_0$, $y\in A_i$ and insert
+$e^{ik\cdot(y-x)}$. Put
+\[
+ c^\xi_{r,i}=\frac{-\Delta_k C_{r,i}(0)}{U_r\xi^2},\qquad
+ \ell_m=\frac6{(m-2)(m-1)m(m+1)},
+ \qquad
+ \sigma_{r,i}=2k_r+(i+1)(r-i+1)\ell_{r+2}.
+\]
+All these measures are invariant under the coordinate reflections.
+
+For a cluster $C$ write $\widehat Z_k(C)=\sum_{y\in C}e^{ik\cdot y}=|C|X_k(C)$. For disjoint
+sets $A,S$ define the loss of phased volume by
+\begin{equation}\label{cyc:phased-loss}
+ L^{(k)}(A,S)=\frac1{G\chi|A|}\sum_xJ_A(x)\sum_ye^{-ik\cdot y}
+       \{\tau^A(x,y)-\tau^{A\cup S}(x,y)\}.
+\end{equation}
+The braces are nonnegative, so $|L^{(k)}|\le L^{(0)}=L_1$.
+
+\begin{proposition}[Spatial cycle remainder]\label{cyc:spatial-remainder}
+The exact phased equation is
+\[
+ \partial_\beta C_{r,i}(k)
+ =2G\chi r_kC_{r,i}(k)+(i+1)C_{r+1,i+1}(k)
+ +(r-i+1)C_{r+1,i}(k)+E_{r,i}(k).
+\]
+For every fixed finite rank range there is $c>0$ such that, uniformly on $|k|\xi\le1$ and for
+every coordinate vector $e$ and every fixed $n\ge0$,
+\begin{gather}
+ |E_{r,i}(k)|\le CG\chi U_r\lambda^{2c},\label{cyc:phased-error}\\
+ |\partial_{k_e}^{2n}E_{r,i}(k)|/(G\chi)
+ +|\partial_{k_e}^{2n}C_{r,i}(k)|
+ \le C_n\xi^{2n}U_r\lambda^{-2}.\label{cyc:phased-derivatives}
+\end{gather}
+The exponent $-2$ is independent of the fixed derivative order $2n$. Consequently
+\begin{equation}\label{cyc:spatial-equation}
+ \dot c^\xi_{r,i}+(r+\theta_r+\gamma_S)c^\xi_{r,i}
+ =(i+1)c^\xi_{r+1,i+1}+(r-i+1)c^\xi_{r+1,i}
+       +2(1+\gamma_S)c_{r,i}+O(\lambda^c).
+\end{equation}
+\end{proposition}
+\begin{proof}
+\emph{Step 1: the equation and its error.} In the merger calculation of
+Proposition~\ref{cyc:generator}, carry the phase on the mark vertex. Contact splitting is
+unchanged. At a marked position $A$, with $S$ the union of the other clusters, the mean
+attached Fourier volume is
+\[
+ \mathbb E^{A\cup S}\sum_CW(A,C)\widehat Z_{\pm k}(C)
+ =G\chi\{r_k\widehat Z_{\pm k}(A)
+       +|A|(N_{\pm k}(A)-L^{(\mp k)}(A,S))\},
+\]
+by \eqref{cyc:phased-loss} and the decomposition $T_kX_k=r_kX_k+N_k$. The first term gives
+$G\chi r_kC_{r,i}(k)$ for each mark. The rest is a residual of the previous form, with bracket
+$|N_{\pm k}|+L_1$, and the chord term has modulus bounded by its unphased value.
+
+The function $f=|N_{\pm k}|$ satisfies $f\le C/G$ and
+$\widehat{\mathbb E}f^2=A_k\le\lambda$. Hence \eqref{ana:pair-same} gives
+\[
+ \mathbb E_{\rm p}Y(|N_{\pm k}|+L_1)\le C\lambda^{1+c_{\mathrm a}},
+ \qquad c_{\mathrm a}=\kappa_0/4,
+\]
+uniformly on this ball. Retain two contacts as in \eqref{cyc:residual-integral}, and cap the
+pivotal polynomial at $\lambda^{-c_{\mathrm a}/4}$. The capped part is at most
+$C\lambda^{3c_{\mathrm a}/4}$, and the tail is negligible by $|N_k|+L_1\le C/G$ and
+Lemma~\ref{cyc:pair-tails}. This proves \eqref{cyc:phased-error} for every
+$c\le\kappa_0/16$. Such a $c$ depends neither on $n$ nor on $M$ or $\delta$.
+
+\emph{Step 2: moments of the displacement.} Put $w_n(x)=(1+|x|/\xi)^{2n}$. In the two-contact
+collapse the marked displacement is between a uniform vertex $x$ of $A$ and a uniform vertex
+$y$ of $H$. Split it at one contact $(x_1,x_1')$: since the contact bond has length at most
+$\xi$,
+\[
+ w_n(y-x)\le4^nw_n(x_1-x)\,w_n(y-x_1').
+\]
+Apply H\"older's inequality with exponents $2,4,8,8$ to the rate $Y$, the pivotal polynomial
+$(1+N_*/n_\chi)^{r-2}$, and the two spatial factors. The first factor is bounded, by the
+rate moment. By Lemma~\ref{base:pivotal-tail} and Proposition~\ref{base:spatial-moments} the
+others are at most $C(1+B)^{r-2}G^{-1/4}$, $C_nG^{-1/8}$ and $C_nG^{-1/8}$. After division by
+$\lambda$, and since $B\le M$,
+\begin{equation}\label{cyc:weighted-displacement}
+ \frac1{U_r}\,C_{r,i}\bigl[w_n(y-x)\bigr]\le C_n\lambda^{-1}G^{-1/2}(1+B)^{r-2}
+ \le C_n\lambda^{-3/2}.
+\end{equation}
+A derivative $\partial_{k_e}^{2n}$ of the phase costs at most $\xi^{2n}w_n(y-x)$, so this
+is the bound for $C_{r,i}$ in \eqref{cyc:phased-derivatives}.
+
+\emph{Step 3: derivatives of the error.} We bound separately the terms whose combination is
+$E_{r,i}(k)$. In a root attachment term, split the displacement at the attaching bond and sum
+the extra cluster with its spatial moment. This costs at most $C_n\chi$ for each vertex of
+$A$, hence at most $C_nG^{-1}$ after division by the root unit $G\chi$. The chord has one
+additional rate factor, whose fixed moments are bounded. For the subtracted term
+$G\chi r_kC_{r,i}(k)$ use Leibniz's rule and
+\[
+ |\partial_{k_e}^l r_k|\le C_l\xi^l\qquad(|k|\xi\le1).
+\]
+This follows by differentiating the quotient $r_k=(r_k\varphi_k)/\varphi_k$ in
+\eqref{eq:omega-identity}: numerator and denominator are transforms of positive measures with
+moments bounded by Proposition~\ref{base:spatial-moments}, and $\varphi_k\ge11/12$ on this ball
+by \eqref{eq:small-frequency}. The total is at most
+$C_n\lambda^{-1}G^{-3/2}(1+B)^{r-2}\le C_n\lambda^{-2}$, with an exponent independent of $n$.
+This proves \eqref{cyc:phased-derivatives}.
+
+\emph{Step 4: two derivatives at $k=0$.} With $c$ fixed by Step~1, choose $n\ge2$ so large that
+$2c(1-1/n)-2/n\ge c$. Apply Lemma~\ref{base:interpolation}, with $m=n$, to
+$s\mapsto E_{r,i}(se/\xi)/(G\chi U_r)$. Its second derivative at $0$ is $O(\lambda^c)$.
+
+Integrate the exact phased equation over a compact interval of subcritical intensities. The
+$k$-derivatives of all its terms are bounded there, uniformly near $k=0$, so the equation may be
+differentiated twice in $k$ under the integral, and then differentiated in $\beta$ again.
+Reflection symmetry eliminates the gradient cross terms, and $r_0=1$. Also
+\begin{equation}\label{cyc:rate-curvature}
+ -\Delta_kr_k(0)=\xi^2(1+\gamma_S).
+\end{equation}
+Indeed, \eqref{eq:omega-identity} gives $r_k-1=\partial_t\log\varphi_k$, while
+$-\Delta_k\log\varphi_k(0)=\xi^2$ and $\partial_t\xi^2=\xi^2(1+\gamma_S)$. Dividing by
+$G\chi U_r\xi^2$ gives \eqref{cyc:spatial-equation}.
+\end{proof}
+
+\begin{theorem}[Fixed-rank spatial cycles]\label{cyc:spatial-cycle}\label{cyc:spatial}
+For every fixed $r\ge2$ and $1\le i<r$ there is $c_r>0$ such that
+\[
+ c^\xi_{r,i}=\sigma_{r,i}+O_r(\lambda^{c_r})
+ \quad\text{on }[s_0,T].
+\]
+At a fixed even rank $R\ge2700$, the untested genuine phased law is the profile of
+Proposition~\ref{cyc:phased-trace}, up to a power error uniform in $|k|\xi\le1$.
+\end{theorem}
+At ranks below $2700$ only the curvature is asserted, not the full phased profile.
+\begin{proof}
+\emph{Step 1: the phased law at a large rank.} Let $\mathsf G$ and $\mathsf I$ be the genuine
+and alternating normalized measures of the two marked labels, before summation. By
+Theorem~\ref{cyc:decorated}, $\mathsf G[b]\le\mathsf I[b]+C\lambda^c$ uniformly in
+$0\le b\le1$, and $\mathsf G[1]\ge\mathsf I[1]-C\lambda^c$. Hence
+\[
+ \mathsf G[b]=\mathsf G[1]-\mathsf G[1-b]\ge\mathsf I[b]-2C\lambda^c ,
+\]
+so the total variation of $\mathsf G-\mathsf I$ is $O(\lambda^c)$. In particular every
+modulus-one phase has the same integral up to $O(\lambda^c)$. Therefore
+Proposition~\ref{cyc:phased-trace}, without a test, gives at rank $R$ the profile
+\[
+ \widehat c_{R,i}(w)=\psi(w)^2
+       \int\psi(p)^{R-i+1}\psi(p+w)^{i+1}\,d\omega(p)
+\]
+with a power error uniformly on $|w|\le1$, where $w=k\xi$.
+
+\emph{Step 2: its curvature.} The bound \eqref{cyc:phased-derivatives} and the finite
+derivatives of this explicit profile give a power error for the curvature, by
+Lemma~\ref{base:interpolation}. For the profile itself, with the same formula for every $r$,
+$-\Delta\psi(0)=1$ and integration by parts yield
+\[
+ -\Delta_w\widehat c_{r,i}(0)
+ =2k_r+(i+1)(r-i+1)\int\psi^r|\nabla\psi|^2d\omega
+ =\sigma_{r,i}.
+\]
+The last integral is $\ell_{r+2}$, since $|\nabla\psi|^2=\psi^3(1-\psi)/3$ and radial
+integration gives the beta integral for $\ell$.
+
+\emph{Step 3: descent.} The identity
+\[
+ r\sigma_{r,i}=(i+1)\sigma_{r+1,i+1}
+ +(r-i+1)\sigma_{r+1,i}+2k_r
+\]
+follows from $(r-1)k_r=(r+2)k_{r+1}$ and $r\ell_{r+2}=(r+4)\ell_{r+3}$. Subtract it from
+\eqref{cyc:spatial-equation}. The scalar source $2c_{r,i}-2k_r$ is a power error by
+Theorem~\ref{cyc:fixed-rank}, whose proof gives this on $[s_0/4,T]$. We also need
+\begin{equation}\label{cyc:spatial-crude}
+ c^\xi_{r,i}\le C_\nu\lambda^{-\nu}\qquad\text{for each fixed }\nu>0 .
+\end{equation}
+To see this, split according to whether $|y-x|\le\xi\lambda^{-\nu/4}$. On this event use
+\eqref{cyc:crude-bound}, and on its complement use \eqref{cyc:weighted-displacement} with $n$
+large in terms of $\nu$. Consequently the products of $\theta_r,\gamma_S=O_r(\lambda)$ with
+$c^\xi_{r,i}$ are power errors. Lemma~\ref{cyc:resolvent}, now with $a=0$, $b=2$, propagates the
+rank-$R$ curvature law to each lower fixed rank. As in the scalar descent, the equation and its
+inputs hold before $s_0$ by item~(H5). Starting at $s=s_0/4$, the initial polynomial bound is
+killed by the damping, and the conclusion holds on $[s_0/2,T]$.
+
+
+\end{proof}

@@ -1,0 +1,21 @@
+name = "Z6"
+defaultTargets = ["Z6"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Z6"
+
+[[require]]
+name = "perclib"
+git = "https://github.com/tomhutchcroft/perclib"
+rev = "dbf2ec8321f159c5ec5afe7679307a933a1e318b"

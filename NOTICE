@@ -1,0 +1,125 @@
+Z6: six-dimensional percolation in Lean
+Copyright (c) 2026 Tom Hutchcroft
+
+Licensed under the Apache License, Version 2.0. The text is in LICENSE.
+This does not cover the directory "paper"; see paper/LICENSE.
+
+This library contains code adapted from the sources below. Each file that contains
+adapted code also says so at the top. All of it has been changed, for example to use
+this library's definitions, names and module structure.
+
+1. PercLib (https://github.com/tomhutchcroft/perclib)
+   Copyright (c) 2026 PercLib contributors
+   Apache License 2.0; the text is in LICENSE.
+
+* Z6/Evolution/FutureVolumeSemigroupMeanAux.lean
+    from PercLib/Probability/DeterministicModification.lean
+* Z6/External/Prokhorov.lean
+    from PercLib/Probability/ProkhorovSubsequence.lean
+* Z6/Proofs/BackwardAveragingFourierAdjointAux.lean
+    from PercLib/Probability/DeterministicModification.lean
+* Z6/Proofs/FourierAttachmentSecondEvolutionAux.lean
+    from PercLib/Percolation/Bond/ThresholdConvergence.lean
+* Z6/Proofs/MixedWindowEarlierRateExceptionAux.lean
+    from PercLib/Percolation/Bond/ClusterPartition.lean
+    from PercLib/Percolation/Bond/MomentDerivatives.lean
+    from PercLib/Percolation/Bond/ThresholdConvergence.lean
+    from PercLib/Percolation/Bond/ZeroOne.lean
+* Z6/Proofs/VFlowAux.lean
+    from PercLib/Percolation/Bond/SubcriticalAnalyticity.lean
+
+   PercLib/Probability/ProkhorovSubsequence.lean itself adapts material from PaperLib
+   (google-deepmind/formal-papers), Apache License 2.0,
+   PaperLib/Probability/FunctionalLimit/ContinuousMapping.lean
+   at 642cfe616ff9cac7357068d0bb3f4043ef4a7be6, section SubseqCriterion.
+
+2. Tau Ceti (https://github.com/TauCetiProject/TauCeti)
+   Copyright (c) 2026 The Tau Ceti contributors
+   Apache License 2.0; the text is in LICENSE.
+
+* Z6/Concentration/TreeConsumersAux.lean
+    from TauCeti/Analysis/Fourier/Kronecker.lean
+* Z6/External/RandomMeasure.lean
+    from TauCeti/MeasureTheory/Measure/ProbabilityMeasure/Borel.lean
+* Z6/Foundations/SquareDiagram.lean
+    from TauCeti/Analysis/Fourier/Kronecker.lean
+* Z6/Proofs/EntryWalkHeatKernel.lean
+    from TauCeti/Analysis/Fourier/Kronecker.lean
+* Z6/Proofs/MarkedRowCrudeSquareBoundAux.lean
+    from TauCeti/Analysis/Fourier/Kronecker.lean
+
+3. Earlier research code for this project (perclib_research, unpublished)
+
+   Used here under the Apache License 2.0 with the permission of its authors.
+
+   Written by Yujin H. Kim. Copyright (c) 2026 Yujin H. Kim:
+* Z6/Evolution/ExplorationScoreVariance.lean
+    from lean/Z6/Window/ExplorationScoreProof.lean
+    from lean/Z6/Window/StoppedScoreIncrement.lean
+* Z6/Evolution/ScoreDerivative.lean
+    from lean/Z6/Window/ExplorationScoreProof.lean
+
+   Written by Tejas Oke:
+* Z6/External/HausdorffYoung.lean
+    from lean/Z6/Staging/TorusHausdorffYoung.lean
+* Z6/Proofs/EntryEarlyWindowRootedTestTreeNorm.lean
+    from lean/Z6/Staging/LatticeFourier.lean
+    from lean/Z6/Staging/RootedMomentTree.lean
+* Z6/Proofs/EntryEarlyWindowSpatialRowRateDSAux.lean
+    from lean/Z6/Staging/LatticeFourier.lean
+    from lean/Z6/Staging/RootedMomentTree.lean
+* Z6/Proofs/RootedTestTreeNorm.lean
+    from lean/Z6/Staging/LatticeFourier.lean
+    from lean/Z6/Staging/RootedMomentTree.lean
+* Z6/Proofs/RootedTestTreeNormAux.lean
+    from lean/Z6/Staging/RootedMomentTree.lean
+
+   Written by Tom Hutchcroft:
+* Z6/Evolution/FutureVolumeSemigroupMeanAux.lean
+    from lean/Z6/Bootstrap/EntryVolumeTransportJointExterior.lean (with Yujin H. Kim)
+    from lean/Z6/Bootstrap/EntryVolumeTransportWiring.lean
+* Z6/Evolution/GeneratorAux.lean
+    from lean/Z6/Finite/BlockRates.lean
+    from lean/Z6/Finite/BoundaryRate.lean
+    from lean/Z6/Finite/OpeningGenerator.lean
+* Z6/Evolution/ScoreDerivative.lean
+    from lean/Z6/Window/ExplorationBridge.lean
+* Z6/Evolution/StoppedVolumeMomentFinalInductionAux.lean
+    from lean/Z6/Bootstrap/EntryMomentInductionBinomial.lean
+    from lean/Z6/Bootstrap/EntryMomentInductionInterpolation.lean
+* Z6/External/RandomMeasure.lean
+    from lean/ResearchCore/Measure/FiniteMeasureBorel.lean
+* Z6/ISE/MixingIntegral.lean
+    from lean/Z6/ISE/AldousMassIntegral.lean
+* Z6/Proofs/AlternatingKernelRayleighError.lean
+    from lean/Z6/Bootstrap/SquareHistoryGapOperator.lean
+    from lean/Z6/Bootstrap/SquareHistoryIndependentBoundary.lean
+* Z6/Proofs/BackwardAveragingFourierAdjointAux.lean
+    from lean/Z6/Bootstrap/EntryVolumeTransportJointExterior.lean (with Yujin H. Kim)
+    from lean/Z6/Bootstrap/EntryVolumeTransportRefinement.lean
+    from lean/Z6/Bootstrap/EntryVolumeTransportWiring.lean
+* Z6/Proofs/ContinuityAndNonattainmentOfCoarseStopsAux.lean
+    from lean/Z6/Bootstrap/SquareContinuityExterior.lean
+    from lean/Z6/Bootstrap/SquareContinuityHilbert.lean
+    from lean/Z6/Bootstrap/SquareContinuityMaximum.lean
+* Z6/Proofs/EntryWalkHeatKernel.lean
+    from lean/Z6/Analysis/BoxFourier.lean
+    from lean/Z6/Analysis/BoxFourierGap.lean
+    from lean/Z6/Analysis/BoxFourierSmall.lean
+    from lean/Z6/Analysis/BoxWalkFourier.lean
+    from lean/Z6/Analysis/BoxWalkHeatKernel.lean
+* Z6/Proofs/EntryWalkHeatKernelAux.lean
+    from lean/Z6/Analysis/BoxFourier.lean
+    from lean/Z6/Analysis/BoxFourierGap.lean
+    from lean/Z6/Analysis/BoxFourierSmall.lean
+    from lean/Z6/Analysis/BoxWalkFourier.lean
+* Z6/Proofs/IseRandomMeasureExists.lean
+    from lean/Z6/ISE/ISEExists.lean
+    from lean/Z6/ISE/LabelSequence.lean
+* Z6/Proofs/MarkedTransformTreeLimitByPendantInductionAux.lean
+    from lean/Z6/ISE/TreeIntegral.lean
+* Z6/Proofs/SquareDiagramProfileRateAux.lean
+    from lean/Z6/Bootstrap/SquareFixedRangeOfChildrenCube.lean
+
+The library also imports, without copying, Mathlib, PercLib and Tau Ceti. PercLib has its
+own NOTICE, which lists the sources that it adapts.
